@@ -228,6 +228,37 @@ describe("DropdownMenu", () => {
     );
   });
 
+  it("lets consumers cancel hover-driven focus", async () => {
+    const onMouseEnter = vi.fn((event: ReactMouseEvent) =>
+      event.preventDefault(),
+    );
+    render(
+      <DropdownMenu defaultOpen>
+        <DropdownMenu.Trigger>
+          <Button>Actions</Button>
+        </DropdownMenu.Trigger>
+        <DropdownMenu.Content aria-label="Hover menu">
+          <DropdownMenu.Item value="edit" onMouseEnter={onMouseEnter}>
+            Edit
+          </DropdownMenu.Item>
+        </DropdownMenu.Content>
+      </DropdownMenu>,
+    );
+    await waitFor(() => expect(getMenu("Hover menu")).toBeTruthy(), {
+      timeout: 8000,
+    });
+    const trigger = screen.getByRole("button", { name: "Actions" });
+    const item = screen
+      .getByText("Edit")
+      .closest<HTMLElement>("[role=menuitem]")!;
+    trigger.focus();
+
+    fireEvent.mouseEnter(item);
+
+    expect(onMouseEnter).toHaveBeenCalledOnce();
+    expect(document.activeElement).toBe(trigger);
+  });
+
   it("focuses the last enabled item when opened with ArrowUp", async () => {
     mockElementGeometry();
     render(<BasicDropdown />);

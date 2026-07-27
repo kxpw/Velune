@@ -19,6 +19,18 @@ describe("Slider", () => {
     ).toBe(true);
   });
 
+  it("disables thumb transitions when reduced motion is requested", () => {
+    render(<Slider aria-label="Volume" />);
+    const className = screen.getByRole("slider").className;
+
+    expect(className).toContain(
+      "motion-reduce:[&::-webkit-slider-thumb]:transition-none",
+    );
+    expect(className).toContain(
+      "[[data-reduced-motion=true]_&]:[&::-webkit-slider-thumb]:transition-none",
+    );
+  });
+
   it("sets readable displayNames", () => {
     expect(Slider.displayName).toBe("Slider");
     expect((Slider.Label as { displayName?: string }).displayName).toBe(

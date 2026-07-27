@@ -141,7 +141,7 @@ function renderItem(props: DropdownMenuItemProps, behavior: MenuBehavior) {
     // stay unified, matching the previous library behavior.
     onMouseEnter: (event: MouseEvent<HTMLElement>) => {
       onMouseEnter?.(event);
-      if (!disabled) event.currentTarget.focus();
+      if (!event.defaultPrevented && !disabled) event.currentTarget.focus();
     },
     children: (
       <>

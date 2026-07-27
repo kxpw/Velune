@@ -92,6 +92,31 @@ describe("Table", () => {
     expect(resolveKey).toHaveBeenCalledTimes(2);
   });
 
+  it("resolves each row key once across rendering and selection", () => {
+    const resolveKey = vi.fn((record: { id: number }) => record.id);
+    const onSelectionChange = vi.fn();
+    const dataSource = [
+      { id: 1, name: "Ada" },
+      { id: 2, name: "Grace" },
+    ];
+    const { getByLabelText, unmount } = render(
+      <Table
+        columns={[{ key: "name", title: "Name", dataIndex: "name" }]}
+        dataSource={dataSource}
+        rowKey={resolveKey}
+        selectable
+        onSelectionChange={onSelectionChange}
+      />,
+    );
+
+    expect(resolveKey).toHaveBeenCalledTimes(dataSource.length);
+    fireEvent.click(getByLabelText("Select row 2"));
+
+    expect(resolveKey).toHaveBeenCalledTimes(dataSource.length);
+    expect(onSelectionChange).toHaveBeenLastCalledWith([2], [dataSource[1]]);
+    unmount();
+  });
+
   it("does not rerender stable rows when only root props change", () => {
     const renderCell = vi.fn((value: unknown) => String(value));
     const columns = [
@@ -159,6 +184,33 @@ describe("Table", () => {
 
     expect(renderCell).toHaveBeenCalledTimes(4);
     expect(onSelectionChange).toHaveBeenLastCalledWith([2], [dataSource[1]]);
+  });
+
+  it("does not activate a clickable row from an interactive cell control", () => {
+    const onRowClick = vi.fn();
+    const onAction = vi.fn();
+    const { getByRole } = render(
+      <Table
+        columns={[
+          { key: "name", title: "Name", dataIndex: "name" },
+          {
+            key: "action",
+            title: "Action",
+            render: () => <button onClick={onAction}>Edit</button>,
+          },
+        ]}
+        dataSource={[{ id: 1, name: "Ada" }]}
+        rowKey="id"
+        onRowClick={onRowClick}
+      />,
+    );
+    const action = getByRole("button", { name: "Edit" });
+
+    fireEvent.click(action);
+    fireEvent.keyDown(action, { key: "Enter" });
+
+    expect(onAction).toHaveBeenCalledOnce();
+    expect(onRowClick).not.toHaveBeenCalled();
   });
 
   it("selects and clears every row through the header checkbox", () => {

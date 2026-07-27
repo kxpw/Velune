@@ -30,6 +30,10 @@ import { useComposedRefs } from "../shared/compose-refs";
 import { useDirection } from "../shared/use-direction";
 import { FieldChrome, getFieldDescribedBy } from "../shared/field-chrome";
 import { useLatestRef } from "../shared/use-latest-ref";
+import {
+  dispatchNativeChangeWhenCommitted,
+  useNativeFormReset,
+} from "../shared/native-form-control";
 import { CalendarHeader, CalendarWeekdays } from "./CalendarChrome";
 import {
   DatePickerCalendarFooter,
@@ -264,28 +268,20 @@ function DatePickerImpl(
       }
       setSelectedState(next);
       onValueChange?.(next);
-      queueMicrotask(() => {
-        nativeInputRef.current?.dispatchEvent(
-          new Event("change", { bubbles: true }),
-        );
-      });
+      dispatchNativeChangeWhenCommitted(
+        nativeInputRef.current,
+        (nativeInput) => nativeInput.value === serializeDate(next),
+      );
     },
     [onValueChange, serializedValue, setSelectedState],
   );
   const setSelectedRef = useLatestRef(setSelected);
 
-  useEffect(() => {
-    if (isValueControlled) {
-      return;
-    }
-    const associatedForm = nativeInputRef.current?.form;
-    if (!associatedForm) {
-      return;
-    }
-    const handleReset = () => setSelectedState(initialValueRef.current);
-    associatedForm.addEventListener("reset", handleReset);
-    return () => associatedForm.removeEventListener("reset", handleReset);
-  }, [form, hasNativeControl, isValueControlled, setSelectedState]);
+  useNativeFormReset(nativeInputRef, {
+    enabled: hasNativeControl && !isValueControlled,
+    form,
+    onReset: () => setSelectedState(initialValueRef.current),
+  });
 
   useEffect(() => {
     if (open) {
@@ -320,12 +316,12 @@ function DatePickerImpl(
     (event: ReactFocusEvent<HTMLDivElement>) => {
       const nextTarget = event.relatedTarget as Node | null;
       if (
-        nextTarget &&
-        !event.currentTarget.contains(nextTarget) &&
-        !document
-          .getElementById(fieldId)
-          ?.closest(".gs-datepicker")
-          ?.contains(nextTarget)
+        !nextTarget ||
+        (!event.currentTarget.contains(nextTarget) &&
+          !document
+            .getElementById(fieldId)
+            ?.closest(".gs-datepicker")
+            ?.contains(nextTarget))
       ) {
         setOpenRef.current(false);
       }

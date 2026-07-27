@@ -63,6 +63,24 @@ describe("Switch", () => {
     expect(onChange).not.toHaveBeenCalled();
   });
 
+  it("does not dispatch native change when a controlled toggle is rejected", async () => {
+    const { container } = render(
+      <form>
+        <Switch name="notifications" checked={false} onValueChange={() => {}} />
+      </form>,
+    );
+    const onChange = vi.fn();
+    container.querySelector("form")!.addEventListener("change", onChange);
+
+    fireEvent.click(screen.getByRole("switch"));
+    await Promise.resolve();
+
+    expect(onChange).not.toHaveBeenCalled();
+    expect(screen.getByRole("switch").getAttribute("aria-checked")).toBe(
+      "false",
+    );
+  });
+
   it("preserves the last controlled value when changing modes", () => {
     const { rerender } = render(
       <Switch checked defaultChecked={false}>

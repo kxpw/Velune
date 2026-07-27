@@ -234,6 +234,20 @@ describe("Popover", () => {
     );
   });
 
+  it("closes when focus leaves the document without a related target", () => {
+    render(
+      <TestPopover content={<input aria-label="Panel input" />}>
+        <button>Trigger</button>
+      </TestPopover>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Trigger" }));
+    const panel = document.querySelector<HTMLElement>(".gs-popover")!;
+
+    fireEvent.blur(panel, { relatedTarget: null });
+
+    expect(document.querySelector(".gs-popover")).toBeNull();
+  });
+
   it("stays open when focus moves between elements inside the panel", () => {
     vi.useFakeTimers();
     render(

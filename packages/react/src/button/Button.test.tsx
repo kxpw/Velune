@@ -165,9 +165,12 @@ describe("Button", () => {
 
   it("blocks interaction on disabled asChild buttons", () => {
     const onClick = vi.fn();
+    const childOnClick = vi.fn();
     render(
       <Button asChild disabled onClick={onClick}>
-        <a href="/docs">Docs</a>
+        <a href="/docs" onClick={childOnClick}>
+          Docs
+        </a>
       </Button>,
     );
 
@@ -175,6 +178,7 @@ describe("Button", () => {
     expect(link.getAttribute("aria-disabled")).toBe("true");
     fireEvent.click(link);
     expect(onClick).not.toHaveBeenCalled();
+    expect(childOnClick).not.toHaveBeenCalled();
   });
 
   it("warns when an icon-only button has no accessible name", () => {

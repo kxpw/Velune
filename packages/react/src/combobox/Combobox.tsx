@@ -33,6 +33,10 @@ import {
 } from "../shared/use-floating-position";
 import { useDismissibleFloating } from "../shared/use-dismissible-floating";
 import { ListboxCheckIcon, ListboxChevronIcon } from "../shared/listbox-icons";
+import {
+  dispatchNativeChangeWhenCommitted,
+  useNativeFormReset,
+} from "../shared/native-form-control";
 import { FieldChrome, getFieldDescribedBy } from "../shared/field-chrome";
 import {
   LISTBOX_VIRTUALIZATION_THRESHOLD,
@@ -186,6 +190,9 @@ function ComboboxImpl(
 
   const inputRef = useRef<HTMLInputElement | null>(null);
   const listboxRef = useRef<HTMLDivElement | null>(null);
+  const nativeSelectRef = useRef<HTMLSelectElement | null>(null);
+  const initialValueRef = useRef(defaultValue);
+  const isControlled = value !== undefined;
   const [resolvedValue, setValueState] = useControllableState<
     ComboboxValue | undefined
   >({ value, defaultValue });
@@ -235,6 +242,15 @@ function ComboboxImpl(
     }
   }, [disabled, setOpen, stateOpen]);
 
+  useNativeFormReset(nativeSelectRef, {
+    enabled: hasNativeControl && !isControlled,
+    form,
+    onReset: () => {
+      setValueState(initialValueRef.current);
+      setQuery(null);
+    },
+  });
+
   useDismissibleFloating({
     open,
     onDismiss: () => {
@@ -271,6 +287,10 @@ function ComboboxImpl(
     setValueState(option.value);
     if (option.value !== resolvedValue) {
       onValueChange?.(option.value);
+      dispatchNativeChangeWhenCommitted(
+        nativeSelectRef.current,
+        (control) => control.value === option.value,
+      );
     }
     closeList();
   };
@@ -520,6 +540,7 @@ function ComboboxImpl(
       >
         {hasNativeControl ? (
           <select
+            ref={nativeSelectRef}
             className={comboboxNativeClasses}
             name={name}
             form={form}

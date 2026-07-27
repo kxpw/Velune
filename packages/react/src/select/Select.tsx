@@ -61,6 +61,10 @@ import {
 } from "../shared/use-floating-position";
 import { useDismissibleFloating } from "../shared/use-dismissible-floating";
 import { ListboxCheckIcon, ListboxChevronIcon } from "../shared/listbox-icons";
+import {
+  dispatchNativeChangeWhenCommitted,
+  useNativeFormReset,
+} from "../shared/native-form-control";
 import { FieldChrome, getFieldDescribedBy } from "../shared/field-chrome";
 import { SearchIcon } from "../shared/icons";
 import {
@@ -242,18 +246,11 @@ function SelectImpl(
     }
   }, [activeIndex, filteredFlat]);
 
-  useEffect(() => {
-    if (isControlled) {
-      return;
-    }
-    const associatedForm = nativeSelectRef.current?.form;
-    if (!associatedForm) {
-      return;
-    }
-    const handleReset = () => setValueState(initialValueRef.current);
-    associatedForm.addEventListener("reset", handleReset);
-    return () => associatedForm.removeEventListener("reset", handleReset);
-  }, [form, hasNativeControl, isControlled, setValueState]);
+  useNativeFormReset(nativeSelectRef, {
+    enabled: hasNativeControl && !isControlled,
+    form,
+    onReset: () => setValueState(initialValueRef.current),
+  });
 
   useDismissibleFloating({
     open,
@@ -298,11 +295,12 @@ function SelectImpl(
     const nextValue = selectionStrategy.publicValue(nextValues);
     setValueState(nextValue);
     selectionStrategy.notify(onValueChange, nextValues);
-    queueMicrotask(() => {
-      nativeSelectRef.current?.dispatchEvent(
-        new Event("change", { bubbles: true }),
-      );
-    });
+    dispatchNativeChangeWhenCommitted(nativeSelectRef.current, (control) =>
+      equalValues(
+        Array.from(control.selectedOptions, (option) => option.value),
+        nextValues,
+      ),
+    );
   };
 
   const moveActive = (intent: LinearNavigationIntent) => {

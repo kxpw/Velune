@@ -73,8 +73,8 @@ export type DateRangeCalendarProps = {
     range: { start: Date | null; end: Date | null },
     complete: boolean,
   ) => void;
-  /** Fires with the newly focused node when focus leaves the panel. */
-  onFocusOut?: (nextTarget: Node) => void;
+  /** Fires with the newly focused node, or null when focus leaves the document. */
+  onFocusOut?: (nextTarget: Node | null) => void;
 };
 
 export default function DateRangeCalendar({
@@ -227,7 +227,7 @@ export default function DateRangeCalendar({
         style={floatingLayerStyle}
         onBlur={(event) => {
           const nextTarget = event.relatedTarget as Node | null;
-          if (nextTarget && !event.currentTarget.contains(nextTarget)) {
+          if (!nextTarget || !event.currentTarget.contains(nextTarget)) {
             onFocusOut?.(nextTarget);
           }
         }}

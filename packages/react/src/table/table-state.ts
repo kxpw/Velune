@@ -14,6 +14,7 @@ import {
 
 const allKeysSelected = { has: () => true } as const;
 const EMPTY_KEY_SET: ReadonlySet<Key> = new Set();
+const EMPTY_KEYS: Key[] = [];
 
 export function useTableState<T>({
   columns,
@@ -86,13 +87,11 @@ export function useTableState<T>({
     treeConfig.enabled,
   ]);
 
-  const allKeys = useMemo(
-    () =>
-      selectable
-        ? rows.map((record, index) => resolveRowKey(record, index, rowKey))
-        : [],
-    [rowKey, rows, selectable],
+  const rowKeys = useMemo(
+    () => rows.map((record, index) => resolveRowKey(record, index, rowKey)),
+    [rowKey, rows],
   );
+  const allKeys = selectable ? rowKeys : EMPTY_KEYS;
   const usesAllKeys = allKeys.length > 0 && selected === allKeys;
   const selectedSet = useMemo(() => {
     if (!selectable) {
@@ -123,12 +122,12 @@ export function useTableState<T>({
       if (!isSelectionControlled) setInnerSelected(keys);
       if (!onSelectionChange) return;
       const keySet = new Set(keys);
-      const selectedRows = rows.filter((record, index) =>
-        keySet.has(resolveRowKey(record, index, rowKey)),
+      const selectedRows = rows.filter((_record, index) =>
+        keySet.has(rowKeys[index]!),
       );
       onSelectionChange(keys, selectedRows);
     },
-    [isSelectionControlled, onSelectionChange, rowKey, rows],
+    [isSelectionControlled, onSelectionChange, rowKeys, rows],
   );
 
   const selectionSnapshotRef = useRef({ emitSelection, selected, selectedSet });
@@ -179,7 +178,12 @@ export function useTableState<T>({
 
   const handleRowKeyDown = useCallback(
     (event: KeyboardEvent<HTMLTableRowElement>, record: T, index: number) => {
-      if (!onRowClick || (event.key !== "Enter" && event.key !== " ")) return;
+      if (
+        !onRowClick ||
+        event.target !== event.currentTarget ||
+        (event.key !== "Enter" && event.key !== " ")
+      )
+        return;
       event.preventDefault();
       onRowClick(record, index);
     },
@@ -191,6 +195,7 @@ export function useTableState<T>({
     expandedSet,
     handleRowKeyDown,
     handleSort,
+    rowKeys,
     rows,
     selectedSet,
     someSelected,

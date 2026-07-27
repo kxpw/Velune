@@ -1,5 +1,6 @@
 import { spawnSync } from "node:child_process";
 import {
+  access,
   mkdir,
   mkdtemp,
   readFile,
@@ -17,6 +18,7 @@ const packageDir = join(root, "packages/velune");
 const reactSourceDir = join(root, "packages/react/src");
 const executableExtension = process.platform === "win32" ? ".cmd" : "";
 const attwBin = join(root, "node_modules/.bin", `attw${executableExtension}`);
+const viteBin = join(root, "node_modules/.bin", `vite${executableExtension}`);
 const npmBin = process.platform === "win32" ? "npm.cmd" : "npm";
 
 const packageJson = JSON.parse(
@@ -140,6 +142,69 @@ try {
     ],
     { cwd: consumerDir, capture: true },
   );
+
+  await writeFile(
+    join(consumerDir, "ssr.mjs"),
+    `import React from "react";
+import { renderToString } from "react-dom/server";
+import { Button, Input, Table } from "velune/react";
+
+const markup = renderToString(React.createElement("main", null,
+  React.createElement(Button, null, "Continue"),
+  React.createElement(Input, { "aria-label": "Email", defaultValue: "ada@example.com" }),
+  React.createElement(Table, {
+    columns: [{ key: "name", title: "Name", dataIndex: "name" }],
+    dataSource: [{ id: 1, name: "Ada" }],
+    rowKey: "id",
+  }),
+));
+if (!markup.includes("Continue") || !markup.includes("Ada")) {
+  throw new Error("SSR output is missing rendered Velune content");
+}
+`,
+  );
+  run(process.execPath, ["ssr.mjs"], { cwd: consumerDir, capture: true });
+
+  await mkdir(join(consumerDir, "src"));
+  await writeFile(
+    join(consumerDir, "index.html"),
+    '<div id="root"></div><script type="module" src="/src/main.js"></script>\n',
+  );
+  await writeFile(
+    join(consumerDir, "src/main.js"),
+    `import React from "react";
+import { createRoot } from "react-dom/client";
+import { Button, Card, ThemeProvider } from "velune/react";
+import "velune/react/theme.css";
+import "velune/react/tailwind.css";
+
+createRoot(document.getElementById("root")).render(
+  React.createElement(ThemeProvider, null,
+    React.createElement(Card, null, React.createElement(Button, null, "Continue")),
+  ),
+);
+`,
+  );
+  run(viteBin, ["build"], { cwd: consumerDir, capture: true });
+  await access(join(consumerDir, "dist/index.html"));
+
+  run(
+    npmBin,
+    [
+      "install",
+      "--ignore-scripts",
+      "--no-audit",
+      "--no-fund",
+      "--package-lock=false",
+      "--loglevel=error",
+      "react@19",
+      "react-dom@19",
+    ],
+    { cwd: consumerDir, capture: true },
+  );
+  run(process.execPath, ["ssr.mjs"], { cwd: consumerDir, capture: true });
+  run(viteBin, ["build"], { cwd: consumerDir, capture: true });
+  await access(join(consumerDir, "dist/index.html"));
   run(
     process.execPath,
     [
@@ -168,7 +233,7 @@ try {
   );
 
   console.log(
-    `Packed velune and resolved ${entrypoints.length} JavaScript entrypoints through ESM and CJS.`,
+    `Packed velune, resolved ${entrypoints.length} JavaScript entrypoints, and verified SSR/Vite consumers on React 18 and 19.`,
   );
 } finally {
   await rm(temporaryDirectory, { recursive: true, force: true });

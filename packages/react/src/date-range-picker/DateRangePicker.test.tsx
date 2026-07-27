@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { createRef } from "react";
+import { createRef, type MouseEvent as ReactMouseEvent } from "react";
 import {
   cleanup,
   fireEvent,
@@ -190,6 +190,70 @@ describe("DateRangePicker", () => {
     rerender(renderPicker(second));
 
     expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it("does not dispatch native changes when a controlled range is rejected", async () => {
+    mockElementGeometry();
+    const value = {
+      start: new Date(2026, 6, 13),
+      end: new Date(2026, 6, 18),
+    };
+    const { container } = render(
+      <form>
+        <DateRangePicker
+          startName="from"
+          endName="to"
+          value={value}
+          onValueChange={() => {}}
+          defaultOpen
+        />
+      </form>,
+    );
+    const onChange = vi.fn();
+    const form = container.querySelector("form")!;
+    form.addEventListener("change", onChange);
+
+    fireEvent.click(
+      await screen.findByRole(
+        "button",
+        { name: /July 20, 2026/ },
+        { timeout: 8000 },
+      ),
+    );
+    await Promise.resolve();
+
+    expect(onChange).not.toHaveBeenCalled();
+    const data = new FormData(form);
+    expect(data.get("from")).toBe("2026-07-13");
+    expect(data.get("to")).toBe("2026-07-18");
+  }, 15000);
+
+  it("closes when calendar focus leaves without a related target", async () => {
+    mockElementGeometry();
+    render(<DateRangePicker defaultOpen />);
+    const panel = await screen.findByRole("dialog", undefined, {
+      timeout: 8000,
+    });
+
+    fireEvent.blur(panel, { relatedTarget: null });
+
+    expect(screen.queryByRole("dialog")).toBeNull();
+  }, 15000);
+
+  it("lets consumers cancel label-driven focus", () => {
+    const onClick = vi.fn((event: ReactMouseEvent) => event.preventDefault());
+    render(
+      <DateRangePicker>
+        <DateRangePicker.Label onClick={onClick}>
+          Travel dates
+        </DateRangePicker.Label>
+      </DateRangePicker>,
+    );
+
+    fireEvent.click(screen.getByText("Travel dates"));
+
+    expect(onClick).toHaveBeenCalledOnce();
+    expect(document.activeElement).toBe(document.body);
   });
 
   it("moves native validation focus to the first visible date segment", () => {

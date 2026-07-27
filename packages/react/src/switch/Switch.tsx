@@ -1,5 +1,5 @@
 import type { ForwardedRef, MouseEvent, ReactNode } from "react";
-import { Children, forwardRef, useEffect, useId, useRef } from "react";
+import { Children, forwardRef, useId, useRef } from "react";
 import { useControllableState } from "@velune/hooks";
 import { clsx } from "clsx";
 import { useComposedRefs } from "../shared/compose-refs";
@@ -7,6 +7,10 @@ import {
   createCompoundSlot,
   dispatchCompoundSlots,
 } from "../shared/compound-slot";
+import {
+  dispatchNativeChangeWhenCommitted,
+  useNativeFormReset,
+} from "../shared/native-form-control";
 import type {
   SwitchDescriptionProps,
   SwitchErrorMessageProps,
@@ -90,18 +94,11 @@ function SwitchImpl(
   const isDisabled = Boolean(disabled || loading);
   const hasNativeControl = Boolean(name || required);
 
-  useEffect(() => {
-    if (isControlled) {
-      return;
-    }
-    const associatedForm = nativeInputRef.current?.form;
-    if (!associatedForm) {
-      return;
-    }
-    const handleReset = () => setCheckedState(initialCheckedRef.current);
-    associatedForm.addEventListener("reset", handleReset);
-    return () => associatedForm.removeEventListener("reset", handleReset);
-  }, [form, hasNativeControl, isControlled, setCheckedState]);
+  useNativeFormReset(nativeInputRef, {
+    enabled: hasNativeControl && !isControlled,
+    form,
+    onReset: () => setCheckedState(initialCheckedRef.current),
+  });
 
   const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
     onClick?.(event);
@@ -114,11 +111,10 @@ function SwitchImpl(
     const nextChecked = !currentChecked;
     setCheckedState(nextChecked);
     onValueChange?.(nextChecked);
-    queueMicrotask(() => {
-      nativeInputRef.current?.dispatchEvent(
-        new Event("change", { bubbles: true }),
-      );
-    });
+    dispatchNativeChangeWhenCommitted(
+      nativeInputRef.current,
+      (nativeInput) => nativeInput.checked === nextChecked,
+    );
   };
 
   const hasCopy = Children.count(labelContent) > 0;

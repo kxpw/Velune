@@ -200,6 +200,63 @@ describe("Combobox", () => {
     expect(new FormData(form).get("framework")).toBe("vue");
   });
 
+  it("dispatches native changes and restores its initial value on reset", async () => {
+    const { container } = render(
+      <form>
+        <Combobox aria-label="Framework" name="framework" defaultValue="react">
+          <Combobox.Item value="react">React</Combobox.Item>
+          <Combobox.Item value="vue">Vue</Combobox.Item>
+        </Combobox>
+      </form>,
+    );
+    const form = container.querySelector("form")!;
+    const onChange = vi.fn();
+    form.addEventListener("change", onChange);
+
+    fireEvent.click(screen.getByRole("combobox"));
+    fireEvent.click(
+      document.querySelectorAll<HTMLElement>(".gs-combobox-option")[1]!,
+    );
+    await waitFor(() => expect(onChange).toHaveBeenCalledOnce());
+    expect((screen.getByRole("combobox") as HTMLInputElement).value).toBe(
+      "Vue",
+    );
+
+    fireEvent.reset(form);
+    expect((screen.getByRole("combobox") as HTMLInputElement).value).toBe(
+      "React",
+    );
+    expect(new FormData(form).get("framework")).toBe("react");
+  });
+
+  it("does not dispatch native change when a controlled selection is rejected", async () => {
+    const { container } = render(
+      <form>
+        <Combobox
+          aria-label="Framework"
+          name="framework"
+          value="react"
+          onValueChange={() => {}}
+        >
+          <Combobox.Item value="react">React</Combobox.Item>
+          <Combobox.Item value="vue">Vue</Combobox.Item>
+        </Combobox>
+      </form>,
+    );
+    const form = container.querySelector("form")!;
+    const onChange = vi.fn();
+    form.addEventListener("change", onChange);
+
+    fireEvent.click(screen.getByRole("combobox"));
+    fireEvent.click(
+      document.querySelectorAll<HTMLElement>(".gs-combobox-option")[1]!,
+    );
+    await Promise.resolve();
+
+    expect(onChange).not.toHaveBeenCalled();
+    expect(new FormData(form).get("framework")).toBe("react");
+  });
+
   it("blocks form submission while required and empty", () => {
     const { container } = render(
       <form>

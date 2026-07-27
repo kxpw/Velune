@@ -173,6 +173,36 @@ describe("Select", () => {
     expect(onChange).not.toHaveBeenCalled();
   });
 
+  it("does not dispatch a native change when a controlled selection is rejected", async () => {
+    const options = [
+      { value: "shanghai", label: "Shanghai" },
+      { value: "beijing", label: "Beijing" },
+    ];
+    const { container } = render(
+      <form>
+        <TestSelect
+          name="city"
+          value="shanghai"
+          options={options}
+          onValueChange={() => {}}
+        />
+      </form>,
+    );
+    const onChange = vi.fn();
+    container.querySelector("form")!.addEventListener("change", onChange);
+
+    fireEvent.click(screen.getByRole("combobox"));
+    fireEvent.click(
+      document.querySelectorAll<HTMLElement>(".gs-select-option")[1]!,
+    );
+    await Promise.resolve();
+
+    expect(onChange).not.toHaveBeenCalled();
+    expect(new FormData(container.querySelector("form")!).get("city")).toBe(
+      "shanghai",
+    );
+  });
+
   it("preserves the last controlled value when changing modes", () => {
     const options = [
       { value: "shanghai", label: "Shanghai" },

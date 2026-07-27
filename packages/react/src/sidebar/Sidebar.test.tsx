@@ -320,6 +320,26 @@ describe("Sidebar", () => {
     expect(screen.getByLabelText("Sidebar")).not.toBeNull();
   });
 
+  it("protects trigger semantics from conflicting DOM props", () => {
+    render(
+      <Sidebar.Provider>
+        <Sidebar.Trigger
+          type="submit"
+          aria-expanded={false}
+          aria-controls="wrong-sidebar"
+          data-state="wrong"
+        />
+        <Sidebar collapsible="none" />
+      </Sidebar.Provider>,
+    );
+    const trigger = screen.getByRole("button", { name: "Collapse sidebar" });
+
+    expect((trigger as HTMLButtonElement).type).toBe("button");
+    expect(trigger.getAttribute("aria-expanded")).toBe("true");
+    expect(trigger.getAttribute("aria-controls")).not.toBe("wrong-sidebar");
+    expect(trigger.getAttribute("data-state")).not.toBe("wrong");
+  });
+
   it("collapses and expands nested MenuSub from the parent button", () => {
     render(
       <Sidebar.Provider>

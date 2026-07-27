@@ -215,6 +215,7 @@ function ButtonImpl(props: ButtonProps, ref: ForwardedRef<HTMLElement>) {
         ref={ref}
         {...domProps}
         {...sharedProps}
+        suppressChildEventHandlers={isDisabled}
         aria-disabled={isDisabled || undefined}
         onClick={(event: MouseEvent<HTMLElement>) => {
           preventDisabledInteraction(event);
@@ -222,7 +223,14 @@ function ButtonImpl(props: ButtonProps, ref: ForwardedRef<HTMLElement>) {
             (providedOnClick as (e: MouseEvent<HTMLElement>) => void)?.(event);
           }
         }}
-        {...(providedOnKeyDown ? { onKeyDown: providedOnKeyDown } : {})}
+        {...(isDisabled
+          ? {
+              onKeyDown: (event: KeyboardEvent<HTMLElement>) =>
+                preventDisabledInteraction(event),
+            }
+          : providedOnKeyDown
+            ? { onKeyDown: providedOnKeyDown }
+            : {})}
       >
         {children as ReactElement}
       </Slot>

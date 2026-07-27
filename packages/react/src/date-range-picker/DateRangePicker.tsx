@@ -30,6 +30,10 @@ import {
 import { useDismissibleFloating } from "../shared/use-dismissible-floating";
 import { FieldChrome, getFieldDescribedBy } from "../shared/field-chrome";
 import { useLatestRef } from "../shared/use-latest-ref";
+import {
+  dispatchNativeChangeWhenCommitted,
+  useNativeFormReset,
+} from "../shared/native-form-control";
 import { DateRangeField } from "./DateRangeField";
 import {
   dateRangePickerActionsClasses,
@@ -199,26 +203,27 @@ function DateRangePickerImpl(
       const endInput = endNativeInputRef.current;
       setSelected(next);
       onValueChange?.(next);
-      queueMicrotask(() => {
-        if (startChanged && startInput?.isConnected) {
-          startInput.dispatchEvent(new Event("change", { bubbles: true }));
-        }
-        if (endChanged && endInput?.isConnected) {
-          endInput.dispatchEvent(new Event("change", { bubbles: true }));
-        }
-      });
+      if (startChanged) {
+        dispatchNativeChangeWhenCommitted(
+          startInput,
+          (input) => input.value === serializeDate(next.start),
+        );
+      }
+      if (endChanged) {
+        dispatchNativeChangeWhenCommitted(
+          endInput,
+          (input) => input.value === serializeDate(next.end),
+        );
+      }
     },
     [onValueChange, selected, setSelected],
   );
 
-  useEffect(() => {
-    if (controlled) return;
-    const associatedForm = rootRef.current?.querySelector("input")?.form;
-    if (!associatedForm) return;
-    const handleReset = () => setSelected(initialValueRef.current);
-    associatedForm.addEventListener("reset", handleReset);
-    return () => associatedForm.removeEventListener("reset", handleReset);
-  }, [controlled, form, hasNativeControl, setSelected]);
+  useNativeFormReset(startNativeInputRef, {
+    enabled: hasNativeControl && !controlled,
+    form,
+    onReset: () => setSelected(initialValueRef.current),
+  });
 
   useEffect(() => {
     if ((disabled || readOnly) && stateOpen) {
@@ -295,7 +300,7 @@ function DateRangePickerImpl(
               disabledClassName: dateRangePickerDisabledLabelClasses,
               onClick: (event) => {
                 label.onClick?.(event);
-                if (!disabled) focusVisibleControl();
+                if (!event.defaultPrevented && !disabled) focusVisibleControl();
               },
             }
           : undefined
@@ -344,7 +349,7 @@ function DateRangePickerImpl(
                 if (complete) closeAndRestoreFocus();
               }}
               onFocusOut={(nextTarget) => {
-                if (!rootRef.current?.contains(nextTarget)) {
+                if (!nextTarget || !rootRef.current?.contains(nextTarget)) {
                   setOpenStateRef.current(false);
                 }
               }}

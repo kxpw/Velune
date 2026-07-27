@@ -235,9 +235,9 @@ function PopoverImpl(
     }
     const nextTarget = event.relatedTarget as Node | null;
     if (
-      nextTarget &&
-      !event.currentTarget.contains(nextTarget) &&
-      !triggerRef.current?.contains(nextTarget)
+      !nextTarget ||
+      (!event.currentTarget.contains(nextTarget) &&
+        !triggerRef.current?.contains(nextTarget))
     ) {
       restoreFocusOnCloseRef.current = false;
       setOpen(false);
