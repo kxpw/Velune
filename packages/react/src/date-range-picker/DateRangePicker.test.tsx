@@ -119,7 +119,7 @@ describe("DateRangePicker", () => {
 
     // The calendar panel is lazy-loaded; allow for slow full-suite runs.
     const firstDay = await screen.findByRole(
-      "gridcell",
+      "button",
       { name: /July 20, 2026/ },
       { timeout: 8000 },
     );
@@ -128,7 +128,7 @@ describe("DateRangePicker", () => {
       true,
     );
     fireEvent.click(firstDay);
-    fireEvent.click(screen.getByRole("gridcell", { name: /July 23, 2026/ }));
+    fireEvent.click(screen.getByRole("button", { name: /July 23, 2026/ }));
 
     expect(onValueChange).toHaveBeenLastCalledWith({
       start: new Date(2026, 6, 20),
@@ -149,12 +149,12 @@ describe("DateRangePicker", () => {
 
     fireEvent.click(
       await screen.findByRole(
-        "gridcell",
+        "button",
         { name: /July 20, 2026/ },
         { timeout: 8000 },
       ),
     );
-    fireEvent.click(screen.getByRole("gridcell", { name: /July 23, 2026/ }));
+    fireEvent.click(screen.getByRole("button", { name: /July 23, 2026/ }));
 
     await waitFor(() => expect(onChange).toHaveBeenCalled());
     const changedNames = onChange.mock.calls.map(
@@ -248,21 +248,21 @@ describe("DateRangePicker", () => {
 
     expect(
       (
-        screen.getByRole("gridcell", {
+        screen.getByRole("button", {
           name: /July 9, 2026/i,
         }) as HTMLButtonElement
       ).disabled,
     ).toBe(true);
     expect(
       (
-        screen.getByRole("gridcell", {
+        screen.getByRole("button", {
           name: /July 21, 2026/i,
         }) as HTMLButtonElement
       ).disabled,
     ).toBe(true);
     expect(
       (
-        screen.getByRole("gridcell", {
+        screen.getByRole("button", {
           name: /July 12, 2026/i,
         }) as HTMLButtonElement
       ).disabled,
@@ -333,5 +333,18 @@ describe("DateRangePicker", () => {
     const data = new FormData(form);
     expect(data.get("from")).toBe("2026-07-13");
     expect(data.get("to")).toBe("2026-07-18");
+  });
+
+  it("jumps a segment to its min and max with Home and End", () => {
+    render(<DateRangePicker />);
+    const month = screen.getAllByRole("spinbutton", {
+      name: /Start date month/i,
+    })[0]!;
+
+    fireEvent.keyDown(month, { key: "Home" });
+    expect(month.getAttribute("aria-valuenow")).toBe("1");
+
+    fireEvent.keyDown(month, { key: "End" });
+    expect(month.getAttribute("aria-valuenow")).toBe("12");
   });
 });

@@ -4,6 +4,7 @@ import {
   listboxControlClasses,
   listboxEmptyClasses,
   listboxIndicatorClasses,
+  listboxNativeControlClasses,
   listboxOptionClasses,
   listboxPanelClasses,
 } from "../shared/listbox-classes";
@@ -60,6 +61,12 @@ export const comboboxIconSvgClasses = "gs-combobox-icon";
 export const comboboxEmptyClasses = clsx(
   "gs-combobox-empty",
   listboxEmptyClasses,
+);
+
+/** Classes for the visually hidden native control backing form submission. */
+export const comboboxNativeClasses = clsx(
+  "gs-combobox-native",
+  listboxNativeControlClasses,
 );
 
 export type ComboboxClassesOptions = {

@@ -13,7 +13,7 @@ export interface StackOwnProps {
   reverse?: Responsive<boolean>;
   /** Stretch to parent width. */
   fullWidth?: Responsive<boolean>;
-  /** Element cloned between each pair of children, e.g. `<Divider />`. */
+  /** Element cloned between each pair of children, e.g. `<Separator />`. */
   divider?: ReactElement;
 }
 

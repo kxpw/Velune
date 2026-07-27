@@ -10,3 +10,21 @@
   --shadow-level-3:
     0 4px 12px rgb(58 52 43 / 5%), 0 28px 64px rgb(58 52 43 / 6%);
 }
+
+[data-theme="dark"],
+.gs-theme-root[data-theme="dark"] {
+  --shadow-level-0: none;
+  --shadow-level-1: 0 2px 6px rgb(0 0 0 / 5%);
+  --shadow-level-2: 0 2px 6px rgb(0 0 0 / 5%), 0 18px 40px rgb(0 0 0 / 6%);
+  --shadow-level-3: 0 4px 12px rgb(0 0 0 / 5%), 0 28px 64px rgb(0 0 0 / 6%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]),
+  .gs-theme-root[data-theme="system"] {
+    --shadow-level-0: none;
+    --shadow-level-1: 0 2px 6px rgb(0 0 0 / 5%);
+    --shadow-level-2: 0 2px 6px rgb(0 0 0 / 5%), 0 18px 40px rgb(0 0 0 / 6%);
+    --shadow-level-3: 0 4px 12px rgb(0 0 0 / 5%), 0 28px 64px rgb(0 0 0 / 6%);
+  }
+}

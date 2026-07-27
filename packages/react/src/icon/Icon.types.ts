@@ -1,6 +1,7 @@
+import type { ControlSize } from "../shared/control-size";
 import type { HTMLAttributes, ReactNode } from "react";
 
-export type IconSize = "sm" | "md" | "lg";
+export type IconSize = ControlSize;
 
 export interface IconProps extends Omit<
   HTMLAttributes<HTMLSpanElement>,

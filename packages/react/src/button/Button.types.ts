@@ -1,3 +1,4 @@
+import type { ControlSize } from "../shared/control-size";
 import type {
   AnchorHTMLAttributes,
   ButtonHTMLAttributes,
@@ -7,7 +8,7 @@ import type {
 
 export type ButtonVariant = "primary" | "secondary" | "ghost" | "text";
 export type ButtonTone = "default" | "danger";
-export type ButtonSize = "sm" | "md" | "lg";
+export type ButtonSize = ControlSize;
 
 export type ButtonCommonProps = {
   /** Visual style. Default: `primary`. */

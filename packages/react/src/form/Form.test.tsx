@@ -12,6 +12,10 @@ import { z } from "zod";
 import { Form } from "./Form";
 import { getValueByName, setValueByName } from "./form-utils";
 import { runRules } from "./validate";
+import { Checkbox } from "../checkbox";
+import { Radio } from "../radio";
+import { Select } from "../select";
+import { Switch } from "../switch";
 
 afterEach(cleanup);
 
@@ -229,5 +233,110 @@ describe("Form", () => {
       );
       expect(screen.queryByText("Schema message")).toBeNull();
     });
+  });
+
+  it("binds Switch through onValueChange", async () => {
+    const onValueChange = vi.fn();
+    render(
+      <Form initialValues={{ enabled: false }} onValueChange={onValueChange}>
+        <Form.Item name="enabled">
+          <Switch aria-label="Enabled" />
+        </Form.Item>
+      </Form>,
+    );
+
+    fireEvent.click(screen.getByRole("switch", { name: "Enabled" }));
+
+    await waitFor(() =>
+      expect(onValueChange).toHaveBeenCalledWith(
+        { enabled: true },
+        { enabled: true },
+      ),
+    );
+    expect(
+      screen
+        .getByRole("switch", { name: "Enabled" })
+        .getAttribute("aria-checked"),
+    ).toBe("true");
+  });
+
+  it("binds Checkbox through onValueChange", async () => {
+    const onValueChange = vi.fn();
+    render(
+      <Form initialValues={{ accept: false }} onValueChange={onValueChange}>
+        <Form.Item name="accept">
+          <Checkbox aria-label="Accept" />
+        </Form.Item>
+      </Form>,
+    );
+
+    fireEvent.click(screen.getByRole("checkbox", { name: "Accept" }));
+
+    await waitFor(() =>
+      expect(onValueChange).toHaveBeenCalledWith(
+        { accept: true },
+        { accept: true },
+      ),
+    );
+    expect(
+      (screen.getByRole("checkbox", { name: "Accept" }) as HTMLInputElement)
+        .checked,
+    ).toBe(true);
+  });
+
+  it("commits one change when a control emits both change callbacks", async () => {
+    const onChange = vi.fn();
+    const onRadioValueChange = vi.fn();
+    const onFormValueChange = vi.fn();
+    render(
+      <Form initialValues={{ plan: false }} onValueChange={onFormValueChange}>
+        <Form.Item name="plan">
+          <Radio
+            aria-label="Pro plan"
+            onChange={onChange}
+            onValueChange={onRadioValueChange}
+          />
+        </Form.Item>
+      </Form>,
+    );
+
+    fireEvent.click(screen.getByRole("radio", { name: "Pro plan" }));
+
+    await waitFor(() => expect(onFormValueChange).toHaveBeenCalledOnce());
+    expect(onChange).toHaveBeenCalledOnce();
+    expect(onRadioValueChange).toHaveBeenCalledOnce();
+    expect(onFormValueChange).toHaveBeenCalledWith(
+      { plan: true },
+      { plan: true },
+    );
+  });
+
+  it("binds Select through onValueChange", async () => {
+    const onValueChange = vi.fn();
+    render(
+      <Form initialValues={{ city: "shanghai" }} onValueChange={onValueChange}>
+        <Form.Item name="city">
+          <Select aria-label="City">
+            <Select.Trigger />
+            <Select.Content>
+              <Select.Item value="shanghai">Shanghai</Select.Item>
+              <Select.Item value="beijing">Beijing</Select.Item>
+            </Select.Content>
+          </Select>
+        </Form.Item>
+      </Form>,
+    );
+
+    fireEvent.click(screen.getByRole("combobox"));
+    fireEvent.click(
+      document.querySelectorAll<HTMLElement>(".gs-select-option")[1]!,
+    );
+
+    await waitFor(() =>
+      expect(onValueChange).toHaveBeenCalledWith(
+        { city: "beijing" },
+        { city: "beijing" },
+      ),
+    );
   });
 });

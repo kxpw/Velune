@@ -9,7 +9,7 @@ import type {
 export type SidebarSide = "left" | "right";
 
 /**
- * Collapse behavior for the desktop rail.
+ * Accordion behavior for the desktop rail.
  * - `offcanvas`: slides fully off-screen when collapsed
  * - `icon`: collapses to an icon rail
  * - `none`: never collapses
@@ -63,7 +63,7 @@ export interface SidebarProps extends HTMLAttributes<HTMLDivElement> {
   /** Which edge the sidebar anchors to. Default: `left`. */
   side?: SidebarSide;
   /**
-   * Collapse behavior.
+   * Accordion behavior.
    * - `offcanvas`: slides fully off-screen when collapsed
    * - `icon`: collapses to an icon rail
    * - `none`: never collapses

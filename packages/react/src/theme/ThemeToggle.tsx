@@ -1,6 +1,6 @@
 import type { MouseEvent, ReactNode } from "react";
-import { Moon, Sun } from "lucide-react";
 import { Button } from "../button";
+import { MoonIcon, SunIcon } from "../shared/theme-icons";
 import {
   useThemeToggle,
   type ThemeToggleTheme,
@@ -54,7 +54,7 @@ export function ThemeToggle({
       ? internalTheme.resolvedTheme
       : (theme ?? internalTheme.resolvedTheme);
   const nextLabel = resolvedTheme === "dark" ? lightLabel : darkLabel;
-  const NextIcon = resolvedTheme === "dark" ? Sun : Moon;
+  const NextIcon = resolvedTheme === "dark" ? SunIcon : MoonIcon;
 
   return (
     <Button

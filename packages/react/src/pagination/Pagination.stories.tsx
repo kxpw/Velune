@@ -29,7 +29,7 @@ export const Default = {
           page={page}
           total={96}
           pageSize={10}
-          onPageChange={setPage}
+          onValueChange={setPage}
         />
       </div>
     );
@@ -48,7 +48,7 @@ export const WithExtras = {
           total={240}
           showSizeChanger
           showQuickJumper
-          onPageChange={(nextPage, nextSize) => {
+          onValueChange={(nextPage, nextSize) => {
             setPage(nextPage);
             setPageSize(nextSize);
           }}

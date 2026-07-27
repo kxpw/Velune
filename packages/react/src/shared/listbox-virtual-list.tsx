@@ -1,5 +1,6 @@
 import type { ReactNode, RefObject } from "react";
-import { useLayoutEffect, useRef } from "react";
+import { useRef } from "react";
+import { useIsomorphicLayoutEffect } from "./use-isomorphic-layout-effect";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import type { ListboxVirtualItem } from "./listbox-virtual";
 
@@ -32,7 +33,7 @@ export function ListboxVirtualList<T extends ListboxVirtualItem>({
   const virtualizerRef = useRef(virtualizer);
   virtualizerRef.current = virtualizer;
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (!options[activeIndex]) {
       return;
     }

@@ -5,6 +5,13 @@ const rootDir = process
   .replace(/\\/g, "/")
   .replace(/\/apps\/storybook$/, "");
 
+/**
+ * Do not alias `velune/react` to packages/react/src — Storybook should resolve
+ * the workspace `velune` package exports (dist) so it validates the published
+ * surface. Colocated `*.stories.tsx` under packages/react/src still compile
+ * from source for authoring; app-level imports go through the package.
+ * Run `pnpm build:packages` first (root `pnpm storybook` does this).
+ */
 const config = {
   stories: [
     "../src/**/*.stories.@(ts|tsx)",
@@ -14,7 +21,7 @@ const config = {
     name: "@storybook/react-vite",
     options: {},
   },
-  addons: [],
+  addons: ["@storybook/addon-a11y"],
   staticDirs: ["../public"],
   docs: {
     autodocs: true,
@@ -27,14 +34,6 @@ const config = {
     optimizeDeps?: { esbuildOptions?: { target?: string } };
   }) {
     config.plugins = [...(config.plugins ?? []), tailwindcss()];
-
-    config.resolve = {
-      ...config.resolve,
-      alias: {
-        ...config.resolve?.alias,
-        "velune/react": `${rootDir}/packages/react/src/index.ts`,
-      },
-    };
 
     config.server = {
       ...config.server,

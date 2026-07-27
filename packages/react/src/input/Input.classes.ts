@@ -7,9 +7,9 @@ import {
 } from "../shared/control-shell-classes";
 
 export const inputShellSizeClasses: Record<InputSize, string> = {
-  sm: "[--gs-input-box:var(--space-8)] [--gs-input-pad-y:var(--space-1\\.5)] [--gs-input-pad-x:var(--space-2)] [--gs-input-font:var(--font-size-xs)] [--gs-input-icon:var(--space-3)] [--gs-input-action:var(--space-5)] [--gs-input-gap:var(--space-1)]",
+  sm: "[--gs-input-box:var(--space-8)] [--gs-input-pad-y:var(--input-padding-y-sm)] [--gs-input-pad-x:var(--space-2)] [--gs-input-font:var(--font-size-xs)] [--gs-input-icon:var(--space-3)] [--gs-input-action:var(--space-6)] [--gs-input-gap:var(--space-1)]",
   md: "[--gs-input-box:var(--space-9)] [--gs-input-pad-y:var(--space-2)] [--gs-input-pad-x:var(--space-3)] [--gs-input-font:var(--font-size-sm)] [--gs-input-icon:var(--space-4)] [--gs-input-action:var(--space-6)] [--gs-input-gap:var(--space-2)]",
-  lg: "[--gs-input-box:var(--space-11)] [--gs-input-pad-y:var(--space-2\\.5)] [--gs-input-pad-x:var(--space-4)] [--gs-input-font:var(--font-size-md)] [--gs-input-icon:var(--space-5)] [--gs-input-action:var(--space-7)] [--gs-input-gap:var(--space-2)]",
+  lg: "[--gs-input-box:var(--space-11)] [--gs-input-pad-y:var(--input-padding-y-lg)] [--gs-input-pad-x:var(--space-4)] [--gs-input-font:var(--font-size-md)] [--gs-input-icon:var(--space-5)] [--gs-input-action:var(--space-7)] [--gs-input-gap:var(--space-2)]",
 };
 
 export type InputShellClassesOptions = {
@@ -76,7 +76,7 @@ export const inputActionsClasses =
 
 /** Classes for a trailing action button (clear, password toggle). */
 export const inputActionClasses =
-  "gs-input-action m-gs-0 inline-flex size-gs-input-action cursor-pointer items-center justify-center box-border rounded-gs-xs border-0 bg-transparent p-gs-0 font-inherit leading-gs-none text-gs-text-secondary transition-[color,background-color,opacity] duration-200 ease-gs-standard hover:not-disabled:bg-gs-action-hover hover:not-disabled:text-gs-text active:not-disabled:bg-gs-action-active focus-visible:pointer-events-auto focus-visible:opacity-100 focus-visible:bg-gs-action-active focus-visible:text-gs-text focus-visible:outline-none focus-visible:shadow-gs-input-focus disabled:cursor-not-allowed disabled:opacity-gs-disabled motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none";
+  "gs-input-action m-gs-0 inline-flex size-gs-input-action cursor-pointer items-center justify-center box-border rounded-gs-xs border-0 bg-transparent p-gs-0 font-inherit leading-gs-none text-gs-text-secondary transition-[color,background-color,opacity] duration-gs-fast ease-gs-standard hover:not-disabled:bg-gs-action-hover hover:not-disabled:text-gs-text active:not-disabled:bg-gs-action-active focus-visible:pointer-events-auto focus-visible:opacity-100 focus-visible:bg-gs-action-active focus-visible:text-gs-text focus-visible:outline-none focus-visible:shadow-gs-input-focus disabled:cursor-not-allowed disabled:opacity-gs-disabled motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none";
 
 /** Classes for the clear button, revealed on hover/focus of the shell. */
 export function inputClearActionClasses(): string {

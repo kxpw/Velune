@@ -110,7 +110,7 @@ export function buttonClasses({
   const isDisabled = disabled || loading;
 
   return clsx(
-    "gs-button relative inline-flex min-w-gs-11 touch-manipulation select-none appearance-none items-center justify-center overflow-hidden whitespace-nowrap rounded-gs-sm border text-center font-inherit font-gs-medium leading-gs-none tracking-gs-normal no-underline align-middle transition-[background-color,border-color,color,box-shadow,opacity] duration-200 ease-gs-standard [-webkit-tap-highlight-color:transparent] focus-visible:outline-none focus-visible:shadow-gs-button-focus motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none",
+    "gs-button relative inline-flex min-w-gs-11 touch-manipulation select-none appearance-none items-center justify-center overflow-hidden whitespace-nowrap rounded-gs-sm border text-center font-inherit font-gs-medium leading-gs-none tracking-gs-normal no-underline align-middle transition-[background-color,border-color,color,box-shadow,opacity] duration-gs-fast ease-gs-standard [-webkit-tap-highlight-color:transparent] focus-visible:outline-none focus-visible:shadow-gs-button-focus motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none",
     sizeClasses({ size }),
     variantToneClasses(variant, tone, !isDisabled),
     iconOnly ? iconOnlyClasses({ size }) : fullWidth && "flex w-full",

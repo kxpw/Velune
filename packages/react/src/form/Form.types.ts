@@ -44,7 +44,7 @@ export interface FormProps extends Omit<
    * Explicit field `rules` take precedence for the same field.
    */
   schema?: FormSchema;
-  onValuesChange?: (changed: FormValues, all: FormValues) => void;
+  onValueChange?: (changed: FormValues, all: FormValues) => void;
   /** With `schema`, receives the parsed (possibly transformed) output. */
   onSubmit?: (values: FormValues) => void | Promise<void>;
   onSubmitFailed?: (errors: FormErrors, values: FormValues) => void;

@@ -35,7 +35,7 @@ function containsTarget(
 
 /**
  * Outside-click and optional Escape dismissal for floating overlays.
- * Always optionally registers an escape layer so a parent Modal/Drawer does
+ * Always optionally registers an escape layer so a parent Dialog/Sheet does
  * not also close on the same Escape press.
  */
 export function useDismissibleFloating({

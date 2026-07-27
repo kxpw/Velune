@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useSyncExternalStore } from "react";
 import type {
   SidebarCollapsible,
   SidebarContextValue,
@@ -35,22 +35,32 @@ export function useSidebarInternal(component: string): SidebarInternalContext {
   return ctx;
 }
 
+function subscribeMobileQuery(callback: () => void): () => void {
+  if (typeof window === "undefined" || !window.matchMedia) return () => {};
+  const media = window.matchMedia(MOBILE_QUERY);
+  media.addEventListener("change", callback);
+  return () => media.removeEventListener("change", callback);
+}
+
+function getIsMobile(): boolean {
+  if (typeof window === "undefined" || !window.matchMedia) return false;
+  return window.matchMedia(MOBILE_QUERY).matches;
+}
+
+function getServerIsMobile(): boolean {
+  return false;
+}
+
+// During hydration React renders from the server snapshot so client markup
+// matches server HTML, then re-reads the store — swapping to the mobile
+// layout without a hydration mismatch. Client-only renders read the real
+// viewport match immediately.
 export function useIsMobile(): boolean {
-  const [isMobile, setIsMobile] = useState(() => {
-    if (typeof window === "undefined" || !window.matchMedia) return false;
-    return window.matchMedia(MOBILE_QUERY).matches;
-  });
-
-  useEffect(() => {
-    if (typeof window === "undefined" || !window.matchMedia) return;
-    const media = window.matchMedia(MOBILE_QUERY);
-    const onChange = () => setIsMobile(media.matches);
-    onChange();
-    media.addEventListener("change", onChange);
-    return () => media.removeEventListener("change", onChange);
-  }, []);
-
-  return isMobile;
+  return useSyncExternalStore(
+    subscribeMobileQuery,
+    getIsMobile,
+    getServerIsMobile,
+  );
 }
 
 export function useIconCollapsed(): boolean {

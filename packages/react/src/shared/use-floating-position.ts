@@ -1,4 +1,5 @@
-import { useCallback, useLayoutEffect, useRef } from "react";
+import { useCallback, useRef } from "react";
+import { useIsomorphicLayoutEffect } from "./use-isomorphic-layout-effect";
 import {
   computePosition,
   getFixedContainingBlock,
@@ -122,6 +123,7 @@ export function useFloatingPosition({
       placement,
       offset,
       flip,
+      rtl: getComputedStyle(triggerEl).direction === "rtl",
     });
 
     const containingBlock = getFixedContainingBlock(floatingEl);
@@ -144,7 +146,7 @@ export function useFloatingPosition({
     return true;
   }, [flip, offset, placement]);
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (!open) {
       readyRef.current = false;
       const floatingEl = floatingRef.current;

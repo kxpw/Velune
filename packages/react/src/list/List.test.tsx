@@ -64,14 +64,17 @@ describe("List", () => {
       </List>,
     );
 
-    const item = screen.getByRole("option", { name: "Open" });
-    fireEvent.keyDown(item, { key: "Enter" });
+    const action = screen.getByRole("option", { name: "Open" });
+    const item = action.closest("li");
+    expect(item).not.toBeNull();
+    expect(item!.getAttribute("role")).toBeNull();
+    fireEvent.keyDown(action, { key: "Enter" });
 
     expect(onKeyDown).toHaveBeenCalledOnce();
     expect(onClick).toHaveBeenCalledOnce();
     expect(onClick.mock.calls[0]![0].nativeEvent).toBeInstanceOf(MouseEvent);
-    expect(item.classList.contains("cursor-pointer")).toBe(true);
-    expect(item.classList.contains("focus-visible:outline-none")).toBe(true);
+    expect(action.classList.contains("cursor-pointer")).toBe(true);
+    expect(action.classList.contains("focus-visible:outline-none")).toBe(true);
   });
 
   it("respects a consumer preventing keyboard activation", () => {
@@ -100,7 +103,7 @@ describe("List", () => {
         <List.Item onClick={onClick}>
           <List.Content>Result</List.Content>
           <List.Trailing>
-            <button>Favorite</button>
+            <button type="button">Favorite</button>
           </List.Trailing>
         </List.Item>
       </List>,
@@ -121,10 +124,30 @@ describe("List", () => {
       </List>,
     );
 
-    const item = screen.getByRole("button", { name: "Disabled" });
-    expect(item.getAttribute("aria-disabled")).toBe("true");
-    expect(item.getAttribute("tabindex")).toBe("-1");
-    expect(item.classList.contains("opacity-gs-disabled")).toBe(true);
+    const action = screen.getByRole("button", { name: "Disabled" });
+    expect(action.getAttribute("aria-disabled")).toBe("true");
+    expect(action.getAttribute("tabindex")).toBe("-1");
+    expect(
+      action.closest("li")!.classList.contains("opacity-gs-disabled"),
+    ).toBe(true);
+  });
+
+  it("keeps listitem semantics on interactive rows", () => {
+    render(
+      <List aria-label="Settings">
+        <List.Item onClick={() => undefined}>
+          <List.Content>
+            <List.Title>Notifications</List.Title>
+          </List.Content>
+        </List.Item>
+      </List>,
+    );
+
+    const items = screen.getAllByRole("listitem");
+    expect(items).toHaveLength(1);
+    expect(
+      screen.getByRole("button", { name: "Notifications" }).parentElement,
+    ).toBe(items[0]);
   });
 
   it("maps size, divided, and content styles to Tailwind utilities", () => {

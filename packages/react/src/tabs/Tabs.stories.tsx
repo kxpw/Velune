@@ -25,15 +25,15 @@ export const Default = {
           <Tabs.Trigger value="activity">Activity</Tabs.Trigger>
           <Tabs.Trigger value="settings">Settings</Tabs.Trigger>
         </Tabs.List>
-        <Tabs.Panel value="overview">
+        <Tabs.Content value="overview">
           <Text size="sm">Project overview and health metrics.</Text>
-        </Tabs.Panel>
-        <Tabs.Panel value="activity">
+        </Tabs.Content>
+        <Tabs.Content value="activity">
           <Text size="sm">Recent commits, reviews, and deploys.</Text>
-        </Tabs.Panel>
-        <Tabs.Panel value="settings">
+        </Tabs.Content>
+        <Tabs.Content value="settings">
           <Text size="sm">Visibility, members, and integrations.</Text>
-        </Tabs.Panel>
+        </Tabs.Content>
       </Tabs>
     </div>
   ),
@@ -48,15 +48,15 @@ export const Vertical = {
           <Tabs.Trigger value="security">Security</Tabs.Trigger>
           <Tabs.Trigger value="billing">Billing</Tabs.Trigger>
         </Tabs.List>
-        <Tabs.Panel value="general">
+        <Tabs.Content value="general">
           <Text size="sm">Workspace name and default locale.</Text>
-        </Tabs.Panel>
-        <Tabs.Panel value="security">
+        </Tabs.Content>
+        <Tabs.Content value="security">
           <Text size="sm">SSO, sessions, and API tokens.</Text>
-        </Tabs.Panel>
-        <Tabs.Panel value="billing">
+        </Tabs.Content>
+        <Tabs.Content value="billing">
           <Text size="sm">Plan, invoices, and payment method.</Text>
-        </Tabs.Panel>
+        </Tabs.Content>
       </Tabs>
     </div>
   ),
@@ -71,15 +71,15 @@ export const FullWidth = {
           <Tabs.Trigger value="activity">Activity</Tabs.Trigger>
           <Tabs.Trigger value="settings">Settings</Tabs.Trigger>
         </Tabs.List>
-        <Tabs.Panel value="overview">
+        <Tabs.Content value="overview">
           <Text size="sm">Project overview and health metrics.</Text>
-        </Tabs.Panel>
-        <Tabs.Panel value="activity">
+        </Tabs.Content>
+        <Tabs.Content value="activity">
           <Text size="sm">Recent commits, reviews, and deploys.</Text>
-        </Tabs.Panel>
-        <Tabs.Panel value="settings">
+        </Tabs.Content>
+        <Tabs.Content value="settings">
           <Text size="sm">Visibility, members, and integrations.</Text>
-        </Tabs.Panel>
+        </Tabs.Content>
       </Tabs>
     </div>
   ),
@@ -94,15 +94,15 @@ export const Block = {
           <Tabs.Trigger value="activity">Activity</Tabs.Trigger>
           <Tabs.Trigger value="settings">Settings</Tabs.Trigger>
         </Tabs.List>
-        <Tabs.Panel value="overview">
+        <Tabs.Content value="overview">
           <Text size="sm">Project overview and health metrics.</Text>
-        </Tabs.Panel>
-        <Tabs.Panel value="activity">
+        </Tabs.Content>
+        <Tabs.Content value="activity">
           <Text size="sm">Recent commits, reviews, and deploys.</Text>
-        </Tabs.Panel>
-        <Tabs.Panel value="settings">
+        </Tabs.Content>
+        <Tabs.Content value="settings">
           <Text size="sm">Visibility, members, and integrations.</Text>
-        </Tabs.Panel>
+        </Tabs.Content>
       </Tabs>
     </div>
   ),
@@ -121,12 +121,12 @@ export const Controlled = {
             <Tabs.Trigger value="one">One</Tabs.Trigger>
             <Tabs.Trigger value="two">Two</Tabs.Trigger>
           </Tabs.List>
-          <Tabs.Panel value="one">
+          <Tabs.Content value="one">
             <Text size="sm">First panel</Text>
-          </Tabs.Panel>
-          <Tabs.Panel value="two">
+          </Tabs.Content>
+          <Tabs.Content value="two">
             <Text size="sm">Second panel</Text>
-          </Tabs.Panel>
+          </Tabs.Content>
         </Tabs>
       </div>
     );
@@ -144,15 +144,15 @@ export const ManualActivation = {
             Archive
           </Tabs.Trigger>
         </Tabs.List>
-        <Tabs.Panel value="details">
+        <Tabs.Content value="details">
           <Text size="sm">Record details.</Text>
-        </Tabs.Panel>
-        <Tabs.Panel value="history">
+        </Tabs.Content>
+        <Tabs.Content value="history">
           <Text size="sm">Change history.</Text>
-        </Tabs.Panel>
-        <Tabs.Panel value="archive">
+        </Tabs.Content>
+        <Tabs.Content value="archive">
           <Text size="sm">Archive settings.</Text>
-        </Tabs.Panel>
+        </Tabs.Content>
       </Tabs>
     </div>
   ),

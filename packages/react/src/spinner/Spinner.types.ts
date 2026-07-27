@@ -1,6 +1,7 @@
+import type { ControlSize } from "../shared/control-size";
 import type { HTMLAttributes } from "react";
 
-export type SpinnerSize = "sm" | "md" | "lg";
+export type SpinnerSize = ControlSize;
 export type SpinnerTone =
   | "primary"
   | "current"

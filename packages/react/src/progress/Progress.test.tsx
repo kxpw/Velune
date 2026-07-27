@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
 import { cleanup, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { Progress } from "./Progress";
 
 afterEach(cleanup);
@@ -74,5 +74,23 @@ describe("Progress", () => {
         .querySelector(".gs-progress-value")
         ?.classList.contains("tabular-nums"),
     ).toBe(true);
+  });
+
+  it("warns when a progressbar has no accessible name", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    try {
+      render(<Progress value={40} />);
+      expect(warn).toHaveBeenCalledWith(
+        expect.stringContaining("progressbar needs an accessible name"),
+      );
+
+      warn.mockClear();
+      render(<Progress value={40} aria-label="Upload" />);
+      expect(warn).not.toHaveBeenCalledWith(
+        expect.stringContaining("progressbar needs an accessible name"),
+      );
+    } finally {
+      warn.mockRestore();
+    }
   });
 });

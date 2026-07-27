@@ -29,6 +29,12 @@ export interface SliderProps {
   style?: CSSProperties;
   "aria-label"?: string;
   "aria-labelledby"?: string;
+  /**
+   * Distinguishing accessible name for each thumb in a multi-thumb range.
+   * Combined with `aria-label` / `Slider.Label` (e.g. `"Price range minimum"`).
+   * Defaults to `"minimum"` / `"maximum"` (and `"thumb N"` for middle thumbs).
+   */
+  thumbLabels?: string[];
   /** `Slider.Label` and `Slider.Output` slots. */
   children?: ReactNode;
 }

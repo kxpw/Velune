@@ -209,4 +209,55 @@ describe("Popover", () => {
     expect(document.querySelector(".gs-popover")).toBeNull();
     expect(document.activeElement).toBe(outside);
   });
+
+  it("closes without focus restore when keyboard focus leaves the panel", () => {
+    vi.useFakeTimers();
+    render(
+      <>
+        <TestPopover content={<input aria-label="Panel input" />}>
+          <button>Trigger</button>
+        </TestPopover>
+        <button>After</button>
+      </>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Trigger" }));
+    act(() => vi.runAllTimers());
+    const panel = document.querySelector<HTMLElement>(".gs-popover")!;
+    const after = screen.getByRole("button", { name: "After" });
+
+    fireEvent.blur(panel, { relatedTarget: after });
+    act(() => vi.runAllTimers());
+
+    expect(document.querySelector(".gs-popover")).toBeNull();
+    expect(document.activeElement).not.toBe(
+      screen.getByRole("button", { name: "Trigger" }),
+    );
+  });
+
+  it("stays open when focus moves between elements inside the panel", () => {
+    vi.useFakeTimers();
+    render(
+      <TestPopover
+        content={
+          <>
+            <input aria-label="First" />
+            <input aria-label="Second" />
+          </>
+        }
+      >
+        <button>Trigger</button>
+      </TestPopover>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Trigger" }));
+    act(() => vi.runAllTimers());
+    const panel = document.querySelector<HTMLElement>(".gs-popover")!;
+
+    fireEvent.blur(screen.getByLabelText("First"), {
+      relatedTarget: screen.getByLabelText("Second"),
+    });
+    act(() => vi.runAllTimers());
+
+    expect(document.querySelector(".gs-popover")).not.toBeNull();
+    expect(panel.isConnected).toBe(true);
+  });
 });

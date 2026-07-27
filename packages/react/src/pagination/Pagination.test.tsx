@@ -33,7 +33,7 @@ describe("Pagination", () => {
   it("does not emit when the current page is selected again", () => {
     const onChange = vi.fn();
     render(
-      <Pagination page={2} pageSize={10} total={50} onPageChange={onChange} />,
+      <Pagination page={2} pageSize={10} total={50} onValueChange={onChange} />,
     );
 
     fireEvent.click(screen.getByRole("button", { name: "Page 2" }));
@@ -143,13 +143,13 @@ describe("Pagination", () => {
   });
 
   it("clamps uncontrolled page state when total shrinks", () => {
-    const onPageChange = vi.fn();
+    const onValueChange = vi.fn();
     const { rerender } = render(
       <Pagination
         defaultPage={10}
         pageSize={10}
         total={200}
-        onPageChange={onPageChange}
+        onValueChange={onValueChange}
       />,
     );
 
@@ -160,22 +160,22 @@ describe("Pagination", () => {
         defaultPage={10}
         pageSize={10}
         total={30}
-        onPageChange={onPageChange}
+        onValueChange={onValueChange}
       />,
     );
 
-    expect(onPageChange).toHaveBeenCalledWith(3, 10);
+    expect(onValueChange).toHaveBeenCalledWith(3, 10);
     expect(screen.getByRole("button", { name: "Page 3" }).dataset.active).toBe(
       "true",
     );
 
-    onPageChange.mockClear();
+    onValueChange.mockClear();
     rerender(
       <Pagination
         defaultPage={10}
         pageSize={10}
         total={200}
-        onPageChange={onPageChange}
+        onValueChange={onValueChange}
       />,
     );
 
@@ -183,17 +183,17 @@ describe("Pagination", () => {
     expect(screen.getByRole("button", { name: "Page 3" }).dataset.active).toBe(
       "true",
     );
-    expect(onPageChange).not.toHaveBeenCalled();
+    expect(onValueChange).not.toHaveBeenCalled();
   });
 
   it("notifies controlled parents when the current page exceeds new bounds", () => {
-    const onPageChange = vi.fn();
+    const onValueChange = vi.fn();
     const { rerender } = render(
       <Pagination
         page={10}
         pageSize={10}
         total={200}
-        onPageChange={onPageChange}
+        onValueChange={onValueChange}
       />,
     );
 
@@ -202,11 +202,11 @@ describe("Pagination", () => {
         page={10}
         pageSize={10}
         total={30}
-        onPageChange={onPageChange}
+        onValueChange={onValueChange}
       />,
     );
 
-    expect(onPageChange).toHaveBeenCalledWith(3, 10);
+    expect(onValueChange).toHaveBeenCalledWith(3, 10);
     // Display clamps even if the parent has not updated yet.
     expect(screen.getByRole("button", { name: "Page 3" }).dataset.active).toBe(
       "true",

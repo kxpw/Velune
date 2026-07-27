@@ -1,4 +1,5 @@
 import type { Key } from "react";
+import { isDev } from "../shared/is-dev";
 import type {
   TableColumn,
   TableSortOrder,
@@ -381,11 +382,7 @@ export function buildFixedColumnLayout<T>(
         firstEndFixedIndex = index;
       }
     }
-    if (
-      process.env.NODE_ENV !== "production" &&
-      column.fixed &&
-      resolveColumnWidthPx(column.width) === 0
-    ) {
+    if (isDev && column.fixed && resolveColumnWidthPx(column.width) === 0) {
       console.warn(
         `[Velune Table] Column "${column.key}" uses \`fixed\` without a numeric (or px) \`width\`.`,
       );

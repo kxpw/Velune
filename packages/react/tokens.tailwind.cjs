@@ -3,6 +3,7 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        biscuit: "var(--color-biscuit)",
         "biscuit-50": "var(--color-biscuit-50)",
         "biscuit-100": "var(--color-biscuit-100)",
         "biscuit-200": "var(--color-biscuit-200)",
@@ -13,6 +14,7 @@ module.exports = {
         "biscuit-700": "var(--color-biscuit-700)",
         "biscuit-800": "var(--color-biscuit-800)",
         "biscuit-900": "var(--color-biscuit-900)",
+        celadon: "var(--color-celadon)",
         "celadon-50": "var(--color-celadon-50)",
         "celadon-100": "var(--color-celadon-100)",
         "celadon-200": "var(--color-celadon-200)",
@@ -23,6 +25,7 @@ module.exports = {
         "celadon-700": "var(--color-celadon-700)",
         "celadon-800": "var(--color-celadon-800)",
         "celadon-900": "var(--color-celadon-900)",
+        clay: "var(--color-clay)",
         "clay-50": "var(--color-clay-50)",
         "clay-100": "var(--color-clay-100)",
         "clay-200": "var(--color-clay-200)",
@@ -33,6 +36,7 @@ module.exports = {
         "clay-700": "var(--color-clay-700)",
         "clay-800": "var(--color-clay-800)",
         "clay-900": "var(--color-clay-900)",
+        oxblood: "var(--color-oxblood)",
         "oxblood-50": "var(--color-oxblood-50)",
         "oxblood-100": "var(--color-oxblood-100)",
         "oxblood-200": "var(--color-oxblood-200)",
@@ -43,6 +47,7 @@ module.exports = {
         "oxblood-700": "var(--color-oxblood-700)",
         "oxblood-800": "var(--color-oxblood-800)",
         "oxblood-900": "var(--color-oxblood-900)",
+        neutral: "var(--color-neutral)",
         "neutral-0": "var(--color-neutral-0)",
         "neutral-100": "var(--color-neutral-100)",
         "neutral-200": "var(--color-neutral-200)",

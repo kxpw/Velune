@@ -49,7 +49,7 @@ export function radioControlClasses({
   disabled = false,
 }: RadioControlClassesOptions = {}): string {
   return clsx(
-    "gs-radio-control relative mt-[calc((1lh-var(--gs-radio-box))/2)] inline-grid size-gs-radio-box shrink-0 place-items-center self-start box-border rounded-gs-full border border-gs-border-strong bg-gs-surface text-gs-on-primary shadow-gs-0 transition-[background-color,border-color,box-shadow,color] duration-200 ease-gs-standard peer-checked:[&_.gs-radio-dot]:scale-100 peer-checked:[&_.gs-radio-dot]:opacity-100 peer-focus-visible:outline-2 peer-focus-visible:outline-gs-focus-ring peer-focus-visible:outline-offset-4 motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none [[data-high-contrast=true]_&]:border-gs-border-strong [[data-high-contrast=true]_&]:border [[data-high-contrast=true]_&]:peer-focus-visible:outline-gs-border-focus",
+    "gs-radio-control relative mt-[calc((1lh-var(--gs-radio-box))/2)] inline-grid size-gs-radio-box shrink-0 place-items-center self-start box-border rounded-gs-full border border-gs-border-strong bg-gs-surface text-gs-on-primary shadow-gs-0 transition-[background-color,border-color,box-shadow,color] duration-gs-fast ease-gs-standard peer-checked:[&_.gs-radio-dot]:scale-100 peer-checked:[&_.gs-radio-dot]:opacity-100 peer-focus-visible:outline-2 peer-focus-visible:outline-gs-focus-ring peer-focus-visible:outline-offset-4 motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none [[data-high-contrast=true]_&]:border-gs-border-strong [[data-high-contrast=true]_&]:border [[data-high-contrast=true]_&]:peer-focus-visible:outline-gs-border-focus",
     radioBoxSizeClasses[size],
     invalid
       ? "border-gs-error bg-gs-error-subtle peer-checked:border-gs-error peer-checked:bg-gs-error peer-checked:text-gs-on-primary peer-focus-visible:bg-gs-error-subtle peer-focus-visible:outline-gs-focus-ring-invalid peer-checked:peer-focus-visible:border-gs-error peer-checked:peer-focus-visible:bg-gs-error peer-checked:peer-focus-visible:text-gs-on-primary"
@@ -62,7 +62,7 @@ export function radioControlClasses({
 
 /** Classes for the radio selection dot. */
 export const radioDotClasses =
-  "gs-radio-dot pointer-events-none block size-gs-radio-dot-size scale-20 rounded-gs-full bg-current opacity-0 transition-[opacity,transform] duration-200 ease-gs-standard motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none";
+  "gs-radio-dot pointer-events-none block size-gs-radio-dot-size scale-20 rounded-gs-full bg-current opacity-0 transition-[opacity,transform] duration-gs-fast ease-gs-standard motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none";
 
 /** Classes for the label/description copy column. */
 export const radioCopyClasses =

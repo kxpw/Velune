@@ -19,10 +19,7 @@
     "baseUrl": ".",
     "paths": {
       "@velune/hooks": ["packages/hooks/src/index.ts"],
-      "@velune/hooks/*": ["packages/hooks/src/*"],
-      "velune/react": ["packages/react/src/index.ts"],
-      "velune/react/*": ["packages/react/src/*"],
-      "velune": ["packages/velune/src/index.ts"]
+      "@velune/hooks/*": ["packages/hooks/src/*"]
     }
   }
 }

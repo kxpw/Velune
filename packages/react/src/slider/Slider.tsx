@@ -1,5 +1,5 @@
 import type { ChangeEvent, ForwardedRef } from "react";
-import { forwardRef, useId, useMemo } from "react";
+import { Fragment, forwardRef, useId, useMemo } from "react";
 import { clsx } from "clsx";
 import { useControllableState } from "@velune/hooks";
 import {
@@ -43,6 +43,62 @@ function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
 }
 
+function defaultThumbQualifier(index: number, count: number): string {
+  if (index === 0) return "minimum";
+  if (index === count - 1) return "maximum";
+  return `thumb ${index + 1}`;
+}
+
+type ThumbNameProps = {
+  "aria-label"?: string;
+  "aria-labelledby"?: string;
+  description?: string;
+};
+
+function resolveThumbName({
+  index,
+  count,
+  ariaLabel,
+  ariaLabelledBy,
+  labelId,
+  thumbLabels,
+  thumbDescriptionId,
+}: {
+  index: number;
+  count: number;
+  ariaLabel: string | undefined;
+  ariaLabelledBy: string | undefined;
+  labelId: string | undefined;
+  thumbLabels: string[] | undefined;
+  thumbDescriptionId: string;
+}): ThumbNameProps {
+  if (count === 1) {
+    const labelledBy = ariaLabelledBy ?? labelId;
+    return {
+      ...(ariaLabel !== undefined ? { "aria-label": ariaLabel } : {}),
+      ...(labelledBy !== undefined ? { "aria-labelledby": labelledBy } : {}),
+    };
+  }
+
+  const qualifier =
+    thumbLabels?.[index]?.trim() || defaultThumbQualifier(index, count);
+  const groupLabelledBy = ariaLabelledBy ?? labelId;
+
+  // Prefer labelled-by composition so a visible Slider.Label stays the group name.
+  if (groupLabelledBy !== undefined) {
+    return {
+      "aria-labelledby": `${groupLabelledBy} ${thumbDescriptionId}`,
+      description: qualifier,
+    };
+  }
+
+  if (ariaLabel !== undefined) {
+    return { "aria-label": `${ariaLabel} ${qualifier}` };
+  }
+
+  return { "aria-label": qualifier };
+}
+
 function SliderImpl(
   {
     value,
@@ -60,6 +116,7 @@ function SliderImpl(
     children,
     "aria-label": ariaLabel,
     "aria-labelledby": ariaLabelledBy,
+    thumbLabels,
     ...props
   }: SliderProps,
   ref: ForwardedRef<HTMLDivElement>,
@@ -173,31 +230,52 @@ function SliderImpl(
                 }
           }
         />
-        {values.map((current, index) => (
-          <input
-            key={index}
-            type="range"
-            className={sliderInputClasses({
-              horizontal,
-              multiThumb: values.length > 1,
-              disabled,
-            })}
-            min={min}
-            max={max}
-            step={step}
-            value={current}
-            disabled={disabled}
-            aria-orientation={orientation}
-            {...(ariaLabel !== undefined ? { "aria-label": ariaLabel } : {})}
-            {...(ariaLabelledBy !== undefined || labelId !== undefined
-              ? { "aria-labelledby": ariaLabelledBy ?? labelId }
-              : {})}
-            aria-valuetext={formatter.format(current)}
-            onChange={(event) => handleChange(index, event)}
-            onPointerUp={handleChangeEnd}
-            onKeyUp={handleChangeEnd}
-          />
-        ))}
+        {values.map((current, index) => {
+          const thumbDescriptionId = `${generatedId}-thumb-${index}-desc`;
+          const thumbName = resolveThumbName({
+            index,
+            count: values.length,
+            ariaLabel,
+            ariaLabelledBy,
+            labelId,
+            thumbLabels,
+            thumbDescriptionId,
+          });
+
+          return (
+            <Fragment key={index}>
+              {thumbName.description != null ? (
+                <span id={thumbDescriptionId} className="sr-only">
+                  {thumbName.description}
+                </span>
+              ) : null}
+              <input
+                type="range"
+                className={sliderInputClasses({
+                  horizontal,
+                  multiThumb: values.length > 1,
+                  disabled,
+                })}
+                min={min}
+                max={max}
+                step={step}
+                value={current}
+                disabled={disabled}
+                aria-orientation={orientation}
+                {...(thumbName["aria-label"] !== undefined
+                  ? { "aria-label": thumbName["aria-label"] }
+                  : {})}
+                {...(thumbName["aria-labelledby"] !== undefined
+                  ? { "aria-labelledby": thumbName["aria-labelledby"] }
+                  : {})}
+                aria-valuetext={formatter.format(current)}
+                onChange={(event) => handleChange(index, event)}
+                onPointerUp={handleChangeEnd}
+                onKeyUp={handleChangeEnd}
+              />
+            </Fragment>
+          );
+        })}
       </div>
     </div>
   );

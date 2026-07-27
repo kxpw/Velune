@@ -1,6 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { components as componentRegistry } from "../../apps/docs/src/component-data";
+import { components as componentRegistry } from "../../apps/docs/src/component-docs/component-data";
 import {
   registerBuildEntry,
   registerPackageExport,
@@ -38,7 +38,7 @@ const registryEntry = componentRegistry.find(
 
 if (!registryEntry) {
   console.error(
-    `Register ${kebabName} in apps/docs/src/component-data.ts before generating source files.`,
+    `Register ${kebabName} in apps/docs/src/component-docs/component-data.ts before generating source files.`,
   );
   process.exit(1);
 }

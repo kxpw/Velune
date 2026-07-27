@@ -1,3 +1,4 @@
+import type { ControlSize } from "../shared/control-size";
 import type {
   HTMLAttributes,
   InputHTMLAttributes,
@@ -5,7 +6,7 @@ import type {
   ReactNode,
 } from "react";
 
-export type InputSize = "sm" | "md" | "lg";
+export type InputSize = ControlSize;
 
 export interface InputProps extends Omit<
   InputHTMLAttributes<HTMLInputElement>,

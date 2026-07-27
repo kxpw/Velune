@@ -29,14 +29,14 @@ export type DismissControlVariant = "inline" | "reveal" | "onTone" | "chrome";
  * - `inline`: always visible (Alert)
  * - `reveal`: hover-reveal on desktop (Toast)
  * - `onTone`: inherits currentColor with subtle hover (Tag)
- * - `chrome`: overlay chrome (Modal / Drawer), no opacity fade
+ * - `chrome`: overlay chrome (Dialog / Sheet), no opacity fade
  */
 export function dismissControlClasses(
   variant: DismissControlVariant = "inline",
   className?: string,
 ): string {
   return clsx(
-    "inline-flex size-gs-11 shrink-0 cursor-pointer items-center justify-center rounded-gs-sm border-0 bg-transparent p-gs-0 transition-[background-color,color,opacity,box-shadow,transform] duration-150 ease-gs-standard focus-visible:outline-none focus-visible:shadow-gs-button-focus-border motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none [&_svg]:block",
+    "inline-flex size-gs-11 shrink-0 cursor-pointer items-center justify-center rounded-gs-sm border-0 bg-transparent p-gs-0 transition-[background-color,color,opacity,box-shadow,transform] duration-gs-fast ease-gs-standard focus-visible:outline-none focus-visible:shadow-gs-button-focus-border motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none [&_svg]:block",
     variant === "inline" &&
       "text-gs-text-secondary opacity-60 hover:bg-gs-action-hover hover:text-gs-text hover:opacity-100 focus-visible:opacity-100 [&_svg]:size-3.5",
     variant === "reveal" &&

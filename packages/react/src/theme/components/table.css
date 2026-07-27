@@ -22,4 +22,8 @@
   );
   --table-loading-content-opacity: 0.55;
   --table-virtual-height: 320px;
+  --table-fixed-start-shadow: 2px 0 6px
+    color-mix(in oklab, var(--color-text-primary) 8%, transparent);
+  --table-fixed-end-shadow: -2px 0 6px
+    color-mix(in oklab, var(--color-text-primary) 8%, transparent);
 }

@@ -5,11 +5,41 @@ import type {
   HTMLAttributes,
   ReactNode,
 } from "react";
-import { createElement, forwardRef } from "react";
+import { createElement, forwardRef, useEffect } from "react";
 import { clsx } from "clsx";
 import { CloseIcon } from "./icons";
 import { useDialogSlotFlag } from "./dialog";
+import { isDev } from "./is-dev";
 import type { PolymorphicComponent } from "./polymorphic";
+import { useLatestRef } from "./use-latest-ref";
+
+/**
+ * Dev-only warning for an open dialog surface with no accessible name.
+ * Title slots register through an effect one commit after first render, so
+ * the check is deferred a tick until registration has settled.
+ */
+export function useDialogSurfaceNameWarning(
+  component: string,
+  hasName: boolean,
+): void {
+  const hasNameRef = useLatestRef(hasName);
+
+  useEffect(() => {
+    if (!isDev) {
+      return;
+    }
+    const timer = setTimeout(() => {
+      if (hasNameRef.current) {
+        return;
+      }
+      console.warn(
+        `[velune] ${component}: this dialog has no accessible name. ` +
+          `Add a Title part, or pass \`aria-label\`/\`aria-labelledby\`.`,
+      );
+    }, 0);
+    return () => clearTimeout(timer);
+  }, [component, hasNameRef]);
+}
 
 export type DialogSurfaceClasses = {
   header: string;
@@ -41,7 +71,7 @@ type FooterProps = HTMLAttributes<HTMLDivElement>;
 type CloseProps = ButtonHTMLAttributes<HTMLButtonElement>;
 
 /**
- * Builds the shared Modal/Drawer compound surface slots (Header, Title,
+ * Builds the shared Dialog/Sheet compound surface slots (Header, Title,
  * Description, Body, Footer, Close). Content panels stay component-specific.
  */
 export function createDialogSurface({

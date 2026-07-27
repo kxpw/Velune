@@ -7,11 +7,16 @@ import {
   createCompoundSlot,
   dispatchCompoundSlots,
 } from "../shared/compound-slot";
-import type { SwitchDescriptionProps, SwitchProps } from "./Switch.types";
+import type {
+  SwitchDescriptionProps,
+  SwitchErrorMessageProps,
+  SwitchProps,
+} from "./Switch.types";
 import {
   switchClasses,
   switchCopyClasses,
   switchDescriptionClasses,
+  switchErrorClasses,
   switchLabelClasses,
   switchNativeClasses,
   switchSpinnerClasses,
@@ -22,26 +27,31 @@ import {
 function collectSwitchContent(children: ReactNode): {
   label: ReactNode;
   description?: SwitchDescriptionProps | undefined;
+  errorMessage?: SwitchErrorMessageProps | undefined;
 } {
   const label: ReactNode[] = [];
   let description: SwitchDescriptionProps | undefined;
+  let errorMessage: SwitchErrorMessageProps | undefined;
   dispatchCompoundSlots(
     children,
     {
       "Switch.Description": (child) => {
         description = child.props as SwitchDescriptionProps;
       },
+      "Switch.ErrorMessage": (child) => {
+        errorMessage = child.props as SwitchErrorMessageProps;
+      },
     },
     (child) => label.push(child),
   );
-  return { label, description };
+  return { label, description, errorMessage };
 }
 
 function SwitchImpl(
   {
     checked,
     defaultChecked = false,
-    onCheckedChange,
+    onValueChange,
     onClick,
     name,
     value = "on",
@@ -49,6 +59,7 @@ function SwitchImpl(
     form,
     size = "md",
     loading = false,
+    invalid = false,
     disabled,
     className,
     children,
@@ -60,9 +71,14 @@ function SwitchImpl(
   }: SwitchProps,
   ref: ForwardedRef<HTMLButtonElement>,
 ) {
-  const { label: labelContent, description } = collectSwitchContent(children);
+  const {
+    label: labelContent,
+    description,
+    errorMessage,
+  } = collectSwitchContent(children);
   const generatedLabelId = useId();
   const generatedDescriptionId = useId();
+  const generatedErrorId = useId();
   const isControlled = checked !== undefined;
   const [currentChecked, setCheckedState] = useControllableState({
     value: checked,
@@ -97,7 +113,7 @@ function SwitchImpl(
     }
     const nextChecked = !currentChecked;
     setCheckedState(nextChecked);
-    onCheckedChange?.(nextChecked);
+    onValueChange?.(nextChecked);
     queueMicrotask(() => {
       nativeInputRef.current?.dispatchEvent(
         new Event("change", { bubbles: true }),
@@ -108,11 +124,15 @@ function SwitchImpl(
   const hasCopy = Children.count(labelContent) > 0;
   const hasDescription =
     description?.children != null && description.children !== false;
+  const hasError =
+    errorMessage?.children != null && errorMessage.children !== false;
+  const isInvalid = invalid || hasError;
   const labelId = hasCopy ? generatedLabelId : undefined;
   const descriptionId = hasDescription
     ? description.id || generatedDescriptionId
     : undefined;
-  const describedBy = [ariaDescribedBy, descriptionId]
+  const errorId = hasError ? errorMessage.id || generatedErrorId : undefined;
+  const describedBy = [ariaDescribedBy, errorId, descriptionId]
     .filter(Boolean)
     .join(" ");
   const resolvedLabelledBy =
@@ -151,6 +171,7 @@ function SwitchImpl(
         aria-describedby={describedBy || undefined}
         aria-busy={loading || undefined}
         aria-required={required || undefined}
+        aria-invalid={isInvalid || undefined}
         disabled={isDisabled}
         className={clsx(
           switchClasses({ size, disabled: isDisabled, loading }),
@@ -160,6 +181,7 @@ function SwitchImpl(
         data-checked={currentChecked ? "true" : undefined}
         data-loading={loading ? "true" : undefined}
         data-disabled={isDisabled ? "true" : undefined}
+        data-invalid={isInvalid ? "true" : undefined}
         onClick={handleClick}
       >
         <span
@@ -176,11 +198,21 @@ function SwitchImpl(
             ) : null}
           </span>
         </span>
-        {hasCopy || hasDescription ? (
+        {hasCopy || hasDescription || hasError ? (
           <span className={switchCopyClasses}>
             {hasCopy ? (
               <span id={labelId} className={switchLabelClasses(isDisabled)}>
                 {labelContent}
+              </span>
+            ) : null}
+            {hasError ? (
+              <span
+                {...errorMessage}
+                id={errorId}
+                role="alert"
+                className={clsx(switchErrorClasses, errorMessage?.className)}
+              >
+                {errorMessage?.children}
               </span>
             ) : null}
             {hasDescription ? (

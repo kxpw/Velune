@@ -28,6 +28,7 @@ import {
   dispatchCompoundSlots,
 } from "../shared/compound-slot";
 import { useComposedRefs } from "../shared/compose-refs";
+import { useDirection } from "../shared/use-direction";
 import {
   radioClasses,
   radioControlClasses,
@@ -126,6 +127,7 @@ function RadioImpl(
     value,
     size,
     className,
+    style,
     children,
     checked,
     defaultChecked,
@@ -134,6 +136,7 @@ function RadioImpl(
     form,
     required,
     onChange,
+    onValueChange,
     "aria-label": ariaLabel,
     "aria-labelledby": ariaLabelledBy,
     "aria-describedby": ariaDescribedBy,
@@ -183,6 +186,7 @@ function RadioImpl(
       group.setValue(value);
     }
     onChange?.(event);
+    onValueChange?.(event.currentTarget.checked);
   };
 
   return (
@@ -191,6 +195,7 @@ function RadioImpl(
         radioClasses({ size: resolvedSize, disabled: resolvedDisabled }),
         className,
       )}
+      style={style}
       data-size={resolvedSize}
       data-state={dataState}
       data-disabled={resolvedDisabled ? "true" : undefined}
@@ -259,7 +264,7 @@ function RadioGroupImpl(
     onValueChange,
     size,
     orientation = "vertical",
-    dir = "ltr",
+    dir: dirProp,
     loop = true,
     disabled,
     required,
@@ -281,7 +286,11 @@ function RadioGroupImpl(
   const descriptionId = useId();
   const errorId = useId();
   const groupRef = useRef<HTMLDivElement | null>(null);
-  const composedGroupRef = useComposedRefs(groupRef, ref);
+  const [dir, dirRef] = useDirection(dirProp);
+  const composedGroupRef = useComposedRefs(
+    useComposedRefs(groupRef, ref),
+    dirRef,
+  );
   const initialValueRef = useRef(defaultValue);
   const isControlled = value !== undefined;
   const [currentValue, setValueState] = useControllableState<
@@ -457,7 +466,7 @@ function RadioGroupImpl(
       aria-orientation={orientation}
       aria-disabled={disabled || undefined}
       aria-invalid={isInvalid || undefined}
-      dir={dir}
+      dir={dirProp}
       onKeyDown={(event) => {
         onKeyDown?.(event);
         handleKeyDown(event);

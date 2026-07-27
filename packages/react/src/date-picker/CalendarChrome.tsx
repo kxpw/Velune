@@ -64,7 +64,10 @@ export const CalendarHeader = memo(function CalendarHeader({
       >
         <CalendarChevron direction={dir === "rtl" ? "next" : "prev"} />
       </button>
-      <div className={clsx(calendarMonthLabelClasses, monthLabelClassName)}>
+      <div
+        className={clsx(calendarMonthLabelClasses, monthLabelClassName)}
+        aria-live="polite"
+      >
         {monthLabel}
       </div>
       <button

@@ -75,7 +75,7 @@ export function dateRangePickerGroupClasses({
   disabled = false,
 }: DateRangePickerGroupClassesOptions = {}): string {
   return clsx(
-    "gs-date-range-picker-group inline-flex h-[max(var(--gs-drp-box),var(--space-11))] min-h-[max(var(--gs-drp-box),var(--space-11))] w-full min-w-gs-0 max-w-full items-center gap-gs-1 overflow-hidden rounded-gs-xs border border-gs-border-default bg-gs-surface bg-gs-surface-highlight text-gs-text shadow-gs-surface-sheen transition-[background-color,border-color,box-shadow] duration-200 ease-gs-standard hover:border-gs-border-focus hover:bg-gs-action-hover focus-within:border-gs-focus focus-within:bg-gs-surface-raised focus-within:shadow-gs-input-surface-focus motion-reduce:transition-none",
+    "gs-date-range-picker-group inline-flex h-[max(var(--gs-drp-box),var(--space-11))] min-h-[max(var(--gs-drp-box),var(--space-11))] w-full min-w-gs-0 max-w-full items-center gap-gs-1 overflow-hidden rounded-gs-xs border border-gs-border-default bg-gs-surface bg-gs-surface-highlight text-gs-text shadow-gs-surface-sheen transition-[background-color,border-color,box-shadow] duration-gs-fast ease-gs-standard hover:border-gs-border-focus hover:bg-gs-action-hover focus-within:border-gs-focus focus-within:bg-gs-surface-raised focus-within:shadow-gs-input-surface-focus motion-reduce:transition-none",
     dateRangePickerFieldSizeClasses({ size }),
     fullWidth && "w-full",
     invalid &&
@@ -113,7 +113,7 @@ export function dateRangePickerSegmentClasses({
   disabled = false,
 }: DateRangePickerSegmentClassesOptions = {}): string {
   return clsx(
-    "rounded-gs-xs px-px outline-none transition-[color,background-color,box-shadow] duration-200 ease-gs-standard motion-reduce:transition-none",
+    "rounded-gs-xs px-px outline-none transition-[color,background-color,box-shadow] duration-gs-fast ease-gs-standard motion-reduce:transition-none",
     empty && "text-gs-text-secondary",
     !disabled && "focus:bg-gs-primary-strong focus:text-gs-on-primary",
     disabled && "cursor-not-allowed",
@@ -161,7 +161,7 @@ export const dateRangeCalendarRowClasses =
  * attributes with variant selectors so it reliably overrides the base utilities.
  */
 export const dateRangeCalendarDayClasses = clsx(
-  "relative m-gs-0 inline-flex h-gs-11 w-full cursor-pointer items-center justify-center border-0 bg-transparent p-gs-0 font-inherit text-gs-sm font-gs-regular text-gs-text outline-none transition-[color,background-color,box-shadow,transform] duration-150 ease-gs-standard active:scale-95 focus-visible:relative focus-visible:z-10 focus-visible:shadow-gs-input-focus motion-reduce:transition-none motion-reduce:active:scale-100 [[data-reduced-motion=true]_&]:transition-none [[data-reduced-motion=true]_&]:active:scale-100",
+  "relative m-gs-0 inline-flex h-gs-11 w-full cursor-pointer items-center justify-center border-0 bg-transparent p-gs-0 font-inherit text-gs-sm font-gs-regular text-gs-text outline-none transition-[color,background-color,box-shadow,transform] duration-gs-fast ease-gs-standard active:scale-95 focus-visible:relative focus-visible:z-10 focus-visible:shadow-gs-input-focus motion-reduce:transition-none motion-reduce:active:scale-100 [[data-reduced-motion=true]_&]:transition-none [[data-reduced-motion=true]_&]:active:scale-100",
   "hover:not-disabled:not-data-[selected=true]:bg-gs-action-hover",
   "data-[in-range=true]:bg-gs-datepicker-day-bg-today",
   "data-[today=true]:not-data-[selected=true]:bg-gs-datepicker-day-bg-today",

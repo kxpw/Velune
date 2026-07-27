@@ -31,7 +31,7 @@ export const badgePillClasses = createRecipe({
       true: "size-gs-2 min-h-gs-2 min-w-gs-2 border-0 bg-gs-error p-gs-0",
     },
     attached: {
-      true: "absolute right-gs-0 top-gs-0 z-gs-base translate-x-2/5 -translate-y-2/5 shadow-gs-surface-outline",
+      true: "absolute end-gs-0 top-gs-0 z-gs-base translate-x-2/5 rtl:-translate-x-2/5 -translate-y-2/5 shadow-gs-surface-outline",
     },
   },
 });

@@ -1,8 +1,9 @@
 // @vitest-environment jsdom
 
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { DateRangePicker } from "./DateRangePicker";
+import { expectNoAxeViolations } from "../test-utils/axe";
 
 afterEach(cleanup);
 
@@ -28,5 +29,19 @@ describe("DateRangePicker a11y", () => {
         (input) => (input as HTMLInputElement).required,
       ),
     ).toBe(true);
+  });
+
+  it("has no axe violations closed and with the calendar open", async () => {
+    render(
+      <DateRangePicker>
+        <DateRangePicker.Label>Billing period</DateRangePicker.Label>
+      </DateRangePicker>,
+    );
+
+    await expectNoAxeViolations(document.body);
+
+    fireEvent.click(screen.getByRole("button", { name: /Open calendar/ }));
+    await screen.findByRole("dialog");
+    await expectNoAxeViolations(document.body);
   });
 });

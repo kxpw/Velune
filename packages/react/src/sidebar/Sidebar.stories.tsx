@@ -77,7 +77,10 @@ export const Composition = {
             <Sidebar.Trigger />
             <span className="text-gs-sm font-gs-medium">Overview</span>
           </header>
-          <pre className="m-gs-0 overflow-auto p-gs-6 font-mono text-gs-xs leading-relaxed text-gs-text-secondary">
+          <pre
+            tabIndex={0}
+            className="m-gs-0 overflow-auto p-gs-6 font-mono text-gs-xs leading-relaxed text-gs-text-secondary"
+          >
             {[
               "Sidebar.Provider",
               "├── Sidebar",

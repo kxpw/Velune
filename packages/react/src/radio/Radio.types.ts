@@ -1,7 +1,8 @@
+import type { ControlSize } from "../shared/control-size";
 import type { HTMLAttributes, InputHTMLAttributes, ReactNode } from "react";
 
 export type RadioValue = string;
-export type RadioSize = "sm" | "md" | "lg";
+export type RadioSize = ControlSize;
 export type RadioGroupOrientation = "horizontal" | "vertical";
 export type RadioGroupDirection = "ltr" | "rtl";
 
@@ -13,6 +14,8 @@ export interface RadioProps extends Omit<
   value?: RadioValue;
   /** Visual size of the control + label. Default: `md`. */
   size?: RadioSize;
+  /** Called with the next checked state alongside the native `onChange`. */
+  onValueChange?: (checked: boolean) => void;
   children?: ReactNode;
 }
 
@@ -32,7 +35,7 @@ export interface RadioGroupProps extends Omit<
   size?: RadioSize;
   /** Layout of options. Default: `vertical`. */
   orientation?: RadioGroupOrientation;
-  /** Reading direction used by horizontal arrow navigation. Default: `ltr`. */
+  /** Reading direction used by horizontal arrow navigation. Detected from the rendered node when omitted. */
   dir?: RadioGroupDirection;
   /** Wrap keyboard focus from the last option to the first. Default: `true`. */
   loop?: boolean;

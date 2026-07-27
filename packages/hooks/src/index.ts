@@ -9,6 +9,43 @@ import {
   useSyncExternalStore,
 } from "react";
 
+/** Default `localStorage` key used by `useThemeToggle` and `getThemeScript`. */
+export const THEME_STORAGE_KEY = "velune-theme";
+
+export type ThemeScriptPreference = "light" | "dark" | "system";
+
+export type ThemeScriptOptions = {
+  /** localStorage key. Default: `"velune-theme"`. */
+  storageKey?: string;
+  /** Preference used when storage is empty or invalid. Default: `"system"`. */
+  defaultTheme?: ThemeScriptPreference;
+};
+
+function serializeInlineScriptValue(value: string): string {
+  return JSON.stringify(value)
+    .replace(/</g, "\\u003c")
+    .replace(/>/g, "\\u003e")
+    .replace(/&/g, "\\u0026")
+    .replace(/\u2028/g, "\\u2028")
+    .replace(/\u2029/g, "\\u2029");
+}
+
+/**
+ * Returns an inline script that applies the persisted theme to
+ * `document.documentElement` before paint. Place it in `<head>` (or render
+ * `<ThemeScript />`) so an explicit dark preference does not flash light while
+ * React hydrates from `defaultTheme`.
+ */
+export function getThemeScript({
+  storageKey = THEME_STORAGE_KEY,
+  defaultTheme = "system",
+}: ThemeScriptOptions = {}): string {
+  const key = serializeInlineScriptValue(storageKey);
+  const fallback = serializeInlineScriptValue(defaultTheme);
+
+  return `(()=>{var k=${key},d=${fallback},t;try{t=localStorage.getItem(k);}catch(_){}if(t!=="light"&&t!=="dark"&&t!=="system")t=d;var r=t==="system"?(typeof matchMedia==="function"&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):t;var e=document.documentElement;e.classList.remove("light","dark");e.classList.add(r);e.setAttribute("data-theme",r);})();`;
+}
+
 export function useEventCallback<T extends (...args: never[]) => unknown>(
   callback: T,
 ): T {
@@ -53,6 +90,15 @@ export function useControllableState<T>({
   useEffect(() => {
     if (changedToUncontrolled) {
       setState(lastControlledValueRef.current as T);
+    }
+    if (
+      process.env.NODE_ENV !== "production" &&
+      wasControlledRef.current !== isControlled
+    ) {
+      console.warn(
+        `A component changed from ${isControlled ? "uncontrolled to controlled" : "controlled to uncontrolled"}. ` +
+          "Decide between a controlled or uncontrolled value for the lifetime of the component.",
+      );
     }
     wasControlledRef.current = isControlled;
   }, [changedToUncontrolled, isControlled]);
@@ -209,7 +255,7 @@ export function useThemeToggle(
 ): UseThemeToggleReturn {
   const {
     defaultTheme = "system",
-    storageKey = "velune-theme",
+    storageKey = THEME_STORAGE_KEY,
     persist = true,
     applyToDocument = true,
   } = options;
@@ -222,7 +268,12 @@ export function useThemeToggle(
   );
   const resolvedTheme = theme === "system" ? systemTheme : theme;
   const documentThemeIdRef = useRef(Symbol("theme-toggle"));
-  const documentThemeOrderRef = useRef(++documentThemeWriterOrder);
+  // Lazy init: `useRef(++counter)` would bump the counter on every render.
+  // The counter starts at 1, so 0 marks an unassigned order.
+  const documentThemeOrderRef = useRef(0);
+  if (documentThemeOrderRef.current === 0) {
+    documentThemeOrderRef.current = ++documentThemeWriterOrder;
+  }
 
   useIsomorphicLayoutEffect(() => {
     if (!persist) return;

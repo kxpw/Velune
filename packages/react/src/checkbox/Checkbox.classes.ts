@@ -15,7 +15,7 @@ export const checkboxBoxSizeClasses: Record<CheckboxSize, string> = {
 
 /** Shared classes for the check / dash SVG marks. */
 export const checkboxMarkClasses =
-  "gs-on-primary pointer-events-none block size-gs-on-primary-size scale-65 text-current opacity-0 transition-[opacity,transform] duration-200 ease-gs-standard motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none";
+  "gs-on-primary pointer-events-none block size-gs-on-primary-size scale-65 text-current opacity-0 transition-[opacity,transform] duration-gs-fast ease-gs-standard motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none";
 
 export type CheckboxClassesOptions = {
   /** Default: `"md"`. */
@@ -55,7 +55,7 @@ export function checkboxControlClasses({
   disabled = false,
 }: CheckboxControlClassesOptions = {}): string {
   return clsx(
-    "gs-checkbox-control relative mt-[calc((1lh-var(--gs-checkbox-box))/2)] inline-grid size-gs-checkbox-box shrink-0 place-items-center self-start box-border rounded-gs-xs border border-gs-border-strong bg-gs-surface text-gs-on-primary transition-[background-color,border-color,box-shadow] duration-200 ease-gs-standard peer-checked:[&_.gs-on-primary-check]:scale-100 peer-checked:[&_.gs-on-primary-check]:opacity-100 peer-focus-visible:outline-2 peer-focus-visible:outline-gs-focus-ring peer-focus-visible:outline-offset-4 motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none [[data-high-contrast=true]_&]:border-gs-border-strong [[data-high-contrast=true]_&]:border",
+    "gs-checkbox-control relative mt-[calc((1lh-var(--gs-checkbox-box))/2)] inline-grid size-gs-checkbox-box shrink-0 place-items-center self-start box-border rounded-gs-xs border border-gs-border-strong bg-gs-surface text-gs-on-primary transition-[background-color,border-color,box-shadow] duration-gs-fast ease-gs-standard peer-checked:[&_.gs-on-primary-check]:scale-100 peer-checked:[&_.gs-on-primary-check]:opacity-100 peer-focus-visible:outline-2 peer-focus-visible:outline-gs-focus-ring peer-focus-visible:outline-offset-4 motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none [[data-high-contrast=true]_&]:border-gs-border-strong [[data-high-contrast=true]_&]:border",
     checkboxBoxSizeClasses[size],
     indeterminate &&
       "[&_.gs-on-primary-check]:scale-65 [&_.gs-on-primary-check]:opacity-0 [&_.gs-on-primary-dash]:scale-100 [&_.gs-on-primary-dash]:opacity-100",

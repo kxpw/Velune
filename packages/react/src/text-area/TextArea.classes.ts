@@ -15,9 +15,9 @@ export const textAreaResizeClasses: Record<TextAreaResize, string> = {
 };
 
 export const textAreaShellSizeClasses: Record<InputSize, string> = {
-  sm: "[--gs-textarea-pad-y:var(--space-1\\.5)] [--gs-textarea-pad-x:var(--space-2)] [--gs-textarea-font:var(--font-size-xs)]",
+  sm: "[--gs-textarea-pad-y:var(--input-padding-y-sm)] [--gs-textarea-pad-x:var(--space-2)] [--gs-textarea-font:var(--font-size-xs)]",
   md: "[--gs-textarea-pad-y:var(--space-2)] [--gs-textarea-pad-x:var(--space-3)] [--gs-textarea-font:var(--font-size-sm)]",
-  lg: "[--gs-textarea-pad-y:var(--space-2\\.5)] [--gs-textarea-pad-x:var(--space-4)] [--gs-textarea-font:var(--font-size-md)]",
+  lg: "[--gs-textarea-pad-y:var(--input-padding-y-lg)] [--gs-textarea-pad-x:var(--space-4)] [--gs-textarea-font:var(--font-size-md)]",
 };
 
 export type TextAreaShellClassesOptions = {

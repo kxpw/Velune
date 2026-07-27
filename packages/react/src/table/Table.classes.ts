@@ -62,7 +62,7 @@ export const tableSelectionCheckboxClasses =
 
 /** Classes for the sortable header button. */
 export const tableSortButtonClasses =
-  "gs-table-sort-button my-[calc(var(--space-4)*-1)] inline-flex min-h-gs-11 min-w-gs-11 cursor-pointer items-center gap-gs-1 border-0 bg-transparent p-gs-0 font-inherit text-inherit transition-[background-color,color,box-shadow,transform] duration-150 ease-gs-standard active:scale-[.98] hover:text-gs-text focus-visible:rounded-gs-sm focus-visible:bg-gs-table-control-focus-bg focus-visible:text-gs-text focus-visible:outline-none focus-visible:shadow-gs-button-focus-border motion-reduce:transition-none motion-reduce:active:scale-100 [[data-reduced-motion=true]_&]:transition-none [[data-reduced-motion=true]_&]:active:scale-100";
+  "gs-table-sort-button my-[calc(var(--space-4)*-1)] inline-flex min-h-gs-11 min-w-gs-11 cursor-pointer items-center gap-gs-1 border-0 bg-transparent p-gs-0 font-inherit text-inherit transition-[background-color,color,box-shadow,transform] duration-gs-fast ease-gs-standard active:scale-[.98] hover:text-gs-text focus-visible:rounded-gs-sm focus-visible:bg-gs-table-control-focus-bg focus-visible:text-gs-text focus-visible:outline-none focus-visible:shadow-gs-button-focus-border motion-reduce:transition-none motion-reduce:active:scale-100 [[data-reduced-motion=true]_&]:transition-none [[data-reduced-motion=true]_&]:active:scale-100";
 
 /** Style recipe for the sort direction indicator. */
 export const tableSortIconClasses = createRecipe({
@@ -87,11 +87,11 @@ export const tableFixedCellClasses = "gs-table-fixed-cell sticky bg-gs-surface";
 
 /** Edge shadow on the last start-fixed column. */
 export const tableFixedStartEdgeClasses =
-  "gs-table-fixed-start-edge [box-shadow:2px_0_6px_color-mix(in_oklab,var(--color-text-primary)_8%,transparent)]";
+  "gs-table-fixed-start-edge [box-shadow:var(--table-fixed-start-shadow)]";
 
 /** Edge shadow on the first end-fixed column. */
 export const tableFixedEndEdgeClasses =
-  "gs-table-fixed-end-edge [box-shadow:-2px_0_6px_color-mix(in_oklab,var(--color-text-primary)_8%,transparent)]";
+  "gs-table-fixed-end-edge [box-shadow:var(--table-fixed-end-shadow)]";
 
 /** Wrapper for tree expand control + cell content. */
 export const tableTreeCellClasses =
@@ -99,7 +99,7 @@ export const tableTreeCellClasses =
 
 /** Expand/collapse control for tree rows. */
 export const tableTreeExpandButtonClasses =
-  "gs-table-tree-expand inline-flex size-gs-6 shrink-0 cursor-pointer items-center justify-center rounded-gs-sm border-0 bg-transparent p-gs-0 text-gs-text-secondary transition-[background-color,color,transform] duration-150 ease-gs-standard hover:bg-gs-action-hover hover:text-gs-text focus-visible:outline-none focus-visible:shadow-gs-button-focus-border active:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100 [[data-reduced-motion=true]_&]:transition-none [[data-reduced-motion=true]_&]:active:scale-100 [&_svg]:block [&_svg]:size-gs-3";
+  "gs-table-tree-expand inline-flex size-gs-6 shrink-0 cursor-pointer items-center justify-center rounded-gs-sm border-0 bg-transparent p-gs-0 text-gs-text-secondary transition-[background-color,color,transform] duration-gs-fast ease-gs-standard hover:bg-gs-action-hover hover:text-gs-text focus-visible:outline-none focus-visible:shadow-gs-button-focus-border active:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100 [[data-reduced-motion=true]_&]:transition-none [[data-reduced-motion=true]_&]:active:scale-100 [&_svg]:block [&_svg]:size-gs-3";
 
 /** Spacer matching expand button width for leaf rows. */
 export const tableTreeExpandSpacerClasses =
@@ -107,7 +107,7 @@ export const tableTreeExpandSpacerClasses =
 
 /** Style recipe for body rows. */
 export const tableRowClasses = createRecipe({
-  base: "gs-table-row [border-block-end:var(--control-border-width)_solid_var(--color-border-default)] transition-colors duration-150 ease-gs-standard hover:bg-gs-action-hover motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none",
+  base: "gs-table-row [border-block-end:var(--control-border-width)_solid_var(--color-border-default)] transition-colors duration-gs-fast ease-gs-standard hover:bg-gs-action-hover motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none",
   variants: {
     selected: {
       true: "bg-gs-table-row-selected-bg",

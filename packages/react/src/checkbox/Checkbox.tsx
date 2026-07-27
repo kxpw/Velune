@@ -171,6 +171,7 @@ function CheckboxImpl(
     size,
     indeterminate = false,
     className,
+    style,
     children,
     checked,
     defaultChecked,
@@ -178,7 +179,7 @@ function CheckboxImpl(
     required,
     name,
     form,
-    onChange,
+    onValueChange,
     "aria-label": ariaLabel,
     "aria-labelledby": ariaLabelledBy,
     "aria-describedby": ariaDescribedBy,
@@ -217,10 +218,11 @@ function CheckboxImpl(
   }, [indeterminate, isChecked]);
 
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const nextChecked = event.currentTarget.checked;
     if (group && value !== undefined) {
-      group.setValue(value, event.currentTarget.checked);
+      group.setValue(value, nextChecked);
     }
-    onChange?.(event);
+    onValueChange?.(nextChecked);
   };
 
   const hasCopy = Children.count(labelContent) > 0;
@@ -243,6 +245,7 @@ function CheckboxImpl(
         checkboxClasses({ size: resolvedSize, disabled: resolvedDisabled }),
         className,
       )}
+      style={style}
       data-size={resolvedSize}
       data-state={dataState}
       data-disabled={resolvedDisabled ? "true" : undefined}

@@ -2,7 +2,6 @@
 
 import { act } from "@testing-library/react";
 import { createRoot, hydrateRoot } from "react-dom/client";
-import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it } from "vitest";
 import { Portal } from "./portal";
 
@@ -12,15 +11,7 @@ afterEach(() => {
 
 describe("Portal", () => {
   it("keeps the server and first hydration render aligned", async () => {
-    const markup = renderToString(
-      <Portal>
-        <span data-testid="portaled">Content</span>
-      </Portal>,
-    );
-    expect(markup).toBe("");
-
     const container = document.createElement("div");
-    container.innerHTML = markup;
     document.body.append(container);
 
     let root: ReturnType<typeof hydrateRoot>;

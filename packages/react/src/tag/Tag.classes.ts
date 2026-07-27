@@ -55,7 +55,7 @@ export function tagClasses({
     baseClasses({ size, tone }),
     interactive &&
       !disabled &&
-      "min-h-gs-11 min-w-gs-11 cursor-pointer transition-colors duration-200 ease-gs-standard hover:bg-gs-action-hover focus-visible:outline-none focus-visible:shadow-gs-button-focus-border motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none",
+      "min-h-gs-11 min-w-gs-11 cursor-pointer transition-colors duration-gs-fast ease-gs-standard hover:bg-gs-action-hover focus-visible:outline-none focus-visible:shadow-gs-button-focus-border motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none",
     disabled && "pointer-events-none cursor-not-allowed opacity-gs-disabled",
   );
 }

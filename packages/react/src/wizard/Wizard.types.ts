@@ -28,7 +28,7 @@ export interface WizardProps extends Omit<
   currentStep?: WizardStepValue;
   /** Uncontrolled initial step. Defaults to the first step. */
   defaultStep?: WizardStepValue;
-  onStepChange?: (step: WizardStepValue, index: number) => void;
+  onValueChange?: (step: WizardStepValue, index: number) => void;
   /**
    * Called before advancing. Return `false` to cancel.
    * Supports async validation (Promise).

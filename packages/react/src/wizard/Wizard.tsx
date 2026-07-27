@@ -11,6 +11,7 @@ import {
   useState,
 } from "react";
 import { clsx } from "clsx";
+import { useControllableState } from "@velune/hooks";
 import { Button } from "../button";
 import {
   createCompoundSlot,
@@ -184,7 +185,7 @@ function WizardImpl(
   {
     currentStep,
     defaultStep,
-    onStepChange,
+    onValueChange,
     onBeforeNext,
     onBeforePrev,
     onComplete,
@@ -205,13 +206,14 @@ function WizardImpl(
 
   const firstValue = steps[0]?.value ?? "";
   const isControlled = currentStep !== undefined;
-  const [innerStep, setInnerStep] = useState(defaultStep ?? firstValue);
+  const [innerStep, setInnerStep] = useControllableState<WizardStepValue>({
+    value: currentStep,
+    defaultValue: defaultStep ?? firstValue,
+  });
   const [busy, setBusy] = useState(false);
   const baseId = useId();
 
-  const requestedCurrent = isControlled
-    ? (currentStep as WizardStepValue)
-    : innerStep;
+  const requestedCurrent = innerStep;
   const requestedIndex = steps.findIndex(
     (step) => step.value === requestedCurrent,
   );
@@ -240,19 +242,24 @@ function WizardImpl(
     ) {
       setInnerStep(firstValue);
     }
-  }, [firstValue, innerStep, isControlled, requestedIndex, steps.length]);
+  }, [
+    firstValue,
+    innerStep,
+    isControlled,
+    requestedIndex,
+    setInnerStep,
+    steps.length,
+  ]);
   const currentIndex = requestedIndex >= 0 ? requestedIndex : 0;
   const isFirst = currentIndex <= 0;
   const isLast = currentIndex >= steps.length - 1;
 
   const setStep = useCallback(
     (value: WizardStepValue, index: number) => {
-      if (!isControlled) {
-        setInnerStep(value);
-      }
-      onStepChange?.(value, index);
+      setInnerStep(value);
+      onValueChange?.(value, index);
     },
-    [isControlled, onStepChange],
+    [onValueChange, setInnerStep],
   );
 
   const runExclusive = useCallback(
@@ -493,6 +500,9 @@ function WizardImpl(
                         </span>
                       ) : null}
                     </span>
+                    {status === "done" ? (
+                      <span className="sr-only">, completed</span>
+                    ) : null}
                   </button>
                 </li>
               );
@@ -524,6 +534,18 @@ function WizardImpl(
               />
             </div>
           </div>
+        ) : null}
+
+        {steps.length > 0 ? (
+          // Focus stays on the Next/Back control across transitions, so an
+          // explicit polite announcement is the only step-change feedback
+          // screen readers get.
+          <span className="sr-only" aria-live="polite">
+            {`Step ${currentIndex + 1} of ${steps.length}`}
+            {typeof steps[currentIndex]?.title === "string"
+              ? `: ${steps[currentIndex]?.title as string}`
+              : ""}
+          </span>
         ) : null}
 
         <div className={wizardPanelsClasses}>

@@ -42,7 +42,7 @@ Setup essentials:
 - [Checkbox](https://velune.dev/components/checkbox): Select independent options with group labels, descriptions, and error messages.
 - [Date Picker](https://velune.dev/components/date-picker): Choose dates with constraints, keyboard navigation, and locale formatting.
 - [Date Range Picker](https://velune.dev/components/date-range-picker): Choose a start and end date with editable segments and a shared range calendar.
-- [Dropdown](https://velune.dev/components/dropdown): Present keyboard-accessible actions, grouped commands, and selectable options.
+- [DropdownMenu](https://velune.dev/components/dropdown-menu): Present keyboard-accessible actions, grouped commands, and selectable options.
 - [Form](https://velune.dev/components/form): Coordinate field values with rules or Standard Schema validation and submission state.
 - [Input](https://velune.dev/components/input): Capture text with sizes, clearable values, labels, adornments, and validation.
 - [Radio](https://velune.dev/components/radio): Choose exactly one option from a related set.
@@ -69,8 +69,8 @@ Setup essentials:
 
 ## Components: Overlays
 
-- [Drawer](https://velune.dev/components/drawer): Present contextual workflows from any viewport edge.
-- [Modal](https://velune.dev/components/modal): Focus attention on a blocking decision or short workflow.
+- [Sheet](https://velune.dev/components/sheet): Present contextual workflows from any viewport edge.
+- [Dialog](https://velune.dev/components/dialog): Focus attention on a blocking decision or short workflow.
 - [Popover](https://velune.dev/components/popover): Anchor rich contextual content to a trigger.
 - [Tooltip](https://velune.dev/components/tooltip): Name or clarify compact controls on hover and focus.
 
@@ -80,7 +80,7 @@ Setup essentials:
 - [Avatar](https://velune.dev/components/avatar): Represent people and entities with images, initials, and grouped stacks.
 - [Badge](https://velune.dev/components/badge): Compact status and count indicators for nearby content.
 - [Card](https://velune.dev/components/card): Group related content with header actions and filled, elevated, or interactive surfaces.
-- [Collapse](https://velune.dev/components/collapse): Progressively disclose sections with accessible accordion behavior.
+- [Accordion](https://velune.dev/components/accordion): Progressively disclose sections with accessible accordion behavior.
 - [List](https://velune.dev/components/list): Display scan-friendly collections with interactive item states.
 - [Table](https://velune.dev/components/table): Sort, select, scroll, pin columns, and expand nested tree rows.
 - [VirtualTable](https://velune.dev/components/virtual-table): Render large structured datasets with a bounded virtualized viewport.
@@ -91,7 +91,7 @@ Setup essentials:
 - [Aspect Ratio](https://velune.dev/components/aspect-ratio): Constrain media and other content to a stable aspect ratio.
 - [Box](https://velune.dev/components/box): Token-aware primitive for spacing and semantic HTML composition.
 - [Container](https://velune.dev/components/container): Constrain content width consistently across application surfaces.
-- [Divider](https://velune.dev/components/divider): Separate related regions with subtle horizontal or vertical rules.
+- [Separator](https://velune.dev/components/separator): Separate related regions with subtle horizontal or vertical rules.
 - [Flex](https://velune.dev/components/flex): Compose one-dimensional responsive layouts using design tokens.
 - [Grid](https://velune.dev/components/grid): Create responsive grid structures with predictable tracks and gaps.
 - [Scroll Area](https://velune.dev/components/scroll-area): Provide a styled scroll viewport with accessible overflow behavior.

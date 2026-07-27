@@ -21,7 +21,7 @@ export interface SelectBaseProps extends Omit<
   onSearch?: (query: string) => void;
   /** Placeholder for the in-panel search field. Default: "Search…" */
   searchPlaceholder?: string;
-  /** Reading direction for the control and portaled panel. Default: `ltr`. */
+  /** Reading direction for the control and portaled panel. Detected from the rendered node when omitted. */
   dir?: SelectDirection;
   size?: InputSize;
   /** Enable search. Shows a sticky search field inside the dropdown. */
@@ -32,6 +32,10 @@ export interface SelectBaseProps extends Omit<
   disabled?: boolean | undefined;
   fullWidth?: boolean;
   required?: boolean;
+  /** Controlled open state for the options panel. */
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
   /** Native form field name. */
   name?: string;
   /** Associates the control with a form outside its DOM ancestry. */

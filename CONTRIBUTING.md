@@ -74,8 +74,11 @@ files synchronized with their sources.
 - Use TypeScript and the repository's existing React patterns.
 - Use PascalCase for components and component files, camelCase for utilities,
   and `use` prefixes for hooks.
-- Keep component directories and CSS classes in kebab-case, for example
-  `text-area/` and `gs-text-area`.
+- Keep component directories in kebab-case (for example `text-area/`). CSS class
+  roots use the `gs-` prefix and may compress multi-word names (`gs-textarea`,
+  not `gs-text-area`).
+- Follow public API naming in [`docs/api-naming.md`](docs/api-naming.md)
+  (`onValueChange` / `onOpenChange`, shadcn-aligned component names).
 - Keep public exports in each module's `index.ts`.
 - Forward refs to the primary DOM node and preserve relevant native DOM props,
   event handlers, `aria-*`, and `data-*` attributes.
@@ -120,13 +123,13 @@ component should render as a different element, type it with
 `PolymorphicProps`/`PolymorphicComponent` from `packages/react/src/shared/polymorphic.ts`
 and cover it in `packages/react/src/shared/polymorphic.type-test.tsx`
 (see `Box`, `Container`, `Flex`, `Grid`, `Stack`, `Text`, `Card`, and the
-`Modal.Title`/`Drawer.Title` slots). Constrained unions are acceptable when
+`Dialog.Title`/`Sheet.Title` slots). Constrained unions are acceptable when
 only specific elements are safe, such as `Button`'s `as?: "button" | "a"`.
 
 Do not introduce Radix-style `asChild` props outside Button. When a component needs to
 attach behavior to caller-provided markup, expose a compound trigger slot
 that clones its single child instead (`Tooltip.Trigger`, `Popover.Trigger`,
-`Dropdown.Trigger`), keeping behavior injection and element identity as two
+`DropdownMenu.Trigger`), keeping behavior injection and element identity as two
 separate, predictable APIs.
 
 ## Verification

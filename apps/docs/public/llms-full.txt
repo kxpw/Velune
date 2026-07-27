@@ -49,6 +49,7 @@ export function App() {
 ```
 
 - Prefer `ThemeToggle` for light/dark switching (sun/moon icons by default). Use `useThemeToggle` for custom chrome.
+- Inject `ThemeScript` (or `getThemeScript()`) in the document `<head>` so a persisted dark preference does not flash light before hydration.
 - Static applications can consume the CSS tokens without a provider; `data-theme`, `data-high-contrast`, `data-reduced-motion`, and `data-brand` attributes on the document root drive the same contract.
 
 ## Design tokens
@@ -88,7 +89,7 @@ import { Icon } from "velune/react/icon";
 
 Type aliases:
 
-- `IconSize` = `"sm" | "md" | "lg"`
+- `IconSize` = `ControlSize`
 
 #### Example: Labeled icon
 
@@ -248,8 +249,11 @@ import { Combobox } from "velune/react/combobox";
 | disabled | `boolean` | no | — | — |
 | fullWidth | `boolean` | no | — | — |
 | required | `boolean` | no | — | — |
-| name | `string` | no | — | Native form field name, submitted through a hidden input. |
-| form | `string` | no | — | Associates the hidden input with a form outside its DOM ancestry. |
+| open | `boolean` | no | — | Controlled open state for the options panel. |
+| defaultOpen | `boolean` | no | — | — |
+| onOpenChange | `(open: boolean) => void` | no | — | — |
+| name | `string` | no | — | Native form field name, submitted through a visually hidden control. |
+| form | `string` | no | — | Associates the native control with a form outside its DOM ancestry. |
 | aria-label | `string` | no | — | — |
 
 **ComboboxItemProps** (extends HTMLAttributes<HTMLDivElement>)
@@ -367,6 +371,7 @@ import { Slider } from "velune/react/slider";
 | style | `CSSProperties` | no | — | — |
 | aria-label | `string` | no | — | — |
 | aria-labelledby | `string` | no | — | — |
+| thumbLabels | `string[]` | no | — | Distinguishing accessible name for each thumb in a multi-thumb range. Combined with aria-label / Slider.Label (e.g. "Price range minimum"). Defaults to "minimum" / "maximum" (and "thumb N" for middle thumbs). |
 | children | `ReactNode` | no | — | Slider.Label and Slider.Output slots. |
 
 **SliderLabelProps** (extends HTMLAttributes<HTMLSpanElement>)
@@ -484,7 +489,7 @@ Type aliases:
 
 - `ButtonVariant` = `"primary" | "secondary" | "ghost" | "text"`
 - `ButtonTone` = `"default" | "danger"`
-- `ButtonSize` = `"sm" | "md" | "lg"`
+- `ButtonSize` = `ControlSize`
 - `ButtonLeadingProps` = `HTMLAttributes<HTMLSpanElement>`
 - `ButtonTrailingProps` = `HTMLAttributes<HTMLSpanElement>`
 
@@ -615,13 +620,14 @@ import { Checkbox } from "velune/react/checkbox";
 
 #### Props
 
-**CheckboxProps** (extends Omit< InputHTMLAttributes<HTMLInputElement>, "type" | "value" | "size" >)
+**CheckboxProps** (extends Omit< InputHTMLAttributes<HTMLInputElement>, "type" | "value" | "size" | "onChange" >)
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | value | `CheckboxValue` | no | — | Value used inside Checkbox.Group. |
 | size | `CheckboxSize` | no | md | Visual size of the control + label. Default: md. |
 | indeterminate | `boolean` | no | — | Renders the mixed state and sets the native indeterminate flag. |
+| onValueChange | `(checked: boolean) => void` | no | — | Called when the checked state changes. |
 | children | `ReactNode` | no | — | — |
 
 **CheckboxGroupProps** (extends Omit< HTMLAttributes<HTMLDivElement>, "defaultValue" | "onChange" >)
@@ -640,7 +646,7 @@ import { Checkbox } from "velune/react/checkbox";
 Type aliases:
 
 - `CheckboxValue` = `string`
-- `CheckboxSize` = `"sm" | "md" | "lg"`
+- `CheckboxSize` = `ControlSize`
 - `CheckboxGroupOrientation` = `"horizontal" | "vertical"`
 - `CheckboxDescriptionProps` = `HTMLAttributes<HTMLSpanElement>`
 - `CheckboxGroupLabelProps` = `HTMLAttributes<HTMLDivElement>`
@@ -728,7 +734,7 @@ import { DatePicker } from "velune/react/date-picker";
 | locale | `string` | no | runtime locale | BCP 47 locale for labels/formatting. Default: runtime locale. |
 | formatOptions | `Intl.DateTimeFormatOptions` | no | — | — |
 | weekStartsOn | `WeekStart` | no | 0 | 0 Sunday, 1 Monday. Default: 0. |
-| dir | `DatePickerDirection` | no | ltr | Reading direction for the field and calendar navigation. Default: ltr. |
+| dir | `DatePickerDirection` | no | — | Reading direction for the field and calendar navigation. Detected from the rendered node when omitted. |
 | open | `boolean` | no | — | — |
 | defaultOpen | `boolean` | no | — | — |
 | onOpenChange | `(open: boolean) => void` | no | — | — |
@@ -950,19 +956,19 @@ export function DateRangePickerStatesExample() {
 }
 ```
 
-### Dropdown
+### DropdownMenu
 
-Present keyboard-accessible actions, grouped commands, and selectable options. Documentation: https://velune.dev/components/dropdown
+Present keyboard-accessible actions, grouped commands, and selectable options. Documentation: https://velune.dev/components/dropdown-menu
 
 ```tsx
-import { Dropdown } from "velune/react";
+import { DropdownMenu } from "velune/react";
 // or from the dedicated subpath:
-import { Dropdown } from "velune/react/dropdown";
+import { DropdownMenu } from "velune/react/dropdown-menu";
 ```
 
 #### Props
 
-**DropdownProps** (extends Omit< HTMLAttributes<HTMLDivElement>, "children" | "onChange" >)
+**DropdownMenuProps** (extends Omit< HTMLAttributes<HTMLDivElement>, "children" | "onChange" >)
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -976,7 +982,7 @@ import { Dropdown } from "velune/react/dropdown";
 | portal | `boolean` | no | — | — |
 | fullWidth | `boolean` | no | false (matches form controls) | Stretch the trigger and menu to their parent width. Default: false (matches form controls). |
 
-**DropdownTriggerProps**
+**DropdownMenuTriggerProps**
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -984,37 +990,37 @@ import { Dropdown } from "velune/react/dropdown";
 | className | `string` | no | — | — |
 | style | `React.CSSProperties` | no | — | — |
 
-**DropdownMenuProps** (extends Omit< HTMLAttributes<HTMLDivElement>, "children" | "onSelect" >)
+**DropdownMenuContentProps** (extends Omit< HTMLAttributes<HTMLDivElement>, "children" | "onSelect" >)
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | children | `ReactNode` | no | — | — |
 | aria-label | `string` | no | — | Accessible menu name when the trigger does not provide one. |
-| selectionMode | `DropdownSelectionMode` | no | — | — |
-| selectedKeys | `Iterable<DropdownKey> \| "all"` | no | — | — |
-| defaultSelectedKeys | `Iterable<DropdownKey> \| "all"` | no | — | — |
-| onSelectionChange | `(keys: DropdownSelection) => void` | no | — | — |
-| onAction | `(key: DropdownKey) => void` | no | — | — |
+| selectionMode | `DropdownMenuSelectionMode` | no | — | — |
+| selectedKeys | `Iterable<DropdownMenuKey> \| "all"` | no | — | — |
+| defaultSelectedKeys | `Iterable<DropdownMenuKey> \| "all"` | no | — | — |
+| onSelectionChange | `(keys: DropdownMenuSelection) => void` | no | — | — |
+| onAction | `(key: DropdownMenuKey) => void` | no | — | — |
 | closeOnSelect | `boolean` | no | false for multiple selection, true otherwise | Default: false for multiple selection, true otherwise. |
 | className | `string` | no | — | — |
 | style | `React.CSSProperties` | no | — | — |
 
-**DropdownItemProps** (extends Omit< HTMLAttributes<HTMLElement>, "children" | "id" | "className" | "onSelect" >)
+**DropdownMenuItemProps** (extends Omit< HTMLAttributes<HTMLElement>, "children" | "id" | "className" | "onSelect" >)
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| value | `DropdownKey` | yes | — | Selection key for the item. Matches the value naming used by Select. |
+| value | `DropdownMenuKey` | yes | — | Selection key for the item. Matches the value naming used by Select. |
 | children | `ReactNode` | no | — | — |
-| textValue | `string` | no | — | — |
+| textValue | `string` | no | — | Text used for typeahead when children are not plain text. |
 | disabled | `boolean` | no | — | — |
-| tone | `"default" \| "danger"` | no | — | — |
+| tone | `DropdownMenuItemTone` | no | — | — |
 | href | `string` | no | — | — |
 | target | `string` | no | — | — |
-| onAction | `() => void` | no | — | — |
+| onAction | `(key: DropdownMenuKey) => void` | no | — | Fires with the item's value when the item is activated. |
 | closeOnSelect | `boolean` | no | — | — |
 | className | `string` | no | — | — |
 
-**DropdownSectionProps** (extends Omit< HTMLAttributes<HTMLDivElement>, "children" | "className" >)
+**DropdownMenuSectionProps** (extends Omit< HTMLAttributes<HTMLDivElement>, "children" | "className" >)
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -1023,37 +1029,38 @@ import { Dropdown } from "velune/react/dropdown";
 
 Type aliases:
 
-- `DropdownKey` = `string | number`
-- `DropdownSelection` = `"all" | Set<DropdownKey>`
-- `DropdownSelectionMode` = `"none" | "single" | "multiple"`
-- `DropdownSelectedKeys` = `DropdownSelection`
-- `DropdownSectionTitleProps` = `HTMLAttributes<HTMLElement>`
-- `DropdownSeparatorProps` = `HTMLAttributes<HTMLDivElement>`
-- `DropdownItemLeadingProps` = `HTMLAttributes<HTMLSpanElement>`
-- `DropdownItemDescriptionProps` = `HTMLAttributes<HTMLSpanElement>`
-- `DropdownItemTrailingProps` = `HTMLAttributes<HTMLSpanElement>`
+- `DropdownMenuKey` = `string | number`
+- `DropdownMenuSelection` = `"all" | Set<DropdownMenuKey>`
+- `DropdownMenuSelectionMode` = `"none" | "single" | "multiple"`
+- `DropdownMenuSelectedKeys` = `DropdownMenuSelection`
+- `DropdownMenuItemTone` = `"default" | "danger"`
+- `DropdownMenuSectionTitleProps` = `HTMLAttributes<HTMLElement>`
+- `DropdownMenuSeparatorProps` = `HTMLAttributes<HTMLDivElement>`
+- `DropdownMenuItemLeadingProps` = `HTMLAttributes<HTMLSpanElement>`
+- `DropdownMenuItemDescriptionProps` = `HTMLAttributes<HTMLSpanElement>`
+- `DropdownMenuItemTrailingProps` = `HTMLAttributes<HTMLSpanElement>`
 
 #### Example: Action menu
 
 Open a compact command menu from any Velune button or custom trigger.
 
 ```tsx
-import { Dropdown, Button } from "velune/react";
+import { DropdownMenu, Button } from "velune/react";
 
-export function DropdownBasicExample() {
+export function DropdownMenuBasicExample() {
   return (
     <>
-      <Dropdown>
-        <Dropdown.Trigger>
+      <DropdownMenu>
+        <DropdownMenu.Trigger>
           <Button variant="secondary">Project actions</Button>
-        </Dropdown.Trigger>
-        <Dropdown.Menu aria-label="Project actions">
-          <Dropdown.Item value="edit">Edit project</Dropdown.Item>
-          <Dropdown.Item value="duplicate">Duplicate</Dropdown.Item>
-          <Dropdown.Separator />
-          <Dropdown.Item value="delete" tone="danger">Delete project</Dropdown.Item>
-        </Dropdown.Menu>
-      </Dropdown>
+        </DropdownMenu.Trigger>
+        <DropdownMenu.Content aria-label="Project actions">
+          <DropdownMenu.Item value="edit">Edit project</DropdownMenu.Item>
+          <DropdownMenu.Item value="duplicate">Duplicate</DropdownMenu.Item>
+          <DropdownMenu.Separator />
+          <DropdownMenu.Item value="delete" tone="danger">Delete project</DropdownMenu.Item>
+        </DropdownMenu.Content>
+      </DropdownMenu>
     </>
   );
 }
@@ -1064,28 +1071,28 @@ export function DropdownBasicExample() {
 Group related commands and add supporting descriptions or shortcuts.
 
 ```tsx
-import { Dropdown, Button } from "velune/react";
+import { DropdownMenu, Button } from "velune/react";
 
-export function DropdownSectionsExample() {
+export function DropdownMenuSectionsExample() {
   return (
     <>
-      <Dropdown>
-        <Dropdown.Trigger>
+      <DropdownMenu>
+        <DropdownMenu.Trigger>
           <Button variant="secondary">Account</Button>
-        </Dropdown.Trigger>
-        <Dropdown.Menu aria-label="Account menu">
-          <Dropdown.Section>
-            <Dropdown.SectionTitle>Workspace</Dropdown.SectionTitle>
-            <Dropdown.Item value="profile">
+        </DropdownMenu.Trigger>
+        <DropdownMenu.Content aria-label="Account menu">
+          <DropdownMenu.Section>
+            <DropdownMenu.SectionTitle>Workspace</DropdownMenu.SectionTitle>
+            <DropdownMenu.Item value="profile">
               Profile
-              <Dropdown.Item.Description>Manage your public identity</Dropdown.Item.Description>
-              <Dropdown.Item.Trailing>⌘P</Dropdown.Item.Trailing>
-            </Dropdown.Item>
-          </Dropdown.Section>
-          <Dropdown.Separator />
-          <Dropdown.Item value="sign-out">Sign out</Dropdown.Item>
-        </Dropdown.Menu>
-      </Dropdown>
+              <DropdownMenu.Item.Description>Manage your public identity</DropdownMenu.Item.Description>
+              <DropdownMenu.Item.Trailing>⌘P</DropdownMenu.Item.Trailing>
+            </DropdownMenu.Item>
+          </DropdownMenu.Section>
+          <DropdownMenu.Separator />
+          <DropdownMenu.Item value="sign-out">Sign out</DropdownMenu.Item>
+        </DropdownMenu.Content>
+      </DropdownMenu>
     </>
   );
 }
@@ -1096,26 +1103,26 @@ export function DropdownSectionsExample() {
 Keep the menu open while people toggle several independent options.
 
 ```tsx
-import { Dropdown, Button } from "velune/react";
+import { DropdownMenu, Button } from "velune/react";
 
-export function DropdownSelectionExample() {
+export function DropdownMenuSelectionExample() {
   return (
     <>
-      <Dropdown>
-        <Dropdown.Trigger>
+      <DropdownMenu>
+        <DropdownMenu.Trigger>
           <Button variant="secondary">Visible columns</Button>
-        </Dropdown.Trigger>
-        <Dropdown.Menu
+        </DropdownMenu.Trigger>
+        <DropdownMenu.Content
           aria-label="Visible columns"
           selectionMode="multiple"
           defaultSelectedKeys={["name", "status"]}
         >
-          <Dropdown.Item value="name">Name</Dropdown.Item>
-          <Dropdown.Item value="owner">Owner</Dropdown.Item>
-          <Dropdown.Item value="status">Status</Dropdown.Item>
-          <Dropdown.Item value="updated">Last updated</Dropdown.Item>
-        </Dropdown.Menu>
-      </Dropdown>
+          <DropdownMenu.Item value="name">Name</DropdownMenu.Item>
+          <DropdownMenu.Item value="owner">Owner</DropdownMenu.Item>
+          <DropdownMenu.Item value="status">Status</DropdownMenu.Item>
+          <DropdownMenu.Item value="updated">Last updated</DropdownMenu.Item>
+        </DropdownMenu.Content>
+      </DropdownMenu>
     </>
   );
 }
@@ -1161,7 +1168,7 @@ import { Form } from "velune/react/form";
 | initialValues | `FormValues` | no | — | — |
 | values | `FormValues` | no | — | — |
 | schema | `FormSchema` | no | — | Standard Schema (zod 3.24+, valibot, arktype, …) validated against the whole values object. Issue paths map to Form.Item names as dot paths. Explicit field rules take precedence for the same field. |
-| onValuesChange | `(changed: FormValues, all: FormValues) => void` | no | — | — |
+| onValueChange | `(changed: FormValues, all: FormValues) => void` | no | — | — |
 | onSubmit | `(values: FormValues) => void \| Promise<void>` | no | — | With schema, receives the parsed (possibly transformed) output. |
 | onSubmitFailed | `(errors: FormErrors, values: FormValues) => void` | no | — | — |
 | validateOnChange | `boolean` | no | true | Validate on change after first blur. Default: true. |
@@ -1329,7 +1336,7 @@ import { Input } from "velune/react/input";
 
 Type aliases:
 
-- `InputSize` = `"sm" | "md" | "lg"`
+- `InputSize` = `ControlSize`
 - `InputLabelProps` = `LabelHTMLAttributes<HTMLLabelElement>`
 - `InputPrefixProps` = `HTMLAttributes<HTMLSpanElement>`
 - `InputSuffixProps` = `HTMLAttributes<HTMLSpanElement>`
@@ -1457,6 +1464,7 @@ import { Radio } from "velune/react/radio";
 | --- | --- | --- | --- | --- |
 | value | `RadioValue` | no | — | Value used inside Radio.Group. Required for group selection. |
 | size | `RadioSize` | no | md | Visual size of the control + label. Default: md. |
+| onValueChange | `(checked: boolean) => void` | no | — | Called with the next checked state alongside the native onChange. |
 | children | `ReactNode` | no | — | — |
 
 **RadioGroupProps** (extends Omit< HTMLAttributes<HTMLDivElement>, "children" | "defaultValue" | "dir" | "onChange" >)
@@ -1470,7 +1478,7 @@ import { Radio } from "velune/react/radio";
 | onValueChange | `(nextValue: RadioValue) => void` | no | — | — |
 | size | `RadioSize` | no | size to every child radio | Applies a default size to every child radio. |
 | orientation | `RadioGroupOrientation` | no | vertical | Layout of options. Default: vertical. |
-| dir | `RadioGroupDirection` | no | ltr | Reading direction used by horizontal arrow navigation. Default: ltr. |
+| dir | `RadioGroupDirection` | no | — | Reading direction used by horizontal arrow navigation. Detected from the rendered node when omitted. |
 | loop | `boolean` | no | true | Wrap keyboard focus from the last option to the first. Default: true. |
 | disabled | `boolean` | no | — | Disable every radio in the group. |
 | required | `boolean` | no | — | Marks the radiogroup as required. |
@@ -1479,7 +1487,7 @@ import { Radio } from "velune/react/radio";
 Type aliases:
 
 - `RadioValue` = `string`
-- `RadioSize` = `"sm" | "md" | "lg"`
+- `RadioSize` = `ControlSize`
 - `RadioGroupOrientation` = `"horizontal" | "vertical"`
 - `RadioGroupDirection` = `"ltr" | "rtl"`
 - `RadioDescriptionProps` = `HTMLAttributes<HTMLSpanElement>`
@@ -1542,7 +1550,7 @@ import { Select } from "velune/react/select";
 | children | `ReactNode` | yes | — | — |
 | onSearch | `(query: string) => void` | no | — | Called when the search query changes. When provided, local filtering is skipped so you can drive remote search. |
 | searchPlaceholder | `string` | no | Search… | Placeholder for the in-panel search field. Default: "Search…" |
-| dir | `SelectDirection` | no | ltr | Reading direction for the control and portaled panel. Default: ltr. |
+| dir | `SelectDirection` | no | — | Reading direction for the control and portaled panel. Detected from the rendered node when omitted. |
 | size | `InputSize` | no | — | — |
 | searchable | `boolean` | no | — | Enable search. Shows a sticky search field inside the dropdown. |
 | portal | `boolean` | no | true | Render the options panel in a portal. Default: true. |
@@ -1550,6 +1558,9 @@ import { Select } from "velune/react/select";
 | disabled | `boolean \| undefined` | no | — | — |
 | fullWidth | `boolean` | no | — | — |
 | required | `boolean` | no | — | — |
+| open | `boolean` | no | — | Controlled open state for the options panel. |
+| defaultOpen | `boolean` | no | — | — |
+| onOpenChange | `(open: boolean) => void` | no | — | — |
 | name | `string` | no | — | Native form field name. |
 | form | `string` | no | — | Associates the control with a form outside its DOM ancestry. |
 | autoComplete | `string` | no | — | — |
@@ -1735,17 +1746,19 @@ import { Switch } from "velune/react/switch";
 | --- | --- | --- | --- | --- |
 | checked | `boolean` | no | — | — |
 | defaultChecked | `boolean` | no | — | — |
-| onCheckedChange | `(checked: boolean) => void` | no | — | — |
+| onValueChange | `(checked: boolean) => void` | no | — | — |
 | value | `string` | no | on | Value submitted with name when checked. Default: "on". |
 | required | `boolean` | no | — | Require the switch's submitted checkbox to be checked. |
 | size | `SwitchSize` | no | — | — |
 | loading | `boolean` | no | — | Locks interaction and shows a busy state on the thumb. |
+| invalid | `boolean` | no | — | Marks the switch invalid (aria-invalid), pairs with Switch.ErrorMessage. |
 | children | `ReactNode` | no | — | — |
 
 Type aliases:
 
-- `SwitchSize` = `"sm" | "md" | "lg"`
+- `SwitchSize` = `ControlSize`
 - `SwitchDescriptionProps` = `HTMLAttributes<HTMLSpanElement>`
+- `SwitchErrorMessageProps` = `HTMLAttributes<HTMLSpanElement>`
 
 #### Example: Immediate setting
 
@@ -1760,7 +1773,7 @@ export function SwitchControlledExample() {
 
   return (
     <>
-      <Switch checked={enabled} onCheckedChange={setEnabled}>
+      <Switch checked={enabled} onValueChange={setEnabled}>
         Notifications
       </Switch>
     </>
@@ -1981,7 +1994,7 @@ import { Pagination } from "velune/react/pagination";
 | pageSize | `number` | no | — | — |
 | defaultPageSize | `number` | no | — | — |
 | total | `number` | yes | — | — |
-| onPageChange | `(page: number, pageSize: number) => void` | no | — | — |
+| onValueChange | `(page: number, pageSize: number) => void` | no | — | — |
 | simple | `boolean` | no | — | Compact prev/next only. |
 | hideOnSinglePage | `boolean` | no | — | Render nothing when there is at most one page. |
 | showSizeChanger | `boolean` | no | — | — |
@@ -2010,7 +2023,7 @@ export function PaginationDefaultExample() {
 
   return (
     <>
-      <Pagination page={page} total={120} pageSize={10} onPageChange={setPage} />
+      <Pagination page={page} total={120} pageSize={10} onValueChange={setPage} />
     </>
   );
 }
@@ -2029,7 +2042,7 @@ export function PaginationSimpleExample() {
 
   return (
     <>
-      <Pagination page={page} total={50} pageSize={10} simple onPageChange={setPage} />
+      <Pagination page={page} total={50} pageSize={10} simple onValueChange={setPage} />
     </>
   );
 }
@@ -2054,7 +2067,7 @@ export function PaginationHideOnSinglePageExample() {
         page={page}
         total={80}
         pageSize={10}
-        onPageChange={setPage}
+        onValueChange={setPage}
       />
     </>
   );
@@ -2104,7 +2117,7 @@ import { Sidebar } from "velune/react/sidebar";
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | side | `SidebarSide` | no | left | Which edge the sidebar anchors to. Default: left. |
-| collapsible | `SidebarCollapsible` | no | offcanvas | Collapse behavior. - offcanvas: slides fully off-screen when collapsed - icon: collapses to an icon rail - none: never collapses Default: offcanvas. |
+| collapsible | `SidebarCollapsible` | no | offcanvas | Accordion behavior. - offcanvas: slides fully off-screen when collapsed - icon: collapses to an icon rail - none: never collapses Default: offcanvas. |
 | aria-label | `string` | no | Sidebar | Accessible name for the navigation landmark. Default: "Sidebar". |
 | children | `ReactNode` | no | — | — |
 
@@ -2175,7 +2188,7 @@ Type aliases:
 
 #### Example: Composition
 
-Application shell with every public slot. Use `tooltip` for icon-collapsed labels, `Ctrl/Cmd+B` (opt out via `enableKeyboardShortcut={false}`) to toggle on desktop, and Drawer on mobile.
+Application shell with every public slot. Use `tooltip` for icon-collapsed labels, `Ctrl/Cmd+B` (opt out via `enableKeyboardShortcut={false}`) to toggle on desktop, and Sheet on mobile.
 
 ```tsx
 import { Sidebar } from "velune/react";
@@ -2250,7 +2263,7 @@ export function SidebarCompositionExample() {
             <Sidebar.Trigger />
             <span className="text-gs-sm font-gs-medium">Overview</span>
           </header>
-          <pre className="m-gs-0 overflow-auto p-gs-4 font-mono text-gs-xs leading-relaxed text-gs-text-secondary">{[
+          <pre tabIndex={0} className="m-gs-0 overflow-auto p-gs-4 font-mono text-gs-xs leading-relaxed text-gs-text-secondary">{[
             "Sidebar.Provider",
             "├── Sidebar",
             "│   ├── Sidebar.Header",
@@ -2317,7 +2330,7 @@ import { Tabs } from "velune/react/tabs";
 | value | `TabsValue` | yes | — | — |
 | children | `ReactNode` | no | — | — |
 
-**TabsPanelProps** (extends HTMLAttributes<HTMLDivElement>)
+**TabsContentProps** (extends HTMLAttributes<HTMLDivElement>)
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -2346,7 +2359,7 @@ export function TabsUnderlineExample() {
           <Tabs.Trigger value="overview">Overview</Tabs.Trigger>
           <Tabs.Trigger value="activity">Activity</Tabs.Trigger>
         </Tabs.List>
-        <Tabs.Panel value="overview">Project overview</Tabs.Panel>
+        <Tabs.Content value="overview">Project overview</Tabs.Content>
       </Tabs>
     </>
   );
@@ -2368,8 +2381,8 @@ export function TabsBlockExample() {
           <Tabs.Trigger value="preview">Preview</Tabs.Trigger>
           <Tabs.Trigger value="code">Code</Tabs.Trigger>
         </Tabs.List>
-        <Tabs.Panel value="preview">Rendered result</Tabs.Panel>
-        <Tabs.Panel value="code">Source code</Tabs.Panel>
+        <Tabs.Content value="preview">Rendered result</Tabs.Content>
+        <Tabs.Content value="code">Source code</Tabs.Content>
       </Tabs>
     </>
   );
@@ -2391,8 +2404,8 @@ export function TabsVerticalExample() {
           <Tabs.Trigger value="general">General</Tabs.Trigger>
           <Tabs.Trigger value="security">Security</Tabs.Trigger>
         </Tabs.List>
-        <Tabs.Panel value="general">Workspace preferences</Tabs.Panel>
-        <Tabs.Panel value="security">Session settings</Tabs.Panel>
+        <Tabs.Content value="general">Workspace preferences</Tabs.Content>
+        <Tabs.Content value="security">Session settings</Tabs.Content>
       </Tabs>
     </>
   );
@@ -2438,7 +2451,7 @@ import { Wizard } from "velune/react/wizard";
 | --- | --- | --- | --- | --- |
 | currentStep | `WizardStepValue` | no | — | Controlled active step value. |
 | defaultStep | `WizardStepValue` | no | — | Uncontrolled initial step. Defaults to the first step. |
-| onStepChange | `(step: WizardStepValue, index: number) => void` | no | — | — |
+| onValueChange | `(step: WizardStepValue, index: number) => void` | no | — | — |
 | onBeforeNext | `( context: WizardNavigationContext, ) => boolean \| void \| Promise<boolean \| void>` | no | — | Called before advancing. Return false to cancel. Supports async validation (Promise). |
 | onBeforePrev | `( context: WizardNavigationContext, ) => boolean \| void \| Promise<boolean \| void>` | no | — | Called before going back. Return false to cancel. |
 | onComplete | `() => void \| Promise<void>` | no | — | Called when Finish is pressed on the last step. |
@@ -2883,7 +2896,7 @@ import { Spinner } from "velune/react/spinner";
 
 Type aliases:
 
-- `SpinnerSize` = `"sm" | "md" | "lg"`
+- `SpinnerSize` = `ControlSize`
 - `SpinnerTone` = `"primary" | "current" | "muted" | "success" | "warning" | "error" | "info"`
 
 #### Example: Sizes
@@ -3034,7 +3047,7 @@ import { ToastProvider, toast } from "velune/react/toast";
 
 Type aliases:
 
-- `ToastTone` = `"default" | "success" | "error" | "warning" | "info"`
+- `ToastTone` = `FeedbackTone`
 - `ToastPosition` = `"top-right" | "top-left" | "top-center" | "bottom-right" | "bottom-left" | "bottom-center"`
 - `ToastSwipeDirection` = `"up" | "down" | "left" | "right"`
 
@@ -3117,27 +3130,27 @@ export function ToastPromiseExample() {
 
 ## Overlays
 
-### Drawer
+### Sheet
 
-Present contextual workflows from any viewport edge. Documentation: https://velune.dev/components/drawer
+Present contextual workflows from any viewport edge. Documentation: https://velune.dev/components/sheet
 
 ```tsx
-import { Drawer } from "velune/react";
+import { Sheet } from "velune/react";
 // or from the dedicated subpath:
-import { Drawer } from "velune/react/drawer";
+import { Sheet } from "velune/react/sheet";
 ```
 
 #### Props
 
-**DrawerProps** (extends Omit< HTMLAttributes<HTMLDivElement>, "title" >)
+**SheetProps** (extends Omit< HTMLAttributes<HTMLDivElement>, "title" >)
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | open | `boolean` | no | — | — |
 | defaultOpen | `boolean` | no | — | — |
 | onOpenChange | `(open: boolean) => void` | no | — | — |
-| placement | `DrawerPlacement` | no | — | — |
-| size | `DrawerSize` | no | — | — |
+| placement | `SheetPlacement` | no | — | — |
+| size | `SheetSize` | no | — | — |
 | closeOnEsc | `boolean` | no | — | — |
 | closeOnOverlayClick | `boolean` | no | — | — |
 | lockScroll | `boolean` | no | — | — |
@@ -3149,37 +3162,37 @@ import { Drawer } from "velune/react/drawer";
 | onOverlayClick | `(event: MouseEvent<HTMLDivElement>) => void` | no | — | Called for overlay clicks before dismissal. Prevent to keep it open. |
 | children | `ReactNode` | no | — | — |
 
-**DrawerContentProps** (extends HTMLAttributes<HTMLDivElement>)
+**SheetContentProps** (extends HTMLAttributes<HTMLDivElement>)
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | children | `ReactNode` | no | — | — |
 
-**DrawerHeaderProps** (extends HTMLAttributes<HTMLDivElement>)
+**SheetHeaderProps** (extends HTMLAttributes<HTMLDivElement>)
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | children | `ReactNode` | no | — | — |
 
-**DrawerDescriptionProps** (extends HTMLAttributes<HTMLParagraphElement>)
+**SheetDescriptionProps** (extends HTMLAttributes<HTMLParagraphElement>)
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | children | `ReactNode` | no | — | — |
 
-**DrawerBodyProps** (extends HTMLAttributes<HTMLDivElement>)
+**SheetBodyProps** (extends HTMLAttributes<HTMLDivElement>)
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | children | `ReactNode` | no | — | — |
 
-**DrawerFooterProps** (extends HTMLAttributes<HTMLDivElement>)
+**SheetFooterProps** (extends HTMLAttributes<HTMLDivElement>)
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | children | `ReactNode` | no | — | — |
 
-**DrawerCloseProps** (extends HTMLAttributes<HTMLButtonElement>)
+**SheetCloseProps** (extends HTMLAttributes<HTMLButtonElement>)
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -3188,33 +3201,33 @@ import { Drawer } from "velune/react/drawer";
 
 Type aliases:
 
-- `DrawerPlacement` = `"left" | "right" | "top" | "bottom"`
-- `DrawerSize` = `"sm" | "md" | "lg"`
-- `DrawerTitleOwnProps` = `object`
-- `DrawerTitleProps` = `PolymorphicProps<TElement, DrawerTitleOwnProps>`
+- `SheetPlacement` = `"left" | "right" | "top" | "bottom"`
+- `SheetSize` = `"sm" | "md" | "lg"`
+- `SheetTitleOwnProps` = `object`
+- `SheetTitleProps` = `PolymorphicProps<TElement, SheetTitleOwnProps>`
 
-#### Example: Right drawer
+#### Example: Right sheet
 
 Open a contextual workflow without leaving the page.
 
 ```tsx
 import { useState } from "react";
-import { Drawer, Button } from "velune/react";
+import { Sheet, Button } from "velune/react";
 
-export function DrawerDefaultExample() {
+export function SheetDefaultExample() {
   const [open, setOpen] = useState(false);
 
   return (
     <>
-      <Button onClick={() => setOpen(true)}>Open drawer</Button>
-      <Drawer open={open} onOpenChange={setOpen}>
-        <Drawer.Content>
-          <Drawer.Header>
-            <Drawer.Title>Filters</Drawer.Title>
-          </Drawer.Header>
-          <Drawer.Body>Filter options</Drawer.Body>
-        </Drawer.Content>
-      </Drawer>
+      <Button onClick={() => setOpen(true)}>Open sheet</Button>
+      <Sheet open={open} onOpenChange={setOpen}>
+        <Sheet.Content>
+          <Sheet.Header>
+            <Sheet.Title>Filters</Sheet.Title>
+          </Sheet.Header>
+          <Sheet.Body>Filter options</Sheet.Body>
+        </Sheet.Content>
+      </Sheet>
     </>
   );
 }
@@ -3226,46 +3239,46 @@ Present the same workflow from any viewport edge.
 
 ```tsx
 import { useState } from "react";
-import { Drawer, Button } from "velune/react";
+import { Sheet, Button } from "velune/react";
 
-export function DrawerPlacementsExample() {
+export function SheetPlacementsExample() {
   const [open, setOpen] = useState(false);
 
   return (
     <>
-      <Button onClick={() => setOpen(true)}>Open drawer</Button>
-      <Drawer placement="left" open={open} onOpenChange={setOpen}>
-        <Drawer.Content>
-          <Drawer.Header>
-            <Drawer.Title>Navigation</Drawer.Title>
-          </Drawer.Header>
-        </Drawer.Content>
-      </Drawer>
+      <Button onClick={() => setOpen(true)}>Open sheet</Button>
+      <Sheet placement="left" open={open} onOpenChange={setOpen}>
+        <Sheet.Content>
+          <Sheet.Header>
+            <Sheet.Title>Navigation</Sheet.Title>
+          </Sheet.Header>
+        </Sheet.Content>
+      </Sheet>
     </>
   );
 }
 ```
 
-### Modal
+### Dialog
 
-Focus attention on a blocking decision or short workflow. Documentation: https://velune.dev/components/modal
+Focus attention on a blocking decision or short workflow. Documentation: https://velune.dev/components/dialog
 
 ```tsx
-import { Modal } from "velune/react";
+import { Dialog } from "velune/react";
 // or from the dedicated subpath:
-import { Modal } from "velune/react/modal";
+import { Dialog } from "velune/react/dialog";
 ```
 
 #### Props
 
-**ModalProps** (extends Omit< HTMLAttributes<HTMLDivElement>, "title" >)
+**DialogProps** (extends Omit< HTMLAttributes<HTMLDivElement>, "title" >)
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | open | `boolean` | no | — | — |
 | defaultOpen | `boolean` | no | — | — |
 | onOpenChange | `(open: boolean) => void` | no | — | — |
-| size | `ModalSize` | no | — | — |
+| size | `DialogSize` | no | — | — |
 | closeOnEsc | `boolean` | no | true | Close on Escape. Default: true. |
 | closeOnOverlayClick | `boolean` | no | true | Close when clicking the overlay. Default: true. |
 | lockScroll | `boolean` | no | true | Lock body scroll while open. Default: true. |
@@ -3277,37 +3290,37 @@ import { Modal } from "velune/react/modal";
 | onOverlayClick | `(event: MouseEvent<HTMLDivElement>) => void` | no | — | Called for overlay clicks before dismissal. Prevent to keep it open. |
 | children | `ReactNode` | no | — | — |
 
-**ModalContentProps** (extends HTMLAttributes<HTMLDivElement>)
+**DialogContentProps** (extends HTMLAttributes<HTMLDivElement>)
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | children | `ReactNode` | no | — | — |
 
-**ModalHeaderProps** (extends HTMLAttributes<HTMLDivElement>)
+**DialogHeaderProps** (extends HTMLAttributes<HTMLDivElement>)
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | children | `ReactNode` | no | — | — |
 
-**ModalDescriptionProps** (extends HTMLAttributes<HTMLParagraphElement>)
+**DialogDescriptionProps** (extends HTMLAttributes<HTMLParagraphElement>)
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | children | `ReactNode` | no | — | — |
 
-**ModalBodyProps** (extends HTMLAttributes<HTMLDivElement>)
+**DialogBodyProps** (extends HTMLAttributes<HTMLDivElement>)
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | children | `ReactNode` | no | — | — |
 
-**ModalFooterProps** (extends HTMLAttributes<HTMLDivElement>)
+**DialogFooterProps** (extends HTMLAttributes<HTMLDivElement>)
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | children | `ReactNode` | no | — | — |
 
-**ModalCloseProps** (extends HTMLAttributes<HTMLButtonElement>)
+**DialogCloseProps** (extends HTMLAttributes<HTMLButtonElement>)
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -3316,9 +3329,9 @@ import { Modal } from "velune/react/modal";
 
 Type aliases:
 
-- `ModalSize` = `"sm" | "md" | "lg" | "fullscreen"`
-- `ModalTitleOwnProps` = `object`
-- `ModalTitleProps` = `PolymorphicProps<TElement, ModalTitleOwnProps>`
+- `DialogSize` = `"sm" | "md" | "lg" | "fullscreen"`
+- `DialogTitleOwnProps` = `object`
+- `DialogTitleProps` = `PolymorphicProps<TElement, DialogTitleOwnProps>`
 
 #### Example: Confirmation workflow
 
@@ -3326,75 +3339,75 @@ Focus attention on a short blocking decision.
 
 ```tsx
 import { useState } from "react";
-import { Modal, Button, Input } from "velune/react";
+import { Dialog, Button, Input } from "velune/react";
 
-export function ModalDefaultExample() {
+export function DialogDefaultExample() {
   const [open, setOpen] = useState(false);
 
   return (
     <>
-      <Button onClick={() => setOpen(true)}>Open modal</Button>
-      <Modal open={open} onOpenChange={setOpen}>
-        <Modal.Content>
-          <Modal.Header>
-            <Modal.Title>Rename project</Modal.Title>
-            <Modal.Description>
+      <Button onClick={() => setOpen(true)}>Open dialog</Button>
+      <Dialog open={open} onOpenChange={setOpen}>
+        <Dialog.Content>
+          <Dialog.Header>
+            <Dialog.Title>Rename project</Dialog.Title>
+            <Dialog.Description>
               Choose a clear name that your team will recognize.
-            </Modal.Description>
-          </Modal.Header>
-          <Modal.Body>
+            </Dialog.Description>
+          </Dialog.Header>
+          <Dialog.Body>
             <Input defaultValue="Northstar" fullWidth>
               <Input.Label>Project name</Input.Label>
             </Input>
-          </Modal.Body>
-          <Modal.Footer>
+          </Dialog.Body>
+          <Dialog.Footer>
             <Button variant="secondary" onClick={() => setOpen(false)}>
               Cancel
             </Button>
             <Button onClick={() => setOpen(false)}>Save changes</Button>
-          </Modal.Footer>
-        </Modal.Content>
-      </Modal>
+          </Dialog.Footer>
+        </Dialog.Content>
+      </Dialog>
     </>
   );
 }
 ```
 
-#### Example: Modal sizes
+#### Example: Dialog sizes
 
 Match dialog width to the complexity of its content.
 
 ```tsx
 import { useState } from "react";
-import { Modal, Button, Input } from "velune/react";
+import { Dialog, Button, Input } from "velune/react";
 
-export function ModalSizesExample() {
+export function DialogSizesExample() {
   const [open, setOpen] = useState(false);
 
   return (
     <>
-      <Button onClick={() => setOpen(true)}>Open modal</Button>
-      <Modal open={open} size="lg" onOpenChange={setOpen}>
-        <Modal.Content>
-          <Modal.Header>
-            <Modal.Title>Workspace settings</Modal.Title>
-            <Modal.Description>
+      <Button onClick={() => setOpen(true)}>Open dialog</Button>
+      <Dialog open={open} size="lg" onOpenChange={setOpen}>
+        <Dialog.Content>
+          <Dialog.Header>
+            <Dialog.Title>Workspace settings</Dialog.Title>
+            <Dialog.Description>
               Manage the details your team sees across this workspace.
-            </Modal.Description>
-          </Modal.Header>
-          <Modal.Body>
+            </Dialog.Description>
+          </Dialog.Header>
+          <Dialog.Body>
             <Input defaultValue="Northstar" fullWidth>
               <Input.Label>Project name</Input.Label>
             </Input>
-          </Modal.Body>
-          <Modal.Footer>
+          </Dialog.Body>
+          <Dialog.Footer>
             <Button variant="secondary" onClick={() => setOpen(false)}>
               Cancel
             </Button>
             <Button onClick={() => setOpen(false)}>Save changes</Button>
-          </Modal.Footer>
-        </Modal.Content>
-      </Modal>
+          </Dialog.Footer>
+        </Dialog.Content>
+      </Dialog>
     </>
   );
 }
@@ -4033,53 +4046,53 @@ export function CardActionExample() {
 }
 ```
 
-### Collapse
+### Accordion
 
-Progressively disclose sections with accessible accordion behavior. Documentation: https://velune.dev/components/collapse
+Progressively disclose sections with accessible accordion behavior. Documentation: https://velune.dev/components/accordion
 
 ```tsx
-import { Collapse } from "velune/react";
+import { Accordion } from "velune/react";
 // or from the dedicated subpath:
-import { Collapse } from "velune/react/collapse";
+import { Accordion } from "velune/react/accordion";
 ```
 
 #### Props
 
-**CollapseSingleProps** (extends CollapseBaseProps)
+**AccordionSingleProps** (extends AccordionBaseProps)
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | type | `"single"` | no | — | — |
-| value | `CollapseValue` | no | — | Controlled open item. |
-| defaultValue | `CollapseValue` | no | — | — |
-| onValueChange | `(value: CollapseValue) => void` | no | — | — |
+| value | `AccordionValue` | no | — | Controlled open item. |
+| defaultValue | `AccordionValue` | no | — | — |
+| onValueChange | `(value: AccordionValue) => void` | no | — | — |
 | collapsible | `boolean` | no | true | Allow closing the open item. Default: true. |
 
-**CollapseMultipleProps** (extends CollapseBaseProps)
+**AccordionMultipleProps** (extends AccordionBaseProps)
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | type | `"multiple"` | yes | — | — |
-| value | `CollapseValue[]` | no | — | Controlled open items. |
-| defaultValue | `CollapseValue[]` | no | — | — |
-| onValueChange | `(value: CollapseValue[]) => void` | no | — | — |
+| value | `AccordionValue[]` | no | — | Controlled open items. |
+| defaultValue | `AccordionValue[]` | no | — | — |
+| onValueChange | `(value: AccordionValue[]) => void` | no | — | — |
 | collapsible | `never` | no | — | — |
 
-**CollapseItemProps** (extends HTMLAttributes<HTMLDivElement>)
+**AccordionItemProps** (extends HTMLAttributes<HTMLDivElement>)
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| value | `CollapseValue` | yes | — | — |
+| value | `AccordionValue` | yes | — | — |
 | disabled | `boolean` | no | — | — |
 | children | `ReactNode` | no | — | — |
 
-**CollapseTriggerProps** (extends ButtonHTMLAttributes<HTMLButtonElement>)
+**AccordionTriggerProps** (extends ButtonHTMLAttributes<HTMLButtonElement>)
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | children | `ReactNode` | no | — | — |
 
-**CollapseContentProps** (extends HTMLAttributes<HTMLDivElement>)
+**AccordionContentProps** (extends HTMLAttributes<HTMLDivElement>)
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -4088,29 +4101,29 @@ import { Collapse } from "velune/react/collapse";
 
 Type aliases:
 
-- `CollapseType` = `"single" | "multiple"`
-- `CollapseVariant` = `"filled" | "plain"`
-- `CollapseValue` = `string`
-- `CollapseOrientation` = `"horizontal" | "vertical"`
-- `CollapseDirection` = `"ltr" | "rtl"`
-- `CollapseProps` = `CollapseSingleProps | CollapseMultipleProps`
+- `AccordionType` = `"single" | "multiple"`
+- `AccordionVariant` = `"filled" | "plain"`
+- `AccordionValue` = `string`
+- `AccordionOrientation` = `"horizontal" | "vertical"`
+- `AccordionDirection` = `"ltr" | "rtl"`
+- `AccordionProps` = `AccordionSingleProps | AccordionMultipleProps`
 
 #### Example: Single panel
 
 Reveal one section at a time for focused disclosure.
 
 ```tsx
-import { Collapse } from "velune/react";
+import { Accordion } from "velune/react";
 
-export function CollapseSingleExample() {
+export function AccordionSingleExample() {
   return (
     <>
-      <Collapse defaultValue="basics">
-        <Collapse.Item value="basics">
-          <Collapse.Trigger>What is Velune?</Collapse.Trigger>
-          <Collapse.Content>A React component system.</Collapse.Content>
-        </Collapse.Item>
-      </Collapse>
+      <Accordion defaultValue="basics">
+        <Accordion.Item value="basics">
+          <Accordion.Trigger>What is Velune?</Accordion.Trigger>
+          <Accordion.Content>A React component system.</Accordion.Content>
+        </Accordion.Item>
+      </Accordion>
     </>
   );
 }
@@ -4121,21 +4134,21 @@ export function CollapseSingleExample() {
 Allow several independent sections to remain open.
 
 ```tsx
-import { Collapse } from "velune/react";
+import { Accordion } from "velune/react";
 
-export function CollapseMultipleExample() {
+export function AccordionMultipleExample() {
   return (
     <>
-      <Collapse type="multiple" defaultValue={["theme"]}>
-        <Collapse.Item value="theme">
-          <Collapse.Trigger>Theme</Collapse.Trigger>
-          <Collapse.Content>Semantic token configuration.</Collapse.Content>
-        </Collapse.Item>
-        <Collapse.Item value="a11y">
-          <Collapse.Trigger>Accessibility</Collapse.Trigger>
-          <Collapse.Content>Keyboard-first behavior.</Collapse.Content>
-        </Collapse.Item>
-      </Collapse>
+      <Accordion type="multiple" defaultValue={["theme"]}>
+        <Accordion.Item value="theme">
+          <Accordion.Trigger>Theme</Accordion.Trigger>
+          <Accordion.Content>Semantic token configuration.</Accordion.Content>
+        </Accordion.Item>
+        <Accordion.Item value="a11y">
+          <Accordion.Trigger>Accessibility</Accordion.Trigger>
+          <Accordion.Content>Keyboard-first behavior.</Accordion.Content>
+        </Accordion.Item>
+      </Accordion>
     </>
   );
 }
@@ -4146,21 +4159,21 @@ export function CollapseMultipleExample() {
 Remove the persistent surface for quieter disclosures.
 
 ```tsx
-import { Collapse } from "velune/react";
+import { Accordion } from "velune/react";
 
-export function CollapsePlainExample() {
+export function AccordionPlainExample() {
   return (
     <>
-      <Collapse variant="plain" defaultValue="theme">
-        <Collapse.Item value="theme">
-          <Collapse.Trigger>Theme tokens</Collapse.Trigger>
-          <Collapse.Content>Semantic colors adapt to every theme.</Collapse.Content>
-        </Collapse.Item>
-        <Collapse.Item value="motion">
-          <Collapse.Trigger>Motion preferences</Collapse.Trigger>
-          <Collapse.Content>Reduced motion is respected automatically.</Collapse.Content>
-        </Collapse.Item>
-      </Collapse>
+      <Accordion variant="plain" defaultValue="theme">
+        <Accordion.Item value="theme">
+          <Accordion.Trigger>Theme tokens</Accordion.Trigger>
+          <Accordion.Content>Semantic colors adapt to every theme.</Accordion.Content>
+        </Accordion.Item>
+        <Accordion.Item value="motion">
+          <Accordion.Trigger>Motion preferences</Accordion.Trigger>
+          <Accordion.Content>Reduced motion is respected automatically.</Accordion.Content>
+        </Accordion.Item>
+      </Accordion>
     </>
   );
 }
@@ -4194,7 +4207,7 @@ import { List } from "velune/react/list";
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| interactive | `boolean` | no | — | Makes the row look and behave interactive. |
+| interactive | `boolean` | no | — | Makes the row look and behave interactive. When true (or when onClick is set), an inner control receives role="button" so the <li> keeps its listitem semantics. |
 | disabled | `boolean` | no | — | — |
 | children | `ReactNode` | no | — | — |
 
@@ -4877,63 +4890,63 @@ export function ContainerSemanticExample() {
 }
 ```
 
-### Divider
+### Separator
 
-Separate related regions with subtle horizontal or vertical rules. Documentation: https://velune.dev/components/divider
+Separate related regions with subtle horizontal or vertical rules. Documentation: https://velune.dev/components/separator
 
 ```tsx
-import { Divider } from "velune/react";
+import { Separator } from "velune/react";
 // or from the dedicated subpath:
-import { Divider } from "velune/react/divider";
+import { Separator } from "velune/react/separator";
 ```
 
 #### Props
 
-**DividerProps** (extends HTMLAttributes<HTMLDivElement>)
+**SeparatorProps** (extends HTMLAttributes<HTMLDivElement>)
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| orientation | `DividerOrientation` | no | — | — |
-| align | `DividerAlign` | no | center | Label alignment when children are provided. Default: center. |
-| tone | `DividerTone` | no | default | Visual strength of the rule. Default: default. |
+| orientation | `SeparatorOrientation` | no | — | — |
+| align | `SeparatorAlign` | no | center | Label alignment when children are provided. Default: center. |
+| variant | `SeparatorVariant` | no | default | Visual strength of the rule. Default: default. |
 | dashed | `boolean` | no | — | Use a dashed rule. |
 | children | `ReactNode` | no | — | — |
 
 Type aliases:
 
-- `DividerOrientation` = `"horizontal" | "vertical"`
-- `DividerAlign` = `"start" | "center" | "end"`
-- `DividerTone` = `"default" | "muted" | "subtle"`
+- `SeparatorOrientation` = `"horizontal" | "vertical"`
+- `SeparatorAlign` = `"start" | "center" | "end"`
+- `SeparatorVariant` = `"default" | "muted" | "subtle"`
 
-#### Example: Horizontal divider
+#### Example: Horizontal separator
 
 Separate nearby content regions with a quiet rule.
 
 ```tsx
-import { Divider, Text } from "velune/react";
+import { Separator, Text } from "velune/react";
 
-export function DividerHorizontalExample() {
+export function SeparatorHorizontalExample() {
   return (
     <>
       <Text>Account</Text>
-      <Divider />
+      <Separator />
       <Text tone="muted">Security preferences</Text>
     </>
   );
 }
 ```
 
-#### Example: Divider with label
+#### Example: Separator with label
 
 Name a transition between related groups.
 
 ```tsx
-import { Divider } from "velune/react";
+import { Separator } from "velune/react";
 
-export function DividerLabelExample() {
+export function SeparatorLabelExample() {
   return (
     <>
-      <Divider>Or continue with</Divider>
+      <Separator>Or continue with</Separator>
     </>
   );
 }
@@ -5046,7 +5059,7 @@ import { Grid } from "velune/react/grid";
 | --- | --- | --- | --- | --- |
 | columns | `Responsive<GridColumns>` | no | — | — |
 | gap | `Responsive<BoxSpacing>` | no | — | — |
-| responsive | `boolean` | no | true | Collapse to a single column below the md breakpoint. Default: true. |
+| responsive | `boolean` | no | true | Accordion to a single column below the md breakpoint. Default: true. |
 | align | `Responsive<FlexAlign>` | no | — | — |
 | justify | `Responsive<GridJustify>` | no | — | — |
 | fullWidth | `Responsive<boolean>` | no | true | Stretch to parent width. Default: true. Layout primitives (Grid) default to full width; form controls default to false. |
@@ -5078,7 +5091,7 @@ export function GridColumnsExample() {
 
 #### Example: Responsive grid
 
-Collapse dense layouts for smaller viewports.
+Accordion dense layouts for smaller viewports.
 
 ```tsx
 import { Grid, Card } from "velune/react";
@@ -5120,6 +5133,8 @@ import { ScrollArea } from "velune/react/scroll-area";
 | children | `ReactNode` | no | — | — |
 | orientation | `ScrollAreaOrientation` | no | vertical | Scroll axes. Default: "vertical". |
 | maxHeight | `number \| string` | no | — | Max height for the scrollport. Numbers are pixels. |
+| aria-label | `string` | no | keyboard tab stop (tabIndex={0} + role="region") | Accessible name for the scrollport. Required for the default keyboard tab stop (tabIndex={0} + role="region"). Prefer this or aria-labelledby whenever the region should be reachable by Tab. |
+| aria-labelledby | `string` | no | — | Element id(s) that label the scrollport. Alternative to aria-label. |
 
 Type aliases:
 
@@ -5135,7 +5150,7 @@ import { ScrollArea } from "velune/react";
 export function ScrollAreaVerticalExample() {
   return (
     <>
-      <ScrollArea maxHeight={160}>
+      <ScrollArea maxHeight={160} aria-label="Activity updates">
         <div className="grid gap-gs-3 p-gs-3">
           {Array.from({ length: 8 }, (_, index) => (
             <p key={index}>Activity update {index + 1}</p>
@@ -5168,7 +5183,7 @@ import { Stack } from "velune/react/stack";
 | justify | `Responsive<FlexJustify>` | no | — | — |
 | reverse | `Responsive<boolean>` | no | — | Reverse column order. |
 | fullWidth | `Responsive<boolean>` | no | — | Stretch to parent width. |
-| divider | `ReactElement` | no | — | Element cloned between each pair of children, e.g. <Divider />. |
+| divider | `ReactElement` | no | — | Element cloned between each pair of children, e.g. <Separator />. |
 
 #### Example: Vertical rhythm
 
@@ -5233,12 +5248,12 @@ export function StackResponsiveExample() {
 Insert a divider between each pair of children.
 
 ```tsx
-import { Stack, Divider, Text } from "velune/react";
+import { Stack, Separator, Text } from "velune/react";
 
-export function StackDividerExample() {
+export function StackSeparatorExample() {
   return (
     <>
-      <Stack gap="3" divider={<Divider />}>
+      <Stack gap="3" divider={<Separator />}>
         <Text>Profile</Text>
         <Text>Billing</Text>
         <Text>Security</Text>

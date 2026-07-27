@@ -5,6 +5,7 @@ import { useLayoutEffect } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
+  getThemeScript,
   useControllableState,
   useEventCallback,
   useThemeToggle,
@@ -12,10 +13,10 @@ import {
 
 afterEach(() => {
   cleanup();
+  vi.unstubAllGlobals();
   window.localStorage.clear();
   document.documentElement.classList.remove("light", "dark");
   document.documentElement.removeAttribute("data-theme");
-  vi.unstubAllGlobals();
 });
 
 function Harness({
@@ -200,5 +201,93 @@ describe("useThemeToggle", () => {
 
     unmount();
     expect(document.documentElement.hasAttribute("data-theme")).toBe(false);
+  });
+});
+
+describe("getThemeScript", () => {
+  it("applies an explicit dark preference before React mounts", () => {
+    window.localStorage.setItem("velune-theme", "dark");
+    document.documentElement.classList.remove("light", "dark");
+    document.documentElement.removeAttribute("data-theme");
+
+    const run = new Function(getThemeScript()) as () => void;
+    run();
+
+    expect(document.documentElement.getAttribute("data-theme")).toBe("dark");
+    expect(document.documentElement.classList.contains("dark")).toBe(true);
+    expect(document.documentElement.classList.contains("light")).toBe(false);
+  });
+
+  it("applies an explicit light preference over a dark system setting", () => {
+    window.localStorage.setItem("app-theme", "light");
+    vi.stubGlobal(
+      "matchMedia",
+      vi.fn().mockReturnValue({
+        matches: true,
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+      }),
+    );
+
+    const run = new Function(
+      getThemeScript({ storageKey: "app-theme" }),
+    ) as () => void;
+    run();
+
+    expect(document.documentElement.getAttribute("data-theme")).toBe("light");
+    expect(document.documentElement.classList.contains("light")).toBe(true);
+  });
+
+  it("resolves system from the color-scheme media query", () => {
+    window.localStorage.setItem("velune-theme", "system");
+    vi.stubGlobal(
+      "matchMedia",
+      vi.fn().mockReturnValue({
+        matches: true,
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+      }),
+    );
+
+    const run = new Function(getThemeScript()) as () => void;
+    run();
+
+    expect(document.documentElement.getAttribute("data-theme")).toBe("dark");
+  });
+
+  it("applies the fallback when storage access throws", () => {
+    vi.stubGlobal("localStorage", {
+      getItem: () => {
+        throw new DOMException("Storage is unavailable", "SecurityError");
+      },
+    });
+
+    const run = new Function(
+      getThemeScript({ defaultTheme: "dark" }),
+    ) as () => void;
+    run();
+
+    expect(document.documentElement.getAttribute("data-theme")).toBe("dark");
+    expect(document.documentElement.classList.contains("dark")).toBe(true);
+  });
+
+  it("falls back to light when matchMedia is unavailable", () => {
+    window.localStorage.setItem("velune-theme", "system");
+    vi.stubGlobal("matchMedia", undefined);
+
+    const run = new Function(getThemeScript()) as () => void;
+    run();
+
+    expect(document.documentElement.getAttribute("data-theme")).toBe("light");
+    expect(document.documentElement.classList.contains("light")).toBe(true);
+  });
+
+  it("escapes values that could terminate an inline script element", () => {
+    const script = getThemeScript({
+      storageKey: '</script><script id="injected">alert(1)</script>',
+    });
+
+    expect(script).not.toContain("</script>");
+    expect(script).toContain("\\u003c/script\\u003e");
   });
 });

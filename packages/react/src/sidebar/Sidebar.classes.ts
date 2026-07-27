@@ -7,7 +7,7 @@ export const sidebarProviderClasses =
 
 /** Desktop gap spacer that reserves layout width for the fixed rail. */
 export const sidebarGapClasses = createRecipe({
-  base: "gs-sidebar-gap relative hidden bg-transparent transition-[width] duration-200 ease-gs-standard md:block motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none",
+  base: "gs-sidebar-gap relative hidden bg-transparent transition-[width] duration-gs-fast ease-gs-standard md:block motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none",
   variants: {
     side: {
       left: "",
@@ -18,7 +18,7 @@ export const sidebarGapClasses = createRecipe({
 
 /** Fixed desktop rail container. */
 export const sidebarContainerClasses = createRecipe({
-  base: "gs-sidebar-container absolute inset-y-gs-0 z-gs-sticky hidden h-full overflow-hidden transition-[inset-inline-start,inset-inline-end,width] duration-200 ease-gs-standard md:flex motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none",
+  base: "gs-sidebar-container absolute inset-y-gs-0 z-gs-sticky hidden h-full overflow-hidden transition-[inset-inline-start,inset-inline-end,width] duration-gs-fast ease-gs-standard md:flex motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none",
   variants: {
     side: {
       left: "",
@@ -104,7 +104,7 @@ export const sidebarGroupLabelClasses = createRecipe({
 });
 
 export const sidebarGroupActionClasses = createRecipe({
-  base: "gs-sidebar-group-action absolute end-gs-3 top-gs-3 flex size-gs-5 items-center justify-center rounded-gs-sm border-0 bg-transparent p-gs-0 text-gs-text-secondary outline-none hover:bg-gs-action-hover hover:text-gs-text focus-visible:bg-gs-action-hover focus-visible:shadow-gs-button-focus-border",
+  base: "gs-sidebar-group-action absolute end-gs-3 top-gs-3 flex size-gs-6 items-center justify-center rounded-gs-sm border-0 bg-transparent p-gs-0 text-gs-text-secondary outline-none hover:bg-gs-action-hover hover:text-gs-text focus-visible:bg-gs-action-hover focus-visible:shadow-gs-button-focus-border",
   variants: {
     iconCollapsed: {
       true: "hidden",
@@ -144,7 +144,7 @@ export const sidebarMenuItemClasses = createRecipe({
 });
 
 export const sidebarMenuButtonClasses = createRecipe({
-  base: "gs-sidebar-menu-button flex h-gs-10 w-full cursor-pointer items-center gap-gs-2 overflow-hidden rounded-gs-sm border-0 bg-transparent px-gs-2.5 text-start font-inherit text-gs-sm text-gs-text-secondary no-underline outline-none transition-[width,height,padding,background-color,color,box-shadow] duration-150 ease-gs-standard hover:bg-gs-action-hover hover:text-gs-text focus-visible:bg-gs-action-hover focus-visible:text-gs-text focus-visible:shadow-gs-button-focus-border active:bg-gs-action-hover disabled:pointer-events-none disabled:opacity-50 data-[current=true]:bg-gs-surface-mist data-[current=true]:font-gs-medium data-[current=true]:text-gs-text data-[current=true]:hover:bg-gs-surface-mist data-[current=true]:hover:text-gs-text [&>span:last-child]:truncate [&>svg]:size-gs-4 [&>svg]:shrink-0 motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none",
+  base: "gs-sidebar-menu-button flex h-gs-10 w-full cursor-pointer items-center gap-gs-2 overflow-hidden rounded-gs-sm border-0 bg-transparent px-gs-2.5 text-start font-inherit text-gs-sm text-gs-text-secondary no-underline outline-none transition-[width,height,padding,background-color,color,box-shadow] duration-gs-fast ease-gs-standard hover:bg-gs-action-hover hover:text-gs-text focus-visible:bg-gs-action-hover focus-visible:text-gs-text focus-visible:shadow-gs-button-focus-border active:bg-gs-action-hover disabled:pointer-events-none disabled:opacity-50 data-[current=true]:bg-gs-surface-mist data-[current=true]:font-gs-medium data-[current=true]:text-gs-text data-[current=true]:hover:bg-gs-surface-mist data-[current=true]:hover:text-gs-text [&>span:last-child]:truncate [&>svg]:size-gs-4 [&>svg]:shrink-0 motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none",
   variants: {
     iconCollapsed: {
       // Fixed square hit target — never inherit Badge/Action end-padding.
@@ -156,7 +156,7 @@ export const sidebarMenuButtonClasses = createRecipe({
 });
 
 export const sidebarMenuActionClasses = createRecipe({
-  base: "gs-sidebar-menu-action absolute end-gs-1 top-gs-2.5 z-[1] flex size-gs-5 cursor-pointer items-center justify-center rounded-gs-sm border-0 bg-transparent p-gs-0 text-gs-text-secondary outline-none hover:bg-gs-action-hover hover:text-gs-text focus-visible:bg-gs-action-hover focus-visible:shadow-gs-button-focus-border [&>svg]:size-gs-4 [&>svg]:shrink-0",
+  base: "gs-sidebar-menu-action absolute end-gs-1 top-gs-2 z-[1] flex size-gs-6 cursor-pointer items-center justify-center rounded-gs-sm border-0 bg-transparent p-gs-0 text-gs-text-secondary outline-none hover:bg-gs-action-hover hover:text-gs-text focus-visible:bg-gs-action-hover focus-visible:shadow-gs-button-focus-border [&>svg]:size-gs-4 [&>svg]:shrink-0",
   variants: {
     iconCollapsed: {
       true: "hidden",
@@ -192,7 +192,7 @@ export const sidebarMenuSubClasses = createRecipe({
 /** Animated shell around a collapsible `Sidebar.MenuSub`. */
 export function sidebarMenuSubShellClasses(open: boolean): string {
   return clsx(
-    "gs-sidebar-menu-sub-shell grid transition-[grid-template-rows] duration-200 ease-gs-standard motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none",
+    "gs-sidebar-menu-sub-shell grid transition-[grid-template-rows] duration-gs-fast ease-gs-standard motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none",
     open ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
   );
 }
@@ -201,7 +201,7 @@ export const sidebarMenuSubShellInnerClasses =
   "gs-sidebar-menu-sub-shell-inner min-h-gs-0 overflow-hidden";
 
 export const sidebarMenuButtonChevronClasses = createRecipe({
-  base: "gs-sidebar-menu-button-chevron ms-auto size-gs-4 shrink-0 text-gs-text-secondary transition-transform duration-200 ease-gs-standard motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none",
+  base: "gs-sidebar-menu-button-chevron ms-auto size-gs-4 shrink-0 text-gs-text-secondary transition-transform duration-gs-fast ease-gs-standard motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none",
   variants: {
     open: {
       true: "rotate-180",
@@ -218,8 +218,8 @@ export const sidebarMenuSubItemClasses =
   "gs-sidebar-menu-sub-item relative w-full";
 
 export const sidebarMenuSubButtonClasses = createRecipe({
-  base: "gs-sidebar-menu-sub-button flex h-gs-8 w-full min-w-gs-0 cursor-pointer items-center gap-gs-2 overflow-hidden rounded-gs-sm border-0 bg-transparent px-gs-2 text-start font-inherit text-gs-sm text-gs-text-secondary no-underline outline-none transition-[background-color,color,box-shadow] duration-150 ease-gs-standard hover:bg-gs-action-hover hover:text-gs-text focus-visible:bg-gs-action-hover focus-visible:shadow-gs-button-focus-border data-[current=true]:bg-gs-surface-mist data-[current=true]:font-gs-medium data-[current=true]:text-gs-text data-[current=true]:hover:bg-gs-surface-mist data-[current=true]:hover:text-gs-text [&>span:last-child]:truncate [&>svg]:size-gs-4 [&>svg]:shrink-0 motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none",
+  base: "gs-sidebar-menu-sub-button flex h-gs-8 w-full min-w-gs-0 cursor-pointer items-center gap-gs-2 overflow-hidden rounded-gs-sm border-0 bg-transparent px-gs-2 text-start font-inherit text-gs-sm text-gs-text-secondary no-underline outline-none transition-[background-color,color,box-shadow] duration-gs-fast ease-gs-standard hover:bg-gs-action-hover hover:text-gs-text focus-visible:bg-gs-action-hover focus-visible:shadow-gs-button-focus-border data-[current=true]:bg-gs-surface-mist data-[current=true]:font-gs-medium data-[current=true]:text-gs-text data-[current=true]:hover:bg-gs-surface-mist data-[current=true]:hover:text-gs-text [&>span:last-child]:truncate [&>svg]:size-gs-4 [&>svg]:shrink-0 motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none",
 });
 
 export const sidebarTriggerClasses =
-  "gs-sidebar-trigger inline-flex size-gs-9 shrink-0 cursor-pointer items-center justify-center rounded-gs-sm border-0 bg-transparent p-gs-0 text-gs-text-secondary outline-none transition-[background-color,color,box-shadow] duration-150 ease-gs-standard hover:bg-gs-action-hover hover:text-gs-text focus-visible:bg-gs-action-hover focus-visible:text-gs-text focus-visible:shadow-gs-button-focus-border motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none";
+  "gs-sidebar-trigger inline-flex size-gs-9 shrink-0 cursor-pointer items-center justify-center rounded-gs-sm border-0 bg-transparent p-gs-0 text-gs-text-secondary outline-none transition-[background-color,color,box-shadow] duration-gs-fast ease-gs-standard hover:bg-gs-action-hover hover:text-gs-text focus-visible:bg-gs-action-hover focus-visible:text-gs-text focus-visible:shadow-gs-button-focus-border motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none";

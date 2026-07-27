@@ -348,7 +348,7 @@ export function TableView<T>({
                     className={tableSelectionCheckboxClasses}
                     checked={state.allSelected}
                     indeterminate={state.someSelected}
-                    onChange={state.toggleAll}
+                    onValueChange={state.toggleAll}
                     aria-label={selectAllLabel}
                   />
                 </th>
@@ -663,7 +663,7 @@ function TableDataRow<T>({
               size="sm"
               className={tableSelectionCheckboxClasses}
               checked={selected}
-              onChange={() => onToggleRow(rowKey)}
+              onValueChange={() => onToggleRow(rowKey)}
               aria-label={getRowSelectionLabel(record, rowIndex, rowKey)}
             />
           </span>

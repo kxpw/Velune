@@ -164,6 +164,7 @@ function InputImpl(
   {
     children,
     className,
+    style,
     id,
     type = "text",
     size = "md",
@@ -182,9 +183,11 @@ function InputImpl(
     "aria-describedby": ariaDescribedBy,
     "aria-invalid": ariaInvalid,
     ...props
-  }: InputProps,
+  }: InputProps & { onValueChange?: unknown },
   ref: ForwardedRef<HTMLInputElement>,
 ) {
+  const inputDomProps = { ...props };
+  delete inputDomProps.onValueChange;
   const { label, prefix, suffix, description, errorMessage } =
     collectInputComposition(children);
   const generatedId = useId();
@@ -242,7 +245,7 @@ function InputImpl(
     const handleReset = () => setCurrentValue(initialValueRef.current);
     form.addEventListener("reset", handleReset);
     return () => form.removeEventListener("reset", handleReset);
-  }, [isControlled, props.form, setCurrentValue]);
+  }, [isControlled, inputDomProps.form, setCurrentValue]);
 
   const clearInput = (input: HTMLInputElement) => {
     Object.getOwnPropertyDescriptor(
@@ -279,6 +282,7 @@ function InputImpl(
         hasTrailingActions && inputShellTrailingActionsClasses,
         !hasFieldChrome && className,
       )}
+      style={!hasFieldChrome ? style : undefined}
       data-size={size}
       data-invalid={isInvalid ? "true" : undefined}
       data-disabled={disabled ? "true" : undefined}
@@ -301,7 +305,7 @@ function InputImpl(
         aria-describedby={describedBy || undefined}
         className={inputControlClasses}
         onChange={handleChange}
-        {...props}
+        {...inputDomProps}
       />
       {hasTrailingActions ? (
         <span className={inputActionsClasses}>
@@ -352,6 +356,7 @@ function InputImpl(
   return (
     <FieldChrome
       className={className}
+      style={style}
       fieldClassName={inputFieldClasses}
       fullWidth={fullWidth}
       fullWidthClassName={inputFieldFullWidthClasses}

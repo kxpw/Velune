@@ -30,7 +30,7 @@ export interface TabsTriggerProps extends ButtonHTMLAttributes<HTMLButtonElement
   children?: ReactNode;
 }
 
-export interface TabsPanelProps extends HTMLAttributes<HTMLDivElement> {
+export interface TabsContentProps extends HTMLAttributes<HTMLDivElement> {
   value: TabsValue;
   children?: ReactNode;
   /** Keep panel mounted when inactive. Default: `false`. */

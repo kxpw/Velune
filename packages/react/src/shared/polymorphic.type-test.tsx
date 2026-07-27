@@ -2,10 +2,10 @@ import { createRef } from "react";
 import { Box } from "../box";
 import { Card } from "../card";
 import { Container } from "../container";
-import { Drawer } from "../drawer";
+import { Sheet } from "../sheet";
 import { Flex } from "../flex";
 import { Grid } from "../grid";
-import { Modal } from "../modal";
+import { Dialog } from "../dialog";
 import { ReliefCard } from "../relief-card";
 import { Stack } from "../stack";
 import { Text } from "../text";
@@ -23,8 +23,8 @@ const headingRef = createRef<HTMLHeadingElement>();
 <Card as="a" href="/project" ref={anchorRef} />;
 <Card.Title as="h1" ref={headingRef} />;
 <ReliefCard.Title as="h1" ref={headingRef} />;
-<Modal.Title as="h1" ref={headingRef} />;
-<Drawer.Title as="h1" ref={headingRef} />;
+<Dialog.Title as="h1" ref={headingRef} />;
+<Sheet.Title as="h1" ref={headingRef} />;
 
 // @ts-expect-error A div does not accept anchor-only attributes.
 <Box href="/docs" />;

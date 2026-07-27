@@ -70,7 +70,7 @@ describe("DatePicker", () => {
 
     await waitFor(() =>
       expect(document.activeElement).toBe(
-        document.querySelector('.gs-datepicker-day[aria-selected="true"]'),
+        document.querySelector('.gs-datepicker-day[data-selected="true"]'),
       ),
     );
   });
@@ -109,7 +109,7 @@ describe("DatePicker", () => {
 
     const nextDay = Array.from(
       document.querySelectorAll<HTMLButtonElement>(".gs-datepicker-day"),
-    ).find((day) => day.getAttribute("aria-selected") === "false")!;
+    ).find((day) => day.getAttribute("data-selected") !== "true")!;
     fireEvent.click(nextDay);
     await waitFor(() => expect(onChange).toHaveBeenCalledOnce());
 
@@ -192,7 +192,7 @@ describe("DatePicker", () => {
 
     fireEvent.click(
       document.querySelector<HTMLButtonElement>(
-        '.gs-datepicker-day[aria-selected="true"]',
+        '.gs-datepicker-day[data-selected="true"]',
       )!,
     );
     expect(onChange).not.toHaveBeenCalled();
@@ -251,7 +251,7 @@ describe("DatePicker", () => {
     const root = document.querySelector(".gs-datepicker")!;
     const panel = document.querySelector(".gs-datepicker-panel")!;
     const selectedDay = document.querySelector<HTMLButtonElement>(
-      '.gs-datepicker-day[aria-selected="true"]',
+      '.gs-datepicker-day[data-selected="true"]',
     )!;
     selectedDay.focus();
     fireEvent.keyDown(selectedDay, { key: "ArrowLeft" });

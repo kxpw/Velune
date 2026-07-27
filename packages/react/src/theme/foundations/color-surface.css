@@ -3,20 +3,20 @@
 :root,
 .gs-theme-root[data-theme="light"],
 .gs-theme-root[data-theme="system"] {
-  --color-canvas: #fff;
-  --color-surface: #fff;
-  --color-surface-raised: #fff;
-  --color-surface-mist: #f4f4f5;
+  --color-canvas: var(--color-neutral-0);
+  --color-surface: var(--color-neutral-0);
+  --color-surface-raised: var(--color-neutral-0);
+  --color-surface-mist: var(--color-neutral-100);
   --surface-highlight: none;
   --surface-sheen: 0 0 0 transparent;
 }
 
 [data-theme="dark"],
 .gs-theme-root[data-theme="dark"] {
-  --color-canvas: #09090b;
-  --color-surface: #18181b;
-  --color-surface-raised: #27272a;
-  --color-surface-mist: #27272a;
+  --color-canvas: var(--color-neutral-1000);
+  --color-surface: var(--color-neutral-900);
+  --color-surface-raised: var(--color-neutral-800);
+  --color-surface-mist: var(--color-neutral-800);
   --surface-highlight: none;
   --surface-sheen: 0 0 0 transparent;
 }
@@ -24,10 +24,10 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]),
   .gs-theme-root[data-theme="system"] {
-    --color-canvas: #09090b;
-    --color-surface: #18181b;
-    --color-surface-raised: #27272a;
-    --color-surface-mist: #27272a;
+    --color-canvas: var(--color-neutral-1000);
+    --color-surface: var(--color-neutral-900);
+    --color-surface-raised: var(--color-neutral-800);
+    --color-surface-mist: var(--color-neutral-800);
     --surface-highlight: none;
     --surface-sheen: 0 0 0 transparent;
   }
@@ -35,10 +35,22 @@
 
 [data-high-contrast="true"],
 .gs-theme-root[data-high-contrast="true"] {
-  --color-canvas: #fff;
-  --color-surface: #fff;
-  --color-surface-raised: #fff;
+  --color-canvas: var(--color-neutral-0);
+  --color-surface: var(--color-neutral-0);
+  --color-surface-raised: var(--color-neutral-0);
   --color-surface-mist: var(--color-neutral-100);
   --surface-highlight: none;
   --surface-sheen: 0 0 0 transparent;
+}
+
+@media (forced-colors: active) {
+  :root,
+  .gs-theme-root {
+    --color-canvas: Canvas !important;
+    --color-surface: Canvas !important;
+    --color-surface-raised: Canvas !important;
+    --color-surface-mist: Canvas !important;
+    --surface-highlight: none !important;
+    --surface-sheen: none !important;
+  }
 }

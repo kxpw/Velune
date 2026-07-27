@@ -7,7 +7,7 @@ export type PaginationProps = Omit<HTMLAttributes<HTMLElement>, "onChange"> & {
   pageSize?: number;
   defaultPageSize?: number;
   total: number;
-  onPageChange?: (page: number, pageSize: number) => void;
+  onValueChange?: (page: number, pageSize: number) => void;
   /** Compact prev/next only. */
   simple?: boolean;
   /** Render nothing when there is at most one page. */

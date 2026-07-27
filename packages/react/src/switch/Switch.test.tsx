@@ -48,11 +48,7 @@ describe("Switch", () => {
   it("does not dispatch native change events for checked prop updates", () => {
     const { container, rerender } = render(
       <form>
-        <Switch
-          name="notifications"
-          checked={false}
-          onCheckedChange={() => {}}
-        />
+        <Switch name="notifications" checked={false} onValueChange={() => {}} />
       </form>,
     );
     const onChange = vi.fn();
@@ -60,7 +56,7 @@ describe("Switch", () => {
 
     rerender(
       <form>
-        <Switch name="notifications" checked onCheckedChange={() => {}} />
+        <Switch name="notifications" checked onValueChange={() => {}} />
       </form>,
     );
 
@@ -107,11 +103,11 @@ describe("Switch", () => {
   it("keeps its composed ref stable across checked updates", () => {
     const ref = vi.fn();
     const { rerender } = render(
-      <Switch ref={ref} checked={false} onCheckedChange={() => {}} />,
+      <Switch ref={ref} checked={false} onValueChange={() => {}} />,
     );
     const control = screen.getByRole("switch");
 
-    rerender(<Switch ref={ref} checked onCheckedChange={() => {}} />);
+    rerender(<Switch ref={ref} checked onValueChange={() => {}} />);
 
     expect(ref).toHaveBeenCalledOnce();
     expect(ref).toHaveBeenLastCalledWith(control);

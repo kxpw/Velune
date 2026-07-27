@@ -179,13 +179,81 @@ describe("Combobox", () => {
     expect(input.value).toBe("Vue");
   });
 
-  it("submits the selected value through a hidden input", () => {
-    renderCombobox({ name: "framework", defaultValue: "react" });
-
-    const hidden = document.querySelector<HTMLInputElement>(
-      'input[type="hidden"][name="framework"]',
+  it("submits the selected value with its form", () => {
+    const { container } = render(
+      <form>
+        <Combobox aria-label="Framework" name="framework" defaultValue="react">
+          <Combobox.Item value="react">React</Combobox.Item>
+          <Combobox.Item value="vue">Vue</Combobox.Item>
+        </Combobox>
+      </form>,
     );
-    expect(hidden?.value).toBe("react");
+
+    const form = container.querySelector("form")!;
+    expect(new FormData(form).get("framework")).toBe("react");
+
+    fireEvent.click(screen.getByRole("combobox"));
+    fireEvent.click(
+      document.querySelectorAll<HTMLElement>(".gs-combobox-option")[1]!,
+    );
+
+    expect(new FormData(form).get("framework")).toBe("vue");
+  });
+
+  it("blocks form submission while required and empty", () => {
+    const { container } = render(
+      <form>
+        <Combobox aria-label="Framework" name="framework" required>
+          <Combobox.Item value="react">React</Combobox.Item>
+          <Combobox.Item value="vue">Vue</Combobox.Item>
+        </Combobox>
+      </form>,
+    );
+
+    const form = container.querySelector("form")!;
+    expect(form.checkValidity()).toBe(false);
+
+    fireEvent.click(screen.getByRole("combobox"));
+    fireEvent.click(
+      document.querySelectorAll<HTMLElement>(".gs-combobox-option")[0]!,
+    );
+
+    expect(form.checkValidity()).toBe(true);
+  });
+
+  it("participates in validation when required without a name", () => {
+    const { container } = render(
+      <form>
+        <Combobox aria-label="Framework" required>
+          <Combobox.Item value="react">React</Combobox.Item>
+        </Combobox>
+      </form>,
+    );
+
+    expect(container.querySelector("form")!.checkValidity()).toBe(false);
+  });
+
+  it("moves focus to the input when the native control is invalid", () => {
+    render(
+      <form>
+        <Combobox aria-label="Framework" name="framework" required>
+          <Combobox.Item value="react">React</Combobox.Item>
+        </Combobox>
+      </form>,
+    );
+
+    const native = document.querySelector<HTMLSelectElement>(
+      "select[name=framework]",
+    )!;
+    fireEvent.invalid(native);
+
+    expect(document.activeElement).toBe(screen.getByRole("combobox"));
+  });
+
+  it("omits the native control when neither name nor required is set", () => {
+    renderCombobox({ defaultValue: "react" });
+
+    expect(document.querySelector(".gs-combobox-native")).toBeNull();
   });
 
   it("disables interaction through the disabled prop", () => {
@@ -217,6 +285,72 @@ describe("Combobox", () => {
     );
   });
 
+  it("opens when defaultOpen is set", () => {
+    renderCombobox({ defaultOpen: true });
+
+    expect(screen.getByRole("combobox").getAttribute("aria-expanded")).toBe(
+      "true",
+    );
+    expect(document.querySelector("[role=listbox]")).not.toBeNull();
+  });
+
+  it("supports controlled open state", () => {
+    const onOpenChange = vi.fn();
+    const { rerender } = renderCombobox({
+      open: false,
+      onOpenChange,
+    });
+
+    expect(screen.getByRole("combobox").getAttribute("aria-expanded")).toBe(
+      "false",
+    );
+    fireEvent.click(screen.getByRole("combobox"));
+    expect(onOpenChange).toHaveBeenCalledWith(true);
+    expect(screen.getByRole("combobox").getAttribute("aria-expanded")).toBe(
+      "false",
+    );
+
+    rerender(
+      <Combobox aria-label="Framework" open onOpenChange={onOpenChange}>
+        <Combobox.Item value="react">React</Combobox.Item>
+        <Combobox.Item value="vue">Vue</Combobox.Item>
+      </Combobox>,
+    );
+    expect(screen.getByRole("combobox").getAttribute("aria-expanded")).toBe(
+      "true",
+    );
+
+    fireEvent.keyDown(screen.getByRole("combobox"), { key: "Escape" });
+    expect(onOpenChange).toHaveBeenLastCalledWith(false);
+    expect(screen.getByRole("combobox").getAttribute("aria-expanded")).toBe(
+      "true",
+    );
+  });
+
+  it("notifies onOpenChange when disabled forces the panel closed", () => {
+    const onOpenChange = vi.fn();
+    const { rerender } = renderCombobox({ open: true, onOpenChange });
+    expect(screen.getByRole("combobox").getAttribute("aria-expanded")).toBe(
+      "true",
+    );
+
+    rerender(
+      <Combobox
+        aria-label="Framework"
+        open
+        disabled
+        onOpenChange={onOpenChange}
+      >
+        <Combobox.Item value="react">React</Combobox.Item>
+      </Combobox>,
+    );
+
+    expect(screen.getByRole("combobox").getAttribute("aria-expanded")).toBe(
+      "false",
+    );
+    expect(onOpenChange).toHaveBeenCalledWith(false);
+  });
+
   it("virtualizes large option lists", async () => {
     render(
       <Combobox aria-label="Framework">
@@ -240,5 +374,24 @@ describe("Combobox", () => {
     expect(listbox.querySelectorAll(".gs-combobox-option").length).toBeLessThan(
       250,
     );
+  });
+
+  it("scrolls the active option into view as keyboard navigation moves it", () => {
+    // jsdom does not implement scrollIntoView; stub it so the effect that
+    // keeps the active option visible can be observed.
+    const scrollIntoView = vi.fn();
+    const original = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = scrollIntoView;
+    try {
+      renderCombobox();
+
+      const input = screen.getByRole("combobox");
+      fireEvent.click(input);
+      fireEvent.keyDown(input, { key: "ArrowDown" });
+
+      expect(scrollIntoView).toHaveBeenCalledWith({ block: "nearest" });
+    } finally {
+      Element.prototype.scrollIntoView = original;
+    }
   });
 });

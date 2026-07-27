@@ -1,5 +1,12 @@
 import { spawnSync } from "node:child_process";
-import { mkdir, mkdtemp, readdir, rm, writeFile } from "node:fs/promises";
+import {
+  mkdir,
+  mkdtemp,
+  readFile,
+  readdir,
+  rm,
+  writeFile,
+} from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import process from "node:process";
@@ -12,10 +19,28 @@ const executableExtension = process.platform === "win32" ? ".cmd" : "";
 const attwBin = join(root, "node_modules/.bin", `attw${executableExtension}`);
 const npmBin = process.platform === "win32" ? "npm.cmd" : "npm";
 
+const packageJson = JSON.parse(
+  await readFile(join(packageDir, "package.json"), "utf8"),
+);
+const requiredPeers = ["react", "react-dom", "tailwindcss"];
+for (const peer of requiredPeers) {
+  if (!packageJson.peerDependencies?.[peer]) {
+    throw new Error(
+      `packages/velune/package.json must declare required peerDependency "${peer}"`,
+    );
+  }
+  if (packageJson.peerDependenciesMeta?.[peer]?.optional === true) {
+    throw new Error(
+      `packages/velune/package.json must not mark required peer "${peer}" as optional (installers would suppress missing-peer warnings)`,
+    );
+  }
+}
+
 const componentNames = (await readdir(reactSourceDir, { withFileTypes: true }))
   .filter(
     (entry) =>
-      entry.isDirectory() && !new Set(["shared", "theme"]).has(entry.name),
+      entry.isDirectory() &&
+      !new Set(["shared", "test-utils", "theme"]).has(entry.name),
   )
   .map((entry) => entry.name)
   .sort();

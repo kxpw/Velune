@@ -1,178 +1,28 @@
 @import "tailwindcss";
-@import "../../../packages/react/src/theme/tokens.css";
-@import "../../../packages/react/src/tailwind.css";
+@import "velune/react/theme/tokens.css";
+@import "velune/react/theme/base.css";
+@import "velune/react/tailwind.css";
 
-.home-page {
-  background:
-    linear-gradient(
-      90deg,
-      transparent calc(50% - 0.5px),
-      color-mix(in oklab, var(--color-border-default) 18%, transparent)
-        calc(50% - 0.5px),
-      color-mix(in oklab, var(--color-border-default) 18%, transparent)
-        calc(50% + 0.5px),
-      transparent calc(50% + 0.5px)
-    ),
-    var(--color-surface);
+/* Scan the docs app itself; package CSS already scans published .mjs bundles. */
+@source "./**/*.{ts,tsx}";
+
+/* ---------------------------------------------------------------------------
+ * Site chrome — minimal engineering style: hairline borders, flat surfaces,
+ * no gradients or glass. Everything else is composed from velune components
+ * and Tailwind token utilities in the page files.
+ * ------------------------------------------------------------------------- */
+
+.site-header {
+  background: color-mix(in oklab, var(--color-canvas) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--color-border-default);
 }
 
-.home-hero {
-  background:
-    linear-gradient(
-      90deg,
-      color-mix(in oklab, var(--color-surface-mist) 62%, transparent),
-      transparent 36%,
-      transparent 70%,
-      color-mix(in oklab, var(--color-success) 7%, transparent)
-    ),
-    var(--color-surface);
-}
-
-.home-hero-inner {
-  min-height: calc(100svh - 88px);
-}
-
-.home-product-frame {
-  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
-  transform: translateY(1px);
-}
-
-.home-product-canvas {
-  min-height: clamp(340px, 42vh, 470px);
-}
-
-.home-product-main {
-  background-image:
-    linear-gradient(
-      color-mix(in oklab, var(--color-border-default) 7%, transparent) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      color-mix(in oklab, var(--color-border-default) 7%, transparent) 1px,
-      transparent 1px
-    );
-  background-size: 24px 24px;
-}
-
-.home-product-frame .home-work-checkbox {
-  min-width: 0;
-  min-height: 0;
-  margin: 0;
-  padding: 0;
-  align-items: center;
-}
-
-.home-product-frame .home-work-checkbox .gs-checkbox-control {
-  margin-top: 0;
-}
-
-.home-stat {
-  border-right: 1px solid var(--color-border-default);
-}
-
-.home-stat:nth-child(even) {
-  border-right: 0;
-}
-
-.home-final-band {
-  background: color-mix(
-    in oklab,
-    var(--color-surface-mist) 72%,
-    var(--color-surface)
+/* Dotted engineering-grid surface for preview canvases. */
+.docs-dots {
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--color-border-strong) 52%, transparent) 1px,
+    transparent 1px
   );
-}
-
-@media (width >= 1024px) {
-  .home-stat:nth-child(2) {
-    border-right: 1px solid var(--color-border-default);
-  }
-}
-
-@media (width <= 639px) {
-  .home-product-canvas {
-    min-height: 300px;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .home-product-frame {
-    animation: home-frame-enter 600ms var(--easing-standard) both;
-  }
-
-  @keyframes home-frame-enter {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateY(1px);
-    }
-  }
-
-  .theme-studio {
-    /* Opacity-only: a lingering `transform` would become a containing block for
-       `position: fixed` layers with portal={false} (Select/Combobox/Popover). */
-    animation: theme-studio-enter 480ms var(--easing-standard) both;
-  }
-
-  @keyframes theme-studio-enter {
-    from {
-      opacity: 0;
-    }
-
-    to {
-      opacity: 1;
-    }
-  }
-
-  .theme-studio-preview-body {
-    animation: theme-studio-preview-in 280ms var(--easing-standard) both;
-  }
-
-  @keyframes theme-studio-preview-in {
-    from {
-      opacity: 0.55;
-    }
-
-    to {
-      opacity: 1;
-    }
-  }
-
-  .theme-studio-live-dot {
-    animation: theme-studio-pulse 1.8s var(--easing-standard) infinite;
-  }
-
-  @keyframes theme-studio-pulse {
-    0%,
-    100% {
-      opacity: 1;
-      scale: 1;
-    }
-
-    50% {
-      opacity: 0.55;
-      scale: 0.86;
-    }
-  }
-}
-
-.theme-studio {
-  background:
-    radial-gradient(
-      120% 80% at 0% 0%,
-      color-mix(in oklab, var(--color-primary) 7%, transparent),
-      transparent 52%
-    ),
-    var(--color-surface-mist);
-}
-
-.theme-studio-frame {
-  background: var(--color-surface);
-  box-shadow:
-    0 1px 0 color-mix(in oklab, var(--color-border-default) 80%, transparent),
-    0 18px 40px color-mix(in oklab, var(--color-text-primary) 4%, transparent);
+  background-size: 16px 16px;
 }

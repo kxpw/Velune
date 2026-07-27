@@ -40,9 +40,9 @@ export function switchTrackClasses({
   disabled = false,
 }: SwitchTrackClassesOptions = {}): string {
   return clsx(
-    "gs-switch-track inline-flex shrink-0 self-start items-center rounded-gs-full p-gs-switch-pad [--gs-switch-track-w:var(--space-10)] [--gs-switch-track-h:var(--space-6)] [--gs-switch-thumb:var(--checkbox-size-lg)] [--gs-switch-pad:var(--switch-padding)] [--gs-switch-travel:calc(var(--gs-switch-track-w)-var(--gs-switch-thumb)-(var(--gs-switch-pad)*2))] h-gs-switch-track-h w-gs-switch-track-w mt-[calc((1lh-var(--gs-switch-track-h))/2)] transition-colors duration-200 ease-gs-standard motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none",
+    "gs-switch-track inline-flex shrink-0 self-start items-center rounded-gs-full p-gs-switch-pad [--gs-switch-track-w:var(--space-10)] [--gs-switch-track-h:var(--space-6)] [--gs-switch-thumb:var(--checkbox-size-lg)] [--gs-switch-pad:var(--switch-padding)] [--gs-switch-travel:calc(var(--gs-switch-track-w)-var(--gs-switch-thumb)-(var(--gs-switch-pad)*2))] h-gs-switch-track-h w-gs-switch-track-w mt-[calc((1lh-var(--gs-switch-track-h))/2)] transition-colors duration-gs-fast ease-gs-standard motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none",
     size === "sm" &&
-      "[--gs-switch-track-w:var(--space-8)] [--gs-switch-track-h:var(--switch-track-height-sm)] [--gs-switch-thumb:var(--checkbox-size-sm)] [--gs-switch-pad:var(--space-0\\.5)]",
+      "[--gs-switch-track-w:var(--space-8)] [--gs-switch-track-h:var(--switch-track-height-sm)] [--gs-switch-thumb:var(--checkbox-size-sm)] [--gs-switch-pad:var(--switch-padding-sm)]",
     size === "lg" &&
       "[--gs-switch-track-w:var(--space-12)] [--gs-switch-track-h:var(--space-7)] [--gs-switch-thumb:var(--switch-thumb-size-lg)] [--gs-switch-pad:var(--switch-padding)]",
     // Keep unchecked/checked background utilities mutually exclusive —
@@ -65,8 +65,10 @@ export function switchTrackClasses({
 /** Style recipe for the switch thumb. */
 export function switchThumbClasses(checked: boolean): string {
   return clsx(
-    "gs-switch-thumb block size-gs-switch-thumb rounded-gs-full bg-gs-surface shadow-gs-1 transition-transform duration-200 ease-gs-glide motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none",
-    checked ? "translate-x-gs-switch-travel" : "translate-x-0",
+    "gs-switch-thumb block size-gs-switch-thumb rounded-gs-full bg-gs-surface shadow-gs-1 transition-transform duration-gs-fast ease-gs-glide motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none",
+    checked
+      ? "translate-x-gs-switch-travel rtl:-translate-x-gs-switch-travel"
+      : "translate-x-0",
   );
 }
 
@@ -98,3 +100,7 @@ export function switchDescriptionClasses(disabled: boolean): string {
     disabled ? "text-gs-text-disabled" : "text-gs-text-secondary",
   );
 }
+
+/** Classes for the Switch.ErrorMessage slot. */
+export const switchErrorClasses =
+  "gs-switch-error text-gs-xs font-gs-regular leading-gs-normal text-gs-error";

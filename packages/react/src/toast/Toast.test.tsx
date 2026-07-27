@@ -133,7 +133,7 @@ describe("Toast", () => {
     expect(root.classList.contains("bg-gs-toast-error")).toBe(false);
     expect(root.querySelector(".gs-toast-indicator")).not.toBeNull();
     expect(root.querySelector(".gs-toast-title")?.className).toContain(
-      "text-gs-feedback-accent",
+      "text-gs-text",
     );
     expect(root.querySelector(".gs-toast-description")?.className).toContain(
       "text-gs-sm",

@@ -17,6 +17,7 @@ import type {
   ReliefCardTitleProps,
 } from "./ReliefCard.types";
 import type { PolymorphicComponent } from "../shared/polymorphic";
+import { isDev } from "../shared/is-dev";
 import {
   reliefCardActionClasses,
   reliefCardClasses,
@@ -28,15 +29,6 @@ import {
 
 const RELIEF_TEXTURE =
   "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 520' fill='none' stroke='%23000' stroke-width='1.5'%3E%3Cpath d='M-20 430C90 380 150 470 260 430S430 350 540 400'/%3E%3Cpath d='M-20 470C90 420 150 505 260 468S430 395 540 445'/%3E%3Cpath d='M-20 390C90 340 150 430 260 392S430 315 540 362'/%3E%3Cpath d='M340 120c60-45 150-30 170 40'/%3E%3Cpath d='M310 150c70-70 200-55 230 45'/%3E%3Cpath d='M60 90c40 0 70 30 70 68'/%3E%3Cpath d='M30 70c60 0 110 45 110 105'/%3E%3C/svg%3E\")";
-
-const runtimeProcess = (
-  globalThis as typeof globalThis & {
-    process?: { env?: { NODE_ENV?: string } };
-  }
-).process;
-const isDev = Boolean(
-  runtimeProcess && runtimeProcess.env?.NODE_ENV !== "production",
-);
 
 let mountedInstances = 0;
 

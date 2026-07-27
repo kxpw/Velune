@@ -24,9 +24,13 @@ export interface ComboboxProps extends Omit<
   disabled?: boolean;
   fullWidth?: boolean;
   required?: boolean;
-  /** Native form field name, submitted through a hidden input. */
+  /** Controlled open state for the options panel. */
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  /** Native form field name, submitted through a visually hidden control. */
   name?: string;
-  /** Associates the hidden input with a form outside its DOM ancestry. */
+  /** Associates the native control with a form outside its DOM ancestry. */
   form?: string;
   "aria-label"?: string;
 }

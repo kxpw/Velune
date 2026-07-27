@@ -24,7 +24,13 @@ function defaultGetPageLabel(page: number): string {
 
 function Chevron({ direction }: { direction: "prev" | "next" }) {
   return (
-    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+    <svg
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+      className="rtl:-scale-x-100"
+    >
       {direction === "prev" ? (
         <path
           d="M10 3.5L5.5 8L10 12.5"
@@ -53,7 +59,7 @@ function PaginationImpl(
     pageSize: pageSizeProp,
     defaultPageSize = 10,
     total,
-    onPageChange,
+    onValueChange,
     simple = false,
     hideOnSinglePage = false,
     showSizeChanger = false,
@@ -104,8 +110,8 @@ function PaginationImpl(
     if (pageProp === undefined) {
       setPageState(safePage);
     }
-    onPageChange?.(safePage, pageSize);
-  }, [onPageChange, pageProp, pageSize, pageState, setPageState, totalPages]);
+    onValueChange?.(safePage, pageSize);
+  }, [onValueChange, pageProp, pageSize, pageState, setPageState, totalPages]);
 
   const pages = useMemo(
     () => buildPageList(page, totalPages, siblingCount),
@@ -131,7 +137,7 @@ function PaginationImpl(
     if (nextSize !== pageSize) {
       setPageSizeState(nextSize);
     }
-    onPageChange?.(safePage, nextSize);
+    onValueChange?.(safePage, nextSize);
   };
 
   const go = (next: number) => {

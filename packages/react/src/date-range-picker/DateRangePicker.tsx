@@ -22,6 +22,7 @@ import {
   createCompoundSlot,
 } from "../shared/compound-slot";
 import { useComposedRefs } from "../shared/compose-refs";
+import { useDirection } from "../shared/use-direction";
 import {
   inputFieldClasses,
   inputLabelSizeClasses,
@@ -108,7 +109,7 @@ function DateRangePickerImpl(
     clearable = false,
     locale,
     weekStartsOn = 0,
-    dir = "ltr",
+    dir: dirProp,
     open,
     defaultOpen,
     onOpenChange,
@@ -136,7 +137,7 @@ function DateRangePickerImpl(
     hasDescription: Boolean(description?.children),
     hasError: Boolean(errorMessage?.children),
   });
-  const panelId = `${fieldId}-panel`;
+  const contentId = `${fieldId}-panel`;
   const resolvedLocale =
     locale ?? (typeof navigator !== "undefined" ? navigator.language : "en");
   const initialValueRef = useRef(parseRange(defaultValue));
@@ -145,7 +146,8 @@ function DateRangePickerImpl(
   const calendarButtonRef = useRef<HTMLButtonElement | null>(null);
   const startNativeInputRef = useRef<HTMLInputElement | null>(null);
   const endNativeInputRef = useRef<HTMLInputElement | null>(null);
-  const composedRef = useComposedRefs(ref, rootRef);
+  const [dir, dirRef] = useDirection(dirProp);
+  const composedRef = useComposedRefs(useComposedRefs(ref, rootRef), dirRef);
   const controlled = value !== undefined;
   const controlledKey = rangeKey(value);
   const controlledValue = useMemo(() => {
@@ -242,7 +244,10 @@ function DateRangePickerImpl(
   useDismissibleFloating({
     open: isOpen,
     closeOnEscape: true,
-    getContainNodes: () => [rootRef.current, document.getElementById(panelId)],
+    getContainNodes: () => [
+      rootRef.current,
+      document.getElementById(contentId),
+    ],
     onDismiss: (reason) => {
       if (reason === "outside") {
         setOpenStateRef.current(false);
@@ -274,11 +279,10 @@ function DateRangePickerImpl(
       fullWidth={fullWidth}
       disabled={disabled}
       invalid={isInvalid}
-      dir={dir}
+      dir={dirProp}
       data-readonly={readOnly ? "true" : undefined}
       data-required={required ? "true" : undefined}
       data-open={isOpen ? "true" : undefined}
-      messageOrder="description-first"
       descriptionAs="div"
       errorAs="div"
       label={
@@ -326,7 +330,7 @@ function DateRangePickerImpl(
           <Suspense fallback={null}>
             <DateRangeCalendar
               anchorRef={groupRef}
-              panelId={panelId}
+              contentId={contentId}
               value={selected}
               min={minDate}
               max={maxDate}
@@ -338,6 +342,11 @@ function DateRangePickerImpl(
               onSelect={(range, complete) => {
                 commit(range);
                 if (complete) closeAndRestoreFocus();
+              }}
+              onFocusOut={(nextTarget) => {
+                if (!rootRef.current?.contains(nextTarget)) {
+                  setOpenStateRef.current(false);
+                }
               }}
             />
           </Suspense>
@@ -370,11 +379,7 @@ function DateRangePickerImpl(
           readOnly={readOnly}
         />
 
-        <span
-          className={dateRangePickerSeparatorClasses}
-          aria-hidden="true"
-          role="separator"
-        >
+        <span className={dateRangePickerSeparatorClasses} aria-hidden="true">
           –
         </span>
 
@@ -414,7 +419,7 @@ function DateRangePickerImpl(
             aria-label={openCalendarLabel}
             aria-haspopup="dialog"
             aria-expanded={isOpen}
-            aria-controls={isOpen ? panelId : undefined}
+            aria-controls={isOpen ? contentId : undefined}
             disabled={disabled}
             onFocus={() => void loadDateRangeCalendar()}
             onPointerEnter={() => void loadDateRangeCalendar()}

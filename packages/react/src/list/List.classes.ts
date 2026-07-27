@@ -33,14 +33,31 @@ export function listItemClasses({
   disabled = false,
 }: ListItemClassesOptions = {}): string {
   return clsx(
-    "gs-list-item m-gs-0 flex items-start gap-gs-3 rounded-gs-sm bg-transparent px-gs-3 py-gs-3 text-start font-inherit text-inherit transition-colors duration-200 ease-gs-standard motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none",
-    size === "sm" && "gap-gs-2 py-gs-2",
+    "gs-list-item m-gs-0 rounded-gs-sm bg-transparent text-start font-inherit text-inherit transition-colors duration-gs-fast ease-gs-standard motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none",
+    // Interactive rows host a nested action control; keep flex/padding there.
+    interactive ? "flex" : "flex items-start gap-gs-3 px-gs-3 py-gs-3",
+    !interactive && size === "sm" && "gap-gs-2 py-gs-2",
     divided &&
       "rounded-gs-none [border-block-start:var(--control-border-width)_solid_var(--color-border-default)] first:[border-block-start-width:0] first:[border-start-start-radius:var(--radius-sm)] first:[border-start-end-radius:var(--radius-sm)] last:[border-end-start-radius:var(--radius-sm)] last:[border-end-end-radius:var(--radius-sm)]",
     hoverable && !disabled && "hover:bg-gs-action-hover",
-    interactive &&
-      "min-h-gs-11 min-w-gs-11 cursor-pointer focus-visible:bg-gs-action-hover focus-visible:outline-none focus-visible:shadow-gs-button-focus-inset",
     disabled && "cursor-not-allowed opacity-gs-disabled",
+  );
+}
+
+/**
+ * Inner action control for interactive rows. Keeps `role="button"` off the
+ * `<li>` so the parent `<ul>` retains valid listitem children.
+ */
+export function listItemActionClasses({
+  size = "md",
+  disabled = false,
+}: Pick<ListItemClassesOptions, "size" | "disabled"> = {}): string {
+  return clsx(
+    "gs-list-item-action flex min-h-gs-11 min-w-gs-0 w-full flex-auto items-start gap-gs-3 border-0 bg-transparent px-gs-3 py-gs-3 text-start font-inherit text-inherit",
+    size === "sm" && "gap-gs-2 py-gs-2",
+    disabled
+      ? "cursor-not-allowed"
+      : "cursor-pointer focus-visible:bg-gs-action-hover focus-visible:outline-none focus-visible:shadow-gs-button-focus-inset",
   );
 }
 

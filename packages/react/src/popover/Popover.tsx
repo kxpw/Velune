@@ -1,4 +1,10 @@
-import type { ForwardedRef, MouseEvent, ReactElement, ReactNode } from "react";
+import type {
+  FocusEvent,
+  ForwardedRef,
+  MouseEvent,
+  ReactElement,
+  ReactNode,
+} from "react";
 import {
   forwardRef,
   isValidElement,
@@ -15,6 +21,7 @@ import {
   dispatchCompoundSlots,
 } from "../shared/compound-slot";
 import { focusFirst } from "../shared/focus-trap";
+import { isDev } from "../shared/is-dev";
 import { Portal } from "../shared/portal";
 import { Slot } from "../shared/slot";
 import type { Placement } from "../shared/position";
@@ -79,10 +86,11 @@ function PopoverImpl(
     style: contentStyle,
     role: contentRole,
     children: contentChildren,
+    onBlur: contentOnBlur,
     ...contentProps
   } = content ?? {};
   const reactId = useId();
-  const panelId = id ?? `${reactId}-popover`;
+  const contentId = id ?? `${reactId}-popover`;
   const [stateOpen, setStateOpen] = useControllableState({
     value: openProp,
     defaultValue: defaultOpen,
@@ -207,8 +215,34 @@ function PopoverImpl(
     style: triggerStyle,
   } = trigger ?? {};
   if (!isValidElement(child)) {
+    if (isDev) {
+      console.warn(
+        "[velune] Popover: Popover.Trigger requires a single element child " +
+          "(e.g. a <Button>); nothing was rendered.",
+      );
+    }
     return null;
   }
+
+  // The panel is portaled to the end of <body>, so tabbing past its last
+  // focusable element would strand keyboard focus in the document with the
+  // popover still open. Close (without restoring focus) when focus moves to
+  // anything outside the panel and its trigger.
+  const handlePanelBlur = (event: FocusEvent<HTMLDivElement>) => {
+    contentOnBlur?.(event);
+    if (event.defaultPrevented) {
+      return;
+    }
+    const nextTarget = event.relatedTarget as Node | null;
+    if (
+      nextTarget &&
+      !event.currentTarget.contains(nextTarget) &&
+      !triggerRef.current?.contains(nextTarget)
+    ) {
+      restoreFocusOnCloseRef.current = false;
+      setOpen(false);
+    }
+  };
 
   const triggerNode = (
     <span
@@ -221,7 +255,7 @@ function PopoverImpl(
       <Slot
         aria-expanded={open}
         aria-haspopup="dialog"
-        {...(open ? { "aria-controls": panelId } : {})}
+        {...(open ? { "aria-controls": contentId } : {})}
         onClick={(event: MouseEvent<HTMLElement>) => {
           if (event.defaultPrevented || disabled) {
             return;
@@ -239,12 +273,13 @@ function PopoverImpl(
       {...props}
       {...contentProps}
       ref={composedFloatingRef}
-      id={panelId}
+      id={contentId}
       role={contentRole ?? "dialog"}
       data-gs-overlay-branch=""
       data-state="open"
       className={clsx(popoverClasses(), className, contentClassName)}
       tabIndex={-1}
+      onBlur={handlePanelBlur}
       style={{
         ...style,
         ...contentStyle,

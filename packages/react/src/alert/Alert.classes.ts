@@ -37,7 +37,7 @@ export const alertCloseClasses = dismissControlClasses(
 
 /** Classes for the Alert.Title element. */
 export const alertTitleClasses =
-  "gs-alert-title font-gs-medium leading-gs-normal text-gs-feedback-accent";
+  "gs-alert-title font-gs-medium leading-gs-normal text-gs-text";
 
 /** Classes for the Alert.Description element. */
 export const alertDescriptionClasses =

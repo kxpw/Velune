@@ -39,7 +39,7 @@ export const wizardStepButtonClasses =
 
 /** Style recipe for the step marker circle. */
 export const wizardMarkerClasses = createRecipe({
-  base: "gs-wizard-marker inline-flex size-gs-7 shrink-0 items-center justify-center rounded-gs-full bg-gs-surface text-gs-xs font-gs-medium leading-gs-none text-gs-text-secondary transition-[background-color,color,box-shadow,transform] duration-200 ease-gs-standard group-active:scale-95 group-focus-visible:shadow-gs-button-focus-border motion-reduce:transition-none motion-reduce:group-active:scale-100 [[data-reduced-motion=true]_&]:transition-none [[data-reduced-motion=true]_&]:group-active:scale-100 [&_svg]:block [&_svg]:size-gs-4",
+  base: "gs-wizard-marker inline-flex size-gs-7 shrink-0 items-center justify-center rounded-gs-full bg-gs-surface text-gs-xs font-gs-medium leading-gs-none text-gs-text-secondary transition-[background-color,color,box-shadow,transform] duration-gs-fast ease-gs-standard group-active:scale-95 group-focus-visible:shadow-gs-button-focus-border motion-reduce:transition-none motion-reduce:group-active:scale-100 [[data-reduced-motion=true]_&]:transition-none [[data-reduced-motion=true]_&]:group-active:scale-100 [&_svg]:block [&_svg]:size-gs-4",
   variants: {
     status: {
       current: "bg-gs-primary-strong text-gs-on-primary",

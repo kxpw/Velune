@@ -7,6 +7,18 @@ import { Slider } from "./Slider";
 afterEach(cleanup);
 
 describe("Slider", () => {
+  it("keeps the native input target at least 24px across orientations", () => {
+    const { rerender } = render(<Slider aria-label="Volume" />);
+    expect(
+      screen.getByRole("slider").parentElement?.classList.contains("h-gs-6"),
+    ).toBe(true);
+
+    rerender(<Slider aria-label="Volume" orientation="vertical" />);
+    expect(
+      screen.getByRole("slider").parentElement?.classList.contains("w-gs-6"),
+    ).toBe(true);
+  });
+
   it("sets readable displayNames", () => {
     expect(Slider.displayName).toBe("Slider");
     expect((Slider.Label as { displayName?: string }).displayName).toBe(
@@ -61,6 +73,8 @@ describe("Slider", () => {
 
     const sliders = screen.getAllByRole("slider");
     expect(sliders).toHaveLength(2);
+    expect(sliders[0]!.getAttribute("aria-label")).toBe("Price range minimum");
+    expect(sliders[1]!.getAttribute("aria-label")).toBe("Price range maximum");
     fireEvent.change(sliders[0]!, { target: { value: "35" } });
     expect(onValueChange).toHaveBeenCalledWith([35, 80]);
   });

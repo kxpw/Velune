@@ -12,7 +12,7 @@ describe("Tabs", () => {
     expect(Tabs.displayName).toBe("Tabs");
     expect(Tabs.List.displayName).toBe("Tabs.List");
     expect(Tabs.Trigger.displayName).toBe("Tabs.Trigger");
-    expect(Tabs.Panel.displayName).toBe("Tabs.Panel");
+    expect(Tabs.Content.displayName).toBe("Tabs.Content");
   });
 
   it("omits aria-controls when no panel is registered", () => {
@@ -42,7 +42,7 @@ describe("Tabs", () => {
             Preview
           </Tabs.Trigger>
         </Tabs.List>
-        <Tabs.Panel value="preview">Preview panel</Tabs.Panel>
+        <Tabs.Content value="preview">Preview panel</Tabs.Content>
       </Tabs>,
     );
 
@@ -59,8 +59,8 @@ describe("Tabs", () => {
           <Tabs.Trigger value="first">First</Tabs.Trigger>
           <Tabs.Trigger value="second">Second</Tabs.Trigger>
         </Tabs.List>
-        <Tabs.Panel value="first">First panel</Tabs.Panel>
-        <Tabs.Panel value="second">Second panel</Tabs.Panel>
+        <Tabs.Content value="first">First panel</Tabs.Content>
+        <Tabs.Content value="second">Second panel</Tabs.Content>
       </Tabs>,
     );
 
@@ -90,8 +90,8 @@ describe("Tabs", () => {
             ),
           )}
         </Tabs.List>
-        <Tabs.Panel value="first">First panel</Tabs.Panel>
-        <Tabs.Panel value="second">Second panel</Tabs.Panel>
+        <Tabs.Content value="first">First panel</Tabs.Content>
+        <Tabs.Content value="second">Second panel</Tabs.Content>
       </Tabs>
     );
     const { rerender } = render(renderTabs(false));
@@ -112,10 +112,10 @@ describe("Tabs", () => {
           <Tabs.Trigger value="first">First</Tabs.Trigger>
           <Tabs.Trigger value="second">Second</Tabs.Trigger>
         </Tabs.List>
-        <Tabs.Panel value="first">First panel</Tabs.Panel>
-        <Tabs.Panel value="second" forceMount hidden={false}>
+        <Tabs.Content value="first">First panel</Tabs.Content>
+        <Tabs.Content value="second" forceMount hidden={false}>
           Second panel
-        </Tabs.Panel>
+        </Tabs.Content>
       </Tabs>,
     );
 
@@ -131,7 +131,7 @@ describe("Tabs", () => {
         <Tabs.List fullWidth>
           <Tabs.Trigger value="first">First</Tabs.Trigger>
         </Tabs.List>
-        <Tabs.Panel value="first">Panel</Tabs.Panel>
+        <Tabs.Content value="first">Panel</Tabs.Content>
       </Tabs>,
     );
 
@@ -159,8 +159,8 @@ describe("Tabs", () => {
           <Tabs.Trigger value="first">First</Tabs.Trigger>
           <Tabs.Trigger value="second">Second</Tabs.Trigger>
         </Tabs.List>
-        <Tabs.Panel value="first">First panel</Tabs.Panel>
-        <Tabs.Panel value="second">Second panel</Tabs.Panel>
+        <Tabs.Content value="first">First panel</Tabs.Content>
+        <Tabs.Content value="second">Second panel</Tabs.Content>
       </Tabs>,
     );
 
@@ -180,8 +180,8 @@ describe("Tabs", () => {
           <Tabs.Trigger value="first">First</Tabs.Trigger>
           <Tabs.Trigger value="second">Second</Tabs.Trigger>
         </Tabs.List>
-        <Tabs.Panel value="first">First panel</Tabs.Panel>
-        <Tabs.Panel value="second">Second panel</Tabs.Panel>
+        <Tabs.Content value="first">First panel</Tabs.Content>
+        <Tabs.Content value="second">Second panel</Tabs.Content>
       </Tabs>,
     );
     const first = screen.getByRole("tab", { name: "First" });
@@ -203,8 +203,8 @@ describe("Tabs", () => {
           <Tabs.Trigger value="first">First</Tabs.Trigger>
           <Tabs.Trigger value="second">Second</Tabs.Trigger>
         </Tabs.List>
-        <Tabs.Panel value="first">First panel</Tabs.Panel>
-        <Tabs.Panel value="second">Second panel</Tabs.Panel>
+        <Tabs.Content value="first">First panel</Tabs.Content>
+        <Tabs.Content value="second">Second panel</Tabs.Content>
       </Tabs>,
     );
 
@@ -222,8 +222,8 @@ describe("Tabs", () => {
           {showFirst ? <Tabs.Trigger value="first">First</Tabs.Trigger> : null}
           <Tabs.Trigger value="second">Second</Tabs.Trigger>
         </Tabs.List>
-        <Tabs.Panel value="first">First panel</Tabs.Panel>
-        <Tabs.Panel value="second">Second panel</Tabs.Panel>
+        <Tabs.Content value="first">First panel</Tabs.Content>
+        <Tabs.Content value="second">Second panel</Tabs.Content>
       </Tabs>
     );
     const { rerender } = render(renderTabs(true));
@@ -242,8 +242,8 @@ describe("Tabs", () => {
           </Tabs.Trigger>
           <Tabs.Trigger value="second">Second</Tabs.Trigger>
         </Tabs.List>
-        <Tabs.Panel value="first">First panel</Tabs.Panel>
-        <Tabs.Panel value="second">Second panel</Tabs.Panel>
+        <Tabs.Content value="first">First panel</Tabs.Content>
+        <Tabs.Content value="second">Second panel</Tabs.Content>
       </Tabs>
     );
     const { rerender } = render(renderTabs(false));
@@ -265,8 +265,8 @@ describe("Tabs", () => {
             {createPortal(<button>Portal action</button>, document.body)}
           </Tabs.Trigger>
         </Tabs.List>
-        <Tabs.Panel value="first">First panel</Tabs.Panel>
-        <Tabs.Panel value="second">Second panel</Tabs.Panel>
+        <Tabs.Content value="first">First panel</Tabs.Content>
+        <Tabs.Content value="second">Second panel</Tabs.Content>
       </Tabs>,
     );
 

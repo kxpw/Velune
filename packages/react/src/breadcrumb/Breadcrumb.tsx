@@ -17,7 +17,13 @@ import {
 
 function ChevronIcon() {
   return (
-    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+    <svg
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+      className="rtl:-scale-x-100"
+    >
       <path
         d="M6 4L10 8L6 12"
         stroke="currentColor"

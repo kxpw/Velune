@@ -10,12 +10,12 @@ import {
   Suspense,
   useEffect,
   useId,
-  useLayoutEffect,
   useMemo,
   useRef,
   useState,
 } from "react";
 import { useControllableState } from "@velune/hooks";
+import { useIsomorphicLayoutEffect } from "../shared/use-isomorphic-layout-effect";
 import { clsx } from "clsx";
 import {
   selectCheckIconClasses,
@@ -48,6 +48,7 @@ import {
   omitCompoundSlotProps,
 } from "../shared/compound-slot";
 import { useComposedRefs } from "../shared/compose-refs";
+import { useDirection } from "../shared/use-direction";
 import {
   findEnabledIndex,
   type LinearNavigationIntent,
@@ -102,7 +103,7 @@ function SelectImpl(
     onValueChange,
     onSearch,
     searchPlaceholder = "Search…",
-    dir = "ltr",
+    dir: dirProp,
     size = "md",
     multiple = false,
     searchable = false,
@@ -111,6 +112,9 @@ function SelectImpl(
     disabled = false,
     fullWidth = false,
     required = false,
+    open: openProp,
+    defaultOpen = false,
+    onOpenChange,
     name,
     form,
     autoComplete,
@@ -124,6 +128,7 @@ function SelectImpl(
   }: SelectProps,
   ref: ForwardedRef<HTMLDivElement>,
 ) {
+  const [dir, dirRef] = useDirection(dirProp);
   const composition = useMemo(
     () => collectSelectComposition(children),
     [children],
@@ -168,7 +173,11 @@ function SelectImpl(
     value,
     defaultValue,
   });
-  const [stateOpen, setOpen] = useState(false);
+  const [stateOpen, setOpen] = useControllableState({
+    value: openProp,
+    defaultValue: defaultOpen,
+    onChange: onOpenChange,
+  });
   const open = stateOpen && !disabled;
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
@@ -224,9 +233,9 @@ function SelectImpl(
       setOpen(false);
       setQuery("");
     }
-  }, [disabled, stateOpen]);
+  }, [disabled, setOpen, stateOpen]);
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (!filteredFlat[activeIndex] || filteredFlat[activeIndex]?.disabled) {
       const firstEnabled = filteredFlat.findIndex((option) => !option.disabled);
       setActiveIndex(Math.max(0, firstEnabled));
@@ -305,6 +314,18 @@ function SelectImpl(
     );
     if (nextIndex >= 0) setActiveIndex(nextIndex);
   };
+
+  // aria-activedescendant keeps DOM focus on the trigger, so the browser
+  // never scrolls the active option into view on its own. The virtualized
+  // list handles this itself through scrollToIndex.
+  useEffect(() => {
+    if (!open || shouldVirtualize || activeIndex < 0) {
+      return;
+    }
+    listboxRef.current
+      ?.querySelector<HTMLElement>("[data-active]")
+      ?.scrollIntoView?.({ block: "nearest" });
+  }, [activeIndex, open, shouldVirtualize]);
 
   // Standard listbox open behavior: highlight the selected option, or the
   // first/last enabled option when nothing is selected.
@@ -524,21 +545,24 @@ function SelectImpl(
           "className",
           "children",
         ]);
+        const hasGroupLabel = item.label !== "";
+        const groupLabelId =
+          groupLabelProps.id ?? `${listboxId}-group-${itemIndex}-label`;
         return (
           <div
             {...groupProps}
             key={`group-${itemIndex}`}
             className={clsx(selectGroupClasses, groupSlot.className)}
             role="group"
-            aria-label={labelToText(item.label) || undefined}
+            aria-labelledby={hasGroupLabel ? groupLabelId : undefined}
           >
             <div
               {...groupLabelProps}
+              id={hasGroupLabel ? groupLabelId : groupLabelProps.id}
               className={clsx(
                 selectGroupLabelClasses,
                 item.labelProps?.className,
               )}
-              aria-hidden="true"
             >
               {item.label}
             </div>
@@ -555,6 +579,7 @@ function SelectImpl(
     })
   ) : (
     <div
+      role="status"
       {...(query.trim() ? noMatches : empty)}
       className={clsx(
         selectEmptyClasses,
@@ -601,7 +626,7 @@ function SelectImpl(
             placeholder={searchPlaceholder}
             value={query}
             aria-label={searchPlaceholder}
-            aria-controls={listboxId}
+            aria-controls={open ? listboxId : undefined}
             aria-autocomplete="list"
             aria-activedescendant={
               activeOption ? getOptionId(activeIndex) : undefined
@@ -644,7 +669,8 @@ function SelectImpl(
       </div>
     </div>
   ) : null;
-  const composedTriggerRef = useComposedRefs(setTriggerNode, ref);
+  const triggerDirRef = useComposedRefs(setTriggerNode, dirRef);
+  const composedTriggerRef = useComposedRefs(triggerDirRef, ref);
   const triggerProps = omitCompoundSlotProps(trigger, [
     "placeholder",
     "className",
@@ -655,7 +681,7 @@ function SelectImpl(
   const control = (
     <div
       {...(hasFieldChrome ? {} : props)}
-      ref={hasFieldChrome ? setTriggerNode : composedTriggerRef}
+      ref={hasFieldChrome ? triggerDirRef : composedTriggerRef}
       id={hasFieldChrome ? undefined : fieldId}
       className={clsx(
         selectClasses({ size, fullWidth, disabled }),
@@ -667,7 +693,7 @@ function SelectImpl(
       data-disabled={disabled ? "true" : undefined}
       data-searchable={searchable ? "true" : undefined}
       data-full-width={fullWidth && !hasFieldChrome ? "true" : undefined}
-      dir={dir}
+      dir={dirProp}
       onBlur={handleControlBlur}
       onKeyDown={handleControlKeyDown}
     >
@@ -717,7 +743,7 @@ function SelectImpl(
           type="button"
           role="combobox"
           aria-expanded={open}
-          aria-controls={listboxId}
+          aria-controls={open ? listboxId : undefined}
           aria-haspopup="listbox"
           aria-activedescendant={
             open && activeOption ? getOptionId(activeIndex) : undefined
@@ -789,7 +815,7 @@ function SelectImpl(
       size={size}
       disabled={disabled}
       invalid={isInvalid}
-      dir={dir}
+      dir={dirProp}
       label={
         label
           ? {

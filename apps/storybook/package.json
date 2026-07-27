@@ -4,18 +4,19 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "storybook dev -p 6006 --disable-telemetry",
+    "dev": "pnpm -w run build:packages && storybook dev -p 6006 --disable-telemetry",
     "build": "storybook build -o storybook-static --disable-telemetry",
     "test": "vitest run --passWithNoTests",
     "lint": "eslint .",
     "typecheck": "node -e \"console.log('Storybook typecheck covered by build')\""
   },
   "dependencies": {
-    "velune": "workspace:*",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "velune": "workspace:*"
   },
   "devDependencies": {
+    "@storybook/addon-a11y": "10.5.3",
     "@storybook/react": "^10.5.3",
     "@storybook/react-vite": "^10.5.3",
     "@tailwindcss/vite": "^4.3.2",

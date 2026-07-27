@@ -15,7 +15,7 @@ export const toastActionClasses =
 
 export const toastCloseClasses = dismissControlClasses(
   "reveal",
-  "gs-toast-close absolute right-gs-0 top-gs-0 m-gs-0",
+  "gs-toast-close absolute end-gs-0 top-gs-0 m-gs-0",
 );
 
 export function toastIndicatorClasses(className?: string): string {
@@ -23,10 +23,10 @@ export function toastIndicatorClasses(className?: string): string {
 }
 
 export const toastRootClasses =
-  "gs-toast group/toast pointer-events-auto relative grid min-w-[min(var(--toast-min-width),100%)] max-w-full grid-cols-1 select-none items-start gap-x-gs-3 box-border rounded-gs-sm border border-gs-border-default bg-gs-surface-raised bg-gs-surface-highlight px-gs-4 py-gs-3 pe-gs-12 font-inherit text-gs-sm leading-gs-normal text-gs-text shadow-gs-2 touch-pan-y sm:grid-cols-[minmax(0,1fr)_auto] data-[swipe-direction=down]:touch-pan-x data-[swipe-direction=up]:touch-pan-x data-[swipe=start]:[transform:translate3d(var(--gs-toast-swipe-x,0),var(--gs-toast-swipe-y,0),0)] data-[swipe=move]:[transform:translate3d(var(--gs-toast-swipe-x,0),var(--gs-toast-swipe-y,0),0)] data-[swipe=start]:animate-none data-[swipe=move]:animate-none data-[swipe=cancel]:translate-none data-[swipe=cancel]:animate-none data-[swipe=cancel]:transition-transform data-[swipe=cancel]:duration-200 data-[swipe=cancel]:ease-gs-standard motion-reduce:animate-none motion-reduce:transition-none [[data-reduced-motion=true]_&]:animate-none [[data-reduced-motion=true]_&]:transition-none";
+  "gs-toast group/toast pointer-events-auto relative grid min-w-[min(var(--toast-min-width),100%)] max-w-full grid-cols-1 select-none items-start gap-x-gs-3 box-border rounded-gs-sm border border-gs-border-default bg-gs-surface-raised bg-gs-surface-highlight px-gs-4 py-gs-3 pe-gs-12 font-inherit text-gs-sm leading-gs-normal text-gs-text shadow-gs-2 touch-pan-y sm:grid-cols-[minmax(0,1fr)_auto] data-[swipe-direction=down]:touch-pan-x data-[swipe-direction=up]:touch-pan-x data-[swipe=start]:[transform:translate3d(var(--gs-toast-swipe-x,0),var(--gs-toast-swipe-y,0),0)] data-[swipe=move]:[transform:translate3d(var(--gs-toast-swipe-x,0),var(--gs-toast-swipe-y,0),0)] data-[swipe=start]:animate-none data-[swipe=move]:animate-none data-[swipe=cancel]:translate-none data-[swipe=cancel]:animate-none data-[swipe=cancel]:transition-transform data-[swipe=cancel]:duration-gs-fast data-[swipe=cancel]:ease-gs-standard motion-reduce:animate-none motion-reduce:transition-none [[data-reduced-motion=true]_&]:animate-none [[data-reduced-motion=true]_&]:transition-none";
 
 export const toastTitleClasses =
-  "gs-toast-title wrap-anywhere text-gs-sm font-gs-medium leading-gs-tight text-gs-feedback-accent";
+  "gs-toast-title wrap-anywhere text-gs-sm font-gs-medium leading-gs-tight text-gs-text";
 
 export const toastDescriptionClasses =
   "gs-toast-description wrap-anywhere text-gs-sm font-gs-regular leading-gs-tight text-gs-text-secondary";

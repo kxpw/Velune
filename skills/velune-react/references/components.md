@@ -2,10 +2,10 @@
 
 ## Contents
 
-- Foundations and layout: Box, Container, Flex, Grid, Stack, Text, Divider
+- Foundations and layout: Box, Container, Flex, Grid, Stack, Text, Separator
 - Inputs: Button, Input, TextArea, Checkbox, Radio, Switch, Select, Combobox, Slider, DatePicker, DateRangePicker, Form
-- Navigation: Breadcrumb, Sidebar, Tabs, Pagination, Collapse, Wizard
-- Overlays: Modal, Drawer, Dropdown, Popover, Tooltip
+- Navigation: Breadcrumb, Sidebar, Tabs, Pagination, Accordion, Wizard
+- Overlays: Dialog, Sheet, DropdownMenu, Popover, Tooltip
 - Feedback: Alert, Progress, Spinner, Skeleton, Toast
 - Data display: Card, ReliefCard, Avatar, Badge, Tag, List, Table, VirtualTable
 
@@ -107,7 +107,7 @@ Accessible navigation trail composed from `Breadcrumb.Item`; the last item recei
 
 ## Sidebar
 
-Composable application rail. Wrap with `Sidebar.Provider`, then compose `Header` / `Content` / `Footer`, Group / Menu slots, and `Trigger`. Put the provider inside a `min-h-svh` (or fixed-height) parent — it uses `h-full`. Place main content as a flex sibling of `Sidebar`. Collapse with `collapsible="icon" | "offcanvas" | "none"`; pass `tooltip` on `MenuButton` for icon-rail labels; toggle with `Ctrl/Cmd+B` (opt out via `enableKeyboardShortcut={false}`; ignored in editable fields). Items that include `MenuSub` expand/collapse from the parent `MenuButton` when expanded (submenu triggers are always buttons). Override the nav name with `aria-label`. Mobile uses `Drawer`.
+Composable application rail. Wrap with `Sidebar.Provider`, then compose `Header` / `Content` / `Footer`, Group / Menu slots, and `Trigger`. Put the provider inside a `min-h-svh` (or fixed-height) parent — it uses `h-full`. Place main content as a flex sibling of `Sidebar`. Accordion with `collapsible="icon" | "offcanvas" | "none"`; pass `tooltip` on `MenuButton` for icon-rail labels; toggle with `Ctrl/Cmd+B` (opt out via `enableKeyboardShortcut={false}`; ignored in editable fields). Items that include `MenuSub` expand/collapse from the parent `MenuButton` when expanded (submenu triggers are always buttons). Override the nav name with `aria-label`. Mobile uses `Sheet`.
 
 ```tsx
 <div className="min-h-svh">
@@ -166,17 +166,17 @@ Native checkbox with checked, unchecked, indeterminate, disabled, and `sm | md |
 </Checkbox.Group>
 ```
 
-## Collapse
+## Accordion
 
-Accordion/disclosure with single or multiple selection and filled/plain variants. Compose `Collapse.Item`, `Collapse.Trigger`, and `Collapse.Content`.
+Accordion/disclosure with single or multiple selection and filled/plain variants. Compose `Accordion.Item`, `Accordion.Trigger`, and `Accordion.Content`.
 
 ```tsx
-<Collapse defaultValue="details">
-  <Collapse.Item value="details">
-    <Collapse.Trigger>Details</Collapse.Trigger>
-    <Collapse.Content>Project details</Collapse.Content>
-  </Collapse.Item>
-</Collapse>
+<Accordion defaultValue="details">
+  <Accordion.Item value="details">
+    <Accordion.Trigger>Details</Accordion.Trigger>
+    <Accordion.Content>Project details</Accordion.Content>
+  </Accordion.Item>
+</Accordion>
 ```
 
 ## Container
@@ -212,45 +212,45 @@ Paired date fields and a shared range calendar with locale, direction, bounds, r
 </DateRangePicker>
 ```
 
-## Divider
+## Separator
 
-Horizontal or vertical separator with optional label, alignment, tone, and dashed style.
-
-```tsx
-<Divider tone="subtle">Or continue with</Divider>
-```
-
-## Drawer
-
-Portal overlay placed left, right, top, or bottom. Compose `Drawer.Content`, `Header`, `Body`, `Footer`, and optional `Close`.
+Horizontal or vertical separator with optional label, alignment, variant, and dashed style.
 
 ```tsx
-<Drawer open={open} onOpenChange={setOpen} placement="right">
-  <Drawer.Content>
-    <Drawer.Header>
-      <Drawer.Title>Filters</Drawer.Title>
-    </Drawer.Header>
-    <Drawer.Body>Filter controls</Drawer.Body>
-  </Drawer.Content>
-</Drawer>
+<Separator variant="subtle">Or continue with</Separator>
 ```
 
-## Dropdown
+## Sheet
+
+Portal overlay placed left, right, top, or bottom. Compose `Sheet.Content`, `Header`, `Body`, `Footer`, and optional `Close`.
+
+```tsx
+<Sheet open={open} onOpenChange={setOpen} placement="right">
+  <Sheet.Content>
+    <Sheet.Header>
+      <Sheet.Title>Filters</Sheet.Title>
+    </Sheet.Header>
+    <Sheet.Body>Filter controls</Sheet.Body>
+  </Sheet.Content>
+</Sheet>
+```
+
+## DropdownMenu
 
 Action or selection menu with React Aria menu semantics, keyboard navigation, sections, separators, links, disabled items, and single or multiple selection.
 
 ```tsx
-<Dropdown fullWidth={false}>
-  <Dropdown.Trigger>
+<DropdownMenu fullWidth={false}>
+  <DropdownMenu.Trigger>
     <Button variant="secondary">Actions</Button>
-  </Dropdown.Trigger>
-  <Dropdown.Menu aria-label="Project actions" onAction={runAction}>
-    <Dropdown.Item value="duplicate">Duplicate</Dropdown.Item>
-    <Dropdown.Item value="delete" tone="danger">
+  </DropdownMenu.Trigger>
+  <DropdownMenu.Content aria-label="Project actions" onAction={runAction}>
+    <DropdownMenu.Item value="duplicate">Duplicate</DropdownMenu.Item>
+    <DropdownMenu.Item value="delete" tone="danger">
       Delete project
-    </Dropdown.Item>
-  </Dropdown.Menu>
-</Dropdown>
+    </DropdownMenu.Item>
+  </DropdownMenu.Content>
+</DropdownMenu>
 ```
 
 ## Flex
@@ -317,19 +317,19 @@ Scan-friendly collection with `List.Item`, loading/empty states, `sm | md` sizes
 </List>
 ```
 
-## Modal
+## Dialog
 
-Blocking portal dialog with `sm | md | lg | fullscreen` sizes. Compose `Modal.Content`, `Header`, `Body`, `Footer`, and optional `Close`.
+Blocking portal dialog with `sm | md | lg | fullscreen` sizes. Compose `Dialog.Content`, `Header`, `Body`, `Footer`, and optional `Close`.
 
 ```tsx
-<Modal open={open} onOpenChange={setOpen}>
-  <Modal.Content>
-    <Modal.Header>
-      <Modal.Title>Confirm</Modal.Title>
-    </Modal.Header>
-    <Modal.Body>Details</Modal.Body>
-  </Modal.Content>
-</Modal>
+<Dialog open={open} onOpenChange={setOpen}>
+  <Dialog.Content>
+    <Dialog.Header>
+      <Dialog.Title>Confirm</Dialog.Title>
+    </Dialog.Header>
+    <Dialog.Body>Details</Dialog.Body>
+  </Dialog.Content>
+</Dialog>
 ```
 
 ## Pagination
@@ -337,7 +337,7 @@ Blocking portal dialog with `sm | md | lg | fullscreen` sizes. Compose `Modal.Co
 Numbered or simple previous/next navigation. Provide page, total, pageSize, and `onChange`.
 
 ```tsx
-<Pagination page={page} total={120} pageSize={10} onPageChange={setPage} />
+<Pagination page={page} total={120} pageSize={10} onValueChange={setPage} />
 ```
 
 ## Popover
@@ -430,7 +430,7 @@ Indeterminate status with `sm | md | lg` sizes and semantic tones. Always provid
 Vertical layout with tokenized gaps, alignment, optional reverse order, and dividers. Use `gap`; the previous `spacing` prop was removed. Layout props accept breakpoint objects.
 
 ```tsx
-<Stack gap={{ base: "3", md: "4" }} divider={<Divider />}>
+<Stack gap={{ base: "3", md: "4" }} divider={<Separator />}>
   <Input>
     <Input.Label>Email</Input.Label>
   </Input>
@@ -443,7 +443,7 @@ Vertical layout with tokenized gaps, alignment, optional reverse order, and divi
 Immediate boolean setting with `sm | md | lg` sizes, loading, description, and form participation. `onChange` receives a boolean.
 
 ```tsx
-<Switch checked={enabled} onCheckedChange={setEnabled}>
+<Switch checked={enabled} onValueChange={setEnabled}>
   Notifications
 </Switch>
 ```
@@ -465,7 +465,7 @@ Peer-view navigation with underline/block variants and horizontal/vertical orien
   <Tabs.List>
     <Tabs.Trigger value="preview">Preview</Tabs.Trigger>
   </Tabs.List>
-  <Tabs.Panel value="preview">Rendered result</Tabs.Panel>
+  <Tabs.Content value="preview">Rendered result</Tabs.Content>
 </Tabs>
 ```
 

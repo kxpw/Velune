@@ -446,6 +446,70 @@ describe("Select", () => {
     expect(document.querySelector(".gs-select-panel")).toBeNull();
   });
 
+  it("opens when defaultOpen is set", () => {
+    render(
+      <TestSelect defaultOpen options={[{ value: "ready", label: "Ready" }]} />,
+    );
+
+    expect(document.querySelector(".gs-select-panel")).not.toBeNull();
+    expect(screen.getByRole("combobox").getAttribute("aria-expanded")).toBe(
+      "true",
+    );
+  });
+
+  it("supports controlled open state", () => {
+    const onOpenChange = vi.fn();
+    const { rerender } = render(
+      <TestSelect
+        open={false}
+        onOpenChange={onOpenChange}
+        options={[{ value: "ready", label: "Ready" }]}
+      />,
+    );
+
+    expect(document.querySelector(".gs-select-panel")).toBeNull();
+    fireEvent.click(screen.getByRole("combobox"));
+    expect(onOpenChange).toHaveBeenCalledWith(true);
+    expect(document.querySelector(".gs-select-panel")).toBeNull();
+
+    rerender(
+      <TestSelect
+        open
+        onOpenChange={onOpenChange}
+        options={[{ value: "ready", label: "Ready" }]}
+      />,
+    );
+    expect(document.querySelector(".gs-select-panel")).not.toBeNull();
+
+    fireEvent.click(screen.getByRole("combobox"));
+    expect(onOpenChange).toHaveBeenLastCalledWith(false);
+    expect(document.querySelector(".gs-select-panel")).not.toBeNull();
+  });
+
+  it("notifies onOpenChange when disabled forces the panel closed", () => {
+    const onOpenChange = vi.fn();
+    const { rerender } = render(
+      <TestSelect
+        open
+        onOpenChange={onOpenChange}
+        options={[{ value: "ready", label: "Ready" }]}
+      />,
+    );
+    expect(document.querySelector(".gs-select-panel")).not.toBeNull();
+
+    rerender(
+      <TestSelect
+        open
+        disabled
+        onOpenChange={onOpenChange}
+        options={[{ value: "ready", label: "Ready" }]}
+      />,
+    );
+
+    expect(document.querySelector(".gs-select-panel")).toBeNull();
+    expect(onOpenChange).toHaveBeenCalledWith(false);
+  });
+
   it.each([false, true])(
     "lets consumers cancel keyboard navigation with field chrome=%s",
     (withFieldChrome) => {
@@ -516,5 +580,35 @@ describe("Select", () => {
     expect(document.querySelector(".gs-select-empty")?.textContent).toBe(
       "لا توجد نتائج",
     );
+  });
+
+  it("scrolls the active option into view as keyboard navigation moves it", () => {
+    // jsdom does not implement scrollIntoView; stub it so the effect that
+    // keeps the active option visible can be observed.
+    const scrollIntoView = vi.fn();
+    const original = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = scrollIntoView;
+    try {
+      render(
+        <TestSelect
+          label="Status"
+          options={[
+            { value: "backlog", label: "Backlog" },
+            { value: "ready", label: "Ready" },
+            { value: "in-progress", label: "In progress" },
+            { value: "done", label: "Done" },
+          ]}
+        />,
+      );
+
+      const trigger = screen.getByRole("combobox");
+      fireEvent.click(trigger);
+      fireEvent.keyDown(trigger, { key: "ArrowDown" });
+      fireEvent.keyDown(trigger, { key: "ArrowDown" });
+
+      expect(scrollIntoView).toHaveBeenCalledWith({ block: "nearest" });
+    } finally {
+      Element.prototype.scrollIntoView = original;
+    }
   });
 });

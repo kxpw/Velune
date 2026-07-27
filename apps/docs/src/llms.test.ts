@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { components } from "./component-data";
+import { components } from "./component-docs/component-data";
 
 const publicDir = path.resolve(import.meta.dirname, "..", "public");
 

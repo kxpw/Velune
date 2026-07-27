@@ -8,6 +8,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Velune</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Keep in sync with getThemeScript() defaults from @velune/hooks. -->
+    <script>
+      (()=>{var k="velune-theme",d="system",t;try{t=localStorage.getItem(k);}catch(_){}if(t!=="light"&&t!=="dark"&&t!=="system")t=d;var r=t==="system"?(typeof matchMedia==="function"&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):t;var e=document.documentElement;e.classList.remove("light","dark");e.classList.add(r);e.setAttribute("data-theme",r);})();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

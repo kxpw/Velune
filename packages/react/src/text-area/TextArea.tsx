@@ -5,7 +5,8 @@ import type {
   FormEvent,
   ReactNode,
 } from "react";
-import { forwardRef, useCallback, useId, useLayoutEffect, useRef } from "react";
+import { forwardRef, useCallback, useId, useRef } from "react";
+import { useIsomorphicLayoutEffect } from "../shared/use-isomorphic-layout-effect";
 import { clsx } from "clsx";
 import { useControllableState } from "@velune/hooks";
 import {
@@ -130,9 +131,11 @@ function TextAreaImpl(
     "aria-invalid": ariaInvalid,
     style,
     ...props
-  }: TextAreaProps,
+  }: TextAreaProps & { onValueChange?: unknown },
   ref: ForwardedRef<HTMLTextAreaElement>,
 ) {
+  const { onValueChange: _formOnValueChange, ...textAreaDomProps } = props;
+  void _formOnValueChange;
   const { label, description, errorMessage } =
     collectTextAreaComposition(children);
   const generatedId = useId();
@@ -174,7 +177,7 @@ function TextAreaImpl(
     [ref],
   );
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (!autosizeConfig.enabled || !localRef.current) {
       return;
     }
@@ -190,7 +193,7 @@ function TextAreaImpl(
     currentValue,
   ]);
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const form = localRef.current?.form;
     if (!form || isControlled) {
       return;
@@ -198,7 +201,7 @@ function TextAreaImpl(
     const handleReset = () => setCurrentValue(initialValueRef.current);
     form.addEventListener("reset", handleReset);
     return () => form.removeEventListener("reset", handleReset);
-  }, [isControlled, props.form, setCurrentValue]);
+  }, [isControlled, textAreaDomProps.form, setCurrentValue]);
 
   const handleChange = (event: ChangeEvent<HTMLTextAreaElement>) => {
     setCurrentValue(event.currentTarget.value);
@@ -227,6 +230,7 @@ function TextAreaImpl(
   const shellStyle = {
     ["--gs-textarea-min-rows" as string]: String(autosizeConfig.minRows),
     ["--gs-textarea-max-rows" as string]: String(autosizeConfig.maxRows),
+    ...(!hasFieldChrome ? style : undefined),
   } as CSSProperties;
 
   const shell = (
@@ -264,10 +268,9 @@ function TextAreaImpl(
           resize,
           autosize: autosizeConfig.enabled,
         })}
-        style={style}
         onChange={handleChange}
         onInput={handleInput}
-        {...props}
+        {...textAreaDomProps}
       />
       {showCount ? (
         <span className={textAreaFooterClasses}>
@@ -290,6 +293,7 @@ function TextAreaImpl(
   return (
     <FieldChrome
       className={className}
+      style={style}
       fieldClassName={inputFieldClasses}
       fullWidth={fullWidth}
       fullWidthClassName={textAreaFieldFullWidthClasses}
