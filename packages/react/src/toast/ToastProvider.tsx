@@ -172,6 +172,8 @@ function ToastProviderImpl(
           ref={composedRef}
           className={clsx(toastViewportClasses({ position }), className)}
           data-position={position}
+          data-gs-overlay-branch=""
+          data-gs-overlay-persistent=""
           role="region"
           aria-label={label.trim() || "Notifications"}
           tabIndex={-1}

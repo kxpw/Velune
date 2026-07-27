@@ -20,7 +20,7 @@ export const calendarNavButtonClasses =
 
 /** Extra motion/disabled styling for range calendar nav buttons. */
 export const calendarNavButtonMotionClasses =
-  "transition-[background-color,color,box-shadow,transform] duration-150 ease-gs-standard active:scale-95 disabled:cursor-not-allowed disabled:text-gs-text-disabled motion-reduce:transition-none motion-reduce:active:scale-100 [[data-reduced-motion=true]_&]:transition-none [[data-reduced-motion=true]_&]:active:scale-100";
+  "transition-[background-color,color,box-shadow,transform] duration-gs-fast ease-gs-standard active:scale-95 disabled:cursor-not-allowed disabled:text-gs-text-disabled motion-reduce:transition-none motion-reduce:active:scale-100 [[data-reduced-motion=true]_&]:transition-none [[data-reduced-motion=true]_&]:active:scale-100";
 
 /** Extra padding on the range calendar header. */
 export const calendarRangeHeaderPaddingClasses = "px-gs-1 pt-gs-1";

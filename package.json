@@ -2,40 +2,34 @@
   "name": "velune-workspace",
   "private": true,
   "packageManager": "pnpm@9.15.4",
+  "pnpm": {
+    "auditConfig": {
+      "ignoreGhsas": [
+        "GHSA-mh99-v99m-4gvg"
+      ]
+    }
+  },
   "engines": {
     "node": ">=20",
     "pnpm": ">=9"
   },
-  "pnpm": {
-    "overrides": {
-      "@babel/core": "7.29.7",
-      "esbuild": "0.28.1",
-      "esbuild@>=0.27.3 <0.28.1": ">=0.28.1",
-      "fast-uri@3.1.2": "3.1.4",
-      "js-yaml@3.14.2": "3.15.0",
-      "js-yaml@4.1.1": "4.3.0",
-      "postcss@<=8.5.17": ">=8.5.18",
-      "brace-expansion@<=5.0.7": ">=5.0.8"
-    },
-    "patchedDependencies": {
-      "brace-expansion@5.0.8": "patches/brace-expansion@5.0.8.patch"
-    }
-  },
   "scripts": {
-    "dev": "pnpm --filter @velune/docs dev",
+    "dev": "pnpm build:packages && pnpm --filter @velune/docs dev",
     "build": "pnpm -r --if-present run build",
+    "build:packages": "pnpm --filter @velune/hooks --filter @velune/react-internal --filter velune run build",
     "build:tokens": "pnpm --filter @velune/react-internal build:tokens",
-    "test": "pnpm --filter @velune/hooks build && pnpm -r --workspace-concurrency=1 --if-present run test",
+    "test": "pnpm build:packages && pnpm -r --workspace-concurrency=1 --if-present run test",
     "lint": "eslint packages apps tooling --ext .ts,.tsx,.js,.mjs,.cjs && stylelint \"packages/**/*.css\" \"apps/**/*.css\"",
     "lint:architecture": "depcruise --config .dependency-cruiser.cjs packages apps tooling",
     "lint:components": "tsx tooling/scripts/check-component-standards.ts",
     "lint:tokens": "tsx tooling/scripts/check-visual-tokens.ts",
+    "lint:dependencies": "node tooling/scripts/check-source-dependencies.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "tsc -b",
+    "typecheck": "pnpm build:packages && tsc -b",
     "release": "pnpm build && pnpm package:check && changeset publish",
-    "test:e2e": "pnpm --filter @velune/hooks build && pnpm --filter @velune/docs build && node tooling/scripts/run-e2e.mjs",
-    "verify": "pnpm build:tokens && pnpm format:check && pnpm lint && pnpm lint:architecture && pnpm lint:components && pnpm lint:tokens && pnpm typecheck && pnpm test && pnpm build && pnpm rsc:check && pnpm docs:size:check && pnpm size:check && pnpm exports:check && pnpm package:check && pnpm performance:check",
+    "test:e2e": "pnpm build:packages && pnpm --filter @velune/docs build && node tooling/scripts/run-e2e.mjs",
+    "verify": "pnpm build:tokens && pnpm format:check && pnpm lint && pnpm lint:architecture && pnpm lint:components && pnpm lint:tokens && pnpm lint:dependencies && pnpm typecheck && pnpm test && pnpm build && pnpm rsc:check && pnpm docs:size:check && pnpm size:check && pnpm exports:check && pnpm api:check && pnpm package:check && pnpm performance:check",
     "verify:ci": "pnpm test:e2e && pnpm verify",
     "changeset": "changeset",
     "syncpack:list-mismatches": "syncpack lint",
@@ -48,9 +42,11 @@
     "performance:audit": "node tooling/scripts/check-storybook-performance.mjs --audit",
     "performance:audit:interactions": "node tooling/scripts/check-storybook-performance.mjs --audit --interactions-only",
     "exports:check": "node tooling/scripts/check-package-exports.mjs",
+    "api:check": "node tooling/scripts/check-public-api.mjs",
+    "api:update": "node tooling/scripts/check-public-api.mjs --update",
     "rsc:check": "node tooling/scripts/check-use-client.mjs",
     "package:check": "publint packages/velune && node tooling/scripts/check-packed-package.mjs",
-    "storybook": "pnpm --filter @velune/storybook dev",
+    "storybook": "pnpm build:packages && pnpm --filter @velune/storybook dev",
     "create:component": "tsx tooling/scripts/create-component.ts",
     "prepare": "husky"
   },

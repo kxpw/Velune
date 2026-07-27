@@ -6,7 +6,11 @@ export default defineConfig({
   outExtension: ({ format }) => ({
     js: format === "esm" ? ".mjs" : ".cjs",
   }),
-  dts: true,
+  dts: {
+    compilerOptions: {
+      composite: false,
+    },
+  },
   sourcemap: true,
   clean: true,
   treeshake: true,

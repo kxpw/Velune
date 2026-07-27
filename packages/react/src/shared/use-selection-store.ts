@@ -1,4 +1,5 @@
-import { useLayoutEffect, useRef } from "react";
+import { useRef } from "react";
+import { useIsomorphicLayoutEffect } from "./use-isomorphic-layout-effect";
 
 export const subscribeToNothing = () => () => {};
 export const undefinedSnapshot = () => undefined;
@@ -30,7 +31,7 @@ export function useSelectionStore<T>(value: T) {
     },
   };
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     valueRef.current = value;
     if (!Object.is(committedValueRef.current, value)) {
       committedValueRef.current = value;

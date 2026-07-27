@@ -33,6 +33,10 @@ import {
 } from "../shared/use-floating-position";
 import { useDismissibleFloating } from "../shared/use-dismissible-floating";
 import { ListboxCheckIcon, ListboxChevronIcon } from "../shared/listbox-icons";
+import {
+  dispatchNativeChangeWhenCommitted,
+  useNativeFormReset,
+} from "../shared/native-form-control";
 import { FieldChrome, getFieldDescribedBy } from "../shared/field-chrome";
 import {
   LISTBOX_VIRTUALIZATION_THRESHOLD,
@@ -49,6 +53,7 @@ import {
   comboboxIndicatorClasses,
   comboboxInputClasses,
   comboboxListboxClasses,
+  comboboxNativeClasses,
   comboboxOptionClasses,
   comboboxOptionLabelClasses,
   comboboxPanelClasses,
@@ -146,6 +151,9 @@ function ComboboxImpl(
     disabled = false,
     fullWidth = false,
     required = false,
+    open: openProp,
+    defaultOpen = false,
+    onOpenChange,
     name,
     form,
     className,
@@ -182,10 +190,17 @@ function ComboboxImpl(
 
   const inputRef = useRef<HTMLInputElement | null>(null);
   const listboxRef = useRef<HTMLDivElement | null>(null);
+  const nativeSelectRef = useRef<HTMLSelectElement | null>(null);
+  const initialValueRef = useRef(defaultValue);
+  const isControlled = value !== undefined;
   const [resolvedValue, setValueState] = useControllableState<
     ComboboxValue | undefined
   >({ value, defaultValue });
-  const [stateOpen, setOpen] = useState(false);
+  const [stateOpen, setOpen] = useControllableState({
+    value: openProp,
+    defaultValue: defaultOpen,
+    onChange: onOpenChange,
+  });
   const open = stateOpen && !disabled;
   // `query` is null while the user is not filtering; the input then mirrors
   // the selected option's label.
@@ -206,6 +221,10 @@ function ComboboxImpl(
   );
   const isInvalid = invalid || Boolean(errorMessage?.children);
 
+  // A real form control is required for `required` to block submission — the
+  // browser ignores constraint validation on `type="hidden"` inputs.
+  const hasNativeControl = Boolean(name || required);
+
   const filteredOptions = useMemo(() => {
     const normalized = query?.trim().toLowerCase() ?? "";
     if (normalized.length === 0) {
@@ -221,7 +240,16 @@ function ComboboxImpl(
       setOpen(false);
       setQuery(null);
     }
-  }, [disabled, stateOpen]);
+  }, [disabled, setOpen, stateOpen]);
+
+  useNativeFormReset(nativeSelectRef, {
+    enabled: hasNativeControl && !isControlled,
+    form,
+    onReset: () => {
+      setValueState(initialValueRef.current);
+      setQuery(null);
+    },
+  });
 
   useDismissibleFloating({
     open,
@@ -259,6 +287,10 @@ function ComboboxImpl(
     setValueState(option.value);
     if (option.value !== resolvedValue) {
       onValueChange?.(option.value);
+      dispatchNativeChangeWhenCommitted(
+        nativeSelectRef.current,
+        (control) => control.value === option.value,
+      );
     }
     closeList();
   };
@@ -363,6 +395,18 @@ function ComboboxImpl(
   const shouldVirtualize =
     filteredOptions.length >= LISTBOX_VIRTUALIZATION_THRESHOLD;
 
+  // aria-activedescendant keeps DOM focus on the input, so the browser
+  // never scrolls the active option into view on its own. The virtualized
+  // list handles this itself through scrollToIndex.
+  useEffect(() => {
+    if (!open || shouldVirtualize || activeIndex < 0) {
+      return;
+    }
+    listboxRef.current
+      ?.querySelector<HTMLElement>("[data-active]")
+      ?.scrollIntoView?.({ block: "nearest" });
+  }, [activeIndex, open, shouldVirtualize]);
+
   const hasFieldChrome =
     label?.children != null ||
     description?.children != null ||
@@ -431,6 +475,7 @@ function ComboboxImpl(
       // Match Select's vocabulary: NoMatches for a fruitless filter
       // query, Empty when there are no options at all.
       <div
+        role="status"
         {...(query?.trim() ? (noMatches ?? empty) : empty)}
         className={clsx(
           comboboxEmptyClasses,
@@ -493,13 +538,31 @@ function ComboboxImpl(
           disabled,
         })}
       >
-        {name ? (
-          <input
-            type="hidden"
+        {hasNativeControl ? (
+          <select
+            ref={nativeSelectRef}
+            className={comboboxNativeClasses}
             name={name}
-            {...(form !== undefined ? { form } : {})}
+            form={form}
             value={resolvedValue ?? ""}
-          />
+            required={required}
+            disabled={disabled}
+            tabIndex={-1}
+            aria-hidden="true"
+            onChange={() => {}}
+            onInvalid={() => inputRef.current?.focus()}
+          >
+            <option value="" />
+            {options.map((option) => (
+              <option
+                key={option.value}
+                value={option.value}
+                disabled={option.disabled}
+              >
+                {labelToText(option.label) || option.searchText || option.value}
+              </option>
+            ))}
+          </select>
         ) : null}
         <input
           ref={inputRef}
@@ -507,7 +570,7 @@ function ComboboxImpl(
           type="text"
           role="combobox"
           aria-expanded={open}
-          aria-controls={listboxId}
+          aria-controls={open ? listboxId : undefined}
           aria-haspopup="listbox"
           aria-autocomplete="list"
           aria-activedescendant={

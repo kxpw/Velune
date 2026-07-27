@@ -3,11 +3,11 @@ import { useEffect, useRef, useState } from "react";
 import {
   Button,
   Checkbox,
-  Collapse,
+  Accordion,
   DatePicker,
   Form,
   Input,
-  Modal,
+  Dialog,
   Pagination,
   Popover,
   Radio,
@@ -86,19 +86,19 @@ export const CheckboxGroupLargeInteraction = {
   ),
 };
 
-export const CollapseInteraction = {
+export const AccordionInteraction = {
   render: () => (
     <Ready>
-      <Collapse defaultValue="first" collapsible={false}>
-        <Collapse.Item value="first">
-          <Collapse.Trigger>First</Collapse.Trigger>
-          <Collapse.Content>First content</Collapse.Content>
-        </Collapse.Item>
-        <Collapse.Item value="second">
-          <Collapse.Trigger>Second</Collapse.Trigger>
-          <Collapse.Content>Second content</Collapse.Content>
-        </Collapse.Item>
-      </Collapse>
+      <Accordion defaultValue="first" collapsible={false}>
+        <Accordion.Item value="first">
+          <Accordion.Trigger>First</Accordion.Trigger>
+          <Accordion.Content>First content</Accordion.Content>
+        </Accordion.Item>
+        <Accordion.Item value="second">
+          <Accordion.Trigger>Second</Accordion.Trigger>
+          <Accordion.Content>Second content</Accordion.Content>
+        </Accordion.Item>
+      </Accordion>
     </Ready>
   ),
 };
@@ -150,29 +150,29 @@ export const FormLargeInteraction = {
   ),
 };
 
-function ModalScenario() {
+function DialogScenario() {
   const [open, setOpen] = useState(false);
   return (
     <>
       <Button className="open-modal" onClick={() => setOpen(true)}>
         Open modal
       </Button>
-      <Modal open={open} onOpenChange={setOpen}>
-        <Modal.Content>
-          <Modal.Header>
-            <Modal.Title>Performance modal</Modal.Title>
-          </Modal.Header>
-          <Modal.Body>Modal content</Modal.Body>
-        </Modal.Content>
-      </Modal>
+      <Dialog open={open} onOpenChange={setOpen}>
+        <Dialog.Content>
+          <Dialog.Header>
+            <Dialog.Title>Performance modal</Dialog.Title>
+          </Dialog.Header>
+          <Dialog.Body>Dialog content</Dialog.Body>
+        </Dialog.Content>
+      </Dialog>
     </>
   );
 }
 
-export const ModalInteraction = {
+export const DialogInteraction = {
   render: () => (
     <Ready>
-      <ModalScenario />
+      <DialogScenario />
     </Ready>
   ),
 };
@@ -315,8 +315,8 @@ export const TabsInteraction = {
           <Tabs.Trigger value="overview">Overview</Tabs.Trigger>
           <Tabs.Trigger value="activity">Activity</Tabs.Trigger>
         </Tabs.List>
-        <Tabs.Panel value="overview">Overview panel</Tabs.Panel>
-        <Tabs.Panel value="activity">Activity panel</Tabs.Panel>
+        <Tabs.Content value="overview">Overview panel</Tabs.Content>
+        <Tabs.Content value="activity">Activity panel</Tabs.Content>
       </Tabs>
     </Ready>
   ),

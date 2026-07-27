@@ -26,7 +26,7 @@ import {
 import { useScrollLock } from "./use-scroll-lock";
 
 /**
- * Shared behavior for modal dialog surfaces (Modal, Drawer): controllable
+ * Shared behavior for modal dialog surfaces (Dialog, Sheet): controllable
  * open state, focus trap and restore, Escape/overlay dismissal layered
  * against other overlays, scroll lock, and title/description wiring.
  */

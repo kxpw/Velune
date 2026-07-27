@@ -31,5 +31,14 @@ describe("ScrollArea", () => {
     expect(element.getAttribute("data-state")).toBe("ready");
     expect(element.style.maxHeight).toBe("120px");
     expect(element.tabIndex).toBe(0);
+    expect(element.getAttribute("role")).toBe("region");
+  });
+
+  it("stays out of the tab order when unnamed", () => {
+    render(<ScrollArea data-testid="scroll-area">Content</ScrollArea>);
+
+    const element = screen.getByTestId("scroll-area");
+    expect(element.tabIndex).toBe(-1);
+    expect(element.getAttribute("role")).toBeNull();
   });
 });

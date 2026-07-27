@@ -171,6 +171,11 @@ export function DateRangeField({
       applyDraft({ ...draft, [type]: next });
       return;
     }
+    if (key === "Home" || key === "End") {
+      event.preventDefault();
+      applyDraft({ ...draft, [type]: key === "Home" ? min : max });
+      return;
+    }
     if (key === "Backspace" || key === "Delete") {
       event.preventDefault();
       const next = current == null ? null : Math.floor(current / 10) || null;

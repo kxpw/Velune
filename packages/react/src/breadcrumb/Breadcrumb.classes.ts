@@ -1,7 +1,7 @@
 import { clsx } from "clsx";
 
 export const itemContentClasses =
-  "gs-breadcrumb-item-content inline-flex max-w-full min-w-gs-0 items-center truncate rounded-gs-xs leading-gs-normal transition-colors duration-150 ease-gs-standard motion-reduce:transition-none";
+  "gs-breadcrumb-item-content inline-flex max-w-full min-w-gs-0 items-center truncate rounded-gs-xs leading-gs-normal transition-colors duration-gs-fast ease-gs-standard motion-reduce:transition-none";
 
 export const linkClasses =
   "cursor-pointer text-gs-text-secondary no-underline hover:text-gs-text hover:underline focus-visible:outline-none focus-visible:shadow-gs-button-focus-border";

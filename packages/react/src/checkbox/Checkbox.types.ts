@@ -1,12 +1,13 @@
+import type { ControlSize } from "../shared/control-size";
 import type { HTMLAttributes, InputHTMLAttributes, ReactNode } from "react";
 
 export type CheckboxValue = string;
-export type CheckboxSize = "sm" | "md" | "lg";
+export type CheckboxSize = ControlSize;
 export type CheckboxGroupOrientation = "horizontal" | "vertical";
 
 export interface CheckboxProps extends Omit<
   InputHTMLAttributes<HTMLInputElement>,
-  "type" | "value" | "size"
+  "type" | "value" | "size" | "onChange"
 > {
   /** Value used inside `Checkbox.Group`. */
   value?: CheckboxValue;
@@ -14,6 +15,8 @@ export interface CheckboxProps extends Omit<
   size?: CheckboxSize;
   /** Renders the mixed state and sets the native `indeterminate` flag. */
   indeterminate?: boolean;
+  /** Called when the checked state changes. */
+  onValueChange?: (checked: boolean) => void;
   children?: ReactNode;
 }
 

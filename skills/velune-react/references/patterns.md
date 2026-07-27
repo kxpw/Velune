@@ -1,5 +1,9 @@
 # Velune Composition Patterns
 
+Public prop and component names follow [`docs/api-naming.md`](../../../docs/api-naming.md)
+(`onValueChange` / `onOpenChange`, Dialog / Sheet / Accordion / Separator /
+DropdownMenu, `Tabs.Content`).
+
 ## Contents
 
 - Layout and typography
@@ -53,7 +57,7 @@ Keep labels and errors on field components. Use native form submission semantics
 ```
 
 - Use `Checkbox.Group` for independent selections and `Radio.Group` for one-of-many choices.
-- `Switch.onCheckedChange` receives the next boolean: `onCheckedChange={setEnabled}`.
+- `Switch.onValueChange` receives the next boolean: `onValueChange={setEnabled}`.
 - Use controlled state only when another part of the application owns the value.
 - Use `name` and `form` for native form participation. `DateRangePicker` uses `startName` and `endName` for its two serialized values.
 - Let form reset restore the component's initial default. Do not dispatch business callbacks to imitate prop synchronization or reset.
@@ -64,25 +68,25 @@ Keep labels and errors on field components. Use native form submission semantics
 Compose overlays with their structural subcomponents:
 
 ```tsx
-<Modal open={open} onOpenChange={setOpen}>
-  <Modal.Content>
-    <Modal.Header>
-      <Modal.Title>Rename project</Modal.Title>
-    </Modal.Header>
-    <Modal.Body>Project settings</Modal.Body>
-    <Modal.Footer>
+<Dialog open={open} onOpenChange={setOpen}>
+  <Dialog.Content>
+    <Dialog.Header>
+      <Dialog.Title>Rename project</Dialog.Title>
+    </Dialog.Header>
+    <Dialog.Body>Project settings</Dialog.Body>
+    <Dialog.Footer>
       <Button variant="ghost" onClick={() => setOpen(false)}>
         Cancel
       </Button>
       <Button onClick={save}>Save</Button>
-    </Modal.Footer>
-  </Modal.Content>
-</Modal>
+    </Dialog.Footer>
+  </Dialog.Content>
+</Dialog>
 ```
 
-Use the same structure for `Drawer`. Let components manage focus trapping, Escape handling, outside interaction, portal placement, and scroll locking.
+Use the same structure for `Sheet`. Let components manage focus trapping, Escape handling, outside interaction, portal placement, and scroll locking.
 
-Use `Dropdown` for menu actions or menu selection, `Popover` for arbitrary interactive content, and `Tooltip` for a short nonessential explanation. Keep the trigger outside the portaled menu content and give every menu an accessible name.
+Use `DropdownMenu` for menu actions or menu selection, `Popover` for arbitrary interactive content, and `Tooltip` for a short nonessential explanation. Keep the trigger outside the portaled menu content and give every menu an accessible name.
 
 ## Navigation
 
@@ -92,12 +96,12 @@ Use `Dropdown` for menu actions or menu selection, `Popover` for arbitrary inter
     <Tabs.Trigger value="preview">Preview</Tabs.Trigger>
     <Tabs.Trigger value="code">Code</Tabs.Trigger>
   </Tabs.List>
-  <Tabs.Panel value="preview">Rendered result</Tabs.Panel>
-  <Tabs.Panel value="code">Source code</Tabs.Panel>
+  <Tabs.Content value="preview">Rendered result</Tabs.Content>
+  <Tabs.Content value="code">Source code</Tabs.Content>
 </Tabs>
 ```
 
-Always render a matching panel for each tab trigger. Use `Collapse` for disclosure, `Pagination` for known result sets, and `Wizard` for sequential tasks.
+Always render a matching panel for each tab trigger. Use `Accordion` for disclosure, `Pagination` for known result sets, and `Wizard` for sequential tasks.
 
 ## Feedback And Data
 
@@ -115,9 +119,9 @@ Always render a matching panel for each tab trigger. Use `Collapse` for disclosu
 
 - Give icon-only buttons an accessible name.
 - Keep a visible `focus-visible` state; do not remove component focus styles.
-- Verify arrow-key behavior in Tabs, Radio, Select, Dropdown, and Collapse.
+- Verify arrow-key behavior in Tabs, Radio, Select, DropdownMenu, and Accordion.
 - Verify locale, direction, bounds, and start/end ordering in DatePicker and DateRangePicker.
-- Ensure Modal and Drawer restore focus to their trigger.
+- Ensure Dialog and Sheet restore focus to their trigger.
 - Avoid nesting interactive controls inside interactive Card or List roots.
 - Verify 44px hit targets and responsive text containment.
 - Respect disabled, invalid, loading, reduced-motion, and high-contrast states.

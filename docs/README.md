@@ -9,6 +9,8 @@ by the React/Vite application in `apps/docs/`.
 | Path | Purpose |
 | --- | --- |
 | `README.md` | Explains where documentation source, tests, policies, and assets live |
+| `api-naming.md` | Public API naming conventions (callbacks, slots, shadcn-aligned names) |
+| `component-guidelines.md` | Component code structure, styling, implementation, and a11y rules |
 | `assets/velune-mark.svg` | Repository and documentation logo used by the root README |
 
 ## Documentation Source Map
@@ -43,7 +45,7 @@ reference text or examples disagree with remembered behavior.
 | `/docs/theme` | Theme modes, providers, token overrides, and generated themes |
 | `/docs/agent-skills` | Agent Skill installation, updates, and repository structure |
 | `/components` | 48-component catalog and API pages |
-| `/components/sidebar` | Application navigation rail (composition, collapse, mobile Drawer) |
+| `/components/sidebar` | Application navigation rail (composition, collapse, mobile Sheet) |
 | `/tokens` | Design-token browser |
 | `/templates` | Copyable application templates |
 

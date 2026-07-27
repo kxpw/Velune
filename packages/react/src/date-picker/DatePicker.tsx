@@ -1,4 +1,5 @@
 import type {
+  FocusEvent as ReactFocusEvent,
   ForwardedRef,
   KeyboardEvent as ReactKeyboardEvent,
   ReactNode,
@@ -25,8 +26,14 @@ import {
   useFloatingPosition,
 } from "../shared/use-floating-position";
 import { useDismissibleFloating } from "../shared/use-dismissible-floating";
+import { useComposedRefs } from "../shared/compose-refs";
+import { useDirection } from "../shared/use-direction";
 import { FieldChrome, getFieldDescribedBy } from "../shared/field-chrome";
 import { useLatestRef } from "../shared/use-latest-ref";
+import {
+  dispatchNativeChangeWhenCommitted,
+  useNativeFormReset,
+} from "../shared/native-form-control";
 import { CalendarHeader, CalendarWeekdays } from "./CalendarChrome";
 import {
   DatePickerCalendarFooter,
@@ -124,7 +131,7 @@ function DatePickerImpl(
     locale,
     formatOptions,
     weekStartsOn = 0,
-    dir = "ltr",
+    dir: dirProp,
     open: openProp,
     defaultOpen = false,
     onOpenChange,
@@ -139,7 +146,7 @@ function DatePickerImpl(
   const { label, description, errorMessage } =
     collectDatePickerComposition(children);
   const reactId = useId();
-  const panelId = `${reactId}-panel`;
+  const contentId = `${reactId}-panel`;
   const {
     controlId: fieldId,
     labelId,
@@ -237,6 +244,8 @@ function DatePickerImpl(
       tryFocusDay();
     },
   });
+  const [dir, dirRef] = useDirection(dirProp);
+  const triggerDirRef = useComposedRefs(setTriggerNode, dirRef);
 
   const setOpen = useCallback(
     (next: boolean) => {
@@ -259,28 +268,20 @@ function DatePickerImpl(
       }
       setSelectedState(next);
       onValueChange?.(next);
-      queueMicrotask(() => {
-        nativeInputRef.current?.dispatchEvent(
-          new Event("change", { bubbles: true }),
-        );
-      });
+      dispatchNativeChangeWhenCommitted(
+        nativeInputRef.current,
+        (nativeInput) => nativeInput.value === serializeDate(next),
+      );
     },
     [onValueChange, serializedValue, setSelectedState],
   );
   const setSelectedRef = useLatestRef(setSelected);
 
-  useEffect(() => {
-    if (isValueControlled) {
-      return;
-    }
-    const associatedForm = nativeInputRef.current?.form;
-    if (!associatedForm) {
-      return;
-    }
-    const handleReset = () => setSelectedState(initialValueRef.current);
-    associatedForm.addEventListener("reset", handleReset);
-    return () => associatedForm.removeEventListener("reset", handleReset);
-  }, [form, hasNativeControl, isValueControlled, setSelectedState]);
+  useNativeFormReset(nativeInputRef, {
+    enabled: hasNativeControl && !isValueControlled,
+    form,
+    onReset: () => setSelectedState(initialValueRef.current),
+  });
 
   useEffect(() => {
     if (open) {
@@ -308,12 +309,32 @@ function DatePickerImpl(
     requestAnimationFrame(() => triggerButtonRef.current?.focus());
   }, [setOpenRef]);
 
+  // Close when focus leaves the calendar for anywhere outside the field —
+  // e.g. tabbing out of the portaled panel. Escape/outside-click are handled
+  // by useDismissibleFloating below.
+  const handlePanelFocusOut = useCallback(
+    (event: ReactFocusEvent<HTMLDivElement>) => {
+      const nextTarget = event.relatedTarget as Node | null;
+      if (
+        !nextTarget ||
+        (!event.currentTarget.contains(nextTarget) &&
+          !document
+            .getElementById(fieldId)
+            ?.closest(".gs-datepicker")
+            ?.contains(nextTarget))
+      ) {
+        setOpenRef.current(false);
+      }
+    },
+    [fieldId, setOpenRef],
+  );
+
   useDismissibleFloating({
     open,
     closeOnEscape: true,
     getContainNodes: () => [
       document.getElementById(fieldId)?.closest(".gs-datepicker"),
-      document.getElementById(panelId),
+      document.getElementById(contentId),
     ],
     onDismiss: (reason) => {
       if (reason === "outside") {
@@ -392,7 +413,7 @@ function DatePickerImpl(
     (event: ReactKeyboardEvent<HTMLDivElement>) => {
       if (
         !(event.target instanceof HTMLButtonElement) ||
-        event.target.getAttribute("role") !== "gridcell"
+        !event.target.parentElement?.matches('[role="gridcell"]')
       ) {
         return;
       }
@@ -483,9 +504,8 @@ function DatePickerImpl(
       fullWidth={fullWidth}
       disabled={disabled}
       invalid={isInvalid}
-      dir={dir}
+      dir={dirProp}
       data-open={open ? "true" : undefined}
-      messageOrder="description-first"
       descriptionAs="div"
       errorAs="div"
       label={
@@ -522,7 +542,7 @@ function DatePickerImpl(
           <Portal>
             <div
               ref={setFloatingNode}
-              id={panelId}
+              id={contentId}
               role="dialog"
               data-gs-overlay-branch=""
               aria-modal="false"
@@ -530,6 +550,7 @@ function DatePickerImpl(
               className={datePickerPanelClasses}
               dir={dir}
               style={floatingLayerStyle}
+              onBlur={handlePanelFocusOut}
             >
               <CalendarHeader
                 monthLabel={monthLabel}
@@ -572,7 +593,7 @@ function DatePickerImpl(
       }
     >
       <div
-        ref={setTriggerNode}
+        ref={triggerDirRef}
         className={datePickerTriggerClasses({
           size,
           fullWidth,
@@ -590,9 +611,8 @@ function DatePickerImpl(
           disabled={disabled}
           aria-haspopup="dialog"
           aria-expanded={open}
-          aria-controls={open ? panelId : undefined}
+          aria-controls={open ? contentId : undefined}
           aria-invalid={isInvalid || undefined}
-          aria-required={required || undefined}
           aria-describedby={describedBy}
           aria-labelledby={label?.children != null ? labelId : undefined}
           onClick={() => setOpen(!open)}

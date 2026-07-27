@@ -8,18 +8,20 @@ Velune is a pnpm monorepo. Publishable TypeScript packages live in `packages/`: 
 
 Use Node 20 and pnpm 9 (`pnpm install`). Common root commands are:
 
-- `pnpm dev`: run the documentation site.
-- `pnpm storybook`: start component Storybook.
+- `pnpm build:packages`: build hooks, React internals, and the publishable `velune` package (required before docs/Storybook).
+- `pnpm dev`: build packages, then run the documentation site against published exports.
+- `pnpm storybook`: build packages, then start component Storybook against published exports.
 - `pnpm build`: build every workspace package that defines a build script.
-- `pnpm test`: run workspace tests serially; target React with `pnpm --filter @velune/react-internal test`.
+- `pnpm test`: build packages, then run workspace tests serially; target React with `pnpm --filter @velune/react-internal test`.
 - `pnpm lint`: regenerate tokens, then run ESLint and Stylelint.
-- `pnpm typecheck`: regenerate tokens and run TypeScript project references.
+- `pnpm typecheck`: build packages, then run TypeScript project references.
 - `pnpm verify`: run all architecture, component, token, lint, type, and test checks expected by CI.
 - `pnpm --filter @velune/e2e test:e2e`: run Playwright scenarios.
+- `pnpm package:check`: publint + packed install smoke test for the npm package surface.
 
 ## Coding Style & Naming Conventions
 
-Prettier enforces double quotes, semicolons, and trailing commas; run `pnpm format` before submitting. ESLint covers TypeScript/React and Stylelint covers CSS. React components and files use PascalCase (`Button.tsx`, `ButtonProps`), hooks start with `use`, utilities use camelCase, and component directories/CSS classes use kebab-case (`text-area/`, `gs-text-area`). Keep public exports in each module's `index.ts`; use design tokens rather than hard-coded visual values.
+Prettier enforces double quotes, semicolons, and trailing commas; run `pnpm format` before submitting. ESLint covers TypeScript/React and Stylelint covers CSS. React components and files use PascalCase (`Button.tsx`, `ButtonProps`), hooks start with `use`, utilities use camelCase, and component directories use kebab-case (`text-area/`). CSS class roots use the `gs-` prefix and may compress multi-word names (`gs-textarea`, not `gs-text-area`). Keep public exports in each module's `index.ts`; use design tokens rather than hard-coded visual values. Component file anatomy and implementation rules are in `docs/component-guidelines.md`; public API naming rules are in `docs/api-naming.md`.
 
 ## Testing Guidelines
 

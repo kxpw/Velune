@@ -3,6 +3,7 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { Combobox } from "./Combobox";
+import { expectNoAxeViolations } from "../test-utils/axe";
 
 afterEach(cleanup);
 
@@ -81,5 +82,20 @@ describe("Combobox a11y", () => {
     );
     expect(options[1]!.textContent).toBe("Lisbon");
     expect(options[1]!.getAttribute("aria-disabled")).toBe("true");
+  });
+
+  it("has no axe violations closed and open", async () => {
+    render(
+      <Combobox>
+        <Combobox.Label>City</Combobox.Label>
+        <Combobox.Item value="berlin">Berlin</Combobox.Item>
+        <Combobox.Item value="lisbon">Lisbon</Combobox.Item>
+      </Combobox>,
+    );
+
+    await expectNoAxeViolations(document.body);
+
+    fireEvent.click(screen.getByRole("combobox", { name: "City" }));
+    await expectNoAxeViolations(document.body);
   });
 });

@@ -4,10 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --port 4173",
+    "dev": "pnpm -w run build:packages && vite --port 4173",
     "build": "tsx ../../tooling/scripts/generate-llms.ts && vite build",
     "preview": "vite preview",
-    "test": "vitest run --passWithNoTests",
+    "test": "pnpm -w run build:packages && vitest run --passWithNoTests",
     "lint": "eslint src",
     "typecheck": "tsc --noEmit"
   },

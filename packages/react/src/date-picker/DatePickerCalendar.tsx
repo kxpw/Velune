@@ -35,25 +35,27 @@ const DatePickerDay = memo(function DatePickerDay({
 }: DatePickerDayProps) {
   const { date } = metadata;
 
+  // The gridcell wraps the button instead of being the button: role="gridcell"
+  // on a <button> replaces its button semantics for screen readers.
   return (
-    <button
-      ref={metadata.setRef}
-      type="button"
-      role="gridcell"
-      className={datePickerDayClasses}
-      tabIndex={tabStop ? 0 : -1}
-      disabled={metadata.disabled}
-      aria-label={metadata.label}
-      aria-selected={selected}
-      data-outside={metadata.outside ? "true" : undefined}
-      data-selected={selected ? "true" : undefined}
-      data-today={metadata.today ? "true" : undefined}
-      data-focused={focused ? "true" : undefined}
-      onClick={() => onSelect(date)}
-      onFocus={() => onFocus(date)}
-    >
-      {date.getDate()}
-    </button>
+    <div role="gridcell" aria-selected={selected}>
+      <button
+        ref={metadata.setRef}
+        type="button"
+        className={datePickerDayClasses}
+        tabIndex={tabStop ? 0 : -1}
+        disabled={metadata.disabled}
+        aria-label={metadata.label}
+        data-outside={metadata.outside ? "true" : undefined}
+        data-selected={selected ? "true" : undefined}
+        data-today={metadata.today ? "true" : undefined}
+        data-focused={focused ? "true" : undefined}
+        onClick={() => onSelect(date)}
+        onFocus={() => onFocus(date)}
+      >
+        {date.getDate()}
+      </button>
+    </div>
   );
 });
 

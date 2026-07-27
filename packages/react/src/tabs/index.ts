@@ -2,7 +2,7 @@ export { Tabs } from "./Tabs";
 export type {
   TabsListProps,
   TabsOrientation,
-  TabsPanelProps,
+  TabsContentProps,
   TabsProps,
   TabsTriggerProps,
   TabsVariant,

@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 import type {
   ApiPropGroup,
   ApiTypeAlias,
-} from "../../apps/docs/src/api-reference-core";
+} from "../../apps/docs/src/component-docs/api-reference-core";
 import {
   collectVeluneCatalog,
   DOCS_ORIGIN,
@@ -230,6 +230,7 @@ export function buildLlmsFullTxt(catalog: VeluneCatalog): string {
     "```",
     "",
     "- Prefer `ThemeToggle` for light/dark switching (sun/moon icons by default). Use `useThemeToggle` for custom chrome.",
+    "- Inject `ThemeScript` (or `getThemeScript()`) in the document `<head>` so a persisted dark preference does not flash light before hydration.",
     "- Static applications can consume the CSS tokens without a provider; `data-theme`, `data-high-contrast`, `data-reduced-motion`, and `data-brand` attributes on the document root drive the same contract.",
     "",
     "## Design tokens",

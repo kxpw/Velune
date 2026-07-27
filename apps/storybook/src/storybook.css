@@ -1,7 +1,10 @@
 @import "tailwindcss";
-@import "../../../packages/react/src/tailwind.css";
+@import "velune/react/tailwind.css";
 
+/* Colocated stories still live under packages/react/src — keep scanning them
+   for story-only utilities. Package CSS already scans dist via @source. */
 @source "../../../packages/react/src";
+@source "./**/*.{ts,tsx}";
 
 html,
 body,

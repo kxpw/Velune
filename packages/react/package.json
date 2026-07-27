@@ -31,266 +31,526 @@
   },
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.mjs",
-      "require": "./dist/index.cjs"
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     },
     "./relief-card": {
-      "types": "./dist/relief-card/index.d.ts",
-      "import": "./dist/relief-card/index.mjs",
-      "require": "./dist/relief-card/index.cjs"
+      "import": {
+        "types": "./dist/relief-card/index.d.ts",
+        "default": "./dist/relief-card/index.mjs"
+      },
+      "require": {
+        "types": "./dist/relief-card/index.d.cts",
+        "default": "./dist/relief-card/index.cjs"
+      }
     },
     "./avatar": {
-      "types": "./dist/avatar/index.d.ts",
-      "import": "./dist/avatar/index.mjs",
-      "require": "./dist/avatar/index.cjs"
+      "import": {
+        "types": "./dist/avatar/index.d.ts",
+        "default": "./dist/avatar/index.mjs"
+      },
+      "require": {
+        "types": "./dist/avatar/index.d.cts",
+        "default": "./dist/avatar/index.cjs"
+      }
     },
     "./badge": {
-      "types": "./dist/badge/index.d.ts",
-      "import": "./dist/badge/index.mjs",
-      "require": "./dist/badge/index.cjs"
+      "import": {
+        "types": "./dist/badge/index.d.ts",
+        "default": "./dist/badge/index.mjs"
+      },
+      "require": {
+        "types": "./dist/badge/index.d.cts",
+        "default": "./dist/badge/index.cjs"
+      }
     },
     "./box": {
-      "types": "./dist/box/index.d.ts",
-      "import": "./dist/box/index.mjs",
-      "require": "./dist/box/index.cjs"
+      "import": {
+        "types": "./dist/box/index.d.ts",
+        "default": "./dist/box/index.mjs"
+      },
+      "require": {
+        "types": "./dist/box/index.d.cts",
+        "default": "./dist/box/index.cjs"
+      }
     },
     "./button": {
-      "types": "./dist/button/index.d.ts",
-      "import": "./dist/button/index.mjs",
-      "require": "./dist/button/index.cjs"
+      "import": {
+        "types": "./dist/button/index.d.ts",
+        "default": "./dist/button/index.mjs"
+      },
+      "require": {
+        "types": "./dist/button/index.d.cts",
+        "default": "./dist/button/index.cjs"
+      }
     },
     "./card": {
-      "types": "./dist/card/index.d.ts",
-      "import": "./dist/card/index.mjs",
-      "require": "./dist/card/index.cjs"
+      "import": {
+        "types": "./dist/card/index.d.ts",
+        "default": "./dist/card/index.mjs"
+      },
+      "require": {
+        "types": "./dist/card/index.d.cts",
+        "default": "./dist/card/index.cjs"
+      }
     },
     "./checkbox": {
-      "types": "./dist/checkbox/index.d.ts",
-      "import": "./dist/checkbox/index.mjs",
-      "require": "./dist/checkbox/index.cjs"
+      "import": {
+        "types": "./dist/checkbox/index.d.ts",
+        "default": "./dist/checkbox/index.mjs"
+      },
+      "require": {
+        "types": "./dist/checkbox/index.d.cts",
+        "default": "./dist/checkbox/index.cjs"
+      }
     },
-    "./collapse": {
-      "types": "./dist/collapse/index.d.ts",
-      "import": "./dist/collapse/index.mjs",
-      "require": "./dist/collapse/index.cjs"
+    "./accordion": {
+      "import": {
+        "types": "./dist/accordion/index.d.ts",
+        "default": "./dist/accordion/index.mjs"
+      },
+      "require": {
+        "types": "./dist/accordion/index.d.cts",
+        "default": "./dist/accordion/index.cjs"
+      }
     },
     "./date-picker": {
-      "types": "./dist/date-picker/index.d.ts",
-      "import": "./dist/date-picker/index.mjs",
-      "require": "./dist/date-picker/index.cjs"
+      "import": {
+        "types": "./dist/date-picker/index.d.ts",
+        "default": "./dist/date-picker/index.mjs"
+      },
+      "require": {
+        "types": "./dist/date-picker/index.d.cts",
+        "default": "./dist/date-picker/index.cjs"
+      }
     },
     "./date-range-picker": {
-      "types": "./dist/date-range-picker/index.d.ts",
-      "import": "./dist/date-range-picker/index.mjs",
-      "require": "./dist/date-range-picker/index.cjs"
+      "import": {
+        "types": "./dist/date-range-picker/index.d.ts",
+        "default": "./dist/date-range-picker/index.mjs"
+      },
+      "require": {
+        "types": "./dist/date-range-picker/index.d.cts",
+        "default": "./dist/date-range-picker/index.cjs"
+      }
     },
     "./container": {
-      "types": "./dist/container/index.d.ts",
-      "import": "./dist/container/index.mjs",
-      "require": "./dist/container/index.cjs"
+      "import": {
+        "types": "./dist/container/index.d.ts",
+        "default": "./dist/container/index.mjs"
+      },
+      "require": {
+        "types": "./dist/container/index.d.cts",
+        "default": "./dist/container/index.cjs"
+      }
     },
-    "./divider": {
-      "types": "./dist/divider/index.d.ts",
-      "import": "./dist/divider/index.mjs",
-      "require": "./dist/divider/index.cjs"
+    "./separator": {
+      "import": {
+        "types": "./dist/separator/index.d.ts",
+        "default": "./dist/separator/index.mjs"
+      },
+      "require": {
+        "types": "./dist/separator/index.d.cts",
+        "default": "./dist/separator/index.cjs"
+      }
     },
-    "./drawer": {
-      "types": "./dist/drawer/index.d.ts",
-      "import": "./dist/drawer/index.mjs",
-      "require": "./dist/drawer/index.cjs"
+    "./sheet": {
+      "import": {
+        "types": "./dist/sheet/index.d.ts",
+        "default": "./dist/sheet/index.mjs"
+      },
+      "require": {
+        "types": "./dist/sheet/index.d.cts",
+        "default": "./dist/sheet/index.cjs"
+      }
     },
-    "./dropdown": {
-      "types": "./dist/dropdown/index.d.ts",
-      "import": "./dist/dropdown/index.mjs",
-      "require": "./dist/dropdown/index.cjs"
+    "./dropdown-menu": {
+      "import": {
+        "types": "./dist/dropdown-menu/index.d.ts",
+        "default": "./dist/dropdown-menu/index.mjs"
+      },
+      "require": {
+        "types": "./dist/dropdown-menu/index.d.cts",
+        "default": "./dist/dropdown-menu/index.cjs"
+      }
     },
     "./flex": {
-      "types": "./dist/flex/index.d.ts",
-      "import": "./dist/flex/index.mjs",
-      "require": "./dist/flex/index.cjs"
+      "import": {
+        "types": "./dist/flex/index.d.ts",
+        "default": "./dist/flex/index.mjs"
+      },
+      "require": {
+        "types": "./dist/flex/index.d.cts",
+        "default": "./dist/flex/index.cjs"
+      }
     },
     "./form": {
-      "types": "./dist/form/index.d.ts",
-      "import": "./dist/form/index.mjs",
-      "require": "./dist/form/index.cjs"
+      "import": {
+        "types": "./dist/form/index.d.ts",
+        "default": "./dist/form/index.mjs"
+      },
+      "require": {
+        "types": "./dist/form/index.d.cts",
+        "default": "./dist/form/index.cjs"
+      }
     },
     "./grid": {
-      "types": "./dist/grid/index.d.ts",
-      "import": "./dist/grid/index.mjs",
-      "require": "./dist/grid/index.cjs"
+      "import": {
+        "types": "./dist/grid/index.d.ts",
+        "default": "./dist/grid/index.mjs"
+      },
+      "require": {
+        "types": "./dist/grid/index.d.cts",
+        "default": "./dist/grid/index.cjs"
+      }
     },
     "./input": {
-      "types": "./dist/input/index.d.ts",
-      "import": "./dist/input/index.mjs",
-      "require": "./dist/input/index.cjs"
+      "import": {
+        "types": "./dist/input/index.d.ts",
+        "default": "./dist/input/index.mjs"
+      },
+      "require": {
+        "types": "./dist/input/index.d.cts",
+        "default": "./dist/input/index.cjs"
+      }
     },
     "./list": {
-      "types": "./dist/list/index.d.ts",
-      "import": "./dist/list/index.mjs",
-      "require": "./dist/list/index.cjs"
+      "import": {
+        "types": "./dist/list/index.d.ts",
+        "default": "./dist/list/index.mjs"
+      },
+      "require": {
+        "types": "./dist/list/index.d.cts",
+        "default": "./dist/list/index.cjs"
+      }
     },
-    "./modal": {
-      "types": "./dist/modal/index.d.ts",
-      "import": "./dist/modal/index.mjs",
-      "require": "./dist/modal/index.cjs"
+    "./dialog": {
+      "import": {
+        "types": "./dist/dialog/index.d.ts",
+        "default": "./dist/dialog/index.mjs"
+      },
+      "require": {
+        "types": "./dist/dialog/index.d.cts",
+        "default": "./dist/dialog/index.cjs"
+      }
     },
     "./pagination": {
-      "types": "./dist/pagination/index.d.ts",
-      "import": "./dist/pagination/index.mjs",
-      "require": "./dist/pagination/index.cjs"
+      "import": {
+        "types": "./dist/pagination/index.d.ts",
+        "default": "./dist/pagination/index.mjs"
+      },
+      "require": {
+        "types": "./dist/pagination/index.d.cts",
+        "default": "./dist/pagination/index.cjs"
+      }
     },
     "./popover": {
-      "types": "./dist/popover/index.d.ts",
-      "import": "./dist/popover/index.mjs",
-      "require": "./dist/popover/index.cjs"
+      "import": {
+        "types": "./dist/popover/index.d.ts",
+        "default": "./dist/popover/index.mjs"
+      },
+      "require": {
+        "types": "./dist/popover/index.d.cts",
+        "default": "./dist/popover/index.cjs"
+      }
     },
     "./progress": {
-      "types": "./dist/progress/index.d.ts",
-      "import": "./dist/progress/index.mjs",
-      "require": "./dist/progress/index.cjs"
+      "import": {
+        "types": "./dist/progress/index.d.ts",
+        "default": "./dist/progress/index.mjs"
+      },
+      "require": {
+        "types": "./dist/progress/index.d.cts",
+        "default": "./dist/progress/index.cjs"
+      }
     },
     "./radio": {
-      "types": "./dist/radio/index.d.ts",
-      "import": "./dist/radio/index.mjs",
-      "require": "./dist/radio/index.cjs"
+      "import": {
+        "types": "./dist/radio/index.d.ts",
+        "default": "./dist/radio/index.mjs"
+      },
+      "require": {
+        "types": "./dist/radio/index.d.cts",
+        "default": "./dist/radio/index.cjs"
+      }
     },
     "./select": {
-      "types": "./dist/select/index.d.ts",
-      "import": "./dist/select/index.mjs",
-      "require": "./dist/select/index.cjs"
+      "import": {
+        "types": "./dist/select/index.d.ts",
+        "default": "./dist/select/index.mjs"
+      },
+      "require": {
+        "types": "./dist/select/index.d.cts",
+        "default": "./dist/select/index.cjs"
+      }
     },
     "./skeleton": {
-      "types": "./dist/skeleton/index.d.ts",
-      "import": "./dist/skeleton/index.mjs",
-      "require": "./dist/skeleton/index.cjs"
+      "import": {
+        "types": "./dist/skeleton/index.d.ts",
+        "default": "./dist/skeleton/index.mjs"
+      },
+      "require": {
+        "types": "./dist/skeleton/index.d.cts",
+        "default": "./dist/skeleton/index.cjs"
+      }
     },
     "./spinner": {
-      "types": "./dist/spinner/index.d.ts",
-      "import": "./dist/spinner/index.mjs",
-      "require": "./dist/spinner/index.cjs"
+      "import": {
+        "types": "./dist/spinner/index.d.ts",
+        "default": "./dist/spinner/index.mjs"
+      },
+      "require": {
+        "types": "./dist/spinner/index.d.cts",
+        "default": "./dist/spinner/index.cjs"
+      }
     },
     "./stack": {
-      "types": "./dist/stack/index.d.ts",
-      "import": "./dist/stack/index.mjs",
-      "require": "./dist/stack/index.cjs"
+      "import": {
+        "types": "./dist/stack/index.d.ts",
+        "default": "./dist/stack/index.mjs"
+      },
+      "require": {
+        "types": "./dist/stack/index.d.cts",
+        "default": "./dist/stack/index.cjs"
+      }
     },
     "./switch": {
-      "types": "./dist/switch/index.d.ts",
-      "import": "./dist/switch/index.mjs",
-      "require": "./dist/switch/index.cjs"
+      "import": {
+        "types": "./dist/switch/index.d.ts",
+        "default": "./dist/switch/index.mjs"
+      },
+      "require": {
+        "types": "./dist/switch/index.d.cts",
+        "default": "./dist/switch/index.cjs"
+      }
     },
     "./table": {
-      "types": "./dist/table/index.d.ts",
-      "import": "./dist/table/index.mjs",
-      "require": "./dist/table/index.cjs"
+      "import": {
+        "types": "./dist/table/index.d.ts",
+        "default": "./dist/table/index.mjs"
+      },
+      "require": {
+        "types": "./dist/table/index.d.cts",
+        "default": "./dist/table/index.cjs"
+      }
     },
     "./tabs": {
-      "types": "./dist/tabs/index.d.ts",
-      "import": "./dist/tabs/index.mjs",
-      "require": "./dist/tabs/index.cjs"
+      "import": {
+        "types": "./dist/tabs/index.d.ts",
+        "default": "./dist/tabs/index.mjs"
+      },
+      "require": {
+        "types": "./dist/tabs/index.d.cts",
+        "default": "./dist/tabs/index.cjs"
+      }
     },
     "./tag": {
-      "types": "./dist/tag/index.d.ts",
-      "import": "./dist/tag/index.mjs",
-      "require": "./dist/tag/index.cjs"
+      "import": {
+        "types": "./dist/tag/index.d.ts",
+        "default": "./dist/tag/index.mjs"
+      },
+      "require": {
+        "types": "./dist/tag/index.d.cts",
+        "default": "./dist/tag/index.cjs"
+      }
     },
     "./text": {
-      "types": "./dist/text/index.d.ts",
-      "import": "./dist/text/index.mjs",
-      "require": "./dist/text/index.cjs"
+      "import": {
+        "types": "./dist/text/index.d.ts",
+        "default": "./dist/text/index.mjs"
+      },
+      "require": {
+        "types": "./dist/text/index.d.cts",
+        "default": "./dist/text/index.cjs"
+      }
     },
     "./text-area": {
-      "types": "./dist/text-area/index.d.ts",
-      "import": "./dist/text-area/index.mjs",
-      "require": "./dist/text-area/index.cjs"
+      "import": {
+        "types": "./dist/text-area/index.d.ts",
+        "default": "./dist/text-area/index.mjs"
+      },
+      "require": {
+        "types": "./dist/text-area/index.d.cts",
+        "default": "./dist/text-area/index.cjs"
+      }
     },
     "./textarea": {
-      "types": "./dist/text-area/index.d.ts",
-      "import": "./dist/text-area/index.mjs",
-      "require": "./dist/text-area/index.cjs"
+      "import": {
+        "types": "./dist/text-area/index.d.ts",
+        "default": "./dist/text-area/index.mjs"
+      },
+      "require": {
+        "types": "./dist/text-area/index.d.cts",
+        "default": "./dist/text-area/index.cjs"
+      }
     },
     "./toast": {
-      "types": "./dist/toast/index.d.ts",
-      "import": "./dist/toast/index.mjs",
-      "require": "./dist/toast/index.cjs"
+      "import": {
+        "types": "./dist/toast/index.d.ts",
+        "default": "./dist/toast/index.mjs"
+      },
+      "require": {
+        "types": "./dist/toast/index.d.cts",
+        "default": "./dist/toast/index.cjs"
+      }
     },
     "./tooltip": {
-      "types": "./dist/tooltip/index.d.ts",
-      "import": "./dist/tooltip/index.mjs",
-      "require": "./dist/tooltip/index.cjs"
+      "import": {
+        "types": "./dist/tooltip/index.d.ts",
+        "default": "./dist/tooltip/index.mjs"
+      },
+      "require": {
+        "types": "./dist/tooltip/index.d.cts",
+        "default": "./dist/tooltip/index.cjs"
+      }
     },
     "./virtual-table": {
-      "types": "./dist/virtual-table/index.d.ts",
-      "import": "./dist/virtual-table/index.mjs",
-      "require": "./dist/virtual-table/index.cjs"
+      "import": {
+        "types": "./dist/virtual-table/index.d.ts",
+        "default": "./dist/virtual-table/index.mjs"
+      },
+      "require": {
+        "types": "./dist/virtual-table/index.d.cts",
+        "default": "./dist/virtual-table/index.cjs"
+      }
     },
     "./wizard": {
-      "types": "./dist/wizard/index.d.ts",
-      "import": "./dist/wizard/index.mjs",
-      "require": "./dist/wizard/index.cjs"
+      "import": {
+        "types": "./dist/wizard/index.d.ts",
+        "default": "./dist/wizard/index.mjs"
+      },
+      "require": {
+        "types": "./dist/wizard/index.d.cts",
+        "default": "./dist/wizard/index.cjs"
+      }
     },
     "./alert": {
-      "types": "./dist/alert/index.d.ts",
-      "import": "./dist/alert/index.mjs",
-      "require": "./dist/alert/index.cjs"
+      "import": {
+        "types": "./dist/alert/index.d.ts",
+        "default": "./dist/alert/index.mjs"
+      },
+      "require": {
+        "types": "./dist/alert/index.d.cts",
+        "default": "./dist/alert/index.cjs"
+      }
     },
     "./breadcrumb": {
-      "types": "./dist/breadcrumb/index.d.ts",
-      "import": "./dist/breadcrumb/index.mjs",
-      "require": "./dist/breadcrumb/index.cjs"
+      "import": {
+        "types": "./dist/breadcrumb/index.d.ts",
+        "default": "./dist/breadcrumb/index.mjs"
+      },
+      "require": {
+        "types": "./dist/breadcrumb/index.d.cts",
+        "default": "./dist/breadcrumb/index.cjs"
+      }
     },
     "./combobox": {
-      "types": "./dist/combobox/index.d.ts",
-      "import": "./dist/combobox/index.mjs",
-      "require": "./dist/combobox/index.cjs"
+      "import": {
+        "types": "./dist/combobox/index.d.ts",
+        "default": "./dist/combobox/index.mjs"
+      },
+      "require": {
+        "types": "./dist/combobox/index.d.cts",
+        "default": "./dist/combobox/index.cjs"
+      }
     },
     "./slider": {
-      "types": "./dist/slider/index.d.ts",
-      "import": "./dist/slider/index.mjs",
-      "require": "./dist/slider/index.cjs"
+      "import": {
+        "types": "./dist/slider/index.d.ts",
+        "default": "./dist/slider/index.mjs"
+      },
+      "require": {
+        "types": "./dist/slider/index.d.cts",
+        "default": "./dist/slider/index.cjs"
+      }
     },
     "./aspect-ratio": {
-      "types": "./dist/aspect-ratio/index.d.ts",
-      "import": "./dist/aspect-ratio/index.mjs",
-      "require": "./dist/aspect-ratio/index.cjs"
+      "import": {
+        "types": "./dist/aspect-ratio/index.d.ts",
+        "default": "./dist/aspect-ratio/index.mjs"
+      },
+      "require": {
+        "types": "./dist/aspect-ratio/index.d.cts",
+        "default": "./dist/aspect-ratio/index.cjs"
+      }
     },
     "./empty": {
-      "types": "./dist/empty/index.d.ts",
-      "import": "./dist/empty/index.mjs",
-      "require": "./dist/empty/index.cjs"
+      "import": {
+        "types": "./dist/empty/index.d.ts",
+        "default": "./dist/empty/index.mjs"
+      },
+      "require": {
+        "types": "./dist/empty/index.d.cts",
+        "default": "./dist/empty/index.cjs"
+      }
     },
     "./icon": {
-      "types": "./dist/icon/index.d.ts",
-      "import": "./dist/icon/index.mjs",
-      "require": "./dist/icon/index.cjs"
+      "import": {
+        "types": "./dist/icon/index.d.ts",
+        "default": "./dist/icon/index.mjs"
+      },
+      "require": {
+        "types": "./dist/icon/index.d.cts",
+        "default": "./dist/icon/index.cjs"
+      }
     },
     "./kbd": {
-      "types": "./dist/kbd/index.d.ts",
-      "import": "./dist/kbd/index.mjs",
-      "require": "./dist/kbd/index.cjs"
+      "import": {
+        "types": "./dist/kbd/index.d.ts",
+        "default": "./dist/kbd/index.mjs"
+      },
+      "require": {
+        "types": "./dist/kbd/index.d.cts",
+        "default": "./dist/kbd/index.cjs"
+      }
     },
     "./scroll-area": {
-      "types": "./dist/scroll-area/index.d.ts",
-      "import": "./dist/scroll-area/index.mjs",
-      "require": "./dist/scroll-area/index.cjs"
+      "import": {
+        "types": "./dist/scroll-area/index.d.ts",
+        "default": "./dist/scroll-area/index.mjs"
+      },
+      "require": {
+        "types": "./dist/scroll-area/index.d.cts",
+        "default": "./dist/scroll-area/index.cjs"
+      }
     },
     "./sidebar": {
-      "types": "./dist/sidebar/index.d.ts",
-      "import": "./dist/sidebar/index.mjs",
-      "require": "./dist/sidebar/index.cjs"
+      "import": {
+        "types": "./dist/sidebar/index.d.ts",
+        "default": "./dist/sidebar/index.mjs"
+      },
+      "require": {
+        "types": "./dist/sidebar/index.d.cts",
+        "default": "./dist/sidebar/index.cjs"
+      }
     },
     "./tailwind.css": "./dist/tailwind.css",
     "./theme.css": "./dist/theme/index.css",
     "./theme": {
-      "types": "./dist/theme/index.d.ts",
-      "import": "./dist/theme/index.mjs",
-      "require": "./dist/theme/index.cjs"
+      "import": {
+        "types": "./dist/theme/index.d.ts",
+        "default": "./dist/theme/index.mjs"
+      },
+      "require": {
+        "types": "./dist/theme/index.d.cts",
+        "default": "./dist/theme/index.cjs"
+      }
     },
     "./theme/tokens": {
-      "types": "./dist/theme/tokens.d.ts",
-      "import": "./dist/theme/tokens.mjs",
-      "require": "./dist/theme/tokens.cjs"
+      "import": {
+        "types": "./dist/theme/tokens.d.ts",
+        "default": "./dist/theme/tokens.mjs"
+      },
+      "require": {
+        "types": "./dist/theme/tokens.d.cts",
+        "default": "./dist/theme/tokens.cjs"
+      }
     },
     "./theme/base.css": "./dist/theme/base.css",
     "./theme/style.css": "./dist/theme/index.css",
@@ -307,6 +567,11 @@
     "react-dom": ">=18",
     "tailwindcss": ">=4"
   },
+  "peerDependenciesMeta": {
+    "tailwindcss": {
+      "optional": true
+    }
+  },
   "dependencies": {
     "@tanstack/react-virtual": "^3.14.5",
     "@velune/hooks": "workspace:*",
@@ -314,6 +579,7 @@
   },
   "devDependencies": {
     "@testing-library/react": "^16.3.2",
+    "axe-core": "^4.12.1",
     "jsdom": "^29.1.1",
     "lucide-react": "^1.24.0",
     "zod": "^4.4.3"

@@ -1,6 +1,7 @@
 import type {
   ForwardedRef,
   KeyboardEvent,
+  MouseEventHandler,
   ReactElement,
   ReactNode,
 } from "react";
@@ -16,6 +17,7 @@ import {
   listContentClasses,
   listDescriptionClasses,
   listEmptyClasses,
+  listItemActionClasses,
   listItemClasses,
   listLeadingClasses,
   listLoadingClasses,
@@ -172,6 +174,19 @@ function ListItemImpl(
   const hasInteraction = !!(interactive ?? onClick);
   const isInteractive = hasInteraction && !disabled;
 
+  const handleActionKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    onKeyDown?.(event as unknown as KeyboardEvent<HTMLLIElement>);
+    if (
+      !event.defaultPrevented &&
+      !disabled &&
+      event.target === event.currentTarget &&
+      (event.key === "Enter" || event.key === " ")
+    ) {
+      event.preventDefault();
+      event.currentTarget.click();
+    }
+  };
+
   return (
     <li
       ref={ref}
@@ -181,7 +196,7 @@ function ListItemImpl(
           size,
           divided,
           hoverable,
-          interactive: isInteractive,
+          interactive: hasInteraction,
           disabled,
         }),
         className,
@@ -190,29 +205,36 @@ function ListItemImpl(
       data-interactive={isInteractive ? "true" : undefined}
       data-hoverable={hoverable ? "true" : undefined}
       data-disabled={disabled ? "true" : undefined}
-      aria-disabled={disabled || ariaDisabled}
-      // Announce the actionable affordance to assistive tech.
-      role={role ?? (hasInteraction ? "button" : undefined)}
-      tabIndex={hasInteraction ? (disabled ? -1 : (tabIndex ?? 0)) : tabIndex}
-      onClick={isInteractive ? onClick : undefined}
-      onKeyDown={
-        hasInteraction
-          ? (event: KeyboardEvent<HTMLLIElement>) => {
-              onKeyDown?.(event);
-              if (
-                !event.defaultPrevented &&
-                !disabled &&
-                event.target === event.currentTarget &&
-                (event.key === "Enter" || event.key === " ")
-              ) {
-                event.preventDefault();
-                event.currentTarget.click();
-              }
-            }
-          : onKeyDown
-      }
+      // Keep listitem semantics on the <li>. Actionable affordances live on an
+      // inner control so the parent <ul> is not broken for assistive tech.
+      {...(hasInteraction
+        ? {}
+        : {
+            role,
+            tabIndex,
+            "aria-disabled": disabled || ariaDisabled,
+            onClick,
+            onKeyDown,
+          })}
     >
-      {children}
+      {hasInteraction ? (
+        <div
+          role={role ?? "button"}
+          tabIndex={disabled ? -1 : (tabIndex ?? 0)}
+          aria-disabled={disabled || ariaDisabled ? true : undefined}
+          className={listItemActionClasses({ size, disabled })}
+          onClick={
+            isInteractive
+              ? (onClick as unknown as MouseEventHandler<HTMLDivElement>)
+              : undefined
+          }
+          onKeyDown={handleActionKeyDown}
+        >
+          {children}
+        </div>
+      ) : (
+        children
+      )}
     </li>
   );
 }

@@ -67,9 +67,7 @@ describe("Alert", () => {
       screen.getByText("Deploy complete").classList.contains("gs-alert-title"),
     ).toBe(true);
     expect(
-      screen
-        .getByText("Deploy complete")
-        .classList.contains("text-gs-feedback-accent"),
+      screen.getByText("Deploy complete").classList.contains("text-gs-text"),
     ).toBe(true);
     expect(
       screen

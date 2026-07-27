@@ -3,27 +3,27 @@
 :root,
 .gs-theme-root[data-theme="light"],
 .gs-theme-root[data-theme="system"] {
-  --color-text-primary: #3a342b;
-  --color-text-secondary: #6e6556;
-  --color-text-disabled: #8c8272;
-  --color-text-accent: #7e5735;
+  --color-text-primary: var(--color-neutral-800);
+  --color-text-secondary: var(--color-neutral-600);
+  --color-text-disabled: var(--color-neutral);
+  --color-text-accent: var(--color-biscuit-700);
 }
 
 [data-theme="dark"],
 .gs-theme-root[data-theme="dark"] {
-  --color-text-primary: #efe9dc;
-  --color-text-secondary: #afa491;
-  --color-text-disabled: #7c7260;
-  --color-text-accent: #c79a6b;
+  --color-text-primary: var(--color-biscuit-50);
+  --color-text-secondary: var(--color-neutral-300);
+  --color-text-disabled: var(--color-neutral-500);
+  --color-text-accent: var(--color-biscuit-300);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]),
   .gs-theme-root[data-theme="system"] {
-    --color-text-primary: #efe9dc;
-    --color-text-secondary: #afa491;
-    --color-text-disabled: #7c7260;
-    --color-text-accent: #c79a6b;
+    --color-text-primary: var(--color-biscuit-50);
+    --color-text-secondary: var(--color-neutral-300);
+    --color-text-disabled: var(--color-neutral-500);
+    --color-text-accent: var(--color-biscuit-300);
   }
 }
 
@@ -33,4 +33,14 @@
   --color-text-secondary: var(--color-neutral-800);
   --color-text-disabled: var(--color-neutral-700);
   --color-text-accent: var(--color-biscuit-800);
+}
+
+@media (forced-colors: active) {
+  :root,
+  .gs-theme-root {
+    --color-text-primary: CanvasText !important;
+    --color-text-secondary: CanvasText !important;
+    --color-text-disabled: GrayText !important;
+    --color-text-accent: LinkText !important;
+  }
 }

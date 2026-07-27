@@ -55,12 +55,12 @@ The published catalog is organized by the documentation site categories:
 | Category | Components |
 | --- | --- |
 | Foundations | Icon, Kbd, Text |
-| Layout | Aspect Ratio, Box, Container, Divider, Flex, Grid, Scroll Area, Stack |
-| Inputs | Button, Checkbox, Combobox, Date Picker, Date Range Picker, Dropdown, Form, Input, Radio, Select, Slider, Switch, Text Area |
+| Layout | Aspect Ratio, Box, Container, Separator, Flex, Grid, Scroll Area, Stack |
+| Inputs | Button, Checkbox, Combobox, Date Picker, Date Range Picker, DropdownMenu, Form, Input, Radio, Select, Slider, Switch, Text Area |
 | Navigation | Breadcrumb, Pagination, Sidebar, Tabs, Wizard |
-| Overlays | Drawer, Modal, Popover, Tooltip |
+| Overlays | Sheet, Dialog, Popover, Tooltip |
 | Feedback | Alert, Empty, Progress, Skeleton, Spinner, Toast |
-| Data display | Avatar, Badge, Card, Collapse, List, ReliefCard, Table, Tag, VirtualTable |
+| Data display | Avatar, Badge, Card, Accordion, List, ReliefCard, Table, Tag, VirtualTable |
 
 Every component ships with colocated unit tests, accessibility tests, and
 Storybook stories under `packages/react/src/<component>/`.

@@ -8,17 +8,17 @@ import {
   Button,
   Card,
   Checkbox,
-  Collapse,
+  Accordion,
   Container,
   DatePicker,
-  Divider,
-  Drawer,
+  Separator,
+  Sheet,
   Flex,
   Form,
   Grid,
   Input,
   List,
-  Modal,
+  Dialog,
   Pagination,
   Popover,
   Progress,
@@ -180,17 +180,17 @@ export const CheckboxMount = performanceStory((iteration) => (
   </Checkbox>
 ));
 
-export const CollapseMount = performanceStory((iteration) => (
-  <Collapse type="single" value={iteration % 2 === 1 ? "second" : "first"}>
-    <Collapse.Item value="first">
-      <Collapse.Trigger>First</Collapse.Trigger>
-      <Collapse.Content>First content</Collapse.Content>
-    </Collapse.Item>
-    <Collapse.Item value="second">
-      <Collapse.Trigger>Second</Collapse.Trigger>
-      <Collapse.Content>Second content</Collapse.Content>
-    </Collapse.Item>
-  </Collapse>
+export const AccordionMount = performanceStory((iteration) => (
+  <Accordion type="single" value={iteration % 2 === 1 ? "second" : "first"}>
+    <Accordion.Item value="first">
+      <Accordion.Trigger>First</Accordion.Trigger>
+      <Accordion.Content>First content</Accordion.Content>
+    </Accordion.Item>
+    <Accordion.Item value="second">
+      <Accordion.Trigger>Second</Accordion.Trigger>
+      <Accordion.Content>Second content</Accordion.Content>
+    </Accordion.Item>
+  </Accordion>
 ));
 
 export const ContainerMount = performanceStory((iteration) => (
@@ -205,20 +205,20 @@ export const DatePickerMount = performanceStory((iteration) => (
   />
 ));
 
-export const DividerMount = performanceStory((iteration) => (
-  <Divider>{`Section ${iteration}`}</Divider>
+export const SeparatorMount = performanceStory((iteration) => (
+  <Separator>{`Section ${iteration}`}</Separator>
 ));
 
-export const DrawerMount = performanceStory((iteration) => (
-  <Drawer open onOpenChange={() => undefined}>
-    <Drawer.Content>
-      <Drawer.Header>
-        <Drawer.Title>{`Filters ${iteration}`}</Drawer.Title>
-      </Drawer.Header>
-      <Drawer.Body>Drawer body</Drawer.Body>
-      <Drawer.Footer>Drawer footer</Drawer.Footer>
-    </Drawer.Content>
-  </Drawer>
+export const SheetMount = performanceStory((iteration) => (
+  <Sheet open onOpenChange={() => undefined}>
+    <Sheet.Content>
+      <Sheet.Header>
+        <Sheet.Title>{`Filters ${iteration}`}</Sheet.Title>
+      </Sheet.Header>
+      <Sheet.Body>Sheet body</Sheet.Body>
+      <Sheet.Footer>Sheet footer</Sheet.Footer>
+    </Sheet.Content>
+  </Sheet>
 ));
 
 export const FlexMount = performanceStory((iteration) => (
@@ -268,16 +268,16 @@ export const ListMount = performanceStory((iteration) => (
   </List>
 ));
 
-export const ModalMount = performanceStory((iteration) => (
-  <Modal open onOpenChange={() => undefined}>
-    <Modal.Content>
-      <Modal.Header>
-        <Modal.Title>{`Rename ${iteration}`}</Modal.Title>
-      </Modal.Header>
-      <Modal.Body>Modal body</Modal.Body>
-      <Modal.Footer>Modal footer</Modal.Footer>
-    </Modal.Content>
-  </Modal>
+export const DialogMount = performanceStory((iteration) => (
+  <Dialog open onOpenChange={() => undefined}>
+    <Dialog.Content>
+      <Dialog.Header>
+        <Dialog.Title>{`Rename ${iteration}`}</Dialog.Title>
+      </Dialog.Header>
+      <Dialog.Body>Dialog body</Dialog.Body>
+      <Dialog.Footer>Dialog footer</Dialog.Footer>
+    </Dialog.Content>
+  </Dialog>
 ));
 
 export const PaginationMount = performanceStory((iteration) => (
@@ -389,8 +389,8 @@ export const TabsMount = performanceStory((iteration) => (
       <Tabs.Trigger value="overview">Overview</Tabs.Trigger>
       <Tabs.Trigger value="activity">Activity</Tabs.Trigger>
     </Tabs.List>
-    <Tabs.Panel value="overview">Overview panel</Tabs.Panel>
-    <Tabs.Panel value="activity">Activity panel</Tabs.Panel>
+    <Tabs.Content value="overview">Overview panel</Tabs.Content>
+    <Tabs.Content value="activity">Activity panel</Tabs.Content>
   </Tabs>
 ));
 

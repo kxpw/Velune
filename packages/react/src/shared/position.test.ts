@@ -31,6 +31,34 @@ describe("computePosition", () => {
     expect(result).toEqual({ x: 152, y: 144, placement: "bottom-start" });
   });
 
+  it("resolves start alignment against the inline end edge in RTL", () => {
+    vi.stubGlobal("window", { innerWidth: 1280, innerHeight: 700 });
+
+    const trigger = createRect({
+      top: 100,
+      right: 400,
+      bottom: 136,
+      left: 300,
+    });
+    const ltr = computePosition({
+      trigger,
+      floating: { width: 160, height: 120 },
+      placement: "bottom-start",
+      offset: 8,
+    });
+    const rtl = computePosition({
+      trigger,
+      floating: { width: 160, height: 120 },
+      placement: "bottom-start",
+      offset: 8,
+      rtl: true,
+    });
+
+    expect(ltr.x).toBe(300);
+    expect(rtl.x).toBe(240);
+    expect(rtl.placement).toBe("bottom-start");
+  });
+
   it("flips when the opposite side has less main-axis overflow", () => {
     vi.stubGlobal("window", { innerWidth: 1280, innerHeight: 700 });
 

@@ -13,6 +13,7 @@ import {
   createCompoundSlot,
   dispatchCompoundSlots,
 } from "../shared/compound-slot";
+import { isDev } from "../shared/is-dev";
 import { Slot } from "../shared/slot";
 import {
   buttonClasses,
@@ -170,6 +171,13 @@ function ButtonImpl(props: ButtonProps, ref: ForwardedRef<HTMLElement>) {
     !asChild && !hasLabel && Boolean(leading || trailing || loading);
   const isDisabled = Boolean(disabled || loading);
 
+  if (isDev && iconOnly && !props["aria-label"] && !props["aria-labelledby"]) {
+    console.warn(
+      "[velune] Button: an icon-only button needs an accessible name. " +
+        "Pass `aria-label` or `aria-labelledby`.",
+    );
+  }
+
   const preventDisabledInteraction = (
     event: MouseEvent<HTMLElement> | KeyboardEvent<HTMLElement>,
   ) => {
@@ -207,6 +215,7 @@ function ButtonImpl(props: ButtonProps, ref: ForwardedRef<HTMLElement>) {
         ref={ref}
         {...domProps}
         {...sharedProps}
+        suppressChildEventHandlers={isDisabled}
         aria-disabled={isDisabled || undefined}
         onClick={(event: MouseEvent<HTMLElement>) => {
           preventDisabledInteraction(event);
@@ -214,7 +223,14 @@ function ButtonImpl(props: ButtonProps, ref: ForwardedRef<HTMLElement>) {
             (providedOnClick as (e: MouseEvent<HTMLElement>) => void)?.(event);
           }
         }}
-        {...(providedOnKeyDown ? { onKeyDown: providedOnKeyDown } : {})}
+        {...(isDisabled
+          ? {
+              onKeyDown: (event: KeyboardEvent<HTMLElement>) =>
+                preventDisabledInteraction(event),
+            }
+          : providedOnKeyDown
+            ? { onKeyDown: providedOnKeyDown }
+            : {})}
       >
         {children as ReactElement}
       </Slot>

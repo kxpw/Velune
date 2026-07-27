@@ -46,3 +46,11 @@
     transparent
   );
 }
+
+@media (forced-colors: active) {
+  :root,
+  .gs-theme-root {
+    --color-action-hover: Highlight !important;
+    --color-action-active: Highlight !important;
+  }
+}

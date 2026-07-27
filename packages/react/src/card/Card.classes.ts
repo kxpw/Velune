@@ -2,7 +2,7 @@ import { createRecipe } from "../shared/recipe";
 
 /** Style recipe for the Card root element. */
 export const cardClasses = createRecipe({
-  base: "gs-card flex min-w-gs-0 flex-col rounded-gs-sm border-[length:var(--gs-card-border-width)] border-[color:var(--gs-card-border)] bg-[var(--gs-card-bg)] bg-gs-surface-highlight font-inherit text-gs-text shadow-gs-card transition-[background-color,box-shadow,border-color] duration-200 ease-gs-standard [--gs-card-padding:var(--space-8)] [&>:last-child:is(.gs-card-header,.gs-card-body,.gs-card-footer)]:pb-[calc(var(--gs-card-padding)-var(--space-1))] motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none",
+  base: "gs-card flex min-w-gs-0 flex-col rounded-gs-sm border-[length:var(--gs-card-border-width)] border-[color:var(--gs-card-border)] bg-[var(--gs-card-bg)] bg-gs-surface-highlight font-inherit text-gs-text shadow-gs-card transition-[background-color,box-shadow,border-color] duration-gs-fast ease-gs-standard [--gs-card-padding:var(--space-8)] [&>:last-child:is(.gs-card-header,.gs-card-body,.gs-card-footer)]:pb-[calc(var(--gs-card-padding)-var(--space-1))] motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none",
   variants: {
     size: {
       sm: "[--gs-card-padding:var(--space-6)]",
@@ -11,7 +11,7 @@ export const cardClasses = createRecipe({
       outlined:
         "[--gs-card-bg:var(--color-surface)] [--gs-card-border:var(--color-border-default)] [--gs-card-border-width:var(--control-border-width)] [--gs-card-shadow:0_0_0_transparent] [--gs-card-sheen:0_0_0_transparent] bg-none",
       filled:
-        "[--gs-card-bg:var(--color-surface-mist)] [--gs-card-border:transparent] [--gs-card-border-width:0px] [--gs-card-shadow:0_0_0_transparent] [--gs-card-sheen:0_0_0_transparent] bg-none",
+        "[--gs-card-bg:var(--color-surface-mist)] [--gs-card-border:transparent] [--gs-card-border-width:0] [--gs-card-shadow:0_0_0_transparent] [--gs-card-sheen:0_0_0_transparent] bg-none",
       elevated:
         "[--gs-card-bg:var(--color-surface)] [--gs-card-border:var(--color-border-default)] [--gs-card-border-width:var(--control-border-width)] [--gs-card-shadow:var(--shadow-level-2)] [--gs-card-sheen:var(--surface-sheen)]",
     },

@@ -146,6 +146,31 @@ describe("Sidebar", () => {
     ).toBe("#team");
   });
 
+  it("keeps standalone actions at the WCAG minimum target size", () => {
+    render(
+      <Sidebar.Provider>
+        <Sidebar collapsible="none">
+          <Sidebar.Group>
+            <Sidebar.GroupAction aria-label="Add group" />
+            <Sidebar.Menu>
+              <Sidebar.MenuItem>
+                <Sidebar.MenuButton>Project</Sidebar.MenuButton>
+                <Sidebar.MenuAction aria-label="Project actions" />
+              </Sidebar.MenuItem>
+            </Sidebar.Menu>
+          </Sidebar.Group>
+        </Sidebar>
+      </Sidebar.Provider>,
+    );
+
+    expect(
+      screen.getByRole("button", { name: "Add group" }).className,
+    ).toContain("size-gs-6");
+    expect(
+      screen.getByRole("button", { name: "Project actions" }).className,
+    ).toContain("size-gs-6");
+  });
+
   it("toggles collapsed state from the trigger", () => {
     const onOpenChange = vi.fn();
     function Controlled() {
@@ -285,7 +310,7 @@ describe("Sidebar", () => {
     expect(trigger.getAttribute("aria-controls")).toBeNull();
     expect(trigger.getAttribute("data-state")).toBe("collapsed");
     fireEvent.click(trigger);
-    // Drawer is aria-modal — query the trigger by slot, not by accessible name.
+    // Sheet is aria-modal — query the trigger by slot, not by accessible name.
     const openTrigger = document.querySelector(
       '[data-slot="sidebar-trigger"]',
     ) as HTMLButtonElement;
@@ -293,6 +318,26 @@ describe("Sidebar", () => {
     expect(openTrigger.getAttribute("aria-controls")).toBeTruthy();
     expect(openTrigger.getAttribute("data-state")).toBe("expanded");
     expect(screen.getByLabelText("Sidebar")).not.toBeNull();
+  });
+
+  it("protects trigger semantics from conflicting DOM props", () => {
+    render(
+      <Sidebar.Provider>
+        <Sidebar.Trigger
+          type="submit"
+          aria-expanded={false}
+          aria-controls="wrong-sidebar"
+          data-state="wrong"
+        />
+        <Sidebar collapsible="none" />
+      </Sidebar.Provider>,
+    );
+    const trigger = screen.getByRole("button", { name: "Collapse sidebar" });
+
+    expect((trigger as HTMLButtonElement).type).toBe("button");
+    expect(trigger.getAttribute("aria-expanded")).toBe("true");
+    expect(trigger.getAttribute("aria-controls")).not.toBe("wrong-sidebar");
+    expect(trigger.getAttribute("data-state")).not.toBe("wrong");
   });
 
   it("collapses and expands nested MenuSub from the parent button", () => {

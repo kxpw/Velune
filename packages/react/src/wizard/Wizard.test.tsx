@@ -6,6 +6,7 @@ import {
   fireEvent,
   render,
   screen,
+  waitFor,
 } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Wizard } from "./Wizard";
@@ -64,11 +65,11 @@ describe("Wizard", () => {
 
   it("ignores stale async navigation after the controlled step changes", async () => {
     let resolveNavigation!: (value: boolean) => void;
-    const onStepChange = vi.fn();
+    const onValueChange = vi.fn();
     const renderWizard = (currentStep: string) => (
       <Wizard
         currentStep={currentStep}
-        onStepChange={onStepChange}
+        onValueChange={onValueChange}
         onBeforeNext={() =>
           new Promise<boolean>((resolve) => {
             resolveNavigation = resolve;
@@ -97,16 +98,16 @@ describe("Wizard", () => {
     resolveNavigation(true);
     await Promise.resolve();
 
-    expect(onStepChange).not.toHaveBeenCalled();
+    expect(onValueChange).not.toHaveBeenCalled();
   });
 
   it("does not complete pending navigation after unmount", async () => {
     let resolveNavigation!: (value: boolean) => void;
-    const onStepChange = vi.fn();
+    const onValueChange = vi.fn();
     const { unmount } = render(
       <Wizard
         defaultStep="one"
-        onStepChange={onStepChange}
+        onValueChange={onValueChange}
         onBeforeNext={() =>
           new Promise<boolean>((resolve) => {
             resolveNavigation = resolve;
@@ -129,7 +130,7 @@ describe("Wizard", () => {
     resolveNavigation(true);
     await Promise.resolve();
 
-    expect(onStepChange).not.toHaveBeenCalled();
+    expect(onValueChange).not.toHaveBeenCalled();
   });
 
   it("prevents navigation re-entry before busy state renders", () => {
@@ -238,9 +239,9 @@ describe("Wizard", () => {
   });
 
   it("falls back consistently when the current step is removed", () => {
-    const onStepChange = vi.fn();
+    const onValueChange = vi.fn();
     const renderWizard = (includeCurrent: boolean) => (
-      <Wizard defaultStep="two" onStepChange={onStepChange}>
+      <Wizard defaultStep="two" onValueChange={onValueChange}>
         <Wizard.Step value="one">
           <Wizard.Title>One</Wizard.Title>
           First panel
@@ -269,6 +270,41 @@ describe("Wizard", () => {
       "First panel",
     );
     expect(screen.queryByText("Second panel")).toBeNull();
-    expect(onStepChange).not.toHaveBeenCalled();
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+
+  it("announces the active step and marks completed steps for assistive tech", async () => {
+    render(
+      <Wizard defaultStep="one">
+        <Wizard.Step value="one">
+          <Wizard.Title>Account</Wizard.Title>
+          Account fields
+        </Wizard.Step>
+        <Wizard.Step value="two">
+          <Wizard.Title>Profile</Wizard.Title>
+          Profile fields
+        </Wizard.Step>
+        <Wizard.Step value="three">
+          <Wizard.Title>Review</Wizard.Title>
+          Review fields
+        </Wizard.Step>
+        <Wizard.Navigation />
+      </Wizard>,
+    );
+
+    const liveRegion = document.querySelector('[aria-live="polite"]')!;
+    expect(liveRegion.textContent).toBe("Step 1 of 3: Account");
+    expect(
+      screen.getByRole("button", { name: /Account/ }).textContent,
+    ).not.toContain(", completed");
+
+    fireEvent.click(screen.getByRole("button", { name: "Next" }));
+
+    await waitFor(() =>
+      expect(liveRegion.textContent).toBe("Step 2 of 3: Profile"),
+    );
+    expect(
+      screen.getByRole("button", { name: /Account/ }).textContent,
+    ).toContain(", completed");
   });
 });

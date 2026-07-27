@@ -37,7 +37,7 @@ export interface DatePickerProps extends Omit<
   formatOptions?: Intl.DateTimeFormatOptions;
   /** `0` Sunday, `1` Monday. Default: `0`. */
   weekStartsOn?: WeekStart;
-  /** Reading direction for the field and calendar navigation. Default: `ltr`. */
+  /** Reading direction for the field and calendar navigation. Detected from the rendered node when omitted. */
   dir?: DatePickerDirection;
   open?: boolean;
   defaultOpen?: boolean;

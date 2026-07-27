@@ -38,3 +38,16 @@
   --color-border-focus: var(--color-celadon-800);
   --color-focus-ring: var(--color-border-focus);
 }
+
+@media (forced-colors: active) {
+  :root,
+  .gs-theme-root {
+    --color-border-focus: Highlight !important;
+    --color-focus-ring: Highlight !important;
+  }
+
+  :where(button, a, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}

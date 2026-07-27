@@ -122,10 +122,7 @@ export const Controlled = {
     const [checked, setChecked] = useState(false);
     return (
       <div style={stackStyle}>
-        <Checkbox
-          checked={checked}
-          onChange={(event) => setChecked(event.currentTarget.checked)}
-        >
+        <Checkbox checked={checked} onValueChange={setChecked}>
           Controlled ({checked ? "on" : "off"})
           <Checkbox.Description>
             State is controlled by React.
@@ -149,8 +146,8 @@ export const IndeterminateParent = {
         <Checkbox
           checked={allChecked}
           indeterminate={indeterminate}
-          onChange={(event) => {
-            setSelected(event.currentTarget.checked ? [...options] : []);
+          onValueChange={(checked) => {
+            setSelected(checked ? [...options] : []);
           }}
         >
           Notify me about everything

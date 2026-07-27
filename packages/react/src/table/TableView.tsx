@@ -18,7 +18,6 @@ import {
   SELECTION_COLUMN_WIDTH_PX,
   getByPath,
   resolveColumnWidthPx,
-  resolveRowKey,
 } from "./table-utils";
 import {
   tableCaptionClasses,
@@ -66,6 +65,28 @@ export interface TableRowWindow {
 
 const idleTableRowClassName = tableRowClasses();
 const defaultTableCellClassName = tableCellClasses();
+
+const interactiveRowTargetSelector = [
+  "a[href]",
+  "button",
+  "input",
+  "select",
+  "textarea",
+  "[contenteditable='true']",
+  "[role='button']",
+  "[role='link']",
+].join(",");
+
+function isInteractiveRowTarget(
+  target: EventTarget | null,
+  row: HTMLTableRowElement,
+): boolean {
+  return (
+    target instanceof Element &&
+    target !== row &&
+    Boolean(target.closest(interactiveRowTargetSelector))
+  );
+}
 const smallTableCellClassName = tableCellClasses({ size: "sm" });
 
 type ColumnView<T> = {
@@ -99,22 +120,6 @@ function createColumnContentReader<T>(
   return (record) => getByPath(record, dataPath) as ReactNode;
 }
 
-function resolvePlainRowKey<T>(
-  record: T,
-  index: number,
-  rowKey: TableViewSource<T>["rowKey"],
-): Key {
-  if (typeof rowKey === "string" && !rowKey.includes(".")) {
-    if (record != null && typeof record === "object") {
-      const value = (record as Record<string, unknown>)[rowKey];
-      if (value != null) {
-        return value as Key;
-      }
-    }
-  }
-  return resolveRowKey(record, index, rowKey);
-}
-
 export function TableView<T>({
   source,
   state,
@@ -132,7 +137,6 @@ export function TableView<T>({
     columns,
     caption,
     captionProps,
-    rowKey,
     size = "md",
     loading,
     loadingLabel = "Loading table",
@@ -348,7 +352,7 @@ export function TableView<T>({
                     className={tableSelectionCheckboxClasses}
                     checked={state.allSelected}
                     indeterminate={state.someSelected}
-                    onChange={state.toggleAll}
+                    onValueChange={state.toggleAll}
                     aria-label={selectAllLabel}
                   />
                 </th>
@@ -412,7 +416,7 @@ export function TableView<T>({
             ) : bodyRowIndexes ? (
               bodyRowIndexes.map((index) => {
                 const record = state.rows[index]!;
-                const key = resolveRowKey(record, index, rowKey);
+                const key = state.rowKeys[index]!;
                 const meta = state.treeMeta?.[index];
                 return (
                   <MemoTableDataRow
@@ -443,7 +447,7 @@ export function TableView<T>({
               })
             ) : (
               state.rows.map((record, index) => {
-                const key = resolvePlainRowKey(record, index, rowKey);
+                const key = state.rowKeys[index]!;
                 const meta = state.treeMeta?.[index];
                 return (
                   <MemoTableDataRow
@@ -649,7 +653,15 @@ function TableDataRow<T>({
       aria-level={treeEnabled ? (treeDepth ?? 0) + 1 : undefined}
       aria-expanded={treeHasChildren ? treeExpanded : undefined}
       tabIndex={onRowClick ? 0 : undefined}
-      onClick={onRowClick ? () => onRowClick(record, rowIndex) : undefined}
+      onClick={
+        onRowClick
+          ? (event) => {
+              if (!isInteractiveRowTarget(event.target, event.currentTarget)) {
+                onRowClick(record, rowIndex);
+              }
+            }
+          : undefined
+      }
       onKeyDown={
         onRowClick
           ? (event) => onRowKeyDown(event, record, rowIndex)
@@ -663,7 +675,7 @@ function TableDataRow<T>({
               size="sm"
               className={tableSelectionCheckboxClasses}
               checked={selected}
-              onChange={() => onToggleRow(rowKey)}
+              onValueChange={() => onToggleRow(rowKey)}
               aria-label={getRowSelectionLabel(record, rowIndex, rowKey)}
             />
           </span>

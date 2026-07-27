@@ -4,4 +4,6 @@
 .gs-theme-root[data-theme="light"],
 .gs-theme-root[data-theme="system"] {
   --input-selection: color-mix(in oklab, var(--color-primary) 22%, transparent);
+  --input-padding-y-sm: var(--space-1-5);
+  --input-padding-y-lg: var(--space-2-5);
 }

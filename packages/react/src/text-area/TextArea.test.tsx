@@ -88,4 +88,37 @@ describe("TextArea", () => {
     const textArea = screen.getByRole("textbox");
     expect(textArea.classList.contains("resize-none")).toBe(true);
   });
+
+  it("applies className and style to the same visual root", () => {
+    const { container, rerender } = render(
+      <TextArea
+        aria-label="Notes"
+        className="custom-textarea"
+        style={{ minHeight: 120 }}
+      />,
+    );
+
+    const shell = container.querySelector(".gs-textarea-shell") as HTMLElement;
+    const control = screen.getByRole("textbox", { name: "Notes" });
+    expect(shell.classList.contains("custom-textarea")).toBe(true);
+    expect(shell.style.minHeight).toBe("120px");
+    expect(control.style.minHeight).toBe("");
+
+    rerender(
+      <TextArea className="custom-field" style={{ minHeight: 160 }}>
+        <TextArea.Label>Bio</TextArea.Label>
+      </TextArea>,
+    );
+
+    const field = container.querySelector(".custom-field") as HTMLElement;
+    const labeledControl = screen.getByRole("textbox", { name: "Bio" });
+    expect(field.contains(labeledControl)).toBe(true);
+    expect(field.style.minHeight).toBe("160px");
+    expect(labeledControl.style.minHeight).toBe("");
+    expect(
+      container
+        .querySelector(".gs-textarea-shell")!
+        .classList.contains("custom-field"),
+    ).toBe(false);
+  });
 });

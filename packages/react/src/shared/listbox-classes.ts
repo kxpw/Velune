@@ -8,11 +8,19 @@ import type { InputSize } from "../input";
 
 /** Shared listbox option row used by Select and Combobox. */
 export const listboxOptionClasses =
-  "flex min-h-gs-11 cursor-pointer items-center gap-gs-2 rounded-gs-sm px-gs-3 py-gs-2 font-gs-regular text-gs-text transition-colors duration-200 ease-gs-standard data-[active=true]:bg-gs-action-hover data-[selected=true]:text-gs-border-focus data-[active=true]:data-[selected=true]:bg-gs-focus-muted data-[disabled=true]:cursor-not-allowed data-[disabled=true]:text-gs-text-disabled motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none";
+  "flex min-h-gs-11 cursor-pointer items-center gap-gs-2 rounded-gs-sm px-gs-3 py-gs-2 font-gs-regular text-gs-text transition-colors duration-gs-fast ease-gs-standard data-[active=true]:bg-gs-action-hover data-[selected=true]:text-gs-border-focus data-[active=true]:data-[selected=true]:bg-gs-focus-muted data-[disabled=true]:cursor-not-allowed data-[disabled=true]:text-gs-text-disabled motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none";
 
 /** Shared empty / no-matches row. */
 export const listboxEmptyClasses =
   "min-h-gs-11 rounded-gs-sm px-gs-3 py-gs-2 text-gs-text-secondary";
+
+/**
+ * Visually hidden native control that keeps a listbox widget inside the form.
+ * Kept rendered (not `display:none`) so constraint validation and the browser's
+ * validation bubble still target it.
+ */
+export const listboxNativeControlClasses =
+  "absolute -m-gs-input-border-width size-gs-input-border-width overflow-hidden whitespace-nowrap border-0 p-gs-0 [clip:rect(0,0,0,0)] [clip-path:inset(50%)]";
 
 /** Shared floating listbox panel chrome. */
 export const listboxPanelClasses =
@@ -95,7 +103,7 @@ export function listboxIndicatorClasses({
   interactive = false,
 }: ListboxIndicatorClassesOptions = {}): string {
   return clsx(
-    "inline-flex shrink-0 items-center justify-center text-gs-text-secondary transition-transform duration-200 ease-gs-standard motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none",
+    "inline-flex shrink-0 items-center justify-center text-gs-text-secondary transition-transform duration-gs-fast ease-gs-standard motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none",
     listboxIndicatorSizeClasses({ size }),
     interactive
       ? "cursor-pointer border-0 bg-transparent p-gs-0"

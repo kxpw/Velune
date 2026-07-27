@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { openWithTheme } from "./porcelain-theme";
 
 type ThemeSnapshot = {
   background: string;
@@ -10,6 +11,31 @@ test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
     window.localStorage.setItem("velune-theme", "light");
   });
+});
+
+test("system forced colors replace theme colors and preserve focus", async ({
+  page,
+}) => {
+  await page.emulateMedia({ forcedColors: "active" });
+  await openWithTheme(page, "/components/button", "light");
+  const button = page
+    .getByTestId("component-preview")
+    .first()
+    .getByRole("button")
+    .first();
+  await button.focus();
+
+  const styles = await button.evaluate((element) => {
+    const style = getComputedStyle(element);
+    return {
+      canvas: style.getPropertyValue("--color-canvas").trim(),
+      outlineStyle: style.outlineStyle,
+      outlineWidth: style.outlineWidth,
+    };
+  });
+  expect(styles.canvas).toBe("Canvas");
+  expect(styles.outlineStyle).toBe("solid");
+  expect(styles.outlineWidth).toBe("2px");
 });
 
 test("every component preview inherits light and dark semantic tokens", async ({

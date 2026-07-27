@@ -7,6 +7,9 @@ const workspaceRoot =
 const patterns = [
   { name: "hex color", pattern: /#[0-9a-fA-F]{3,8}\b/g },
   { name: "rgb color", pattern: /\brgba?\(/g },
+  { name: "hsl color", pattern: /\bhsla?\(/g },
+  { name: "oklch color", pattern: /\boklch\(/g },
+  { name: "oklab color", pattern: /\boklab\(/g },
   { name: "hardcoded px", pattern: /(?<![-\w])\d*\.?\d+px\b/g },
 ];
 const referencePalettePattern = /var\(--color-[a-zA-Z][a-zA-Z0-9-]*-\d+\)/g;
@@ -40,7 +43,20 @@ const tailwindTokenPatterns = [
       /(?:p[trblxy]?|m[trblxy]?|gap|[hw]|min-[hw]|max-[hw])-\[var\(--(?:space|spacing)-[^)]+\)\]/g,
   },
 ] as const;
+
+/** Bare Tailwind duration scales bypass motion tokens (`duration-gs-*`). */
+const hardcodedDurationPattern = /\bduration-\d+\b/g;
 const maxShadowOpacity = 0.06;
+const runtimeCustomProperties = new Set([
+  "relief-animation-easing",
+  "relief-texture-animation",
+  "relief-texture-custom-size",
+  "relief-texture-position",
+  "relief-texture-repeat",
+  "relief-texture-src",
+  "relief-transition-delay",
+  "relief-transition-duration",
+]);
 
 main().catch((error: unknown) => {
   console.error(error);
@@ -53,6 +69,7 @@ async function main(): Promise<void> {
   const files = (await findCssFiles(reactSrcDir)).filter(
     (file) => !file.startsWith(`${themeSrcDir}${sep}`),
   );
+  const componentStyleFiles = await findComponentStyleFiles(reactSrcDir);
   const themeFiles = await findCssFiles(themeSrcDir);
   const themeTokens = new Set<string>();
   const themeCssChunks: string[] = [];
@@ -106,7 +123,68 @@ async function main(): Promise<void> {
 
     for (const match of contents.matchAll(/var\(--([a-zA-Z0-9_-]+)/g)) {
       const token = match[1];
-      if (!token || token.startsWith("gs-") || availableTokens.has(token)) {
+      if (
+        !token ||
+        token.startsWith("gs-") ||
+        runtimeCustomProperties.has(token) ||
+        availableTokens.has(token)
+      ) {
+        continue;
+      }
+      const line = contents.slice(0, match.index).split("\n").length;
+      violations.push(
+        `${relativeFile}:${line} uses undefined token "--${token}"`,
+      );
+    }
+  }
+
+  for (const file of componentStyleFiles) {
+    const contents = stripComments(await readFile(file, "utf8"));
+    const relativeFile = relative(workspaceRoot, file);
+    const availableTokens = new Set([
+      ...themeTokens,
+      ...collectDefinedTokens(contents),
+    ]);
+
+    for (const { name, pattern } of patterns) {
+      collectMatches(
+        contents,
+        pattern,
+        relativeFile,
+        `uses ${name}`,
+        violations,
+      );
+    }
+    collectMatches(
+      contents,
+      referencePalettePattern,
+      relativeFile,
+      "references a palette token directly",
+      violations,
+    );
+    collectMatches(
+      contents,
+      blurPattern,
+      relativeFile,
+      "uses a blur or backdrop filter",
+      violations,
+    );
+    collectMatches(
+      contents,
+      gradientPattern,
+      relativeFile,
+      "uses a non-approved gradient",
+      violations,
+    );
+
+    for (const match of contents.matchAll(/var\(--([a-zA-Z0-9_-]+)/g)) {
+      const token = match[1];
+      if (
+        !token ||
+        token.startsWith("gs-") ||
+        runtimeCustomProperties.has(token) ||
+        availableTokens.has(token)
+      ) {
         continue;
       }
       const line = contents.slice(0, match.index).split("\n").length;
@@ -137,6 +215,14 @@ async function main(): Promise<void> {
         violations,
       );
     }
+
+    collectMatches(
+      contents,
+      hardcodedDurationPattern,
+      relativeFile,
+      'uses hardcoded duration utility (prefer "duration-gs-fast" / "duration-gs-normal")',
+      violations,
+    );
   }
 
   if (violations.length > 0) {
@@ -145,7 +231,7 @@ async function main(): Promise<void> {
   }
 
   console.log(
-    `Checked ${files.length} component style files and ${sourceFiles.length} Tailwind source files for token-only visual values.`,
+    `Checked ${files.length} CSS files, ${componentStyleFiles.length} component recipes, and ${sourceFiles.length} Tailwind source files for token-only visual values.`,
   );
 }
 
@@ -240,5 +326,17 @@ async function findSourceFiles(directory: string): Promise<string[]> {
     }),
   );
 
+  return files.flat();
+}
+
+async function findComponentStyleFiles(directory: string): Promise<string[]> {
+  const entries = await readdir(directory, { withFileTypes: true });
+  const files = await Promise.all(
+    entries.map(async (entry) => {
+      const path = join(directory, entry.name);
+      if (entry.isDirectory()) return findComponentStyleFiles(path);
+      return entry.isFile() && entry.name.endsWith(".classes.ts") ? [path] : [];
+    }),
+  );
   return files.flat();
 }

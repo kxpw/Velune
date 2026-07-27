@@ -62,16 +62,24 @@ describe("theme CSS coverage", () => {
 
   it("defines accessibility theme overrides", () => {
     expect(foundationCss).toContain('[data-high-contrast="true"]');
+    expect(foundationCss).toContain("(forced-colors: active)");
+    expect(foundationCss).toContain("--color-canvas: Canvas !important");
+    expect(foundationCss).toContain("outline: 2px solid Highlight");
     expect(foundationCss).toContain("(prefers-reduced-motion: reduce)");
     expect(foundationCss).toContain('[data-reduced-motion="true"]');
   });
 
   it("defines porcelain surface, typography, elevation, and motion tokens", () => {
-    expect(foundationCss).toContain("--color-canvas: #fff");
-    expect(foundationCss).toContain("--color-surface: #fff");
-    expect(foundationCss).toContain("--color-surface-mist: #f4f4f5");
-    expect(foundationCss).toContain("--color-primary: #ad7c4f");
-    expect(foundationCss).toContain("--color-primary-strong: #96683f");
+    expect(foundationCss).toContain("--color-canvas: var(--color-neutral-0)");
+    expect(foundationCss).toContain("--color-surface: var(--color-neutral-0)");
+    expect(foundationCss).toContain(
+      "--color-surface-mist: var(--color-neutral-100)",
+    );
+    expect(foundationCss).toContain("--color-primary: var(--color-biscuit)");
+    expect(foundationCss).toContain(
+      "--color-primary-strong: var(--color-biscuit-600)",
+    );
+    expect(foundationCss).toContain("--color-biscuit:");
     expect(foundationCss).toContain("--font-size-4xl:");
     expect(foundationCss).not.toContain("--font-size-display:");
     expect(foundationCss).not.toContain("--radius-md:");
@@ -86,6 +94,39 @@ describe("theme CSS coverage", () => {
     expect(foundationCss).toContain("--duration-glaze: 500ms");
     expect(foundationCss).not.toContain("--shadow-glow:");
     expect(foundationCss).not.toContain("--easing-bounce:");
+  });
+
+  it("aliases light and dark semantic colors through the primitive ramp", () => {
+    const bareHex = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/;
+    for (const mode of ["light", "dark", "highContrast"] as const) {
+      for (const [name, value] of Object.entries(tokens.semantic[mode])) {
+        if (!name.startsWith("color-")) continue;
+        expect(bareHex.test(value), `${mode}.${name} = ${value}`).toBe(false);
+      }
+    }
+    expect(tokens.semantic.light["color-primary"]).toBe("{color-biscuit}");
+    expect(tokens.semantic.dark["color-primary"]).toBe("{color-biscuit-300}");
+    expect(tokens.reference["color-biscuit"]).toMatch(/^oklch\(/);
+  });
+
+  it("flips elevation shadows to neutral black under dark theme", async () => {
+    const shadowCss = await readFile(
+      new URL("./foundations/shadow.css", import.meta.url),
+      "utf8",
+    );
+
+    // Light porcelain uses a warm brown tint; dark must not keep that tint or
+    // elevated surfaces look muddy on near-black canvases.
+    expect(shadowCss).toContain("rgb(58 52 43 / 5%)");
+    expect(shadowCss).toContain('[data-theme="dark"]');
+    expect(shadowCss).toContain("rgb(0 0 0 / 5%)");
+    expect(shadowCss).toContain("rgb(0 0 0 / 6%)");
+    expect(shadowCss).not.toMatch(/\[data-theme="dark"\][\s\S]*rgb\(58 52 43/);
+
+    expect(foundationCss).toContain("rgb(0 0 0 / 5%)");
+    expect(Object.keys(tokens.shadowDark).sort()).toEqual(
+      Object.keys(tokens.shadow).sort(),
+    );
   });
 
   it("styles both document and nested theme roots", () => {

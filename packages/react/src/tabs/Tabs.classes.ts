@@ -44,7 +44,7 @@ export function tabsTriggerClasses({
   disabled = false,
 }: TabsTriggerClassesOptions = {}): string {
   return clsx(
-    "gs-tabs-trigger m-gs-0 inline-flex min-h-gs-11 min-w-gs-11 cursor-pointer appearance-none items-center justify-center whitespace-nowrap border-0 px-gs-3 py-gs-2 font-inherit text-gs-sm font-gs-regular leading-gs-none text-gs-text-secondary transition-[background-color,color] duration-200 ease-gs-standard focus-visible:bg-gs-action-hover focus-visible:outline-none focus-visible:shadow-gs-button-focus-border disabled:cursor-not-allowed disabled:opacity-gs-disabled [[data-full-width=true]_&]:flex-[1_0_auto] motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none",
+    "gs-tabs-trigger m-gs-0 inline-flex min-h-gs-11 min-w-gs-11 cursor-pointer appearance-none items-center justify-center whitespace-nowrap border-0 px-gs-3 py-gs-2 font-inherit text-gs-sm font-gs-regular leading-gs-none text-gs-text-secondary transition-[background-color,color] duration-gs-fast ease-gs-standard focus-visible:bg-gs-action-hover focus-visible:outline-none focus-visible:shadow-gs-button-focus-border disabled:cursor-not-allowed disabled:opacity-gs-disabled [[data-full-width=true]_&]:flex-[1_0_auto] motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none",
     variant === "block"
       ? clsx(
           "rounded-gs-xs",
@@ -73,7 +73,7 @@ export function tabsTriggerLabelClasses({
   selected = false,
 }: TabsTriggerLabelClassesOptions = {}): string {
   return clsx(
-    "gs-tabs-trigger-label relative inline-flex min-w-gs-0 items-center gap-gs-2 after:absolute after:inset-x-0 after:bottom-[calc(var(--space-2)*-1)] after:h-gs-0.5 after:rounded-gs-full after:bg-gs-primary after:opacity-0 after:scale-x-0 after:transition-[opacity,transform] after:duration-200 after:ease-gs-standard motion-reduce:after:transition-none [[data-reduced-motion=true]_&]:after:transition-none",
+    "gs-tabs-trigger-label relative inline-flex min-w-gs-0 items-center gap-gs-2 after:absolute after:inset-x-0 after:bottom-[calc(var(--space-2)*-1)] after:h-gs-0.5 after:rounded-gs-full after:bg-gs-primary after:opacity-0 after:scale-x-0 after:transition-[opacity,transform] after:duration-gs-fast after:ease-gs-standard motion-reduce:after:transition-none [[data-reduced-motion=true]_&]:after:transition-none",
     variant === "underline" && "after:content-['']",
     variant === "underline" &&
       selected &&
@@ -81,8 +81,8 @@ export function tabsTriggerLabelClasses({
   );
 }
 
-/** Style recipe for a Tabs.Panel element. */
-export function tabsPanelClasses(orientation: TabsOrientation): string {
+/** Style recipe for a Tabs.Content element. */
+export function tabsContentClasses(orientation: TabsOrientation): string {
   return clsx(
     "gs-tabs-panel min-w-gs-0 py-gs-4 text-gs-sm leading-gs-body text-gs-text outline-none",
     orientation === "vertical" && "flex-auto py-gs-0 ps-gs-4",

@@ -70,7 +70,7 @@ describe("DatePicker", () => {
 
     await waitFor(() =>
       expect(document.activeElement).toBe(
-        document.querySelector('.gs-datepicker-day[aria-selected="true"]'),
+        document.querySelector('.gs-datepicker-day[data-selected="true"]'),
       ),
     );
   });
@@ -109,7 +109,7 @@ describe("DatePicker", () => {
 
     const nextDay = Array.from(
       document.querySelectorAll<HTMLButtonElement>(".gs-datepicker-day"),
-    ).find((day) => day.getAttribute("aria-selected") === "false")!;
+    ).find((day) => day.getAttribute("data-selected") !== "true")!;
     fireEvent.click(nextDay);
     await waitFor(() => expect(onChange).toHaveBeenCalledOnce());
 
@@ -135,6 +135,41 @@ describe("DatePicker", () => {
     );
 
     expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it("does not dispatch native change when a controlled date is rejected", async () => {
+    const value = new Date(2026, 6, 13);
+    const { container } = render(
+      <form>
+        <DatePicker
+          name="due"
+          value={value}
+          onValueChange={() => {}}
+          defaultOpen
+        />
+      </form>,
+    );
+    const form = container.querySelector("form")!;
+    const onChange = vi.fn();
+    form.addEventListener("change", onChange);
+    const nextDay = Array.from(
+      document.querySelectorAll<HTMLButtonElement>(".gs-datepicker-day"),
+    ).find((day) => day.getAttribute("data-selected") !== "true")!;
+
+    fireEvent.click(nextDay);
+    await Promise.resolve();
+
+    expect(onChange).not.toHaveBeenCalled();
+    expect(new FormData(form).get("due")).toBe("2026-07-13");
+  });
+
+  it("closes when calendar focus leaves without a related target", () => {
+    render(<DatePicker defaultOpen />);
+    const panel = document.querySelector<HTMLElement>(".gs-datepicker-panel")!;
+
+    fireEvent.blur(panel, { relatedTarget: null });
+
+    expect(document.querySelector(".gs-datepicker-panel")).toBeNull();
   });
 
   it("preserves the last controlled value when changing modes", () => {
@@ -192,7 +227,7 @@ describe("DatePicker", () => {
 
     fireEvent.click(
       document.querySelector<HTMLButtonElement>(
-        '.gs-datepicker-day[aria-selected="true"]',
+        '.gs-datepicker-day[data-selected="true"]',
       )!,
     );
     expect(onChange).not.toHaveBeenCalled();
@@ -251,7 +286,7 @@ describe("DatePicker", () => {
     const root = document.querySelector(".gs-datepicker")!;
     const panel = document.querySelector(".gs-datepicker-panel")!;
     const selectedDay = document.querySelector<HTMLButtonElement>(
-      '.gs-datepicker-day[aria-selected="true"]',
+      '.gs-datepicker-day[data-selected="true"]',
     )!;
     selectedDay.focus();
     fireEvent.keyDown(selectedDay, { key: "ArrowLeft" });

@@ -12,6 +12,8 @@ type AnyProps = Record<string, unknown>;
 
 export interface SlotProps extends HTMLAttributes<HTMLElement> {
   children: ReactElement;
+  /** Internal escape hatch for disabled compound controls. */
+  suppressChildEventHandlers?: boolean;
 }
 
 function setRef<T>(ref: Ref<T> | undefined, node: T | null) {
@@ -61,6 +63,7 @@ function joinIdLists(a: unknown, b: unknown): string | undefined {
 export function mergeSlotProps(
   slotProps: AnyProps,
   childProps: AnyProps,
+  suppressChildEventHandlers = false,
 ): AnyProps {
   const merged: AnyProps = { ...slotProps, ...childProps };
 
@@ -69,6 +72,10 @@ export function mergeSlotProps(
     const childValue = childProps[name];
 
     if (isEventHandlerName(name)) {
+      if (suppressChildEventHandlers && typeof slotValue === "function") {
+        merged[name] = slotValue;
+        continue;
+      }
       if (typeof slotValue === "function" && typeof childValue === "function") {
         merged[name] = (...args: unknown[]) => {
           (childValue as (...a: unknown[]) => void)(...args);
@@ -104,7 +111,7 @@ export function mergeSlotProps(
 }
 
 function SlotImpl(
-  { children, ...slotProps }: SlotProps,
+  { children, suppressChildEventHandlers = false, ...slotProps }: SlotProps,
   ref: ForwardedRef<HTMLElement>,
 ) {
   const child = Children.only(children);
@@ -114,7 +121,11 @@ function SlotImpl(
 
   const childRef = (child as { ref?: Ref<HTMLElement> }).ref;
   return cloneElement(child, {
-    ...mergeSlotProps(slotProps as AnyProps, child.props as AnyProps),
+    ...mergeSlotProps(
+      slotProps as AnyProps,
+      child.props as AnyProps,
+      suppressChildEventHandlers,
+    ),
     ref: composeRefs(ref, childRef),
   } as AnyProps);
 }

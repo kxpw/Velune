@@ -1,9 +1,24 @@
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { components as componentRegistry } from "../../apps/docs/src/component-data";
+import { components as componentRegistry } from "../../apps/docs/src/component-docs/component-data";
 
 const reactSrcDir = join(process.cwd(), "packages/react/src");
-const ignoredDirectories = new Set(["shared", "theme"]);
+const ignoredDirectories = new Set(["shared", "theme", "test-utils"]);
+
+// An accessibility test file only counts if it actually exercises the rendered
+// output. Requiring `render` plus an axe sweep stops the suite from drifting
+// back into displayName-only placeholders that pass the file-presence check.
+const a11yTestRequirements = [
+  {
+    pattern: /\brender\s*\(/,
+    message: "must render the component",
+  },
+  {
+    pattern: /\bexpectNoAxeViolations\s*\(/,
+    message:
+      "must assert an axe sweep via expectNoAxeViolations from ../test-utils/axe",
+  },
+] as const;
 
 const componentOverrides: Record<
   string,
@@ -65,12 +80,14 @@ async function main(): Promise<void> {
   const failures: string[] = [];
 
   if (registeredSlugs.length !== registeredSlugSet.size) {
-    failures.push("apps/docs/src/component-data.ts contains duplicate slugs");
+    failures.push(
+      "apps/docs/src/component-docs/component-data.ts contains duplicate slugs",
+    );
   }
 
   if (registeredSubpaths.length !== new Set(registeredSubpaths).size) {
     failures.push(
-      "apps/docs/src/component-data.ts contains duplicate public subpaths",
+      "apps/docs/src/component-docs/component-data.ts contains duplicate public subpaths",
     );
   }
 
@@ -95,6 +112,19 @@ async function main(): Promise<void> {
     for (const file of requiredFiles(componentName, implementation)) {
       if (!files.has(file)) {
         failures.push(`${dir}: missing ${file}`);
+      }
+    }
+
+    const a11yTestFile = `${componentName}.a11y.test.tsx`;
+    if (files.has(a11yTestFile)) {
+      const a11yTestSource = await readFile(
+        join(componentDir, a11yTestFile),
+        "utf8",
+      );
+      for (const { pattern, message } of a11yTestRequirements) {
+        if (!pattern.test(a11yTestSource)) {
+          failures.push(`${dir}: ${a11yTestFile} ${message}`);
+        }
       }
     }
 

@@ -3,24 +3,24 @@
 :root,
 .gs-theme-root[data-theme="light"],
 .gs-theme-root[data-theme="system"] {
-  --color-primary: #ad7c4f;
-  --color-primary-hover: #96683f;
-  --color-primary-active: #7e5735;
-  --color-primary-strong: #96683f;
-  --color-primary-strong-hover: #7e5735;
-  --color-primary-strong-active: #6a4930;
+  --color-primary: var(--color-biscuit);
+  --color-primary-hover: var(--color-biscuit-600);
+  --color-primary-active: var(--color-biscuit-700);
+  --color-primary-strong: var(--color-biscuit-600);
+  --color-primary-strong-hover: var(--color-biscuit-700);
+  --color-primary-strong-active: var(--color-biscuit-800);
   --color-info: var(--color-border-strong);
   --color-on-primary: var(--color-surface);
 }
 
 [data-theme="dark"],
 .gs-theme-root[data-theme="dark"] {
-  --color-primary: #c79a6b;
-  --color-primary-hover: #d3ab80;
-  --color-primary-active: #b9885c;
-  --color-primary-strong: #c79a6b;
-  --color-primary-strong-hover: #d3ab80;
-  --color-primary-strong-active: #b9885c;
+  --color-primary: var(--color-biscuit-300);
+  --color-primary-hover: var(--color-biscuit-200);
+  --color-primary-active: var(--color-biscuit-400);
+  --color-primary-strong: var(--color-biscuit-300);
+  --color-primary-strong-hover: var(--color-biscuit-200);
+  --color-primary-strong-active: var(--color-biscuit-400);
   --color-info: var(--color-border-strong);
   --color-on-primary: var(--color-canvas);
 }
@@ -28,12 +28,12 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]),
   .gs-theme-root[data-theme="system"] {
-    --color-primary: #c79a6b;
-    --color-primary-hover: #d3ab80;
-    --color-primary-active: #b9885c;
-    --color-primary-strong: #c79a6b;
-    --color-primary-strong-hover: #d3ab80;
-    --color-primary-strong-active: #b9885c;
+    --color-primary: var(--color-biscuit-300);
+    --color-primary-hover: var(--color-biscuit-200);
+    --color-primary-active: var(--color-biscuit-400);
+    --color-primary-strong: var(--color-biscuit-300);
+    --color-primary-strong-hover: var(--color-biscuit-200);
+    --color-primary-strong-active: var(--color-biscuit-400);
     --color-info: var(--color-border-strong);
     --color-on-primary: var(--color-canvas);
   }
@@ -49,4 +49,18 @@
   --color-primary-strong-active: var(--color-biscuit-900);
   --color-info: var(--color-neutral-800);
   --color-on-primary: var(--color-canvas);
+}
+
+@media (forced-colors: active) {
+  :root,
+  .gs-theme-root {
+    --color-primary: Highlight !important;
+    --color-primary-hover: Highlight !important;
+    --color-primary-active: Highlight !important;
+    --color-primary-strong: Highlight !important;
+    --color-primary-strong-hover: Highlight !important;
+    --color-primary-strong-active: Highlight !important;
+    --color-info: CanvasText !important;
+    --color-on-primary: HighlightText !important;
+  }
 }

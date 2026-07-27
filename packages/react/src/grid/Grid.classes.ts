@@ -30,7 +30,7 @@ export type GridClassesOptions = {
   columns?: Responsive<GridColumns> | undefined;
   /** Default: `"4"`. */
   gap?: Responsive<BoxSpacing> | undefined;
-  /** Collapse to a single column below the md breakpoint. Default: `true`. */
+  /** Accordion to a single column below the md breakpoint. Default: `true`. */
   responsive?: boolean | undefined;
   align?: Responsive<FlexAlign> | undefined;
   justify?: Responsive<GridJustify> | undefined;

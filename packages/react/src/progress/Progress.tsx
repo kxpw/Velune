@@ -1,6 +1,7 @@
 import type { ForwardedRef } from "react";
 import { forwardRef } from "react";
 import { clsx } from "clsx";
+import { isDev } from "../shared/is-dev";
 import type { ProgressProps } from "./Progress.types";
 import {
   progressClasses,
@@ -28,6 +29,13 @@ function ProgressImpl(
   }: ProgressProps,
   ref: ForwardedRef<HTMLDivElement>,
 ) {
+  if (isDev && !ariaLabel && !ariaLabelledBy) {
+    console.warn(
+      "[velune] Progress: a progressbar needs an accessible name. " +
+        "Pass `aria-label` or `aria-labelledby`.",
+    );
+  }
+
   const indeterminate = value === undefined;
   const safeMax = Number.isFinite(max) && max > 0 ? max : 100;
   const current = indeterminate

@@ -14,15 +14,15 @@ import {
   componentImport,
   components,
   type ComponentCategory,
-} from "../../apps/docs/src/component-data";
+} from "../../apps/docs/src/component-docs/component-data";
 import {
   parseComponentApiReference,
   type ComponentApiReference,
-} from "../../apps/docs/src/api-reference-core";
+} from "../../apps/docs/src/component-docs/api-reference-core";
 import {
   getComponentExamples,
   type ComponentExample,
-} from "../../apps/docs/src/component-examples";
+} from "../../apps/docs/src/component-docs/examples";
 
 export const DOCS_ORIGIN = "https://velune.dev";
 

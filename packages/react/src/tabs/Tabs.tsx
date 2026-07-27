@@ -9,7 +9,6 @@ import {
   useCallback,
   useContext,
   useId,
-  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -20,10 +19,13 @@ import {
   getLinearNavigationIndex,
   resolveLinearNavigation,
 } from "../shared/keyboard-navigation";
+import { useComposedRefs } from "../shared/compose-refs";
+import { useDirection } from "../shared/use-direction";
+import { useIsomorphicLayoutEffect } from "../shared/use-isomorphic-layout-effect";
 import type {
   TabsListProps,
   TabsOrientation,
-  TabsPanelProps,
+  TabsContentProps,
   TabsProps,
   TabsTriggerProps,
   TabsValue,
@@ -32,7 +34,7 @@ import type {
 import {
   tabsClasses,
   tabsListClasses,
-  tabsPanelClasses,
+  tabsContentClasses,
   tabsTriggerClasses,
   tabsTriggerLabelClasses,
 } from "./Tabs.classes";
@@ -44,8 +46,8 @@ type TabsContextValue = {
   activationMode: "automatic" | "manual";
   baseId: string;
   registerTrigger: (value: TabsValue, node: HTMLButtonElement | null) => void;
-  registerPanel: (value: TabsValue, present: boolean) => void;
-  hasPanel: (value: TabsValue) => boolean;
+  registerContent: (value: TabsValue, present: boolean) => void;
+  hasContent: (value: TabsValue) => boolean;
   getOrderedTriggers: () => HTMLButtonElement[];
   setTabStop: (node: HTMLButtonElement) => void;
   syncTabStops: () => void;
@@ -83,10 +85,13 @@ function TabsImpl(
     defaultValue,
     onChange: onValueChange,
   });
-  const dir: "ltr" | "rtl" = dirProp === "rtl" ? "rtl" : "ltr";
+  const [dir, dirRef] = useDirection(
+    dirProp === "rtl" || dirProp === "ltr" ? dirProp : undefined,
+  );
+  const rootRef = useComposedRefs(ref, dirRef);
   const baseId = useId();
   const triggersRef = useRef(new Map<TabsValue, HTMLButtonElement>());
-  const [panelValues, setPanelValues] = useState(() => new Set<TabsValue>());
+  const [contentValues, setPanelValues] = useState(() => new Set<TabsValue>());
   const syncTabStopsRef = useRef<() => void>(() => {});
   const currentRef = useRef(current);
   currentRef.current = current;
@@ -103,25 +108,28 @@ function TabsImpl(
     [],
   );
 
-  const registerPanel = useCallback((tabValue: TabsValue, present: boolean) => {
-    setPanelValues((previous) => {
-      const has = previous.has(tabValue);
-      if (present === has) {
-        return previous;
-      }
-      const next = new Set(previous);
-      if (present) {
-        next.add(tabValue);
-      } else {
-        next.delete(tabValue);
-      }
-      return next;
-    });
-  }, []);
+  const registerContent = useCallback(
+    (tabValue: TabsValue, present: boolean) => {
+      setPanelValues((previous) => {
+        const has = previous.has(tabValue);
+        if (present === has) {
+          return previous;
+        }
+        const next = new Set(previous);
+        if (present) {
+          next.add(tabValue);
+        } else {
+          next.delete(tabValue);
+        }
+        return next;
+      });
+    },
+    [],
+  );
 
-  const hasPanel = useCallback(
-    (tabValue: TabsValue) => panelValues.has(tabValue),
-    [panelValues],
+  const hasContent = useCallback(
+    (tabValue: TabsValue) => contentValues.has(tabValue),
+    [contentValues],
   );
 
   const getAllOrderedTriggers = useCallback(() => {
@@ -160,7 +168,9 @@ function TabsImpl(
       node.tabIndex = node === tabStop ? 0 : -1;
     });
   }, [getAllOrderedTriggers, getOrderedTriggers]);
-  syncTabStopsRef.current = syncTabStops;
+  useIsomorphicLayoutEffect(() => {
+    syncTabStopsRef.current = syncTabStops;
+  }, [syncTabStops]);
 
   const ctx = useMemo(
     () => ({
@@ -170,8 +180,8 @@ function TabsImpl(
       activationMode,
       baseId,
       registerTrigger,
-      registerPanel,
-      hasPanel,
+      registerContent,
+      hasContent,
       getOrderedTriggers,
       setTabStop,
       syncTabStops,
@@ -184,9 +194,9 @@ function TabsImpl(
       current,
       dir,
       getOrderedTriggers,
-      hasPanel,
+      hasContent,
       orientation,
-      registerPanel,
+      registerContent,
       registerTrigger,
       setTabStop,
       setValue,
@@ -199,11 +209,11 @@ function TabsImpl(
     <TabsContext.Provider value={ctx}>
       <div
         {...props}
-        ref={ref}
+        ref={rootRef}
         className={clsx(tabsClasses(orientation), className)}
         data-orientation={orientation}
         data-variant={variant}
-        dir={dir}
+        dir={dirProp}
       >
         {children}
       </div>
@@ -309,7 +319,7 @@ function TabsTriggerImpl(
     setValue,
     baseId,
     registerTrigger,
-    hasPanel,
+    hasContent,
     activationMode,
     setTabStop,
     syncTabStops,
@@ -318,8 +328,8 @@ function TabsTriggerImpl(
   const selectedTab = selected === value;
   const safeValue = encodeURIComponent(value);
   const triggerId = `${baseId}-tab-${safeValue}`;
-  const panelId = `${baseId}-panel-${safeValue}`;
-  const controlsPanel = hasPanel(value);
+  const contentId = `${baseId}-panel-${safeValue}`;
+  const controlsContent = hasContent(value);
 
   const setRefs = useCallback(
     (node: HTMLButtonElement | null) => {
@@ -333,7 +343,7 @@ function TabsTriggerImpl(
     [ref, registerTrigger, value],
   );
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     syncTabStops();
   }, [disabled, selectedTab, syncTabStops]);
 
@@ -351,7 +361,7 @@ function TabsTriggerImpl(
       data-value={value}
       data-state={selectedTab ? "active" : "inactive"}
       aria-selected={selectedTab}
-      aria-controls={controlsPanel ? panelId : undefined}
+      aria-controls={controlsContent ? contentId : undefined}
       tabIndex={selectedTab ? 0 : -1}
       disabled={disabled}
       onFocus={(event) => {
@@ -394,27 +404,33 @@ function TabsTriggerImpl(
 const TabsTrigger = forwardRef(TabsTriggerImpl);
 TabsTrigger.displayName = "Tabs.Trigger";
 
-function TabsPanelImpl(
-  { value, className, children, forceMount = false, ...props }: TabsPanelProps,
+function TabsContentImpl(
+  {
+    value,
+    className,
+    children,
+    forceMount = false,
+    ...props
+  }: TabsContentProps,
   ref: ForwardedRef<HTMLDivElement>,
 ) {
   const {
     value: selected,
     baseId,
     orientation,
-    registerPanel,
-  } = useTabsContext("Tabs.Panel");
-  const selectedPanel = selected === value;
+    registerContent,
+  } = useTabsContext("Tabs.Content");
+  const selectedContent = selected === value;
   const safeValue = encodeURIComponent(value);
   const triggerId = `${baseId}-tab-${safeValue}`;
-  const panelId = `${baseId}-panel-${safeValue}`;
+  const contentId = `${baseId}-panel-${safeValue}`;
 
-  useLayoutEffect(() => {
-    registerPanel(value, true);
-    return () => registerPanel(value, false);
-  }, [registerPanel, value]);
+  useIsomorphicLayoutEffect(() => {
+    registerContent(value, true);
+    return () => registerContent(value, false);
+  }, [registerContent, value]);
 
-  if (!forceMount && !selectedPanel) {
+  if (!forceMount && !selectedContent) {
     return null;
   }
 
@@ -423,23 +439,23 @@ function TabsPanelImpl(
       {...props}
       ref={ref}
       role="tabpanel"
-      id={panelId}
+      id={contentId}
       aria-labelledby={triggerId}
-      hidden={!selectedPanel}
+      hidden={!selectedContent}
       tabIndex={0}
-      className={clsx(tabsPanelClasses(orientation), className)}
-      data-state={selectedPanel ? "active" : "inactive"}
+      className={clsx(tabsContentClasses(orientation), className)}
+      data-state={selectedContent ? "active" : "inactive"}
     >
       {children as ReactNode}
     </div>
   );
 }
 
-const TabsPanel = forwardRef(TabsPanelImpl);
-TabsPanel.displayName = "Tabs.Panel";
+const TabsContent = forwardRef(TabsContentImpl);
+TabsContent.displayName = "Tabs.Content";
 
 export const Tabs = Object.assign(TabsRoot, {
   List: TabsList,
   Trigger: TabsTrigger,
-  Panel: TabsPanel,
+  Content: TabsContent,
 });

@@ -16,7 +16,7 @@ export const skeletonClasses = createRecipe({
     animation: {
       pulse:
         "animate-gs-skeleton-pulse motion-reduce:animate-none [[data-reduced-motion=true]_&]:animate-none",
-      wave: "relative after:absolute after:inset-gs-0 after:translate-x-[-100%] after:bg-gs-skeleton-shimmer after:content-[''] after:animate-gs-skeleton-wave motion-reduce:after:animate-none [[data-reduced-motion=true]_&]:after:animate-none",
+      wave: "relative after:absolute after:inset-gs-0 after:translate-x-[-100%] after:bg-gs-skeleton-shimmer after:content-[''] after:animate-gs-skeleton-wave rtl:after:[animation-direction:reverse] motion-reduce:after:animate-none [[data-reduced-motion=true]_&]:after:animate-none",
       none: "",
     },
   },

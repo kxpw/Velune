@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { format } from "prettier";
 import {
   generateColorScale,
+  formatOklch,
   hexToOklch,
 } from "../../packages/react/src/theme/color";
 
@@ -42,12 +43,44 @@ const semanticColorGroups: Record<string, string[]> = {
   "color-focus": ["color-focus-ring", "color-border-focus"],
 };
 
+const forcedColorValues: TokenMap = {
+  "color-primary": "Highlight",
+  "color-primary-hover": "Highlight",
+  "color-primary-active": "Highlight",
+  "color-primary-strong": "Highlight",
+  "color-primary-strong-hover": "Highlight",
+  "color-primary-strong-active": "Highlight",
+  "color-success": "CanvasText",
+  "color-warning": "CanvasText",
+  "color-error": "CanvasText",
+  "color-info": "CanvasText",
+  "color-canvas": "Canvas",
+  "color-surface": "Canvas",
+  "color-surface-raised": "Canvas",
+  "color-surface-mist": "Canvas",
+  "color-text-primary": "CanvasText",
+  "color-text-secondary": "CanvasText",
+  "color-text-disabled": "GrayText",
+  "color-text-accent": "LinkText",
+  "color-border-default": "CanvasText",
+  "color-border-strong": "CanvasText",
+  "color-border-focus": "Highlight",
+  "color-action-hover": "Highlight",
+  "color-action-active": "Highlight",
+  "color-focus-ring": "Highlight",
+  "color-on-primary": "HighlightText",
+  "surface-highlight": "none",
+  "surface-sheen": "none",
+};
+
 type TokenSource = {
   colorSeeds: Record<string, string>;
   semantic: Record<"light" | "dark" | "highContrast", TokenMap>;
   tokens: Record<string, TokenMap> & {
     componentDark?: TokenMap;
     componentHighContrast?: TokenMap;
+    /** Dark-mode overrides for foundation shadow tokens. */
+    shadowDark?: TokenMap;
   };
 };
 
@@ -70,6 +103,7 @@ let foundationRootTokens: TokenMap;
 let componentTokens: TokenMap;
 let componentDarkTokens: TokenMap;
 let componentHighContrastTokens: TokenMap;
+let shadowDarkTokens: TokenMap;
 let lightTokens: TokenMap;
 let allTokens: Record<string, unknown>;
 
@@ -85,6 +119,7 @@ async function main(): Promise<void> {
     component = {},
     componentDark = {},
     componentHighContrast = {},
+    shadowDark = {},
     ...foundationGroups
   } = source.tokens;
   foundationTokenGroups = Object.fromEntries(
@@ -97,6 +132,7 @@ async function main(): Promise<void> {
   componentTokens = resolveMap(component);
   componentDarkTokens = resolveMap(componentDark);
   componentHighContrastTokens = resolveMap(componentHighContrast);
+  shadowDarkTokens = resolveMap(shadowDark);
   lightTokens = resolveMap(source.semantic.light);
   foundationRootTokens = {
     ...referenceColors,
@@ -107,6 +143,7 @@ async function main(): Promise<void> {
     reference: referenceColors,
     semantic: source.semantic,
     ...foundationGroups,
+    shadowDark,
     component,
     componentDark,
     componentHighContrast,
@@ -115,6 +152,8 @@ async function main(): Promise<void> {
   await rm(componentCssDir, { recursive: true, force: true });
   await rm(foundationGroupCssDir, { recursive: true, force: true });
   validateSemanticColorGroups();
+  validateShadowDarkTokens();
+  validateSemanticPrimitiveAliases();
   const componentPrefixes = Array.from(
     new Set(Object.keys(componentTokens).map(tokenPrefix)),
   );
@@ -142,7 +181,7 @@ async function main(): Promise<void> {
         join(foundationGroupCssDir, `${normalizeGroupName(name)}.css`),
         buildCssDocument(
           tokens,
-          {},
+          name === "shadow" ? shadowDarkTokens : {},
           {},
           {
             fontFace: name === "font",
@@ -164,12 +203,19 @@ async function main(): Promise<void> {
 
 function buildReferenceColors(seeds: Record<string, string>): TokenMap {
   const colorEntries = Object.entries(seeds).flatMap(([name, seed]) => {
+    // Keep the seed itself as `color-<name>` so semantic tokens can alias the
+    // brand color exactly (scale stops intentionally re-lightness the ramp).
+    const seedToken: Array<[string, string]> = [
+      [`color-${name}`, formatOklch(hexToOklch(seed))],
+    ];
+
     if (name === "neutral") {
       const neutralScale = generateColorScale(seed);
       // The neutral cast follows the seed hue so the whole ramp shares one
       // Temperature: warm kaolin gray, with no cool or blue cast.
       const seedHue = hexToOklch(seed).h.toFixed(2);
       return [
+        ...seedToken,
         ["color-neutral-0", "oklch(100% 0 0deg)"],
         ...Object.entries(neutralScale).map(([stop, value]) => [
           `color-neutral-${stop === "50" ? "100" : stop}`,
@@ -179,10 +225,13 @@ function buildReferenceColors(seeds: Record<string, string>): TokenMap {
       ];
     }
 
-    return Object.entries(generateColorScale(seed)).map(([stop, value]) => [
-      `color-${name}-${stop}`,
-      value,
-    ]);
+    return [
+      ...seedToken,
+      ...Object.entries(generateColorScale(seed)).map(([stop, value]) => [
+        `color-${name}-${stop}`,
+        value,
+      ]),
+    ];
   });
 
   return Object.fromEntries(colorEntries);
@@ -251,9 +300,16 @@ function buildCss(): string {
 function buildFoundationCss(): string {
   return buildCssDocument(
     foundationRootTokens,
-    resolveMap(source.semantic.dark),
+    {
+      ...resolveMap(source.semantic.dark),
+      ...shadowDarkTokens,
+    },
     resolveMap(source.semantic.highContrast),
-    { fontFace: true, motionOverrides: true },
+    {
+      fontFace: true,
+      forcedColors: Object.keys(forcedColorValues),
+      motionOverrides: true,
+    },
   );
 }
 
@@ -262,6 +318,7 @@ function buildSemanticColorCss(tokenNames: string[]): string {
     filterTokenNames(lightTokens, tokenNames),
     filterTokenNames(resolveMap(source.semantic.dark), tokenNames),
     filterTokenNames(resolveMap(source.semantic.highContrast), tokenNames),
+    { forcedColors: tokenNames },
   );
 }
 
@@ -278,6 +335,45 @@ function validateSemanticColorGroups(): void {
   }
 }
 
+function validateShadowDarkTokens(): void {
+  const lightNames = Object.keys(source.tokens.shadow ?? {}).sort();
+  const darkNames = Object.keys(source.tokens.shadowDark ?? {}).sort();
+  if (lightNames.join("\n") !== darkNames.join("\n")) {
+    throw new Error(
+      "tokens.shadowDark must define the same keys as tokens.shadow",
+    );
+  }
+}
+
+/**
+ * Light / dark / high-contrast color roles must alias the primitive ramp
+ * (`{color-biscuit-500}`, `{color-neutral}`, …) or compose from other CSS
+ * variables. Bare hex disconnects brand seeds from the semantic layer.
+ */
+function validateSemanticPrimitiveAliases(): void {
+  const bareHex = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/;
+  const failures: string[] = [];
+
+  for (const mode of ["light", "dark", "highContrast"] as const) {
+    for (const [name, value] of Object.entries(source.semantic[mode])) {
+      if (!name.startsWith("color-")) {
+        continue;
+      }
+      if (bareHex.test(value.trim())) {
+        failures.push(
+          `semantic.${mode}.${name} uses bare hex "${value}" — reference a primitive with {color-*}`,
+        );
+      }
+    }
+  }
+
+  if (failures.length > 0) {
+    throw new Error(
+      `Semantic colors must alias primitives:\n${failures.join("\n")}`,
+    );
+  }
+}
+
 function buildComponentCss(prefix: string): string {
   return buildCssDocument(
     filterTokenPrefix(componentTokens, prefix),
@@ -288,6 +384,7 @@ function buildComponentCss(prefix: string): string {
 
 type CssDocumentOptions = {
   fontFace?: boolean;
+  forcedColors?: string[];
   motionOverrides?: boolean;
 };
 
@@ -352,6 +449,41 @@ function buildCssDocument(
         '[data-high-contrast="true"], .gs-theme-root[data-high-contrast="true"]',
         highContrast,
       ),
+    );
+  }
+
+  if (options.forcedColors?.length) {
+    const forcedTokens = filterTokenNames(
+      forcedColorValues,
+      options.forcedColors,
+    );
+    const forcedBlocks = [
+      cssBlock(
+        ":root, .gs-theme-root",
+        Object.fromEntries(
+          Object.entries(forcedTokens).map(([name, value]) => [
+            name,
+            value + " !important",
+          ]),
+        ),
+      ),
+    ];
+    if (options.forcedColors.includes("color-focus-ring")) {
+      forcedBlocks.push(
+        [
+          ":where(button, a, input, select, textarea, [tabindex]):focus-visible {",
+          "  outline: 2px solid Highlight;",
+          "  outline-offset: 2px;",
+          "}",
+        ].join("\n"),
+      );
+    }
+    blocks.push(
+      [
+        "@media (forced-colors: active) {",
+        indentBlock(forcedBlocks.join("\n\n")),
+        "}",
+      ].join("\n"),
     );
   }
 

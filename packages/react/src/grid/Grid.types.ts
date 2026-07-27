@@ -10,7 +10,7 @@ export type GridJustify = "start" | "center" | "end" | "stretch";
 export interface GridOwnProps {
   columns?: Responsive<GridColumns>;
   gap?: Responsive<BoxSpacing>;
-  /** Collapse to a single column below the md breakpoint. Default: `true`. */
+  /** Accordion to a single column below the md breakpoint. Default: `true`. */
   responsive?: boolean;
   align?: Responsive<FlexAlign>;
   justify?: Responsive<GridJustify>;

@@ -2,11 +2,11 @@ import React, {
   createContext,
   useContext,
   useEffect,
-  useLayoutEffect,
   useMemo,
   useRef,
 } from "react";
 import { PortalThemeContext } from "../shared/portal-theme-context";
+import { useIsomorphicLayoutEffect } from "../shared/use-isomorphic-layout-effect";
 // Import tokens as a module side-effect. Do not @import them from CSS —
 // Vite/PostCSS can drop `@import url("./tokens.css")` and leave vars empty.
 import "./tokens.css";
@@ -22,16 +22,24 @@ import {
   type ThemeMood,
 } from "./generate-theme";
 
-export { useThemeToggle } from "@velune/hooks";
+export {
+  useThemeToggle,
+  getThemeScript,
+  THEME_STORAGE_KEY,
+} from "@velune/hooks";
 export type {
   ResolvedTheme,
   ThemeTogglePreference,
   ThemeToggleTheme,
+  ThemeScriptOptions,
+  ThemeScriptPreference,
   UseThemeToggleOptions,
   UseThemeToggleReturn,
 } from "@velune/hooks";
 export { ThemeToggle } from "./ThemeToggle";
 export type { ThemeToggleProps } from "./ThemeToggle";
+export { ThemeScript } from "./ThemeScript";
+export type { ThemeScriptProps } from "./ThemeScript";
 
 export type ThemeMode = "light" | "dark" | "system";
 
@@ -77,9 +85,6 @@ const ThemeContext = createContext<ThemeContextValue>({
   theme: "system",
   generatedTheme: null,
 });
-
-const useIsomorphicLayoutEffect =
-  typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 const THEME_ATTRIBUTES = [
   "data-theme",
@@ -246,7 +251,12 @@ export function ThemeProvider({
   const rootRef = useRef<HTMLDivElement | null>(null);
   const previousThemeRef = useRef<GeneratedTheme | null>(null);
   const documentThemeIdRef = useRef(Symbol("theme-provider"));
-  const documentThemeOrderRef = useRef(++themeProviderOrder);
+  // Lazy init: `useRef(++counter)` would bump the counter on every render.
+  // The counter starts at 1, so 0 marks an unassigned order.
+  const documentThemeOrderRef = useRef(0);
+  if (documentThemeOrderRef.current === 0) {
+    documentThemeOrderRef.current = ++themeProviderOrder;
+  }
 
   const generatedTheme = useMemo(() => {
     if (!brandColor) {

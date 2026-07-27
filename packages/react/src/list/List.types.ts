@@ -24,7 +24,9 @@ export interface ListItemProps extends Omit<
   LiHTMLAttributes<HTMLLIElement>,
   "title" | "prefix"
 > {
-  /** Makes the row look and behave interactive. */
+  /** Makes the row look and behave interactive. When true (or when `onClick`
+   * is set), an inner control receives `role="button"` so the `<li>` keeps
+   * its listitem semantics. */
   interactive?: boolean;
   disabled?: boolean;
   children?: ReactNode;

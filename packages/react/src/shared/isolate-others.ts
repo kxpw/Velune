@@ -53,9 +53,19 @@ export function isolateOthers(target: Element): () => void {
     if (element === target || element.contains(target)) {
       return;
     }
+    // Branches added while this modal is open were opened from inside it
+    // (floating panels, portal theme wrappers) and must stay interactive.
     if (
       preserveOverlayBranch &&
       element.hasAttribute("data-gs-overlay-branch")
+    ) {
+      return;
+    }
+    // Persistent surfaces (the toast viewport) stay live even when they
+    // predate the modal; stacked modals below stay isolated.
+    if (
+      element.hasAttribute("data-gs-overlay-persistent") ||
+      element.querySelector(":scope > [data-gs-overlay-persistent]")
     ) {
       return;
     }

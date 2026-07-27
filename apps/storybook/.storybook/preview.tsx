@@ -1,6 +1,5 @@
 import { ThemeProvider } from "velune/react";
-// Relative path so Vite always resolves tokens outside the app root.
-import "../../../packages/react/src/theme/tokens.css";
+import "velune/react/theme/tokens.css";
 import "../src/storybook.css";
 import { StoryProfiler } from "./profiler";
 
@@ -56,6 +55,15 @@ const preview = {
     },
   },
   parameters: {
+    a11y: {
+      options: {
+        runOnly: {
+          type: "tag",
+          values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"],
+        },
+      },
+      test: "error",
+    },
     layout: "padded",
     backgrounds: { disable: true },
   },

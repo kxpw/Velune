@@ -80,6 +80,25 @@ describe("Input", () => {
     ).toBe("true");
   });
 
+  it("keeps small trailing actions at the WCAG minimum target size", () => {
+    render(
+      <Input
+        aria-label="Password"
+        type="password"
+        size="sm"
+        clearable
+        defaultValue="secret"
+      />,
+    );
+
+    for (const action of screen.getAllByRole("button")) {
+      expect(action.className).toContain("size-gs-input-action");
+    }
+    expect(document.querySelector(".gs-input-shell")?.className).toContain(
+      "[--gs-input-action:var(--space-6)]",
+    );
+  });
+
   it("uses custom clear and password action labels", () => {
     render(
       <Input
@@ -189,5 +208,38 @@ describe("Input", () => {
     expect(screen.getByTestId("input-description").classList).toContain(
       "custom-description",
     );
+  });
+
+  it("applies className and style to the same visual root", () => {
+    const { container, rerender } = render(
+      <Input
+        aria-label="Project"
+        className="custom-input"
+        style={{ width: 240 }}
+      />,
+    );
+
+    const shell = container.querySelector(".gs-input-shell") as HTMLElement;
+    const control = screen.getByRole("textbox", { name: "Project" });
+    expect(shell.classList.contains("custom-input")).toBe(true);
+    expect(shell.style.width).toBe("240px");
+    expect(control.style.width).toBe("");
+
+    rerender(
+      <Input className="custom-field" style={{ width: 320 }}>
+        <Input.Label>Email</Input.Label>
+      </Input>,
+    );
+
+    const field = container.querySelector(".custom-field") as HTMLElement;
+    const labeledControl = screen.getByRole("textbox", { name: "Email" });
+    expect(field.contains(labeledControl)).toBe(true);
+    expect(field.style.width).toBe("320px");
+    expect(labeledControl.style.width).toBe("");
+    expect(
+      container
+        .querySelector(".gs-input-shell")!
+        .classList.contains("custom-field"),
+    ).toBe(false);
   });
 });

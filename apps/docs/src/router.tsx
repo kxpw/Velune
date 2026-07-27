@@ -11,6 +11,7 @@ import {
 } from "@tanstack/react-router";
 import {
   ArrowRight,
+  ArrowUpRight,
   Asterisk,
   Bell,
   Blocks,
@@ -49,9 +50,11 @@ import {
   Button,
   Card,
   Checkbox,
-  Divider,
-  Drawer,
-  Dropdown,
+  Empty,
+  Kbd,
+  Separator,
+  Sheet,
+  DropdownMenu,
   Flex,
   Input,
   List,
@@ -59,20 +62,21 @@ import {
   Select,
   Sidebar,
   Stack,
+  Switch,
   Table,
   Tabs,
   Tag,
   Text,
   ThemeToggle,
 } from "velune/react";
-import type { ComponentExample } from "./component-examples";
-import type { ComponentApiReference } from "./api-reference";
+import type { ComponentExample } from "./component-docs/examples";
+import type { ComponentApiReference } from "./component-docs/api-reference";
 import {
   categories,
   componentImport,
   components,
   type ComponentCategory,
-} from "./component-data";
+} from "./component-docs/component-data";
 import { usePortalTheme } from "./theme-context";
 import { useCommandPaletteShortcut, type SearchEntry } from "./search";
 import {
@@ -82,20 +86,21 @@ import {
   siteNavSectionLabelClassName,
   siteWorkspaceClassName,
   siteWorkspaceContentClassName,
-} from "./site-sidebar";
+} from "./layout/site-sidebar";
 import {
   InlineSyntaxHighlighter,
   SyntaxHighlighter,
-} from "./SyntaxHighlighter";
+} from "./shared/SyntaxHighlighter";
+import { TocNav } from "./layout/site-toc";
 
 const LazyComponentPreview = lazy(() =>
-  import("./ComponentPreview").then(({ ComponentPreview }) => ({
+  import("./component-docs/preview").then(({ ComponentPreview }) => ({
     default: ComponentPreview,
   })),
 );
 
 const LazyCommandPalette = lazy(() =>
-  import("./CommandPalette").then(({ CommandPalette }) => ({
+  import("./search/CommandPalette").then(({ CommandPalette }) => ({
     default: CommandPalette,
   })),
 );
@@ -117,7 +122,7 @@ function useTemplateSource(name: TemplateSourceName) {
       };
     }
 
-    void import("./template-source")
+    void import("./pages/templates/template-source")
       .then((module) => {
         templateSourceCache[name] = module[name];
         if (active) setSource(module[name]);
@@ -146,41 +151,41 @@ const categoryLabels: Record<ComponentCategory, string> = {
 
 function Logo() {
   return (
-    <Link to="/" className="flex items-center gap-gs-3 no-underline">
-      <svg
-        data-logo-mark
-        className="block size-gs-8 flex-none"
-        viewBox="0 0 64 64"
-        aria-hidden="true"
-      >
-        <path
-          d="M44.05 49.2A21 21 0 1 0 19.95 49.2"
-          fill="none"
-          stroke="var(--color-text-primary)"
-          strokeWidth="2.6"
-          strokeLinecap="round"
-        />
-        <path
-          d="M16.5 25C20 19.8 25.5 16.2 32 15.4"
-          fill="none"
-          stroke="var(--color-text-primary)"
-          strokeWidth="1.4"
-          strokeLinecap="round"
-          opacity=".13"
-        />
-        <path
-          d="M40.87 51.03A21 21 0 0 0 23.13 51.03"
-          fill="none"
-          stroke="var(--color-primary)"
-          strokeWidth="4"
-          strokeLinecap="round"
-        />
-      </svg>
-      <Stack gap="1">
-        <Text size="sm" weight="medium">
-          Velune
-        </Text>
-      </Stack>
+    <Link to="/" className="flex items-center gap-gs-2.5 no-underline">
+      <Box className="grid size-gs-7 flex-none place-items-center rounded-gs-xs bg-gs-surface-mist">
+        <svg
+          data-logo-mark
+          className="block size-gs-5"
+          viewBox="0 0 64 64"
+          aria-hidden="true"
+        >
+          <path
+            d="M44.05 49.2A21 21 0 1 0 19.95 49.2"
+            fill="none"
+            stroke="var(--color-text-primary)"
+            strokeWidth="3.4"
+            strokeLinecap="round"
+          />
+          <path
+            d="M16.5 25C20 19.8 25.5 16.2 32 15.4"
+            fill="none"
+            stroke="var(--color-text-primary)"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            opacity=".13"
+          />
+          <path
+            d="M40.87 51.03A21 21 0 0 0 23.13 51.03"
+            fill="none"
+            stroke="var(--color-primary)"
+            strokeWidth="5"
+            strokeLinecap="round"
+          />
+        </svg>
+      </Box>
+      <Text size="sm" weight="medium" className="tracking-tight">
+        Velune
+      </Text>
     </Link>
   );
 }
@@ -293,27 +298,19 @@ const isApplePlatform =
 function SearchButton({ onOpen }: { onOpen: () => void }) {
   return (
     <>
-      <Box className="ml-auto hidden w-[min(360px,30vw)] sm:block">
+      <Box className="ml-auto hidden w-[min(280px,24vw)] sm:block">
         <button
           type="button"
           onClick={onOpen}
           aria-label="Search components and pages"
           aria-keyshortcuts="Meta+K Control+K"
-          className="flex h-gs-10 w-full cursor-pointer items-center gap-gs-2.5 rounded-gs-sm border border-gs-border-default bg-gs-surface px-gs-3 text-gs-sm text-gs-text-secondary transition-[background-color,border-color,color] duration-gs-fast ease-gs-standard hover:border-gs-border-strong hover:text-gs-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gs-focus-ring"
+          className="flex h-gs-8 w-full cursor-pointer items-center gap-gs-2 rounded-gs-xs border border-gs-border-default bg-gs-surface pr-gs-1.5 pl-gs-3 text-gs-sm text-gs-text-secondary transition-[background-color,border-color,color] duration-gs-fast ease-gs-standard hover:border-gs-border-strong hover:text-gs-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gs-focus-ring"
         >
-          <Search size={16} aria-hidden="true" className="flex-none" />
+          <Search size={15} aria-hidden="true" className="flex-none" />
           <Text as="span" size="sm" className="min-w-gs-0 flex-1 text-left">
             Search
           </Text>
-          <Text
-            as="kbd"
-            family="mono"
-            size="2xs"
-            tone="muted"
-            className="flex-none rounded-gs-xs border border-gs-border-default px-gs-1.5 py-gs-0.5"
-          >
-            {isApplePlatform ? "⌘K" : "Ctrl K"}
-          </Text>
+          <Kbd className="flex-none">{isApplePlatform ? "⌘ K" : "Ctrl K"}</Kbd>
         </button>
       </Box>
       <Box className="ml-auto sm:hidden">
@@ -337,49 +334,33 @@ function LandingNavigation({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = useRouterState({
     select: (state) => state.location.pathname,
   });
+  const links = [
+    { to: "/docs/getting-started" as const, label: "Docs", active: pathname.startsWith("/docs") },
+    { to: "/components" as const, label: "Components", active: pathname.startsWith("/components") },
+    { to: "/theme-playground" as const, label: "Theme", active: pathname === "/theme-playground" },
+    { to: "/templates" as const, label: "Templates", active: pathname.startsWith("/templates") },
+  ];
   return (
-    <Flex as="nav" align="center" gap="1" aria-label="Primary navigation">
-      <Link
-        to="/docs/getting-started"
-        onClick={onNavigate}
-        className={`rounded-gs-sm px-gs-3 py-gs-2 text-gs-sm font-gs-medium no-underline hover:bg-gs-action-hover hover:text-gs-text ${
-          pathname.startsWith("/docs")
-            ? "bg-gs-action-hover text-gs-text"
-            : "text-gs-text-secondary"
-        }`}
-      >
-        Docs
-      </Link>
-      <Link
-        to="/components"
-        onClick={onNavigate}
-        activeProps={{
-          className: "bg-gs-action-hover text-gs-text",
-        }}
-        className="rounded-gs-sm px-gs-3 py-gs-2 text-gs-sm font-gs-medium text-gs-text-secondary no-underline hover:bg-gs-action-hover hover:text-gs-text"
-      >
-        Components
-      </Link>
-      <Link
-        to="/theme-playground"
-        onClick={onNavigate}
-        activeProps={{
-          className: "bg-gs-action-hover text-gs-text",
-        }}
-        className="rounded-gs-sm px-gs-3 py-gs-2 text-gs-sm font-gs-medium text-gs-text-secondary no-underline hover:bg-gs-action-hover hover:text-gs-text"
-      >
-        Theme
-      </Link>
-      <Link
-        to="/templates"
-        onClick={onNavigate}
-        activeProps={{
-          className: "bg-gs-action-hover text-gs-text",
-        }}
-        className="rounded-gs-sm px-gs-3 py-gs-2 text-gs-sm font-gs-medium text-gs-text-secondary no-underline hover:bg-gs-action-hover hover:text-gs-text"
-      >
-        Templates
-      </Link>
+    <Flex
+      as="nav"
+      align="center"
+      gap="1"
+      aria-label="Primary navigation"
+    >
+      {links.map((link) => (
+        <Link
+          key={link.to}
+          to={link.to}
+          onClick={onNavigate}
+          className={`rounded-gs-xs px-gs-2.5 py-gs-1 text-gs-sm no-underline transition-colors duration-gs-fast ease-gs-standard ${
+            link.active
+              ? "font-gs-medium text-gs-text"
+              : "text-gs-text-secondary hover:text-gs-text"
+          }`}
+        >
+          {link.label}
+        </Link>
+      ))}
     </Flex>
   );
 }
@@ -430,14 +411,11 @@ function AppShell() {
           : "min-h-screen min-w-80 bg-transparent font-gs-sans text-gs-text tracking-gs-normal selection:bg-[color-mix(in_oklab,var(--color-primary)_22%,transparent)] [&_*]:[scrollbar-color:var(--color-border-strong)_transparent] [&_*]:[scrollbar-width:thin]"
       }
     >
-      <Box
-        as="header"
-        className="sticky top-gs-0 z-40 shrink-0 border-b border-gs-border-default bg-[color-mix(in_oklab,var(--color-surface-raised)_94%,transparent)] backdrop-blur-md"
-      >
+      <Box as="header" className="site-header sticky top-gs-0 z-40 shrink-0">
         <Flex
           align="center"
           gap="2"
-          className="mx-auto h-15 w-full max-w-[1600px] px-gs-3 sm:gap-gs-4 sm:px-[clamp(var(--space-3),3vw,var(--space-8))]"
+          className="relative mx-auto h-14 w-full max-w-[1560px] px-gs-3 sm:gap-gs-3 sm:px-gs-5"
         >
           <Box className="lg:hidden">
             <Button
@@ -452,7 +430,7 @@ function AppShell() {
             </Button>
           </Box>
           <Logo />
-          <Box className="ml-5 hidden lg:block">
+          <Box className="absolute left-1/2 hidden -translate-x-1/2 lg:block">
             <LandingNavigation />
           </Box>
           <SearchButton onOpen={openSearch} />
@@ -488,7 +466,7 @@ function AppShell() {
       isThemePlayground ? null : (
         <Box
           as="aside"
-          className="fixed top-15 bottom-gs-0 left-gs-0 z-20 hidden w-60 flex-col border-r border-gs-border-default lg:flex"
+          className="fixed top-14 bottom-gs-0 left-gs-0 z-20 hidden w-60 flex-col border-r border-gs-border-default lg:flex"
         >
           <SidebarContent showLogo={false} />
         </Box>
@@ -502,26 +480,26 @@ function AppShell() {
           />
         </Suspense>
       ) : null}
-      <Drawer
+      <Sheet
         open={mobileOpen}
         onOpenChange={setMobileOpen}
         placement="left"
         size="sm"
       >
-        <Drawer.Content
+        <Sheet.Content
           className="w-[min(84vw,var(--drawer-size-sm))] bg-gs-surface-raised lg:hidden"
           aria-label="Navigation"
         >
           <Flex align="center" justify="between" className="px-gs-5 py-gs-5">
             <Logo />
-            <Drawer.Close aria-label="Close navigation" />
+            <Sheet.Close aria-label="Close navigation" />
           </Flex>
           <SidebarContent
             showLogo={false}
             onNavigate={() => setMobileOpen(false)}
           />
-        </Drawer.Content>
-      </Drawer>
+        </Sheet.Content>
+      </Sheet>
       <Box
         as="main"
         className={
@@ -552,10 +530,7 @@ const rootRoute = createRootRoute({
 
 function HomeDashboardPreview() {
   return (
-    <Box
-      aria-hidden="true"
-      className="home-product-frame overflow-hidden border border-gs-border-default bg-gs-surface shadow-gs-3"
-    >
+    <Box aria-hidden="true" className="overflow-hidden bg-gs-surface">
       <Flex
         as="header"
         align="center"
@@ -577,7 +552,7 @@ function HomeDashboardPreview() {
       </Flex>
       <Box
         display="grid"
-        className="home-product-canvas grid-cols-1 md:grid-cols-[190px_minmax(0,1fr)]"
+        className="min-h-[clamp(340px,42vh,470px)] grid-cols-1 md:grid-cols-[190px_minmax(0,1fr)]"
       >
         <Box
           as="aside"
@@ -596,12 +571,7 @@ function HomeDashboardPreview() {
             className="grid gap-gs-1 [&_.gs-button-content]:w-full [&_.gs-button-content]:justify-start [&_.gs-button-label]:flex-1 [&_.gs-button-label]:text-left"
             aria-label="Product preview navigation"
           >
-            <Button
-              variant="secondary"
-              fullWidth
-              tabIndex={-1}
-              className="shadow-gs-1"
-            >
+            <Button variant="secondary" fullWidth tabIndex={-1}>
               <Button.Leading>
                 <Home size={16} />
               </Button.Leading>
@@ -645,7 +615,7 @@ function HomeDashboardPreview() {
             </Box>
           </Flex>
         </Box>
-        <Box as="main" className="home-product-main min-w-gs-0 p-gs-4 sm:p-gs-6">
+        <Box as="main" className="min-w-gs-0 p-gs-4 sm:p-gs-6">
           <Flex align="start" justify="between" gap="4" wrap>
             <Box>
               <Text as="p" size="2xs" weight="medium" tone="accent">
@@ -673,7 +643,7 @@ function HomeDashboardPreview() {
             ].map(([label, value, tone]) => (
               <Box
                 key={label}
-                className="min-w-gs-0 border border-gs-border-default bg-gs-surface-raised p-gs-3 sm:p-gs-4"
+                className="min-w-gs-0 rounded-gs-xs bg-gs-surface-mist p-gs-3 sm:p-gs-4"
               >
                 <Flex align="center" justify="between" gap="2">
                   <Text size="xs" tone="muted" truncate>
@@ -698,7 +668,7 @@ function HomeDashboardPreview() {
               View all
             </Button>
           </Flex>
-          <Box className="border border-gs-border-default bg-gs-surface-raised px-gs-3 sm:px-gs-4">
+          <Box className="rounded-gs-sm bg-gs-surface-mist px-gs-3 sm:px-gs-4">
             {[
               ["Navigation refresh", "Design", "Ready"],
               ["Billing migration", "Engineering", "In review"],
@@ -713,7 +683,7 @@ function HomeDashboardPreview() {
                 <Checkbox
                   defaultChecked={status === "Ready"}
                   tabIndex={-1}
-                  className="home-work-checkbox"
+                  className="[&_.gs-checkbox-control]:mt-gs-0"
                 />
                 <Text
                   size="sm"
@@ -746,7 +716,7 @@ function HomePage() {
     "input",
     "tabs",
     "table",
-    "modal",
+    "dialog",
     "date-range-picker",
   ];
   const featuredComponents = featuredSlugs
@@ -762,177 +732,239 @@ function HomePage() {
   };
 
   return (
-    <Box className="home-page overflow-hidden">
-      <Box as="section" className="home-hero border-b border-gs-border-default">
-        <Box className="home-hero-inner mx-auto flex w-full max-w-[1440px] flex-col px-gs-4 pt-gs-10 sm:px-gs-6 sm:pt-14 lg:px-gs-10 lg:pt-gs-16">
-          <Box className="grid items-end gap-gs-8 lg:grid-cols-[minmax(0,1fr)_minmax(320px,0.62fr)]">
-            <Box className="max-w-4xl">
-              <Flex align="center" gap="3">
-                <Box className="h-px w-gs-8 bg-gs-primary" />
-                <Text as="p" size="xs" weight="medium" tone="accent">
-                  OPEN SOURCE / REACT / TYPESCRIPT
-                </Text>
-              </Flex>
-              <Text
-                as="h1"
-                weight="medium"
-                className="mt-gs-5 text-6xl leading-[0.84] sm:text-[5.5rem] lg:text-[7.5rem]"
-              >
-                Velune
-              </Text>
-              <Text
-                as="p"
-                weight="medium"
-                className="mt-gs-5 max-w-4xl text-gs-3xl leading-[1.05] text-gs-text sm:text-gs-4xl lg:text-[3.5rem]"
-              >
-                Interface foundations for serious product work.
-              </Text>
-            </Box>
-            <Box className="max-w-xl pb-gs-1 lg:justify-self-end">
-              <Text as="p" size="md" tone="muted" className="leading-7">
-                A composed React system for teams that care about accessible
-                behavior, durable tokens, and the details users meet every day.
-              </Text>
-              <Flex gap="3" wrap className="mt-gs-6">
-                <Button onClick={() => void navigate({ to: "/components" })}>
-                  Explore components
-                  <Button.Trailing>
-                    <ArrowRight size={16} />
-                  </Button.Trailing>
-                </Button>
-                <Button
-                  variant="secondary"
-                  onClick={() => void navigate({ to: "/docs/getting-started" })}
-                >
-                  <Button.Leading>
-                    <BookOpen size={16} />
-                  </Button.Leading>
-                  Get started
-                </Button>
-              </Flex>
-              <Flex
-                align="center"
-                gap="2"
-                className="mt-gs-5 w-full max-w-72 border-b border-gs-border-strong py-gs-1.5"
-              >
-                <Text
-                  as="code"
-                  family="mono"
-                  size="sm"
-                  className="min-w-gs-0 flex-1"
-                >
-                  pnpm add velune@beta
-                </Text>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  aria-label={
-                    copied ? "Install command copied" : "Copy install command"
-                  }
-                  onClick={copyInstall}
-                >
-                  <Button.Leading>
-                    {copied ? <Check size={15} /> : <Clipboard size={15} />}
-                  </Button.Leading>
-                </Button>
-              </Flex>
-            </Box>
-          </Box>
-          <Box className="mt-gs-10 lg:mt-gs-12">
+    <Box className="overflow-hidden">
+      <Box as="section" className="border-b border-gs-border-default">
+        <Box className="mx-auto flex w-full max-w-[1160px] flex-col items-center px-gs-4 pt-gs-12 pb-gs-10 text-center sm:px-gs-6 sm:pt-gs-14">
+          <Flex
+            align="center"
+            gap="2"
+            className="rounded-gs-xs bg-gs-surface-mist px-gs-2.5 py-gs-1"
+          >
+            <Box
+              as="span"
+              aria-hidden="true"
+              className="size-gs-1.5 rounded-gs-full bg-gs-success"
+            />
+            <Text
+              as="p"
+              family="mono"
+              size="2xs"
+              tone="muted"
+              className="uppercase tracking-[0.14em]"
+            >
+              v0.1 beta — {components.length} components, MIT licensed
+            </Text>
+          </Flex>
+          <Text
+            as="h1"
+            weight="medium"
+            className="mt-gs-6 max-w-3xl text-[clamp(2.4rem,5vw,3.75rem)] leading-[1.05] tracking-[-0.03em] text-balance text-gs-text"
+          >
+            Interface foundations for serious product work.
+          </Text>
+          <Text
+            as="p"
+            size="lg"
+            tone="muted"
+            className="mt-gs-5 max-w-2xl leading-8 text-pretty"
+          >
+            A composed React system for teams that care about accessible
+            behavior, durable tokens, and the details users meet every day.
+          </Text>
+          <Flex gap="3" wrap justify="center" className="mt-gs-7">
+            <Button
+              size="lg"
+              onClick={() => void navigate({ to: "/components" })}
+            >
+              Explore components
+              <Button.Trailing>
+                <ArrowRight size={16} />
+              </Button.Trailing>
+            </Button>
+            <Button
+              size="lg"
+              variant="secondary"
+              onClick={() => void navigate({ to: "/docs/getting-started" })}
+            >
+              <Button.Leading>
+                <BookOpen size={16} />
+              </Button.Leading>
+              Get started
+            </Button>
+          </Flex>
+          <Flex
+            align="center"
+            gap="2"
+            className="mt-gs-6 h-gs-10 rounded-gs-xs bg-gs-surface-mist pr-gs-1.5 pl-gs-3"
+          >
+            <Text as="span" family="mono" size="sm" tone="muted" aria-hidden="true">
+              $
+            </Text>
+            <Text as="code" family="mono" size="sm">
+              pnpm add velune@beta
+            </Text>
+            <Button
+              variant="ghost"
+              size="sm"
+              aria-label={
+                copied ? "Install command copied" : "Copy install command"
+              }
+              onClick={copyInstall}
+            >
+              <Button.Leading>
+                {copied ? <Check size={15} /> : <Clipboard size={15} />}
+              </Button.Leading>
+            </Button>
+          </Flex>
+        </Box>
+        <Box className="mx-auto w-full max-w-[1160px] px-gs-4 pb-gs-12 sm:px-gs-6">
+          <Box className="overflow-hidden rounded-gs-sm border border-gs-border-default bg-gs-surface">
             <HomeDashboardPreview />
           </Box>
         </Box>
       </Box>
 
-      <Box
-        as="section"
-        aria-label="Library highlights"
-        className="border-b border-gs-border-default"
-      >
-        <Box className="mx-auto grid w-full max-w-[1440px] grid-cols-2 px-gs-4 sm:px-gs-6 lg:grid-cols-4 lg:px-gs-10">
-          {[
-            [`${components.length}`, "Production components"],
-            ["7", "Focused categories"],
-            ["WCAG", "Accessible by default"],
-            ["0", "Runtime styling deps"],
-          ].map(([value, label], index) => (
-            <Box
-              key={label}
-              className={`home-stat py-gs-7 ${index % 2 ? "pl-5" : "pr-5"} lg:px-gs-7 lg:first:pl-0 lg:last:pr-0`}
-            >
-              <Text as="p" size="2xl" weight="medium">
-                {value}
-              </Text>
-              <Text as="p" size="xs" tone="muted" className="mt-gs-1">
-                {label}
-              </Text>
-            </Box>
-          ))}
+      <Box as="section" aria-label="Library highlights">
+        <Box className="mx-auto w-full max-w-[1160px] px-gs-4 py-gs-10 sm:px-gs-6 lg:py-gs-12">
+          <Box className="grid grid-cols-2 gap-gs-3 lg:grid-cols-4">
+            {[
+              [`${components.length}`, "Production components"],
+              ["7", "Focused categories"],
+              ["WCAG", "Accessible by default"],
+              ["0", "Runtime styling deps"],
+            ].map(([value, label]) => (
+              <Box key={label} className="rounded-gs-sm bg-gs-surface-mist px-gs-5 py-gs-6 sm:px-gs-6">
+                <Text as="p" weight="medium" className="text-gs-3xl tracking-tight">
+                  {value}
+                </Text>
+                <Text
+                  as="p"
+                  size="2xs"
+                  tone="muted"
+                  family="mono"
+                  className="mt-gs-2 uppercase tracking-[0.14em]"
+                >
+                  {label}
+                </Text>
+              </Box>
+            ))}
+          </Box>
         </Box>
       </Box>
 
-      <Box as="section" className="border-b border-gs-border-default">
-        <Box className="mx-auto w-full max-w-[1440px] px-gs-4 py-gs-16 sm:px-gs-6 sm:py-gs-20 lg:px-gs-10 lg:py-gs-24">
-          <Box className="grid gap-gs-12 lg:grid-cols-[0.62fr_1fr] lg:gap-gs-20">
-            <Box>
-              <Text as="p" size="xs" weight="medium" tone="accent">
-                THE SYSTEM
+      <Box as="section">
+        <Box className="mx-auto w-full max-w-[1160px] px-gs-4 py-gs-12 sm:px-gs-6 lg:py-gs-14">
+          <Box className="mx-auto max-w-2xl text-center">
+            <Text
+              as="p"
+              size="2xs"
+              weight="medium"
+              tone="muted"
+              family="mono"
+              className="uppercase tracking-[0.14em]"
+            >
+              The system
+            </Text>
+            <Text
+              as="h2"
+              weight="medium"
+              className="mt-gs-3 text-gs-2xl leading-gs-tight tracking-tight text-balance"
+            >
+              Quiet surfaces. Clear decisions. No hidden behavior.
+            </Text>
+          </Box>
+          <Box className="mt-gs-8 grid gap-gs-3 md:grid-cols-3">
+            <Box className="flex flex-col rounded-gs-sm bg-gs-surface-mist p-gs-5">
+              <Box className="grid size-gs-8 place-items-center rounded-gs-xs bg-gs-surface text-gs-text-secondary">
+                <Layers3 size={18} strokeWidth={1.8} />
+              </Box>
+              <Text as="h3" size="lg" weight="medium" className="mt-gs-5 tracking-tight">
+                Composed
               </Text>
-              <Text
-                as="h2"
-                weight="medium"
-                className="mt-gs-4 max-w-lg text-gs-3xl leading-gs-tight sm:text-gs-4xl"
-              >
-                Quiet surfaces. Clear decisions. No hidden behavior.
+              <Text as="p" size="sm" tone="muted" className="mt-gs-2 mb-gs-6 leading-6">
+                Primitives combine without fighting layout, state, or your
+                product language.
               </Text>
+              <Box className="mt-auto grid gap-gs-4 rounded-gs-sm bg-gs-surface p-gs-4">
+                <Input placeholder="you@company.com" fullWidth>
+                  <Input.Label>Work email</Input.Label>
+                </Input>
+                <Flex align="center" justify="between" gap="3">
+                  <Switch defaultChecked>Weekly digest</Switch>
+                  <Button size="sm">Invite</Button>
+                </Flex>
+              </Box>
             </Box>
-            <Box className="grid gap-px bg-gs-border-default md:grid-cols-3">
-              {[
-                [
-                  Layers3,
-                  "Composed",
-                  "Primitives combine without fighting layout, state, or your product language.",
-                ],
-                [
-                  ShieldCheck,
-                  "Inclusive",
-                  "Keyboard paths, focus management, and semantics are part of the component contract.",
-                ],
-                [
-                  Zap,
-                  "Deliberate",
-                  "A restrained API and stable tokens keep iteration fast as the product grows.",
-                ],
-              ].map(([Icon, title, description]) => {
-                const FeatureIcon = Icon as typeof Layers3;
-                return (
-                  <Box
-                    key={title as string}
-                    className="min-h-64 bg-gs-surface px-gs-5 py-gs-6 sm:p-gs-7"
-                  >
-                    <FeatureIcon size={22} strokeWidth={1.5} />
-                    <Text as="h3" size="lg" weight="medium" className="mt-gs-16">
-                      {title as string}
-                    </Text>
-                    <Text as="p" size="sm" tone="muted" className="mt-gs-3 leading-6">
-                      {description as string}
-                    </Text>
-                  </Box>
-                );
-              })}
+            <Box className="flex flex-col rounded-gs-sm bg-gs-surface-mist p-gs-5">
+              <Box className="grid size-gs-8 place-items-center rounded-gs-xs bg-gs-surface text-gs-text-secondary">
+                <ShieldCheck size={18} strokeWidth={1.8} />
+              </Box>
+              <Text as="h3" size="lg" weight="medium" className="mt-gs-5 tracking-tight">
+                Inclusive
+              </Text>
+              <Text as="p" size="sm" tone="muted" className="mt-gs-2 mb-gs-6 leading-6">
+                Keyboard paths, focus management, and semantics are part of the
+                component contract.
+              </Text>
+              <Box className="mt-auto rounded-gs-sm bg-gs-surface p-gs-4">
+                <Flex align="center" gap="2" wrap>
+                  <Kbd>Tab</Kbd>
+                  <Kbd>Enter</Kbd>
+                  <Kbd>Space</Kbd>
+                  <Kbd>Esc</Kbd>
+                </Flex>
+                <Text as="p" size="xs" tone="muted" className="mt-gs-3 leading-5">
+                  Every stateful component ships its complete keyboard path.
+                </Text>
+              </Box>
+            </Box>
+            <Box className="flex flex-col rounded-gs-sm bg-gs-surface-mist p-gs-5">
+              <Box className="grid size-gs-8 place-items-center rounded-gs-xs bg-gs-surface text-gs-text-secondary">
+                <Zap size={18} strokeWidth={1.8} />
+              </Box>
+              <Text as="h3" size="lg" weight="medium" className="mt-gs-5 tracking-tight">
+                Deliberate
+              </Text>
+              <Text as="p" size="sm" tone="muted" className="mt-gs-2 mb-gs-6 leading-6">
+                A restrained API and stable tokens keep iteration fast as the
+                product grows.
+              </Text>
+              <Box className="mt-auto grid gap-gs-4 rounded-gs-sm bg-gs-surface p-gs-4">
+                <Progress value={72} aria-label="Token coverage" />
+                <Flex align="center" gap="2" wrap>
+                  <Tag size="sm" tone="success">
+                    Stable
+                  </Tag>
+                  <Tag size="sm" tone="info">
+                    Typed
+                  </Tag>
+                  <Tag size="sm">Tokenized</Tag>
+                </Flex>
+              </Box>
             </Box>
           </Box>
         </Box>
       </Box>
 
       <Box as="section">
-        <Box className="mx-auto w-full max-w-[1440px] px-gs-4 py-gs-16 sm:px-gs-6 sm:py-gs-20 lg:px-gs-10 lg:py-gs-24">
-          <Flex align="end" justify="between" gap="4" wrap className="mb-gs-8">
+        <Box className="mx-auto w-full max-w-[1160px] px-gs-4 py-gs-12 sm:px-gs-6 lg:py-gs-14">
+          <Flex align="end" justify="between" gap="4" wrap className="mb-gs-6">
             <Box>
-              <Text as="p" size="xs" weight="medium" tone="accent">
-                START BUILDING
+              <Text
+                as="p"
+                size="2xs"
+                weight="medium"
+                tone="muted"
+                family="mono"
+                className="uppercase tracking-[0.14em]"
+              >
+                Start building
               </Text>
-              <Text as="h2" size="3xl" weight="medium" className="mt-gs-3">
+              <Text
+                as="h2"
+                weight="medium"
+                className="mt-gs-3 text-gs-2xl tracking-tight"
+              >
                 A useful first six.
               </Text>
               <Text as="p" size="sm" tone="muted" className="mt-gs-2">
@@ -949,48 +981,60 @@ function HomePage() {
               </Button.Trailing>
             </Button>
           </Flex>
-          <Box className="border-t border-gs-border-default">
+          <Box className="grid gap-gs-4 sm:grid-cols-2 lg:grid-cols-3">
             {featuredComponents.map((item) => (
               <Link
                 key={item.slug}
                 to="/components/$slug"
                 params={{ slug: item.slug }}
-                className="group grid min-h-gs-20 grid-cols-[minmax(0,1fr)_auto] items-center gap-gs-3 border-b border-gs-border-default py-gs-4 text-gs-text no-underline sm:grid-cols-[minmax(0,0.7fr)_minmax(0,1fr)_auto] sm:px-gs-2"
+                className="flex min-h-40 flex-col rounded-gs-sm bg-gs-surface-mist p-gs-5 text-gs-text no-underline transition-colors duration-gs-fast ease-gs-standard hover:bg-gs-action-hover"
               >
-                <Flex align="center" gap="3">
-                  <Box className="size-gs-2 bg-gs-primary transition-transform group-hover:rotate-45" />
-                  <Text size="md" weight="medium">
+                <Flex align="center" justify="between" gap="3">
+                  <Text size="md" weight="medium" className="tracking-tight">
                     {item.name}
                   </Text>
-                </Flex>
-                <Text size="sm" tone="muted" className="hidden sm:block">
-                  {item.description}
-                </Text>
-                <Flex align="center" gap="4" className="justify-self-end">
-                  <Text size="xs" tone="muted" className="hidden md:block">
-                    {item.category}
-                  </Text>
-                  <ArrowRight
+                  <ArrowUpRight
                     size={16}
-                    className="transition-transform group-hover:translate-x-1"
+                    className="flex-none text-gs-text-secondary"
                   />
                 </Flex>
+                <Text as="p" size="sm" tone="muted" className="mt-gs-2 leading-6">
+                  {item.description}
+                </Text>
+                <Text
+                  as="p"
+                  size="2xs"
+                  tone="muted"
+                  family="mono"
+                  className="mt-auto pt-gs-5 uppercase tracking-[0.14em]"
+                >
+                  {item.category}
+                </Text>
               </Link>
             ))}
           </Box>
         </Box>
 
-        <Box className="home-final-band border-t border-gs-border-default">
-          <Box className="mx-auto grid w-full max-w-[1440px] gap-gs-8 px-gs-4 py-gs-12 sm:px-gs-6 lg:grid-cols-[1fr_auto] lg:items-center lg:px-gs-10 lg:py-gs-16">
-            <Box>
-              <Text as="p" size="xs" weight="medium" tone="accent">
-                READY WHEN YOU ARE
-              </Text>
-              <Text as="h2" size="2xl" weight="medium" className="mt-gs-3">
-                From first install to a durable interface.
-              </Text>
-            </Box>
-            <Flex gap="3" wrap>
+        <Box className="mx-auto w-full max-w-[1160px] px-gs-4 pb-gs-14 sm:px-gs-6">
+          <Box className="rounded-gs-sm bg-gs-surface-mist px-gs-6 py-gs-10 text-center sm:px-gs-10 lg:py-gs-12">
+            <Text
+              as="p"
+              size="2xs"
+              weight="medium"
+              tone="muted"
+              family="mono"
+              className="uppercase tracking-[0.14em]"
+            >
+              Ready when you are
+            </Text>
+            <Text
+              as="h2"
+              weight="medium"
+              className="mx-auto mt-gs-3 max-w-xl text-gs-2xl leading-gs-tight tracking-tight text-balance"
+            >
+              From first install to a durable interface.
+            </Text>
+            <Flex gap="3" wrap justify="center" className="mt-gs-7">
               <Button
                 onClick={() => void navigate({ to: "/docs/getting-started" })}
               >
@@ -1090,6 +1134,7 @@ function ComponentNavigation() {
               size="2xs"
               weight="medium"
               tone="muted"
+              family="mono"
               className={siteNavSectionLabelClassName}
             >
               {categoryLabels[category]}
@@ -1130,64 +1175,102 @@ function ComponentWorkspace({ children }: { children: React.ReactNode }) {
 function ComponentsPage() {
   return (
     <ComponentWorkspace>
-      <Box className="mx-auto w-full max-w-[1320px]">
-        <Box className="mb-gs-10">
-          <Text as="p" size="sm" weight="medium" tone="accent">
+      <Box className="mx-auto w-full max-w-[1200px]">
+        <Box className="mb-gs-8">
+          <Text
+            as="p"
+            size="2xs"
+            weight="medium"
+            tone="muted"
+            family="mono"
+            className="uppercase tracking-[0.14em]"
+          >
             Library
           </Text>
-          <Text as="h1" size="3xl" weight="medium" className="mt-gs-2">
+          <Text
+            as="h1"
+            weight="medium"
+            className="mt-gs-3 text-gs-3xl tracking-tight"
+          >
             Components
           </Text>
+          <Text as="p" size="sm" tone="muted" className="mt-gs-2 max-w-2xl leading-6">
+            {components.length} accessible, themeable building blocks — every
+            one typed, tokenized, and ready to compose.
+          </Text>
         </Box>
-        <Box className="columns-1 gap-gs-10 md:columns-2 xl:columns-3">
-          {categories.map((itemCategory) => {
-            const categoryComponents = components.filter(
-              (item) => item.category === itemCategory,
-            );
-            return (
-              <Box
-                as="section"
-                key={itemCategory}
-                className="mb-gs-12 break-inside-avoid"
-                aria-labelledby={`component-category-${itemCategory.replaceAll(" ", "-").toLowerCase()}`}
-              >
+        {categories.map((itemCategory) => {
+          const categoryComponents = components.filter(
+            (item) => item.category === itemCategory,
+          );
+          if (!categoryComponents.length) return null;
+          return (
+            <Box
+              as="section"
+              key={itemCategory}
+              className="mb-gs-12 last:mb-gs-0"
+              aria-labelledby={`component-category-${itemCategory.replaceAll(" ", "-").toLowerCase()}`}
+            >
+              <Flex align="baseline" gap="2" className="mb-gs-4">
                 <Text
                   as="h2"
                   id={`component-category-${itemCategory.replaceAll(" ", "-").toLowerCase()}`}
-                  size="sm"
+                  size="2xs"
                   weight="medium"
                   tone="muted"
-                  className="mb-gs-3"
+                  family="mono"
+                  className="uppercase tracking-[0.14em]"
                 >
                   {categoryLabels[itemCategory]}
                 </Text>
-                <Box className="border-t border-gs-border-default">
-                  {categoryComponents.map((item) => (
-                    <Link
-                      key={item.slug}
-                      to="/components/$slug"
-                      params={{ slug: item.slug }}
-                      className="group flex min-h-gs-12 items-center gap-gs-3 border-b border-gs-border-default text-gs-sm font-gs-medium text-gs-text no-underline hover:text-gs-text-accent"
-                    >
+                <Text as="span" size="2xs" tone="muted" family="mono">
+                  {categoryComponents.length}
+                </Text>
+              </Flex>
+              <Box className="grid gap-gs-3 sm:grid-cols-2 xl:grid-cols-3">
+                {categoryComponents.map((item) => (
+                  <Link
+                    key={item.slug}
+                    to="/components/$slug"
+                    params={{ slug: item.slug }}
+                    className="flex flex-col rounded-gs-sm bg-gs-surface-mist p-gs-4 text-gs-text no-underline transition-colors duration-gs-fast ease-gs-standard hover:bg-gs-action-hover"
+                  >
+                    <Flex align="center" gap="2">
                       <Text
                         size="sm"
                         weight="medium"
                         truncate
-                        className="min-w-gs-0 flex-1"
+                        className="min-w-gs-0 tracking-tight"
                       >
                         {item.name}
                       </Text>
-                      <ArrowRight
+                      {item.status ? (
+                        <Tag
+                          size="sm"
+                          tone={item.status === "New" ? "success" : "info"}
+                        >
+                          {item.status}
+                        </Tag>
+                      ) : null}
+                      <ArrowUpRight
                         size={14}
-                        className="text-gs-text-secondary transition-transform group-hover:translate-x-0.5 group-hover:text-gs-text-accent"
+                        className="ml-auto flex-none text-gs-text-secondary"
                       />
-                    </Link>
-                  ))}
-                </Box>
+                    </Flex>
+                    <Text
+                      as="p"
+                      size="xs"
+                      tone="muted"
+                      className="mt-gs-1.5 line-clamp-2 leading-5"
+                    >
+                      {item.description}
+                    </Text>
+                  </Link>
+                ))}
               </Box>
-            );
-          })}
-        </Box>
+            </Box>
+          );
+        })}
       </Box>
     </ComponentWorkspace>
   );
@@ -1220,7 +1303,7 @@ function TemplateShowcase({
     <Tabs
       value={view}
       onValueChange={(value) => setView(value === "code" ? "code" : "preview")}
-      className="min-w-gs-0 gap-gs-0 overflow-hidden rounded-gs-sm border border-gs-border-default bg-transparent shadow-gs-1"
+      className="min-w-gs-0 gap-gs-0 overflow-hidden rounded-gs-sm border border-gs-border-default bg-transparent"
     >
       <Flex
         align="center"
@@ -1253,10 +1336,10 @@ function TemplateShowcase({
           </Button>
         ) : null}
       </Flex>
-      <Tabs.Panel value="preview" className="!py-gs-0">
+      <Tabs.Content value="preview" className="!py-gs-0">
         <Box className={previewClassName}>{children}</Box>
-      </Tabs.Panel>
-      <Tabs.Panel value="code" className="!py-gs-0">
+      </Tabs.Content>
+      <Tabs.Content value="code" className="!py-gs-0">
         {code ? (
           <SyntaxHighlighter
             code={code}
@@ -1271,7 +1354,7 @@ function TemplateShowcase({
             <Box className="size-gs-8 animate-pulse rounded-gs-full bg-gs-surface-mist" />
           </Box>
         )}
-      </Tabs.Panel>
+      </Tabs.Content>
     </Tabs>
   );
 }
@@ -1467,7 +1550,7 @@ function LoginTemplate() {
                     </Button.Leading>
                     Sign in
                   </Button>
-                  <Divider tone="subtle">or</Divider>
+                  <Separator variant="subtle">or</Separator>
                   <Button type="button" variant="secondary" fullWidth>
                     Continue with SSO
                   </Button>
@@ -1531,7 +1614,7 @@ function SidebarTemplate() {
           <Flex gap="2" wrap>
             {[
               "Sidebar",
-              "Dropdown",
+              "DropdownMenu",
               "Card",
               "List",
               "Progress",
@@ -1554,37 +1637,37 @@ function SidebarTemplate() {
               <Sidebar.Header>
                 <Sidebar.Menu>
                   <Sidebar.MenuItem>
-                    <Dropdown>
-                      <Dropdown.Trigger>
+                    <DropdownMenu>
+                      <DropdownMenu.Trigger>
                         <Sidebar.MenuButton tooltip="Product workspace">
                           <Blocks size={16} />
                           <span>Product workspace</span>
                         </Sidebar.MenuButton>
-                      </Dropdown.Trigger>
-                      <Dropdown.Menu aria-label="Choose workspace">
-                        <Dropdown.Section>
-                          <Dropdown.SectionTitle>
+                      </DropdownMenu.Trigger>
+                      <DropdownMenu.Content aria-label="Choose workspace">
+                        <DropdownMenu.Section>
+                          <DropdownMenu.SectionTitle>
                             Workspaces
-                          </Dropdown.SectionTitle>
-                          <Dropdown.Item value="product">
+                          </DropdownMenu.SectionTitle>
+                          <DropdownMenu.Item value="product">
                             Product workspace
-                            <Dropdown.Item.Description>
+                            <DropdownMenu.Item.Description>
                               8 members
-                            </Dropdown.Item.Description>
-                          </Dropdown.Item>
-                          <Dropdown.Item value="design">
+                            </DropdownMenu.Item.Description>
+                          </DropdownMenu.Item>
+                          <DropdownMenu.Item value="design">
                             Design system
-                          </Dropdown.Item>
-                        </Dropdown.Section>
-                        <Dropdown.Separator />
-                        <Dropdown.Item value="new-workspace">
-                          <Dropdown.Item.Leading>
+                          </DropdownMenu.Item>
+                        </DropdownMenu.Section>
+                        <DropdownMenu.Separator />
+                        <DropdownMenu.Item value="new-workspace">
+                          <DropdownMenu.Item.Leading>
                             <Plus size={15} />
-                          </Dropdown.Item.Leading>
+                          </DropdownMenu.Item.Leading>
                           New workspace
-                        </Dropdown.Item>
-                      </Dropdown.Menu>
-                    </Dropdown>
+                        </DropdownMenu.Item>
+                      </DropdownMenu.Content>
+                    </DropdownMenu>
                   </Sidebar.MenuItem>
                 </Sidebar.Menu>
               </Sidebar.Header>
@@ -1669,34 +1752,34 @@ function SidebarTemplate() {
               <Sidebar.Footer>
                 <Sidebar.Menu>
                   <Sidebar.MenuItem>
-                    <Dropdown placement="top-start">
-                      <Dropdown.Trigger>
+                    <DropdownMenu placement="top-start">
+                      <DropdownMenu.Trigger>
                         <Sidebar.MenuButton tooltip="Maya Chen">
                           <User size={16} />
                           <span>Maya Chen</span>
                         </Sidebar.MenuButton>
-                      </Dropdown.Trigger>
-                      <Dropdown.Menu aria-label="Account menu">
-                        <Dropdown.Section>
-                          <Dropdown.SectionTitle>
+                      </DropdownMenu.Trigger>
+                      <DropdownMenu.Content aria-label="Account menu">
+                        <DropdownMenu.Section>
+                          <DropdownMenu.SectionTitle>
                             maya@velune.dev
-                          </Dropdown.SectionTitle>
-                          <Dropdown.Item value="profile">
+                          </DropdownMenu.SectionTitle>
+                          <DropdownMenu.Item value="profile">
                             Profile
-                          </Dropdown.Item>
-                          <Dropdown.Item value="preferences">
+                          </DropdownMenu.Item>
+                          <DropdownMenu.Item value="preferences">
                             Preferences
-                          </Dropdown.Item>
-                        </Dropdown.Section>
-                        <Dropdown.Separator />
-                        <Dropdown.Item value="sign-out" tone="danger">
-                          <Dropdown.Item.Leading>
+                          </DropdownMenu.Item>
+                        </DropdownMenu.Section>
+                        <DropdownMenu.Separator />
+                        <DropdownMenu.Item value="sign-out" tone="danger">
+                          <DropdownMenu.Item.Leading>
                             <LogOut size={15} />
-                          </Dropdown.Item.Leading>
+                          </DropdownMenu.Item.Leading>
                           Sign out
-                        </Dropdown.Item>
-                      </Dropdown.Menu>
-                    </Dropdown>
+                        </DropdownMenu.Item>
+                      </DropdownMenu.Content>
+                    </DropdownMenu>
                   </Sidebar.MenuItem>
                 </Sidebar.Menu>
               </Sidebar.Footer>
@@ -1899,8 +1982,8 @@ function ComponentDetailPage() {
     }
 
     void Promise.all([
-      import("./component-examples"),
-      import("./api-reference"),
+      import("./component-docs/examples"),
+      import("./component-docs/api-reference"),
     ])
       .then(([examplesModule, apiModule]) => {
         if (!active) return;
@@ -1954,45 +2037,57 @@ function ComponentDetailPage() {
     : emptyComponentApiReference;
   return (
     <ComponentWorkspace>
-      <Box className="mx-auto w-full max-w-[1320px]">
+      <Box className="mx-auto w-full max-w-[1200px]">
         <Box
           display="grid"
-          className="gap-[clamp(var(--space-8),4vw,var(--space-12))] xl:grid-cols-[minmax(0,1fr)_180px]"
+          className="gap-[clamp(var(--space-8),4vw,var(--space-12))] xl:grid-cols-[minmax(0,1fr)_200px]"
         >
           <Box as="article" className="min-w-gs-0">
-            <Flex align="start" gap="4" className="mb-gs-8">
-              <Box className="min-w-gs-0 flex-1">
-                <Flex align="center" gap="2" className="mb-gs-3">
+            <Box className="mb-gs-8">
+              <Flex align="center" justify="between" gap="3" className="mb-gs-4">
+                <Flex align="center" gap="2">
                   <Link
                     to="/components"
-                    className="text-gs-sm text-gs-text-secondary no-underline hover:text-gs-text"
+                    className="text-gs-sm text-gs-text-secondary no-underline transition-colors duration-gs-fast hover:text-gs-text"
                   >
                     Components
                   </Link>
                   <ChevronRight size={14} className="text-gs-text-secondary" />
                   <Text size="sm">{entry.name}</Text>
                 </Flex>
-                <Flex align="center" gap="3" wrap>
-                  <Text as="h1" size="3xl" weight="medium">
-                    {entry.name}
-                  </Text>
-                  {entry.status ? (
-                    <Tag tone={entry.status === "New" ? "success" : "info"}>
-                      {entry.status}
-                    </Tag>
-                  ) : null}
-                </Flex>
                 <Text
-                  as="p"
-                  size="md"
+                  as="span"
+                  size="2xs"
                   tone="muted"
-                  className="mt-gs-3 max-w-2xl leading-7"
+                  family="mono"
+                  className="hidden uppercase tracking-[0.14em] sm:block"
                 >
-                  {entry.description}
+                  {entry.category}
                 </Text>
-              </Box>
-              <Badge>{entry.category}</Badge>
-            </Flex>
+              </Flex>
+              <Flex align="center" gap="3" wrap>
+                <Text
+                  as="h1"
+                  weight="medium"
+                  className="text-gs-2xl tracking-tight"
+                >
+                  {entry.name}
+                </Text>
+                {entry.status ? (
+                  <Tag tone={entry.status === "New" ? "success" : "info"}>
+                    {entry.status}
+                  </Tag>
+                ) : null}
+              </Flex>
+              <Text
+                as="p"
+                size="sm"
+                tone="muted"
+                className="mt-gs-3 max-w-2xl leading-6 text-pretty"
+              >
+                {entry.description}
+              </Text>
+            </Box>
             <Box as="section" id="installation" className="mb-gs-10 scroll-mt-36">
               <SectionHeading
                 title="Import"
@@ -2001,8 +2096,13 @@ function ComponentDetailPage() {
               <Flex
                 align="center"
                 gap="3"
-                className="rounded-gs-sm border border-gs-border-default bg-gs-surface-mist px-gs-4 py-gs-3 text-gs-text"
+                className="rounded-gs-sm bg-gs-surface-mist py-gs-2 pr-gs-2 pl-gs-4"
               >
+                <Code2
+                  size={16}
+                  aria-hidden="true"
+                  className="flex-none text-gs-text-secondary"
+                />
                 <InlineSyntaxHighlighter
                   code={code}
                   className="min-w-gs-0 flex-1 overflow-x-auto whitespace-nowrap"
@@ -2010,7 +2110,7 @@ function ComponentDetailPage() {
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="flex-none text-gs-text-secondary hover:bg-[color-mix(in_oklab,var(--color-canvas)_10%,transparent)] hover:text-gs-text"
+                  className="flex-none"
                   aria-label={copied ? "Import copied" : "Copy import"}
                   onClick={() => {
                     if (!navigator.clipboard) return;
@@ -2047,7 +2147,7 @@ function ComponentDetailPage() {
                   <Box
                     role="status"
                     aria-label="Loading examples"
-                    className="grid min-h-60 place-items-center rounded-gs-sm border border-gs-border-default bg-gs-surface"
+                    className="grid min-h-60 place-items-center rounded-gs-sm bg-gs-surface-mist"
                   >
                     <Box className="size-gs-8 animate-pulse rounded-gs-full bg-gs-surface-mist" />
                   </Box>
@@ -2086,62 +2186,24 @@ function ComponentDetailPage() {
           </Box>
           <Box
             as="aside"
-            className="sticky top-25 hidden self-start border-l border-gs-border-default pl-4 xl:grid xl:gap-gs-1 [&_a]:overflow-hidden [&_a]:py-gs-1 [&_a]:text-gs-xs [&_a]:text-ellipsis [&_a]:whitespace-nowrap [&_a]:text-gs-text-secondary [&_a]:no-underline [&_a:hover]:text-gs-text"
+            className="sticky top-24 hidden self-start xl:block"
             aria-label="On this page"
           >
-            <Text as="p" size="sm" weight="medium" className="mb-gs-2">
-              On this page
-            </Text>
-            <Button
-              as="a"
-              href="#installation"
-              variant="text"
-              size="sm"
-              className="h-auto !min-h-gs-0 justify-start !p-gs-0"
-            >
-              Import
-            </Button>
-            <Button
-              as="a"
-              href="#examples"
-              variant="text"
-              size="sm"
-              className="h-auto !min-h-gs-0 justify-start !p-gs-0"
-            >
-              Examples
-            </Button>
-            {examples.map((example) => (
-              <Button
-                as="a"
-                key={example.id}
-                href={`#${example.id}`}
-                variant="text"
-                size="sm"
-                className="h-auto !min-h-gs-0 justify-start !p-gs-0 pl-3"
-              >
-                {example.title}
-              </Button>
-            ))}
-            {apiReference.groups.length || apiReference.aliases.length ? (
-              <Button
-                as="a"
-                href="#api-reference"
-                variant="text"
-                size="sm"
-                className="h-auto !min-h-gs-0 justify-start !p-gs-0"
-              >
-                API reference
-              </Button>
-            ) : null}
-            <Button
-              as="a"
-              href="#usage-guidance"
-              variant="text"
-              size="sm"
-              className="h-auto !min-h-gs-0 justify-start !p-gs-0"
-            >
-              Usage guidance
-            </Button>
+            <TocNav
+              items={[
+                { id: "installation", title: "Import" },
+                { id: "examples", title: "Examples" },
+                ...examples.map((example) => ({
+                  id: example.id,
+                  title: example.title,
+                  indent: true,
+                })),
+                ...(apiReference.groups.length || apiReference.aliases.length
+                  ? [{ id: "api-reference", title: "API reference" }]
+                  : []),
+                { id: "usage-guidance", title: "Usage guidance" },
+              ]}
+            />
           </Box>
         </Box>
       </Box>
@@ -2335,7 +2397,7 @@ function ComponentExampleBlock({
           align="center"
           justify="between"
           gap="3"
-          className="h-gs-12 border-b border-gs-border-default px-gs-2"
+          className="h-gs-12 border-b border-gs-border-default bg-gs-surface px-gs-2"
         >
           <Tabs.List aria-label="Example content">
             <Tabs.Trigger value="preview">
@@ -2364,12 +2426,12 @@ function ComponentExampleBlock({
             </Button>
           ) : null}
         </Flex>
-        <Tabs.Panel value="preview" className="!py-gs-0">
+        <Tabs.Content value="preview" className="!py-gs-0">
           <Flex
             align="center"
             justify="center"
             data-testid="component-preview"
-            className="min-h-60 overflow-hidden bg-gs-surface p-gs-5 sm:min-h-75 sm:p-[clamp(var(--space-5),5vw,var(--space-12))]"
+            className="docs-dots min-h-60 overflow-hidden bg-gs-canvas p-gs-5 sm:min-h-75 sm:p-[clamp(var(--space-5),5vw,var(--space-12))]"
           >
             <Suspense
               fallback={
@@ -2383,13 +2445,13 @@ function ComponentExampleBlock({
               <LazyComponentPreview entry={entry} exampleId={example.id} />
             </Suspense>
           </Flex>
-        </Tabs.Panel>
-        <Tabs.Panel value="code" className="!py-gs-0">
+        </Tabs.Content>
+        <Tabs.Content value="code" className="!py-gs-0">
           <SyntaxHighlighter
             code={example.code}
             className="max-h-60 overflow-auto !rounded-gs-none !border-0 p-gs-4"
           />
-        </Tabs.Panel>
+        </Tabs.Content>
       </Tabs>
     </Box>
   );
@@ -2472,7 +2534,7 @@ function TokensPage() {
         {colors.map((color) => (
           <Box
             key={color.token}
-            className="grid min-w-gs-0 gap-gs-1 rounded-gs-sm border border-gs-border-default bg-gs-surface p-gs-4"
+            className="grid min-w-gs-0 gap-gs-1 rounded-gs-sm bg-gs-surface-mist p-gs-4"
           >
             <Box
               className="mb-gs-2 h-gs-16 rounded-gs-xs border border-gs-border-default"
@@ -2493,7 +2555,7 @@ function TokensPage() {
       />
       <Box
         display="grid"
-        className="mb-gs-12 gap-gs-4 rounded-gs-sm border border-gs-border-default bg-gs-surface p-gs-5 shadow-gs-1 sm:p-gs-6"
+        className="mb-gs-12 gap-gs-4 rounded-gs-sm bg-gs-surface-mist p-gs-5 sm:p-gs-6"
       >
         {spacing.map(([step, value]) => (
           <Flex key={step} align="center" gap="4">
@@ -2508,7 +2570,7 @@ function TokensPage() {
             </Text>
             <Flex
               align="center"
-              className="h-gs-4 min-w-gs-0 flex-1 rounded-gs-xs bg-gs-surface-mist"
+              className="h-gs-4 min-w-gs-0 flex-1 rounded-gs-xs bg-gs-surface"
             >
               <Box
                 as="span"
@@ -2541,7 +2603,7 @@ function TokensPage() {
             </Text>
             <Box
               display="grid"
-              className="overflow-hidden rounded-gs-sm border border-gs-border-default bg-gs-surface [&_code]:border-b [&_code]:border-gs-border-default [&_code]:p-gs-4 [&_code]:text-gs-xs [&_code]:text-gs-text-secondary [&_code:last-child]:border-b-0"
+              className="overflow-hidden rounded-gs-sm bg-gs-surface-mist [&_code]:border-b [&_code]:border-gs-border-default [&_code]:p-gs-4 [&_code]:text-gs-xs [&_code]:text-gs-text-secondary [&_code:last-child]:border-b-0"
             >
               {group.values.map((value) => (
                 <Text as="code" family="mono" size="xs" tone="muted" key={value}>
@@ -2611,7 +2673,7 @@ function GuidesPage() {
         </Stack>
         <Box
           as="aside"
-          className="h-fit rounded-gs-sm border border-gs-border-default bg-gs-surface p-gs-5 shadow-gs-1"
+          className="h-fit rounded-gs-sm bg-gs-surface-mist p-gs-5"
         >
           <Text weight="medium">Requirements</Text>
           <List size="sm" divided={false} hoverable={false} className="mt-gs-4">
@@ -2638,10 +2700,10 @@ function SectionHeading({
   return (
     <Flex align="end" justify="between" gap="4" className="mb-gs-5">
       <Box>
-        <Text as="h2" size="lg" weight="medium">
+        <Text as="h2" size="xl" weight="medium" className="tracking-tight">
           {title}
         </Text>
-        <Text as="p" size="sm" tone="muted" className="mt-gs-1">
+        <Text as="p" size="sm" tone="muted" className="mt-gs-1 leading-6">
           {description}
         </Text>
       </Box>
@@ -2659,14 +2721,26 @@ function PageHeading({
   description: string;
 }) {
   return (
-    <Box className="mb-gs-9 pb-gs-8">
-      <Text as="p" size="sm" weight="medium" tone="accent" className="mb-gs-2">
+    <Box className="mb-gs-8">
+      <Text
+        as="p"
+        size="2xs"
+        weight="medium"
+        tone="muted"
+        family="mono"
+        className="mb-gs-3 uppercase tracking-[0.14em]"
+      >
         {eyebrow}
       </Text>
-      <Text as="h1" size="3xl" weight="medium">
+      <Text as="h1" weight="medium" className="text-gs-3xl tracking-tight">
         {title}
       </Text>
-      <Text as="p" size="md" tone="muted" className="mt-gs-3 max-w-2xl leading-7">
+      <Text
+        as="p"
+        size="sm"
+        tone="muted"
+        className="mt-gs-2 max-w-2xl leading-6 text-pretty"
+      >
         {description}
       </Text>
     </Box>
@@ -2679,16 +2753,25 @@ function EmptyState({
   title: string;
   description: string;
 }) {
+  const navigate = useNavigate();
   return (
-    <Box display="grid" className="min-h-80 place-items-center text-center">
-      <Stack align="center" gap="2">
-        <PackageOpen size={28} className="mb-gs-2 text-gs-text-secondary" />
-        <Text as="h2" weight="medium">
-          {title}
-        </Text>
-        <Text as="p" size="sm" tone="muted">
-          {description}
-        </Text>
+    <Box display="grid" className="min-h-80 place-items-center">
+      <Stack align="center" gap="4">
+        <Box className="grid size-gs-11 place-items-center rounded-gs-sm bg-gs-surface-mist text-gs-text-secondary">
+          <PackageOpen size={22} />
+        </Box>
+        <Empty>
+          <Empty.Title>{title}</Empty.Title>
+          <Empty.Description>{description}</Empty.Description>
+          <Empty.Action>
+            <Button
+              variant="secondary"
+              onClick={() => void navigate({ to: "/" })}
+            >
+              Back to overview
+            </Button>
+          </Empty.Action>
+        </Empty>
       </Stack>
     </Box>
   );
@@ -2703,12 +2786,19 @@ function Guidance({
   text: string;
 }) {
   return (
-    <Flex gap="3" className="rounded-gs-sm bg-gs-surface-mist p-gs-4">
+    <Flex
+      gap="3"
+      className="rounded-gs-sm bg-gs-surface-mist p-gs-5"
+    >
       <Box
         as="span"
-        className={`mt-gs-0.5 grid size-gs-5 flex-none place-items-center rounded-gs-full ${good ? "bg-gs-success" : "bg-gs-text-secondary"} text-white`}
+        className={`mt-gs-0.5 grid size-gs-7 flex-none place-items-center rounded-gs-xs ${
+          good
+            ? "bg-[color-mix(in_oklab,var(--color-success)_13%,transparent)] text-gs-success"
+            : "bg-gs-surface text-gs-text-secondary"
+        }`}
       >
-        {good ? <Check size={12} /> : <X size={12} />}
+        {good ? <Check size={14} /> : <X size={14} />}
       </Box>
       <Box>
         <Text as="h3" size="sm" weight="medium">
@@ -2748,10 +2838,15 @@ function GuideStep({
   return (
     <Box as="section">
       <Flex align="center" gap="3">
-        <Text as="span" size="xs" weight="medium" tone="accent">
-          {number}
-        </Text>
-        <Text as="h2" size="lg" weight="medium">
+        <Box
+          as="span"
+          className="grid size-gs-7 flex-none place-items-center rounded-gs-xs bg-gs-surface-mist"
+        >
+          <Text as="span" size="2xs" weight="medium" tone="muted" family="mono">
+            {number}
+          </Text>
+        </Box>
+        <Text as="h2" size="lg" weight="medium" className="tracking-tight">
           {title}
         </Text>
       </Flex>
@@ -2795,7 +2890,7 @@ const guidesRoute = createRoute({
   path: "/guides",
   component: GuidesPage,
 });
-const loadDocsPages = () => import("./DocsPages");
+const loadDocsPages = () => import("./pages/docs");
 const docsIndexRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/docs",
@@ -2830,7 +2925,7 @@ const themePlaygroundRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/theme-playground",
   component: lazyRouteComponent(
-    () => import("./ThemePlaygroundPage"),
+    () => import("./pages/theme-playground/ThemePlaygroundPage"),
     "ThemePlaygroundPage",
   ),
 });

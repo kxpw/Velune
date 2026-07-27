@@ -54,7 +54,7 @@ function FormImpl(
     initialValues = {},
     values: valuesProp,
     schema,
-    onValuesChange,
+    onValueChange,
     onSubmit,
     onSubmitFailed,
     validateOnChange = true,
@@ -92,9 +92,9 @@ function FormImpl(
       if (!isControlled) {
         setInnerValues(next);
       }
-      onValuesChange?.(changed, next);
+      onValueChange?.(changed, next);
     },
-    [isControlled, onValuesChange],
+    [isControlled, onValueChange],
   );
 
   const registerField = useCallback((name: string, rules: FormRule[]) => {
@@ -327,6 +327,8 @@ function FormItemImpl(
   }, [name, unregisterField]);
 
   const value = getValueByName(values, name);
+  const committedValueRef = useRef(value);
+  committedValueRef.current = value;
   const error = errors[name];
   const meta = metas[name];
   const fieldId = `${formId}-${name}`;
@@ -344,6 +346,7 @@ function FormItemImpl(
       value?: unknown;
       defaultValue?: unknown;
       onChange?: (event: unknown) => void;
+      onValueChange?: (...args: unknown[]) => void;
       onBlur?: (event: unknown) => void;
       id?: string;
       name?: string;
@@ -358,21 +361,34 @@ function FormItemImpl(
       .filter(Boolean)
       .join(" ");
 
+    const commitValue = (nextValue: unknown) => {
+      if (Object.is(committedValueRef.current, nextValue)) {
+        return;
+      }
+      committedValueRef.current = nextValue;
+      const nextValues = setFieldValue(name, nextValue);
+      if (validateOnChange && meta?.touched) {
+        void validateField(name, nextValues);
+      }
+    };
+
     const handleChange = (event: unknown) => {
       childProps.onChange?.(event);
       let nextValue: unknown = event;
       if (event != null && typeof event === "object" && "target" in event) {
         const target = (event as ChangeEvent<HTMLInputElement>).target;
-        if (target.type === "checkbox") {
+        if (target.type === "checkbox" || target.type === "radio") {
           nextValue = target.checked;
         } else {
           nextValue = target.value;
         }
       }
-      const nextValues = setFieldValue(name, nextValue);
-      if (validateOnChange && meta?.touched) {
-        void validateField(name, nextValues);
-      }
+      commitValue(nextValue);
+    };
+
+    const handleValueChange = (...args: unknown[]) => {
+      childProps.onValueChange?.(...args);
+      commitValue(args[0]);
     };
 
     const handleBlur = (event: unknown) => {
@@ -391,9 +407,11 @@ function FormItemImpl(
       required: isRequired || undefined,
     };
 
-    // `invalid` is a library prop; native DOM elements only get aria-invalid.
+    // `invalid` / `onValueChange` are library props; native DOM elements only
+    // get aria-invalid and the event-based onChange path.
     if (typeof child.type !== "string") {
       injected.invalid = Boolean(error) || childProps.invalid;
+      injected.onValueChange = handleValueChange;
     }
 
     // Boolean values bind to checked (Switch / checkbox); otherwise value.

@@ -11,7 +11,7 @@ import {
 
 /** Classes for a calendar day cell button. */
 export const datePickerDayClasses =
-  "gs-datepicker-day m-gs-0 inline-flex w-full min-h-gs-11 cursor-pointer appearance-none items-center justify-center box-border rounded-gs-sm border-0 bg-transparent p-gs-0 font-inherit text-gs-sm font-gs-regular text-gs-text transition-[background-color,color,box-shadow,transform] duration-150 ease-gs-standard active:scale-95 hover:not-disabled:not-data-[selected=true]:bg-gs-action-hover data-[outside=true]:text-gs-text-secondary data-[today=true]:not-data-[selected=true]:bg-gs-datepicker-day-bg-today data-[selected=true]:bg-gs-primary-strong data-[selected=true]:text-gs-on-primary focus-visible:outline-none focus-visible:shadow-gs-input-focus data-[focused=true]:focus:outline-none data-[focused=true]:focus:shadow-gs-input-focus disabled:cursor-not-allowed disabled:text-gs-text-disabled disabled:opacity-gs-disabled disabled:hover:bg-transparent motion-reduce:transition-none motion-reduce:active:scale-100 [[data-reduced-motion=true]_&]:transition-none [[data-reduced-motion=true]_&]:active:scale-100";
+  "gs-datepicker-day m-gs-0 inline-flex w-full min-h-gs-11 cursor-pointer appearance-none items-center justify-center box-border rounded-gs-sm border-0 bg-transparent p-gs-0 font-inherit text-gs-sm font-gs-regular text-gs-text transition-[background-color,color,box-shadow,transform] duration-gs-fast ease-gs-standard active:scale-95 hover:not-disabled:not-data-[selected=true]:bg-gs-action-hover data-[outside=true]:text-gs-text-secondary data-[today=true]:not-data-[selected=true]:bg-gs-datepicker-day-bg-today data-[selected=true]:bg-gs-primary-strong data-[selected=true]:text-gs-on-primary focus-visible:outline-none focus-visible:shadow-gs-input-focus data-[focused=true]:focus:outline-none data-[focused=true]:focus:shadow-gs-input-focus disabled:cursor-not-allowed disabled:text-gs-text-disabled disabled:opacity-gs-disabled disabled:hover:bg-transparent motion-reduce:transition-none motion-reduce:active:scale-100 [[data-reduced-motion=true]_&]:transition-none [[data-reduced-motion=true]_&]:active:scale-100";
 
 /** Classes for a calendar week row. */
 export const datePickerRowClasses =
@@ -44,7 +44,7 @@ export const datePickerFooterClasses =
 
 /** Classes for the Today shortcut button. */
 export const datePickerTodayClasses =
-  "gs-datepicker-today m-gs-0 min-h-gs-11 cursor-pointer appearance-none rounded-gs-sm border-0 bg-transparent px-gs-2 py-gs-1 font-inherit text-gs-xs font-gs-medium text-gs-border-focus transition-[background-color,color,box-shadow,transform] duration-150 ease-gs-standard active:scale-95 hover:not-disabled:bg-gs-action-hover focus-visible:outline-none focus-visible:shadow-gs-input-focus disabled:cursor-not-allowed disabled:text-gs-text-disabled motion-reduce:transition-none motion-reduce:active:scale-100 [[data-reduced-motion=true]_&]:transition-none [[data-reduced-motion=true]_&]:active:scale-100";
+  "gs-datepicker-today m-gs-0 min-h-gs-11 cursor-pointer appearance-none rounded-gs-sm border-0 bg-transparent px-gs-2 py-gs-1 font-inherit text-gs-xs font-gs-medium text-gs-border-focus transition-[background-color,color,box-shadow,transform] duration-gs-fast ease-gs-standard active:scale-95 hover:not-disabled:bg-gs-action-hover focus-visible:outline-none focus-visible:shadow-gs-input-focus disabled:cursor-not-allowed disabled:text-gs-text-disabled motion-reduce:transition-none motion-reduce:active:scale-100 [[data-reduced-motion=true]_&]:transition-none [[data-reduced-motion=true]_&]:active:scale-100";
 
 export type DatePickerClassesOptions = {
   fullWidth?: boolean | undefined;
@@ -91,7 +91,7 @@ export function datePickerTriggerClasses({
   invalid = false,
 }: DatePickerTriggerClassesOptions = {}): string {
   return clsx(
-    "gs-datepicker-trigger relative inline-flex h-[max(var(--gs-dp-box),var(--space-11))] min-h-[max(var(--gs-dp-box),var(--space-11))] min-w-gs-datepicker-trigger-min-width max-w-full items-center rounded-gs-xs border border-gs-border-default bg-gs-surface bg-gs-surface-highlight text-gs-text shadow-gs-surface-sheen transition-[background-color,border-color,box-shadow] duration-200 ease-gs-standard has-[.gs-datepicker-button:hover:not(:disabled)]:border-gs-border-focus has-[.gs-datepicker-button:focus-visible]:border-gs-focus has-[.gs-datepicker-button:focus-visible]:bg-gs-surface-raised motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none [[data-high-contrast=true]_&]:border [[data-high-contrast=true]_&]:border-gs-border-strong",
+    "gs-datepicker-trigger relative inline-flex h-[max(var(--gs-dp-box),var(--space-11))] min-h-[max(var(--gs-dp-box),var(--space-11))] min-w-gs-datepicker-trigger-min-width max-w-full items-center rounded-gs-xs border border-gs-border-default bg-gs-surface bg-gs-surface-highlight text-gs-text shadow-gs-surface-sheen transition-[background-color,border-color,box-shadow] duration-gs-fast ease-gs-standard has-[.gs-datepicker-button:hover:not(:disabled)]:border-gs-border-focus has-[.gs-datepicker-button:focus-visible]:border-gs-focus has-[.gs-datepicker-button:focus-visible]:bg-gs-surface-raised motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none [[data-high-contrast=true]_&]:border [[data-high-contrast=true]_&]:border-gs-border-strong",
     datePickerTriggerSizeClasses({ size }),
     fullWidth && "w-full",
     invalid &&
@@ -137,7 +137,7 @@ export const datePickerIconClasses =
 
 /** Classes for the clear button. */
 export const datePickerClearClasses =
-  "gs-datepicker-clear absolute end-8 m-gs-0 inline-flex size-gs-11 cursor-pointer items-center justify-center rounded-gs-sm border-0 bg-transparent p-gs-0 text-gs-text-secondary transition-[background-color,color,box-shadow,transform] duration-150 ease-gs-standard active:scale-95 hover:bg-gs-action-hover hover:text-gs-text focus-visible:outline-none focus-visible:shadow-gs-input-focus motion-reduce:transition-none motion-reduce:active:scale-100 [[data-reduced-motion=true]_&]:transition-none [[data-reduced-motion=true]_&]:active:scale-100 [&_svg]:block [&_svg]:size-gs-3";
+  "gs-datepicker-clear absolute end-8 m-gs-0 inline-flex size-gs-11 cursor-pointer items-center justify-center rounded-gs-sm border-0 bg-transparent p-gs-0 text-gs-text-secondary transition-[background-color,color,box-shadow,transform] duration-gs-fast ease-gs-standard active:scale-95 hover:bg-gs-action-hover hover:text-gs-text focus-visible:outline-none focus-visible:shadow-gs-input-focus motion-reduce:transition-none motion-reduce:active:scale-100 [[data-reduced-motion=true]_&]:transition-none [[data-reduced-motion=true]_&]:active:scale-100 [&_svg]:block [&_svg]:size-gs-3";
 
 /** Classes for the visually hidden native date input. */
 export const datePickerNativeClasses =

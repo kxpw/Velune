@@ -84,7 +84,7 @@ export const Controlled = {
     const [checked, setChecked] = useState(true);
     return (
       <div style={stackStyle}>
-        <Switch checked={checked} onCheckedChange={setChecked}>
+        <Switch checked={checked} onValueChange={setChecked}>
           Controlled ({checked ? "on" : "off"})
         </Switch>
       </div>

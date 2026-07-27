@@ -328,4 +328,23 @@ describe("Radio", () => {
     );
     expect(option.getAttribute("aria-describedby")).toBe("summary-hint");
   });
+
+  it("applies className and style to the same label root", () => {
+    const { container } = render(
+      <Radio
+        className="custom-radio"
+        style={{ marginTop: 8 }}
+        aria-label="Plan"
+        value="pro"
+      />,
+    );
+
+    const root = container.querySelector(".gs-radio") as HTMLLabelElement;
+    const input = screen.getByRole("radio", { name: "Plan" });
+
+    expect(root.tagName).toBe("LABEL");
+    expect(root.classList.contains("custom-radio")).toBe(true);
+    expect(root.style.marginTop).toBe("8px");
+    expect(input.style.marginTop).toBe("");
+  });
 });

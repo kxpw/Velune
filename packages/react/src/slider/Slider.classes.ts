@@ -9,7 +9,7 @@ import { clsx } from "clsx";
  */
 export const thumbClasses = [
   // WebKit/Blink thumb
-  "[&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:size-gs-slider-thumb-size [&::-webkit-slider-thumb]:rounded-gs-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-solid [&::-webkit-slider-thumb]:border-gs-primary [&::-webkit-slider-thumb]:bg-gs-surface [&::-webkit-slider-thumb]:shadow-gs-1 [&::-webkit-slider-thumb]:transition-shadow [&::-webkit-slider-thumb]:duration-150 [&::-webkit-slider-thumb]:ease-gs-standard [&::-webkit-slider-thumb]:cursor-grab [&::-webkit-slider-thumb]:active:cursor-grabbing",
+  "[&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:size-gs-slider-thumb-size [&::-webkit-slider-thumb]:rounded-gs-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-solid [&::-webkit-slider-thumb]:border-gs-primary [&::-webkit-slider-thumb]:bg-gs-surface [&::-webkit-slider-thumb]:shadow-gs-1 [&::-webkit-slider-thumb]:transition-shadow [&::-webkit-slider-thumb]:duration-gs-fast [&::-webkit-slider-thumb]:ease-gs-standard [&::-webkit-slider-thumb]:cursor-grab [&::-webkit-slider-thumb]:active:cursor-grabbing motion-reduce:[&::-webkit-slider-thumb]:transition-none [[data-reduced-motion=true]_&]:[&::-webkit-slider-thumb]:transition-none",
   "[&:focus-visible::-webkit-slider-thumb]:shadow-gs-button-focus-border",
   "[&:disabled::-webkit-slider-thumb]:cursor-not-allowed",
   // Firefox thumb
@@ -53,9 +53,7 @@ export const sliderOutputClasses =
 export function sliderTrackClasses(horizontal: boolean): string {
   return clsx(
     "gs-slider-track relative",
-    horizontal
-      ? "h-gs-slider-thumb-size w-full"
-      : "h-full w-gs-slider-thumb-size justify-self-center",
+    horizontal ? "h-gs-6 w-full" : "h-full w-gs-6 justify-self-center",
   );
 }
 

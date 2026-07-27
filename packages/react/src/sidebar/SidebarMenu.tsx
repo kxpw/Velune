@@ -404,6 +404,7 @@ function SidebarTriggerImpl(
     : state;
   return (
     <button
+      {...props}
       ref={ref}
       type="button"
       data-slot="sidebar-trigger"
@@ -419,7 +420,6 @@ function SidebarTriggerImpl(
         if (event.defaultPrevented) return;
         toggleSidebar();
       }}
-      {...props}
     >
       {children ?? <PanelIcon />}
     </button>

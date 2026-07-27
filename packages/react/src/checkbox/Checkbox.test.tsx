@@ -185,7 +185,7 @@ describe("Checkbox", () => {
   it("keeps its ref stable when checked and mixed props update", () => {
     const ref = vi.fn();
     const { rerender } = render(
-      <Checkbox ref={ref} checked={false} onChange={() => {}}>
+      <Checkbox ref={ref} checked={false} onValueChange={() => {}}>
         Choice
       </Checkbox>,
     );
@@ -196,7 +196,7 @@ describe("Checkbox", () => {
         ref={ref}
         checked
         indeterminate
-        onChange={() => {}}
+        onValueChange={() => {}}
         className="updated"
       >
         Choice
@@ -210,7 +210,7 @@ describe("Checkbox", () => {
 
   it("keeps label typography stable across selection states", () => {
     const { container, rerender } = render(
-      <Checkbox checked={false} onChange={() => {}}>
+      <Checkbox checked={false} onValueChange={() => {}}>
         Choice
       </Checkbox>,
     );
@@ -218,14 +218,14 @@ describe("Checkbox", () => {
     const uncheckedClasses = label?.className;
 
     rerender(
-      <Checkbox checked onChange={() => {}}>
+      <Checkbox checked onValueChange={() => {}}>
         Choice
       </Checkbox>,
     );
     expect(label?.className).toBe(uncheckedClasses);
 
     rerender(
-      <Checkbox checked indeterminate onChange={() => {}}>
+      <Checkbox checked indeterminate onValueChange={() => {}}>
         Choice
       </Checkbox>,
     );
@@ -304,5 +304,23 @@ describe("Checkbox", () => {
         .getByRole("checkbox", { name: "Search" })
         .getAttribute("aria-invalid"),
     ).toBe("true");
+  });
+
+  it("applies className and style to the same label root", () => {
+    const { container } = render(
+      <Checkbox
+        className="custom-checkbox"
+        style={{ marginTop: 12 }}
+        aria-label="Accept"
+      />,
+    );
+
+    const root = container.querySelector(".gs-checkbox") as HTMLLabelElement;
+    const input = screen.getByRole("checkbox", { name: "Accept" });
+
+    expect(root.tagName).toBe("LABEL");
+    expect(root.classList.contains("custom-checkbox")).toBe(true);
+    expect(root.style.marginTop).toBe("12px");
+    expect(input.style.marginTop).toBe("");
   });
 });

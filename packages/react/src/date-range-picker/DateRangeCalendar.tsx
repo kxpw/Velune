@@ -60,7 +60,7 @@ function isBetween(date: Date, start: Date, end: Date): boolean {
 
 export type DateRangeCalendarProps = {
   anchorRef: { current: HTMLElement | null };
-  panelId: string;
+  contentId: string;
   value: { start: Date | null; end: Date | null };
   min: Date | null;
   max: Date | null;
@@ -73,11 +73,13 @@ export type DateRangeCalendarProps = {
     range: { start: Date | null; end: Date | null },
     complete: boolean,
   ) => void;
+  /** Fires with the newly focused node, or null when focus leaves the document. */
+  onFocusOut?: (nextTarget: Node | null) => void;
 };
 
 export default function DateRangeCalendar({
   anchorRef,
-  panelId,
+  contentId,
   value,
   min,
   max,
@@ -87,6 +89,7 @@ export default function DateRangeCalendar({
   previousMonthLabel,
   nextMonthLabel,
   onSelect,
+  onFocusOut,
 }: DateRangeCalendarProps) {
   const initialFocus = clampDate(value.start ?? new Date(), min, max);
   const [viewMonth, setViewMonth] = useState(() => startOfMonth(initialFocus));
@@ -173,7 +176,7 @@ export default function DateRangeCalendar({
   const handleGridKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
     if (
       !(event.target instanceof HTMLButtonElement) ||
-      event.target.getAttribute("role") !== "gridcell"
+      !event.target.parentElement?.matches('[role="gridcell"]')
     ) {
       return;
     }
@@ -214,7 +217,7 @@ export default function DateRangeCalendar({
     <Portal>
       <div
         ref={setFloatingNode}
-        id={panelId}
+        id={contentId}
         role="dialog"
         aria-modal="false"
         aria-label={monthLabel}
@@ -222,6 +225,12 @@ export default function DateRangeCalendar({
         className={dateRangeCalendarPopoverClasses}
         dir={dir}
         style={floatingLayerStyle}
+        onBlur={(event) => {
+          const nextTarget = event.relatedTarget as Node | null;
+          if (!nextTarget || !event.currentTarget.contains(nextTarget)) {
+            onFocusOut?.(nextTarget);
+          }
+        }}
       >
         <CalendarHeader
           monthLabel={monthLabel}
@@ -260,32 +269,38 @@ export default function DateRangeCalendar({
                   rangeEnd != null &&
                   isBetween(day, rangeStart, rangeEnd);
                 const today = isSameDay(day, new Date());
+                // The gridcell wraps the button instead of being the button:
+                // role="gridcell" on a <button> replaces its button semantics
+                // for screen readers.
                 return (
-                  <button
+                  <div
                     key={key}
-                    ref={(node) => {
-                      if (node) dayRefs.current.set(key, node);
-                      else dayRefs.current.delete(key);
-                    }}
-                    type="button"
                     role="gridcell"
-                    tabIndex={key === tabStopKey ? 0 : -1}
-                    disabled={disabled}
-                    aria-label={longDateFormatter.format(day)}
                     aria-selected={isStart || isEnd || inRange}
-                    data-outside={
-                      !isSameMonth(day, viewMonth) ? "true" : undefined
-                    }
-                    data-selected={isStart || isEnd ? "true" : undefined}
-                    data-in-range={inRange ? "true" : undefined}
-                    data-today={today ? "true" : undefined}
-                    className={dateRangeCalendarDayClasses}
-                    onClick={() => selectDay(day)}
-                    onFocus={() => setFocusDate(day)}
-                    onMouseEnter={() => setHoverDate(day)}
                   >
-                    {day.getDate()}
-                  </button>
+                    <button
+                      ref={(node) => {
+                        if (node) dayRefs.current.set(key, node);
+                        else dayRefs.current.delete(key);
+                      }}
+                      type="button"
+                      tabIndex={key === tabStopKey ? 0 : -1}
+                      disabled={disabled}
+                      aria-label={longDateFormatter.format(day)}
+                      data-outside={
+                        !isSameMonth(day, viewMonth) ? "true" : undefined
+                      }
+                      data-selected={isStart || isEnd ? "true" : undefined}
+                      data-in-range={inRange ? "true" : undefined}
+                      data-today={today ? "true" : undefined}
+                      className={dateRangeCalendarDayClasses}
+                      onClick={() => selectDay(day)}
+                      onFocus={() => setFocusDate(day)}
+                      onMouseEnter={() => setHoverDate(day)}
+                    >
+                      {day.getDate()}
+                    </button>
+                  </div>
                 );
               })}
             </div>

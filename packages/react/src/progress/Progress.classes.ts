@@ -21,7 +21,7 @@ export const progressTrackClasses = createRecipe({
 
 /** Style recipe for the progress fill bar. */
 export const progressFillClasses = createRecipe({
-  base: "gs-progress-fill h-full rounded-inherit bg-gs-progress-fill [transition-property:inline-size] duration-gs-normal ease-gs-glide motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none",
+  base: "gs-progress-fill h-full rounded-inherit bg-gs-progress-fill rtl:-scale-x-100 [transition-property:inline-size] duration-gs-normal ease-gs-glide motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none",
   variants: {
     indeterminate: {
       true: "absolute inset-block-0 w-2/5 animate-gs-progress-slide motion-reduce:w-full motion-reduce:animate-none [[data-reduced-motion=true]_&]:w-full [[data-reduced-motion=true]_&]:animate-none",

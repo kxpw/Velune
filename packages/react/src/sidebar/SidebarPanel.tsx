@@ -3,7 +3,7 @@
 import type { ForwardedRef } from "react";
 import { createElement, forwardRef, useEffect, useRef } from "react";
 import { clsx } from "clsx";
-import { Drawer } from "../drawer";
+import { Sheet } from "../sheet";
 import {
   sidebarContainerClasses,
   sidebarContentClasses,
@@ -109,13 +109,13 @@ function SidebarImpl(
 
   if (isMobile) {
     return (
-      <Drawer
+      <Sheet
         open={openMobile}
         onOpenChange={setOpenMobile}
         placement={side}
         size="sm"
       >
-        <Drawer.Content
+        <Sheet.Content
           className="w-[min(var(--sidebar-width-mobile),100%)] border-0 p-gs-0"
           aria-labelledby={sidebarId}
         >
@@ -133,8 +133,8 @@ function SidebarImpl(
           >
             {children}
           </div>
-        </Drawer.Content>
-      </Drawer>
+        </Sheet.Content>
+      </Sheet>
     );
   }
 

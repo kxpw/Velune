@@ -1,7 +1,8 @@
 import type { CSSProperties, ReactNode } from "react";
-import { useContext, useLayoutEffect, useState } from "react";
+import { useContext, useState } from "react";
 import { createPortal } from "react-dom";
 import { PortalThemeContext } from "./portal-theme-context";
+import { useIsomorphicLayoutEffect } from "./use-isomorphic-layout-effect";
 
 export function Portal({
   children,
@@ -22,11 +23,11 @@ export function Portal({
 
   // Layout (not passive effect) so overlays can measure in the same frame as
   // open, instead of waiting until after the first paint.
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     setMounted(true);
   }, []);
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (portalTheme?.theme !== "system" || !window.matchMedia) return;
     const media = window.matchMedia("(prefers-color-scheme: dark)");
     const onChange = () => setSystemDark(media.matches);
@@ -64,6 +65,10 @@ export function Portal({
   return createPortal(
     <div
       className="gs-theme-root gs-portal-theme-root"
+      // The wrapper is a direct body child; without the overlay-branch marker,
+      // `isolateOthers` would inert the whole portaled branch when a modal is
+      // open — silencing overlays opened from inside that modal.
+      data-gs-overlay-branch=""
       data-theme={portalTheme.theme}
       data-high-contrast={portalTheme.highContrast ? "true" : undefined}
       data-reduced-motion={portalTheme.reducedMotion ? "true" : undefined}

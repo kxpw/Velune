@@ -36,15 +36,18 @@ function alignCrossAxis(
   align: "start" | "center" | "end",
   trigger: DOMRect,
   floating: { width: number; height: number },
+  rtl: boolean,
 ): number {
   const isVertical = side === "top" || side === "bottom";
 
   if (isVertical) {
+    // `start`/`end` alignment is logical: it follows the writing direction,
+    // while `left`/`right` *sides* stay physical (Floating UI semantics).
     if (align === "start") {
-      return trigger.left;
+      return rtl ? trigger.right - floating.width : trigger.left;
     }
     if (align === "end") {
-      return trigger.right - floating.width;
+      return rtl ? trigger.left : trigger.right - floating.width;
     }
     return trigger.left + (trigger.width - floating.width) / 2;
   }
@@ -64,22 +67,23 @@ function placeOnSide(
   trigger: DOMRect,
   floating: { width: number; height: number },
   offset: number,
+  rtl: boolean,
 ): { x: number; y: number } {
   let x = 0;
   let y = 0;
 
   if (side === "top") {
-    x = alignCrossAxis(side, align, trigger, floating);
+    x = alignCrossAxis(side, align, trigger, floating, rtl);
     y = trigger.top - floating.height - offset;
   } else if (side === "bottom") {
-    x = alignCrossAxis(side, align, trigger, floating);
+    x = alignCrossAxis(side, align, trigger, floating, rtl);
     y = trigger.bottom + offset;
   } else if (side === "left") {
     x = trigger.left - floating.width - offset;
-    y = alignCrossAxis(side, align, trigger, floating);
+    y = alignCrossAxis(side, align, trigger, floating, rtl);
   } else {
     x = trigger.right + offset;
-    y = alignCrossAxis(side, align, trigger, floating);
+    y = alignCrossAxis(side, align, trigger, floating, rtl);
   }
 
   return { x, y };
@@ -149,6 +153,7 @@ export function computePosition({
   offset = 8,
   flip = true,
   padding = 8,
+  rtl = false,
 }: {
   trigger: DOMRect;
   floating: { width: number; height: number };
@@ -156,19 +161,28 @@ export function computePosition({
   offset?: number;
   flip?: boolean;
   padding?: number;
+  /** Resolve `start`/`end` alignment against a right-to-left inline axis. */
+  rtl?: boolean;
 }): PositionCoords {
   const side = getPlacementSide(placement);
   const align = parseAlign(placement);
   let resolved: Placement = placement;
 
-  let coords = placeOnSide(side, align, trigger, floating, offset);
+  let coords = placeOnSide(side, align, trigger, floating, offset, rtl);
 
   if (flip) {
     const flippedSide = OPPOSITE[side];
     const flippedPlacement = (
       align === "center" ? flippedSide : `${flippedSide}-${align}`
     ) as Placement;
-    const flipped = placeOnSide(flippedSide, align, trigger, floating, offset);
+    const flipped = placeOnSide(
+      flippedSide,
+      align,
+      trigger,
+      floating,
+      offset,
+      rtl,
+    );
     const preferredOverflow = getMainAxisOverflow(
       side,
       coords.x,

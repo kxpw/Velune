@@ -21,6 +21,7 @@ export type { BadgeProps, BadgeTone } from "./badge";
 export { Box } from "./box";
 export type { BoxDisplay, BoxProps, BoxSpacing } from "./box";
 export type { Breakpoint, Responsive } from "./shared/responsive";
+export type { ControlSize } from "./shared/control-size";
 export { Button, buttonClasses } from "./button";
 export type {
   ButtonClassesOptions,
@@ -55,29 +56,29 @@ export type {
   CheckboxSize,
   CheckboxValue,
 } from "./checkbox";
-export { Collapse } from "./collapse";
+export { Accordion } from "./accordion";
 export type {
-  CollapseContentProps,
-  CollapseDirection,
-  CollapseItemProps,
-  CollapseMultipleProps,
-  CollapseOrientation,
-  CollapseProps,
-  CollapseSingleProps,
-  CollapseTriggerProps,
-  CollapseType,
-  CollapseValue,
-  CollapseVariant,
-} from "./collapse";
+  AccordionContentProps,
+  AccordionDirection,
+  AccordionItemProps,
+  AccordionMultipleProps,
+  AccordionOrientation,
+  AccordionProps,
+  AccordionSingleProps,
+  AccordionTriggerProps,
+  AccordionType,
+  AccordionValue,
+  AccordionVariant,
+} from "./accordion";
 export { Container } from "./container";
 export type { ContainerProps, ContainerSize } from "./container";
-export { Divider } from "./divider";
+export { Separator } from "./separator";
 export type {
-  DividerAlign,
-  DividerOrientation,
-  DividerProps,
-  DividerTone,
-} from "./divider";
+  SeparatorAlign,
+  SeparatorOrientation,
+  SeparatorProps,
+  SeparatorVariant,
+} from "./separator";
 export { DatePicker, parseDate, serializeDate } from "./date-picker";
 export type {
   DatePickerDescriptionProps,
@@ -97,34 +98,35 @@ export type {
   DateRangePickerProps,
   DateRangeValue,
 } from "./date-range-picker";
-export { Drawer } from "./drawer";
+export { Sheet } from "./sheet";
 export type {
-  DrawerBodyProps,
-  DrawerCloseProps,
-  DrawerContentProps,
-  DrawerDescriptionProps,
-  DrawerFooterProps,
-  DrawerHeaderProps,
-  DrawerPlacement,
-  DrawerProps,
-  DrawerSize,
-  DrawerTitleProps,
-} from "./drawer";
-export { Dropdown } from "./dropdown";
+  SheetBodyProps,
+  SheetCloseProps,
+  SheetContentProps,
+  SheetDescriptionProps,
+  SheetFooterProps,
+  SheetHeaderProps,
+  SheetPlacement,
+  SheetProps,
+  SheetSize,
+  SheetTitleProps,
+} from "./sheet";
+export { DropdownMenu } from "./dropdown-menu";
 export type {
-  DropdownItemDescriptionProps,
-  DropdownItemLeadingProps,
-  DropdownItemProps,
-  DropdownItemTrailingProps,
+  DropdownMenuItemDescriptionProps,
+  DropdownMenuItemLeadingProps,
+  DropdownMenuItemProps,
+  DropdownMenuItemTone,
+  DropdownMenuItemTrailingProps,
+  DropdownMenuContentProps,
   DropdownMenuProps,
-  DropdownProps,
-  DropdownSectionProps,
-  DropdownSectionTitleProps,
-  DropdownSelectedKeys,
-  DropdownSelectionMode,
-  DropdownSeparatorProps,
-  DropdownTriggerProps,
-} from "./dropdown";
+  DropdownMenuSectionProps,
+  DropdownMenuSectionTitleProps,
+  DropdownMenuSelectedKeys,
+  DropdownMenuSelectionMode,
+  DropdownMenuSeparatorProps,
+  DropdownMenuTriggerProps,
+} from "./dropdown-menu";
 export { Flex } from "./flex";
 export type {
   FlexAlign,
@@ -172,18 +174,18 @@ export type {
   ListTitleProps,
   ListTrailingProps,
 } from "./list";
-export { Modal } from "./modal";
+export { Dialog } from "./dialog";
 export type {
-  ModalBodyProps,
-  ModalCloseProps,
-  ModalContentProps,
-  ModalDescriptionProps,
-  ModalFooterProps,
-  ModalHeaderProps,
-  ModalProps,
-  ModalSize,
-  ModalTitleProps,
-} from "./modal";
+  DialogBodyProps,
+  DialogCloseProps,
+  DialogContentProps,
+  DialogDescriptionProps,
+  DialogFooterProps,
+  DialogHeaderProps,
+  DialogProps,
+  DialogSize,
+  DialogTitleProps,
+} from "./dialog";
 export { Pagination } from "./pagination";
 export type { PaginationProps } from "./pagination";
 export { Popover } from "./popover";
@@ -257,7 +259,7 @@ export { Tabs } from "./tabs";
 export type {
   TabsListProps,
   TabsOrientation,
-  TabsPanelProps,
+  TabsContentProps,
   TabsProps,
   TabsTriggerProps,
   TabsVariant,
@@ -336,10 +338,13 @@ export {
   generateColorScale,
   generateTheme,
   getThemeCss,
+  getThemeScript,
   themeTokens,
   themeVarsToCss,
   ThemeProvider,
+  ThemeScript,
   ThemeToggle,
+  THEME_STORAGE_KEY,
   useTheme,
   useThemeToggle,
 } from "./theme";
@@ -352,6 +357,9 @@ export type {
   ThemeBase,
   ThemeContrastLevel,
   ThemeMode,
+  ThemeScriptOptions,
+  ThemeScriptPreference,
+  ThemeScriptProps,
   ThemeToggleProps,
   ThemeMood,
   ThemeSemanticMode,

@@ -14,7 +14,7 @@ Use the current Velune React API and its native Tailwind v4 styling contract. Tr
 
 ```bash
 node "$SKILL_DIR/scripts/list_components.mjs"
-node "$SKILL_DIR/scripts/get_component_docs.mjs" DateRangePicker Dropdown
+node "$SKILL_DIR/scripts/get_component_docs.mjs" DateRangePicker DropdownMenu
 ```
 
 Set `SKILL_DIR` to the directory containing this file. Keep the shell working directory at the target project so scripts can inspect its repository or installed `velune` package.
@@ -31,7 +31,7 @@ Set `SKILL_DIR` to the directory containing this file. Keep the shell working di
 - Do not use removed packages such as `@velune/core`, `@velune/theme`, `@velune/icons`, or any Velune AI package.
 - Do not invent `velune/vue`, `velune/solid`, or `velune/svelte` APIs. Those framework entry points are planned, not implemented.
 - Use React 18+, Tailwind CSS v4, and the two required Velune CSS imports.
-- Prefer compound APIs: compose headings and supporting copy with component title and description slots; declare selection items with `Select.Content`, `Select.Group`, and `Select.Item`; compose action menus with `Dropdown.Trigger`, `Dropdown.Menu`, and `Dropdown.Item` (`value`, not `id`); use structural parts such as `Card.Header`, `Drawer.Content`, `Modal.Content`, `Tabs.List`, and `Wizard.Step`.
+- Prefer compound APIs: compose headings and supporting copy with component title and description slots; declare selection items with `Select.Content`, `Select.Group`, and `Select.Item`; compose action menus with `DropdownMenu.Trigger`, `DropdownMenu.Content`, and `DropdownMenu.Item` (`value`, not `id`); use structural parts such as `Card.Header`, `Sheet.Content`, `Dialog.Content`, `Tabs.List`, and `Wizard.Step`.
 - Prefer `ThemeToggle` for light/dark switching; use `useThemeToggle` only for custom chrome. Destructive buttons use `tone="danger"`, not a removed `variant="danger"`. Alert tones use `default`, not `neutral`. Text weights are `light | regular | medium`; tones include `accent` (not a Text `primary` alias).
 - Preserve controlled and uncontrolled component contracts. Do not mirror props into local state without a behavioral reason.
 - Preserve native form behavior. Use `name` and `form` on selection controls and date fields, plus `startName` and `endName` on `DateRangePicker`; do not synthesize business change events for prop synchronization or form reset.
@@ -51,7 +51,7 @@ Set `SKILL_DIR` to the directory containing this file. Keep the shell working di
 ```bash
 # Component list and current public types
 node "$SKILL_DIR/scripts/list_components.mjs"
-node "$SKILL_DIR/scripts/get_component_docs.mjs" DateRangePicker Dropdown
+node "$SKILL_DIR/scripts/get_component_docs.mjs" DateRangePicker DropdownMenu
 
 # Implementation and component theme variables
 node "$SKILL_DIR/scripts/get_source.mjs" Button

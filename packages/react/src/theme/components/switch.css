@@ -6,4 +6,5 @@
   --switch-track-height-sm: 18px;
   --switch-thumb-size-lg: 22px;
   --switch-padding: 3px;
+  --switch-padding-sm: var(--space-0-5);
 }

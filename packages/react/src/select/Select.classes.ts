@@ -4,6 +4,7 @@ import {
   listboxControlClasses,
   listboxEmptyClasses,
   listboxIndicatorClasses,
+  listboxNativeControlClasses,
   listboxOptionClasses,
   listboxPanelClasses,
 } from "../shared/listbox-classes";
@@ -136,8 +137,10 @@ export function selectControlClasses({
 }
 
 /** Classes for the visually hidden native select. */
-export const selectNativeClasses =
-  "gs-select-native absolute -m-gs-input-border-width size-gs-input-border-width overflow-hidden whitespace-nowrap border-0 p-gs-0 [clip:rect(0,0,0,0)] [clip-path:inset(50%)]";
+export const selectNativeClasses = clsx(
+  "gs-select-native",
+  listboxNativeControlClasses,
+);
 
 export type SelectTriggerClassesOptions = {
   disabled?: boolean | undefined;

@@ -1,6 +1,7 @@
 import type { HTMLAttributes, ReactNode } from "react";
+import type { FeedbackTone } from "../shared/feedback-classes";
 
-export type ToastTone = "default" | "success" | "error" | "warning" | "info";
+export type ToastTone = FeedbackTone;
 
 export type ToastPosition =
   | "top-right"

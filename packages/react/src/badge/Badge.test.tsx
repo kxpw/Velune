@@ -26,8 +26,9 @@ describe("Badge", () => {
     );
 
     expect(markup).toContain("gs-badge-attached relative");
-    expect(markup).toContain("absolute right-gs-0 top-gs-0");
+    expect(markup).toContain("absolute end-gs-0 top-gs-0");
     expect(markup).toContain("translate-x-2/5");
+    expect(markup).toContain("rtl:-translate-x-2/5");
     expect(markup).toContain("-translate-y-2/5");
   });
 });
