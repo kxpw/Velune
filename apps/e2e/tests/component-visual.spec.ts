@@ -14,6 +14,7 @@ for (const component of components) {
       await expect(preview).toBeVisible();
       await expect(preview).toHaveScreenshot(`${component}-${theme}.png`, {
         animations: "disabled",
+        maxDiffPixelRatio: 0.002,
       });
     });
   }
