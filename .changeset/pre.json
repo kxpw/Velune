@@ -10,7 +10,6 @@
     "@velune/react-internal": "0.0.0"
   },
   "changesets": [
-    "modernize-component-library",
-    "release-pending-library-updates"
+    "stabilize-component-library"
   ]
 }
