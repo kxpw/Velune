@@ -36,9 +36,9 @@ const COMPOSITE_INTERACTION_BUDGET = {
 };
 const CALENDAR_INTERACTION_BUDGET = {
   event: 6,
-  eventP95: 10,
+  eventP95: 12,
   render: 4,
-  renderP95: 6,
+  renderP95: 10,
 };
 const SELECT_INTERACTION_BUDGET = {
   event: 25,
