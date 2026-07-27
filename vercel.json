@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
   "installCommand": "pnpm install --frozen-lockfile",
-  "buildCommand": "pnpm --filter @velune/docs build",
+  "buildCommand": "pnpm build:packages && pnpm --filter @velune/docs build",
   "outputDirectory": "apps/docs/dist",
   "rewrites": [
     {
