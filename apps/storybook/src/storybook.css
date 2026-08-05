@@ -1,9 +1,4 @@
-@import "tailwindcss";
-@import "velune/react/tailwind.css";
-
-/* Colocated stories may use utilities; component implementations may not. */
-@source "../../../packages/react/src/**/*.stories.tsx";
-@source "./**/*.{ts,tsx}";
+@import "velune/react/theme.css";
 
 html,
 body,
