@@ -5,7 +5,7 @@ export function PanelIcon() {
       fill="none"
       aria-hidden="true"
       focusable="false"
-      className="size-gs-4"
+      className="gs-sidebar-trigger-icon"
     >
       <path
         d="M4 6h16M4 12h10M4 18h16"

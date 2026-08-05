@@ -285,10 +285,7 @@ server.stderr.on("data", (chunk) => {
 
 try {
   await waitForServer(`${baseUrl}/index.json`);
-  const browser = await chromium.launch({
-    headless: true,
-    args: audit ? ["--enable-precise-memory-info"] : [],
-  });
+  let browser = await launchBrowser();
 
   try {
     const failures = [];
@@ -352,6 +349,10 @@ try {
     }
 
     if (interactionsOnly || requestedComponents.size === 0) {
+      if (enabledStories.length > 0) {
+        await browser.close();
+        browser = await launchBrowser();
+      }
       console.log("\nInteraction latency (event-to-commit):");
       for (const benchmark of enabledInteractions) {
         const page = await browser.newPage();
@@ -566,6 +567,13 @@ function readPositiveNumber(name, fallback) {
     throw new Error(`${name} must be a number greater than or equal to 1`);
   }
   return value;
+}
+
+function launchBrowser() {
+  return chromium.launch({
+    headless: true,
+    args: audit ? ["--enable-precise-memory-info"] : [],
+  });
 }
 
 async function configurePage(page) {

@@ -1,0 +1,92 @@
+@layer components {
+  .gs-alert {
+    display: flex;
+    min-inline-size: var(--space-0);
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding-block: var(--space-3);
+    padding-inline: var(--space-4);
+    border: var(--control-border-width) solid var(--alert-border);
+    border-inline-start: calc(var(--control-border-width) * 2) solid
+      var(--gs-feedback-accent);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-mist);
+    color: var(--color-text-primary);
+    font: inherit;
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-small);
+  }
+
+  .gs-alert[data-tone="default"],
+  .gs-alert-tone-default {
+    background: var(--color-surface-mist);
+  }
+
+  .gs-alert[data-tone="info"],
+  .gs-alert.gs-alert-tone-info {
+    --gs-feedback-accent: var(--alert-accent-info);
+
+    background: var(--alert-bg-info);
+  }
+
+  .gs-alert[data-tone="success"],
+  .gs-alert.gs-alert-tone-success {
+    --gs-feedback-accent: var(--alert-accent-success);
+
+    background: var(--alert-bg-success);
+  }
+
+  .gs-alert[data-tone="warning"],
+  .gs-alert.gs-alert-tone-warning {
+    --gs-feedback-accent: var(--alert-accent-warning);
+
+    background: var(--alert-bg-warning);
+  }
+
+  .gs-alert[data-tone="error"],
+  .gs-alert.gs-alert-tone-error {
+    --gs-feedback-accent: var(--alert-accent-error);
+
+    background: var(--alert-bg-error);
+  }
+
+  .gs-alert-content {
+    display: grid;
+    min-inline-size: var(--space-0);
+    flex: 1 1 auto;
+    gap: var(--space-1);
+  }
+
+  .gs-alert-close {
+    margin-block: calc(var(--space-2) * -1);
+    margin-inline-end: calc(var(--space-2) * -1);
+  }
+
+  .gs-alert-title {
+    color: var(--color-text-primary);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-normal);
+  }
+
+  .gs-alert-description {
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-small);
+  }
+
+  .gs-alert-action {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin-block-start: var(--space-2);
+  }
+
+  @media (forced-colors: active) {
+    .gs-alert {
+      border-color: CanvasText;
+      background: Canvas;
+      color: CanvasText;
+      forced-color-adjust: auto;
+    }
+  }
+}

@@ -22,10 +22,9 @@ function TextImpl(
   }: TextProps<ElementType>,
   ref: ForwardedRef<HTMLElement>,
 ) {
-  // Display roles pair the serif face with the light weight by default.
-  const isDisplayRole = size === "4xl";
-  const resolvedWeight = weight ?? (isDisplayRole ? "light" : "regular");
-  const resolvedFamily = family ?? (isDisplayRole ? "serif" : "sans");
+  const isHeadingRole = ["xl", "2xl", "3xl", "4xl"].includes(size);
+  const resolvedWeight = weight ?? (isHeadingRole ? "semibold" : "regular");
+  const resolvedFamily = family ?? "sans";
   return createElement(
     as,
     {

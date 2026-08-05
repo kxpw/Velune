@@ -3,6 +3,7 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { createRef, useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { silenceConsoleErrorMatching } from "../test-utils/console-warnings";
 import { Sidebar, useSidebar } from "./Sidebar";
 
 afterEach(() => {
@@ -95,7 +96,7 @@ function DemoSidebar({
         </Sidebar.Content>
         <Sidebar.Footer>Account</Sidebar.Footer>
       </Sidebar>
-      <main className="relative flex min-h-full min-w-gs-0 flex-1 flex-col">
+      <main>
         <Sidebar.Trigger />
         <p>Main</p>
       </main>
@@ -122,7 +123,7 @@ describe("Sidebar", () => {
         <Sidebar ref={panelRef} collapsible="none">
           <Sidebar.Content>Nav</Sidebar.Content>
         </Sidebar>
-        <main className="relative flex min-h-full min-w-gs-0 flex-1 flex-col">
+        <main>
           <Sidebar.Trigger ref={triggerRef} />
         </main>
       </Sidebar.Provider>,
@@ -136,7 +137,7 @@ describe("Sidebar", () => {
     const home = screen.getByRole("button", { name: "Home" });
     expect(home.getAttribute("aria-current")).toBe("page");
     expect(home.getAttribute("data-current")).toBe("true");
-    expect(home.className).toContain("data-[current=true]:bg-gs-surface-mist");
+    expect(home.className).toContain("gs-sidebar-menu-button");
   });
 
   it('renders menu links with as="a"', () => {
@@ -146,7 +147,7 @@ describe("Sidebar", () => {
     ).toBe("#team");
   });
 
-  it("keeps standalone actions at the WCAG minimum target size", () => {
+  it("keeps stable hooks for standalone action target sizing", () => {
     render(
       <Sidebar.Provider>
         <Sidebar collapsible="none">
@@ -165,10 +166,10 @@ describe("Sidebar", () => {
 
     expect(
       screen.getByRole("button", { name: "Add group" }).className,
-    ).toContain("size-gs-6");
+    ).toContain("gs-sidebar-group-action");
     expect(
       screen.getByRole("button", { name: "Project actions" }).className,
-    ).toContain("size-gs-6");
+    ).toContain("gs-sidebar-menu-action");
   });
 
   it("toggles collapsed state from the trigger", () => {
@@ -200,24 +201,27 @@ describe("Sidebar", () => {
   it("keeps accessible names when icon-collapsed", () => {
     render(<DemoSidebar defaultOpen={false} collapsible="icon" />);
     const home = screen.getByRole("button", { name: "Home" });
-    expect(home.className).toContain("[&>span]:sr-only");
-    expect(home.className).toContain("justify-center");
-    expect(home.className).toContain("w-gs-10");
+    expect(home.getAttribute("data-icon-collapsed")).toBe("true");
+    expect(home.className).toContain("gs-sidebar-menu-button-icon-collapsed");
     // Badge/Action must not skew icon-rail padding.
-    expect(home.className).not.toContain(
-      "group-has-[[data-slot=sidebar-menu-badge]]/menu-item:pe-gs-12",
+    expect(home.className).not.toContain("gs-sidebar-menu-button-expanded");
+    expect(
+      screen
+        .getByRole("link", { name: "Team" })
+        .getAttribute("data-icon-collapsed"),
+    ).toBe("true");
+    expect(screen.getByText("8").getAttribute("data-icon-collapsed")).toBe(
+      "true",
     );
-    expect(screen.getByRole("link", { name: "Team" }).className).not.toContain(
-      "group-has-[[data-slot=sidebar-menu-badge]]/menu-item:pe-gs-12",
-    );
-    expect(screen.getByText("8").className).toContain("hidden");
-    expect(screen.getByText("Navigate").className).toContain("hidden");
+    expect(
+      screen.getByText("Navigate").getAttribute("data-icon-collapsed"),
+    ).toBe("true");
     const panel = document.querySelector('[data-slot="sidebar"]');
-    expect(panel?.className).toContain("overflow-hidden");
+    expect(panel?.className).toContain("gs-sidebar");
     const menu = document.querySelector('[data-slot="sidebar-menu"]');
-    expect(menu?.className).toContain("items-center");
+    expect(menu?.getAttribute("data-icon-collapsed")).toBe("true");
     const group = document.querySelector('[data-slot="sidebar-group"]');
-    expect(group?.className).toContain("p-gs-0");
+    expect(group?.getAttribute("data-icon-collapsed")).toBe("true");
   });
 
   it("does not toggle a hidden submenu when icon-collapsed", () => {
@@ -228,7 +232,7 @@ describe("Sidebar", () => {
     expect(projects.getAttribute("aria-expanded")).toBeNull();
   });
 
-  it("reserves end padding when MenuBadge or MenuAction is present", () => {
+  it("exposes the menu states used for badge and action spacing", () => {
     render(
       <Sidebar.Provider>
         <Sidebar collapsible="none">
@@ -252,22 +256,15 @@ describe("Sidebar", () => {
       </Sidebar.Provider>,
     );
     const team = screen.getByRole("button", { name: "Team" });
-    expect(team.className).toContain(
-      "group-has-[[data-slot=sidebar-menu-badge]]/menu-item:pe-gs-12",
-    );
+    expect(team.className).toContain("gs-sidebar-menu-button-expanded");
     expect(
       screen.getByLabelText("More").getAttribute("data-show-on-hover"),
     ).toBe("true");
-    // Hover-only actions should not permanently shift the badge.
-    expect(screen.getByText("8").className).toContain(
-      ":not([data-show-on-hover=true])]/menu-item:end-gs-7",
-    );
+    expect(screen.getByText("8").className).toContain("gs-sidebar-menu-badge");
     expect(
       screen.getByLabelText("Pin").getAttribute("data-show-on-hover"),
     ).toBeNull();
-    expect(screen.getByText("2").className).toContain(
-      ":not([data-show-on-hover=true])]/menu-item:end-gs-7",
-    );
+    expect(screen.getByText("2").className).toContain("gs-sidebar-menu-badge");
   });
 
   it("keeps nested MenuSub closed by default", () => {
@@ -300,7 +297,9 @@ describe("Sidebar", () => {
     expect(container?.getAttribute("aria-hidden")).toBe("true");
     expect(container?.hasAttribute("inert")).toBe(true);
     // Width stays full so the slide animation does not squash content.
-    expect((container as HTMLElement).style.width).toBe("var(--sidebar-width)");
+    expect((container as HTMLElement).style.inlineSize).toBe(
+      "var(--sidebar-width)",
+    );
   });
 
   it("omits aria-controls on mobile until the drawer is open", () => {
@@ -357,7 +356,7 @@ describe("Sidebar", () => {
             </Sidebar.Menu>
           </Sidebar.Content>
         </Sidebar>
-        <main className="relative flex min-h-full min-w-gs-0 flex-1 flex-col">
+        <main>
           <Sidebar.Trigger />
         </main>
       </Sidebar.Provider>,
@@ -372,13 +371,20 @@ describe("Sidebar", () => {
   });
 
   it("throws when useSidebar is used outside the provider", () => {
-    function Probe() {
-      useSidebar();
-      return null;
+    const providerError = silenceConsoleErrorMatching([
+      "useSidebar must be used within <Sidebar.Provider>",
+    ]);
+    try {
+      function Probe() {
+        useSidebar();
+        return null;
+      }
+      expect(() => render(<Probe />)).toThrow(
+        /must be used within <Sidebar.Provider>/,
+      );
+    } finally {
+      providerError.mockRestore();
     }
-    expect(() => render(<Probe />)).toThrow(
-      /must be used within <Sidebar.Provider>/,
-    );
   });
 
   it("opens a mobile drawer from the trigger", () => {
@@ -400,7 +406,8 @@ describe("Sidebar", () => {
     );
     const panel = document.querySelector('[data-slot="sidebar"]');
     expect(panel?.getAttribute("role")).toBe("navigation");
-    expect(panel?.className).toContain("w-[var(--sidebar-width)]");
+    expect(panel?.getAttribute("data-width")).toBe("rail");
+    expect(panel?.className).toContain("gs-sidebar-width-rail");
   });
 
   it("respects defaultPrevented on the trigger", () => {

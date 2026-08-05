@@ -1,0 +1,497 @@
+@layer components {
+  .gs-datepicker {
+    display: inline-grid;
+    max-inline-size: 100%;
+    gap: var(--space-1);
+    color: var(--color-text-primary);
+    font: inherit;
+    vertical-align: top;
+  }
+
+  .gs-datepicker[data-full-width="true"],
+  .gs-datepicker-full-width {
+    display: grid;
+    inline-size: 100%;
+  }
+
+  .gs-datepicker-label-disabled {
+    color: var(--color-text-disabled);
+    cursor: not-allowed;
+  }
+
+  .gs-datepicker-text-disabled {
+    color: var(--color-text-disabled);
+  }
+
+  .gs-datepicker-trigger {
+    --gs-datepicker-trigger-box: var(--space-9);
+
+    position: relative;
+    display: inline-flex;
+    min-inline-size: var(--datepicker-trigger-min-width);
+    max-inline-size: 100%;
+    min-block-size: var(--gs-datepicker-trigger-box);
+    block-size: var(--gs-datepicker-trigger-box);
+    align-items: center;
+    border: var(--control-border-width) solid var(--color-border-default);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
+    box-shadow: var(--shadow-level-0);
+    transition-property: background-color, border-color, box-shadow;
+    transition-duration: var(--duration-normal);
+    transition-timing-function: var(--easing-standard);
+  }
+
+  .gs-datepicker-trigger[data-size="sm"],
+  .gs-datepicker-trigger-size-sm {
+    --gs-datepicker-trigger-box: var(--space-8);
+  }
+
+  .gs-datepicker-trigger[data-size="md"],
+  .gs-datepicker-trigger-size-md {
+    --gs-datepicker-trigger-box: var(--space-9);
+  }
+
+  .gs-datepicker-trigger[data-size="lg"],
+  .gs-datepicker-trigger-size-lg {
+    --gs-datepicker-trigger-box: var(--space-11);
+  }
+
+  .gs-datepicker-trigger[data-full-width="true"],
+  .gs-datepicker-trigger-full-width {
+    inline-size: 100%;
+  }
+
+  .gs-datepicker-trigger:has(.gs-datepicker-button:hover:not(:disabled)) {
+    border-color: var(--color-border-focus);
+    background-color: var(--color-action-hover);
+  }
+
+  .gs-datepicker-trigger:has(.gs-datepicker-button:active:not(:disabled)) {
+    border-color: var(--color-border-strong);
+    background-color: var(--color-action-active);
+  }
+
+  .gs-datepicker-trigger:has(.gs-datepicker-button:focus-visible) {
+    border-color: var(--color-border-focus);
+    background-color: var(--color-surface-raised);
+  }
+
+  .gs-datepicker-trigger[data-invalid="true"],
+  .gs-datepicker-trigger-invalid,
+  .gs-datepicker-trigger-invalid:has(
+    .gs-datepicker-button:hover:not(:disabled)
+  ),
+  .gs-datepicker-trigger-invalid:has(.gs-datepicker-button:focus-visible) {
+    border-color: var(--color-error);
+    background-color: color-mix(
+      in oklab,
+      var(--color-error) 6%,
+      var(--color-surface)
+    );
+  }
+
+  .gs-datepicker-trigger:has(.gs-datepicker-button:disabled) {
+    border-color: var(--color-border-decorative);
+    background-color: var(--color-surface-mist);
+    box-shadow: var(--shadow-level-0);
+  }
+
+  .gs-datepicker-button {
+    display: inline-flex;
+    inline-size: 100%;
+    block-size: 100%;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin: var(--space-0);
+    padding-block: var(--space-0);
+    border: var(--space-0) solid transparent;
+    border-radius: inherit;
+    appearance: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .gs-datepicker-button:hover:not(:disabled) {
+    background: var(--color-action-hover);
+  }
+
+  .gs-datepicker-button:focus-visible,
+  .gs-datepicker-day:focus-visible,
+  .gs-datepicker-day[data-focused="true"]:focus,
+  .gs-datepicker-today:focus-visible,
+  .gs-datepicker-clear:focus-visible,
+  .gs-calendar-nav-button:focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-focus-ring);
+    outline-offset: calc(var(--control-border-width) * -1);
+  }
+
+  .gs-datepicker-button[aria-invalid="true"]:focus-visible,
+  .gs-datepicker-button-invalid:focus-visible {
+    outline-color: var(--focus-ring-invalid);
+  }
+
+  .gs-datepicker-button:disabled,
+  .gs-datepicker-day:disabled,
+  .gs-datepicker-today:disabled,
+  .gs-calendar-nav-button:disabled {
+    color: var(--color-text-disabled);
+    cursor: not-allowed;
+    opacity: var(--state-disabled-opacity);
+  }
+
+  .gs-datepicker-button-size-sm {
+    padding-inline: var(--space-2);
+    font-size: var(--font-size-xs);
+  }
+
+  .gs-datepicker-button-size-md {
+    padding-inline: var(--space-3);
+    font-size: var(--font-size-sm);
+  }
+
+  .gs-datepicker-button-size-lg {
+    padding-inline: var(--space-4);
+    font-size: var(--font-size-md);
+  }
+
+  .gs-datepicker-value {
+    min-inline-size: var(--space-0);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .gs-datepicker-value[data-placeholder="true"] {
+    color: var(--color-text-secondary);
+  }
+
+  .gs-datepicker-icon {
+    display: inline-flex;
+    inline-size: var(--space-4);
+    block-size: var(--space-4);
+    flex-shrink: 0;
+    color: var(--color-text-secondary);
+  }
+
+  .gs-datepicker-icon > svg {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .gs-datepicker-clear {
+    position: absolute;
+    inset-inline-end: var(--space-8);
+    display: inline-flex;
+    inline-size: var(--space-11);
+    block-size: 100%;
+    align-items: center;
+    justify-content: center;
+    margin: var(--space-0);
+    padding: var(--space-0);
+    border: var(--space-0) solid transparent;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition-property: background-color, color, box-shadow;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--easing-standard);
+  }
+
+  .gs-datepicker-clear:hover {
+    background: var(--color-action-hover);
+    color: var(--color-text-primary);
+  }
+
+  .gs-datepicker-clear > svg {
+    display: block;
+    inline-size: var(--space-3);
+    block-size: var(--space-3);
+  }
+
+  .gs-datepicker-native {
+    position: absolute;
+    inline-size: var(--control-border-width);
+    block-size: var(--control-border-width);
+    margin: calc(var(--control-border-width) * -1);
+    padding: var(--space-0);
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    border: var(--space-0);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .gs-datepicker-panel {
+    --gs-datepicker-float-offset: calc(var(--space-1) * -1);
+
+    visibility: hidden;
+    z-index: var(--z-popover);
+    box-sizing: border-box;
+    inline-size: min(var(--modal-width-sm), calc(100vw - var(--space-4)));
+    padding: var(--space-3);
+    border: var(--control-border-width) solid var(--color-border-default);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-raised);
+    color: var(--color-text-primary);
+    box-shadow: var(--shadow-level-2);
+    font: inherit;
+    opacity: 0;
+    translate: var(--space-0) var(--gs-datepicker-float-offset);
+    transition-property: opacity, translate;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--easing-enter);
+  }
+
+  .gs-datepicker-panel[data-placement^="top"] {
+    --gs-datepicker-float-offset: var(--space-1);
+  }
+
+  .gs-datepicker-panel[data-ready="true"] {
+    visibility: visible;
+    opacity: 1;
+    translate: var(--space-0) var(--space-0);
+  }
+
+  .gs-datepicker-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-block-end: var(--space-2);
+  }
+
+  .gs-datepicker-month-label {
+    flex: 1 1 auto;
+    color: var(--color-text-primary);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    text-align: center;
+  }
+
+  .gs-calendar-nav-button {
+    display: inline-flex;
+    inline-size: var(--space-11);
+    block-size: var(--space-11);
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    margin: var(--space-0);
+    padding: var(--space-0);
+    border: var(--space-0) solid transparent;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition-property: background-color, color, box-shadow;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--easing-standard);
+  }
+
+  .gs-calendar-nav-button:hover:not(:disabled) {
+    background: var(--color-action-hover);
+    color: var(--color-text-primary);
+  }
+
+  .gs-calendar-nav-button > svg {
+    display: block;
+    inline-size: var(--space-4);
+    block-size: var(--space-4);
+  }
+
+  .gs-datepicker-weekdays,
+  .gs-datepicker-row {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(var(--space-11), 1fr));
+    gap: var(--space-1);
+  }
+
+  .gs-datepicker-weekdays {
+    margin-block-end: var(--space-1);
+  }
+
+  .gs-datepicker-weekday {
+    display: inline-flex;
+    min-block-size: var(--space-6);
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .gs-datepicker-grid {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .gs-datepicker-day {
+    display: inline-flex;
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-block-size: var(--space-11);
+    align-items: center;
+    justify-content: center;
+    margin: var(--space-0);
+    padding: var(--space-0);
+    border: var(--space-0) solid transparent;
+    border-radius: var(--radius-sm);
+    appearance: none;
+    background: transparent;
+    color: var(--color-text-primary);
+    font: inherit;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-small);
+    cursor: pointer;
+    transition-property: background-color, color, box-shadow;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--easing-standard);
+  }
+
+  .gs-datepicker-day:hover:not(:disabled, [data-selected="true"]) {
+    background: var(--color-action-hover);
+  }
+
+  .gs-datepicker-day[data-outside="true"] {
+    color: var(--color-text-secondary);
+  }
+
+  .gs-datepicker-day[data-today="true"]:not([data-selected="true"]) {
+    background: var(--datepicker-day-bg-today);
+  }
+
+  .gs-datepicker-day[data-selected="true"] {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .gs-datepicker-day:disabled:hover {
+    background: transparent;
+  }
+
+  .gs-datepicker-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-block-start: var(--space-2);
+    padding-block-start: var(--space-2);
+  }
+
+  .gs-datepicker-today {
+    min-block-size: var(--space-11);
+    margin: var(--space-0);
+    padding-block: var(--space-1);
+    padding-inline: var(--space-2);
+    border: var(--space-0) solid transparent;
+    border-radius: var(--radius-sm);
+    appearance: none;
+    background: transparent;
+    color: var(--color-text-accent);
+    font: inherit;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+    transition-property: background-color, color, box-shadow;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--easing-standard);
+  }
+
+  .gs-datepicker-today:hover:not(:disabled) {
+    background: var(--color-action-hover);
+  }
+
+  /* Mirrors --modal-width-sm; custom properties are invalid in media queries. */
+  @media (width <= 22.5rem) {
+    .gs-datepicker-panel {
+      inline-size: min(var(--modal-width-sm), calc(100vw - var(--space-2)));
+      padding-inline: var(--space-0);
+    }
+
+    .gs-datepicker-weekdays,
+    .gs-datepicker-row {
+      gap: var(--space-0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gs-datepicker-trigger,
+    .gs-datepicker-clear,
+    .gs-datepicker-panel,
+    .gs-calendar-nav-button,
+    .gs-datepicker-day,
+    .gs-datepicker-today {
+      transition: none;
+    }
+
+    .gs-datepicker-panel {
+      translate: none;
+    }
+
+    .gs-datepicker-trigger {
+      scale: 1;
+    }
+  }
+
+  [data-reduced-motion="true"]
+    :where(
+      .gs-datepicker-trigger,
+      .gs-datepicker-clear,
+      .gs-datepicker-panel,
+      .gs-calendar-nav-button,
+      .gs-datepicker-day,
+      .gs-datepicker-today
+    ) {
+    transition: none;
+  }
+
+  [data-reduced-motion="true"] .gs-datepicker-panel {
+    translate: none;
+  }
+
+  [data-reduced-motion="true"] .gs-datepicker-trigger {
+    scale: 1;
+  }
+
+  @media (forced-colors: active) {
+    .gs-datepicker-trigger,
+    .gs-datepicker-panel {
+      border-color: CanvasText;
+      forced-color-adjust: auto;
+    }
+
+    .gs-datepicker-trigger[data-invalid="true"],
+    .gs-datepicker-trigger-invalid {
+      border-color: Highlight;
+    }
+
+    .gs-datepicker-button,
+    .gs-datepicker-clear,
+    .gs-calendar-nav-button,
+    .gs-datepicker-day,
+    .gs-datepicker-today {
+      color: ButtonText;
+      forced-color-adjust: auto;
+    }
+
+    .gs-datepicker-day[data-selected="true"] {
+      background: Highlight;
+      color: HighlightText;
+    }
+
+    .gs-datepicker-button:focus-visible,
+    .gs-datepicker-day:focus-visible,
+    .gs-datepicker-today:focus-visible,
+    .gs-datepicker-clear:focus-visible,
+    .gs-calendar-nav-button:focus-visible {
+      outline-color: Highlight;
+    }
+  }
+}

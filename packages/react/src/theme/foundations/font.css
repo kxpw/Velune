@@ -25,21 +25,30 @@
   --font-family-serif:
     "Source Serif 4", "Noto Serif SC", "Velune Serif Fallback", serif;
   --font-family-mono: "JetBrains Mono", "Velune Mono Fallback", monospace;
-  --font-size-2xs: 11px;
+  --font-size-2xs: var(--font-size-xs);
   --font-size-xs: 12px;
   --font-size-sm: 14px;
   --font-size-md: 16px;
   --font-size-lg: 18px;
   --font-size-xl: 22px;
-  --font-size-2xl: 26px;
-  --font-size-3xl: 30px;
-  --font-size-4xl: 34px;
-  --line-height-tight: 1.4;
-  --line-height-normal: 1.7;
-  --line-height-body: 1.75;
-  --line-height-relaxed: 1.8;
+  --font-size-2xl: 28px;
+  --font-size-3xl: 36px;
+  --font-size-4xl: 48px;
+  --line-height-caption: 16px;
+  --line-height-small: 20px;
+  --line-height-body: 24px;
+  --line-height-body-large: 28px;
+  --line-height-heading-3: 30px;
+  --line-height-heading-2: 36px;
+  --line-height-heading-1: 44px;
+  --line-height-display: 56px;
+  --line-height-none: 1;
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.4286;
+  --line-height-relaxed: 1.75;
   --font-weight-light: 300;
   --font-weight-regular: 400;
   --font-weight-medium: 500;
+  --font-weight-semibold: 600;
   --font-letter-spacing-cjk: 0;
 }

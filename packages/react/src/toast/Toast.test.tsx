@@ -106,7 +106,7 @@ describe("Toast", () => {
     expect(onAction).toHaveBeenCalledOnce();
   });
 
-  it("uses a neutral responsive layout for rich notifications", () => {
+  it("uses stable structure and tone hooks for rich notifications", () => {
     const { container } = render(
       <ToastItem
         toast={{
@@ -129,19 +129,23 @@ describe("Toast", () => {
     const root = container.querySelector<HTMLElement>(".gs-toast")!;
     const action = container.querySelector<HTMLElement>(".gs-toast-action")!;
 
-    expect(root.classList.contains("grid")).toBe(true);
-    expect(root.classList.contains("bg-gs-toast-error")).toBe(false);
-    expect(root.querySelector(".gs-toast-indicator")).not.toBeNull();
-    expect(root.querySelector(".gs-toast-title")?.className).toContain(
-      "text-gs-text",
+    expect(root.classList.contains("gs-feedback-tone-error")).toBe(true);
+    expect(root.classList.contains("gs-toast-enter")).toBe(true);
+    expect(root.getAttribute("data-tone")).toBe("error");
+    const indicator = root.querySelector(".gs-toast-indicator")!;
+    expect(indicator.classList.contains("gs-feedback-tone-badge")).toBe(true);
+    expect(indicator.getAttribute("aria-hidden")).toBe("true");
+    expect(root.querySelector(".gs-toast-title")?.className).toBe(
+      "gs-toast-title",
     );
-    expect(root.querySelector(".gs-toast-description")?.className).toContain(
-      "text-gs-sm",
+    expect(root.querySelector(".gs-toast-description")?.className).toBe(
+      "gs-toast-description",
     );
+    expect(action.classList.contains("gs-toast-action")).toBe(true);
     expect(action.parentElement).toBe(root);
-    expect(root.querySelector(".gs-toast-close")?.className).toContain(
-      "absolute",
-    );
+    const close = root.querySelector(".gs-toast-close")!;
+    expect(close.classList.contains("gs-dismiss-control-reveal")).toBe(true);
+    expect(close.getAttribute("aria-label")).toBe("Dismiss");
   });
 
   it("falls back to the visual action label when alt text is blank", () => {

@@ -2,6 +2,10 @@
 
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import {
+  reactControlledModeWarnings,
+  silenceConsoleErrorMatching,
+} from "../test-utils/console-warnings";
 import { Checkbox } from "./Checkbox";
 
 afterEach(cleanup);
@@ -126,26 +130,36 @@ describe("Checkbox", () => {
   });
 
   it("preserves the last controlled group value when changing modes", () => {
-    const renderGroup = (controlled: boolean) => (
-      <form>
-        <Checkbox.Group
-          name="features"
-          defaultValue={["export"]}
-          {...(controlled ? { value: ["search"] } : {})}
-        >
-          <Checkbox value="search">Search</Checkbox>
-          <Checkbox value="export">Export</Checkbox>
-        </Checkbox.Group>
-      </form>
+    const controlledModeError = silenceConsoleErrorMatching(
+      reactControlledModeWarnings,
     );
-    const { container, rerender } = render(renderGroup(true));
+    try {
+      const renderGroup = (controlled: boolean) => (
+        <form>
+          <Checkbox.Group
+            name="features"
+            defaultValue={["export"]}
+            {...(controlled ? { value: ["search"] } : {})}
+          >
+            <Checkbox value="search">Search</Checkbox>
+            <Checkbox value="export">Export</Checkbox>
+          </Checkbox.Group>
+        </form>
+      );
+      const { container, rerender } = render(renderGroup(true));
 
-    rerender(renderGroup(false));
+      rerender(renderGroup(false));
 
-    const form = container.querySelector("form")!;
-    expect(new FormData(form).getAll("features")).toEqual(["search"]);
-    fireEvent.click(screen.getByRole("checkbox", { name: "Export" }));
-    expect(new FormData(form).getAll("features")).toEqual(["search", "export"]);
+      const form = container.querySelector("form")!;
+      expect(new FormData(form).getAll("features")).toEqual(["search"]);
+      fireEvent.click(screen.getByRole("checkbox", { name: "Export" }));
+      expect(new FormData(form).getAll("features")).toEqual([
+        "search",
+        "export",
+      ]);
+    } finally {
+      controlledModeError.mockRestore();
+    }
   });
 
   it("forwards its group ref and protects owned group semantics", () => {
@@ -230,8 +244,7 @@ describe("Checkbox", () => {
       </Checkbox>,
     );
     expect(label?.className).toBe(uncheckedClasses);
-    expect(label?.classList.contains("font-gs-regular")).toBe(true);
-    expect(label?.classList.contains("font-gs-medium")).toBe(false);
+    expect(label?.classList.contains("gs-checkbox-label")).toBe(true);
   });
 
   it("forwards composed description props and keeps them out of the label", () => {

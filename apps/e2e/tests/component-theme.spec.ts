@@ -38,6 +38,87 @@ test("system forced colors replace theme colors and preserve focus", async ({
   expect(styles.outlineWidth).toBe("2px");
 });
 
+test("Tag tones and interactions use system color pairs", async ({ page }) => {
+  await page.emulateMedia({ forcedColors: "active" });
+  await openWithTheme(page, "/components/tag", "light");
+
+  const preview = page.getByTestId("component-preview").first();
+  const tags = preview.locator(".gs-tag");
+  await expect(tags.first()).toBeVisible();
+
+  const tonePairs = await tags.evaluateAll((elements) =>
+    elements.map((element) => {
+      const style = getComputedStyle(element);
+      return {
+        background: style.backgroundColor,
+        color: style.color,
+      };
+    }),
+  );
+  expect(new Set(tonePairs.map(({ background }) => background)).size).toBe(1);
+  expect(new Set(tonePairs.map(({ color }) => color)).size).toBe(1);
+
+  const expected = await page.evaluate(() => {
+    const probe = document.createElement("span");
+    probe.style.forcedColorAdjust = "none";
+    probe.style.background = "Highlight";
+    probe.style.color = "HighlightText";
+    probe.style.outlineColor = "Highlight";
+    document.body.append(probe);
+    const style = getComputedStyle(probe);
+    const colors = {
+      background: style.backgroundColor,
+      color: style.color,
+      outline: style.outlineColor,
+    };
+    probe.remove();
+    return colors;
+  });
+
+  const interactiveTag = tags.filter({ hasText: "Beta" });
+  await interactiveTag.evaluate((element) => {
+    element.setAttribute("data-interactive", "true");
+    element.classList.add("gs-tag-interactive");
+    (element as HTMLElement).tabIndex = 0;
+  });
+  await interactiveTag.hover();
+  await expect
+    .poll(() =>
+      interactiveTag.evaluate((element) => {
+        const style = getComputedStyle(element);
+        return {
+          background: style.backgroundColor,
+          color: style.color,
+        };
+      }),
+    )
+    .toEqual({ background: expected.background, color: expected.color });
+
+  await interactiveTag.focus();
+  await expect
+    .poll(() =>
+      interactiveTag.evaluate(
+        (element) => getComputedStyle(element).outlineColor,
+      ),
+    )
+    .toBe(expected.outline);
+
+  const close = page.locator(".gs-tag-close").first();
+  await expect(close).toBeVisible();
+  await close.hover();
+  await expect
+    .poll(() =>
+      close.evaluate((element) => {
+        const style = getComputedStyle(element);
+        return {
+          background: style.backgroundColor,
+          color: style.color,
+        };
+      }),
+    )
+    .toEqual({ background: expected.background, color: expected.color });
+});
+
 test("every component preview inherits light and dark semantic tokens", async ({
   context,
   page,
@@ -45,6 +126,9 @@ test("every component preview inherits light and dark semantic tokens", async ({
   test.setTimeout(240_000);
 
   await page.goto("/components");
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Components" }),
+  ).toBeVisible();
   const componentPaths = Array.from(
     new Set(
       await page

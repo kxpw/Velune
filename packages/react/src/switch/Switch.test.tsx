@@ -8,6 +8,10 @@ import {
   waitFor,
 } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import {
+  reactControlledModeWarnings,
+  silenceConsoleErrorMatching,
+} from "../test-utils/console-warnings";
 import { Switch } from "./Switch";
 
 afterEach(cleanup);
@@ -82,18 +86,25 @@ describe("Switch", () => {
   });
 
   it("preserves the last controlled value when changing modes", () => {
-    const { rerender } = render(
-      <Switch checked defaultChecked={false}>
-        Notifications
-      </Switch>,
+    const controlledModeError = silenceConsoleErrorMatching(
+      reactControlledModeWarnings,
     );
+    try {
+      const { rerender } = render(
+        <Switch checked defaultChecked={false}>
+          Notifications
+        </Switch>,
+      );
 
-    rerender(<Switch defaultChecked={false}>Notifications</Switch>);
+      rerender(<Switch defaultChecked={false}>Notifications</Switch>);
 
-    const control = screen.getByRole("switch");
-    expect(control.getAttribute("aria-checked")).toBe("true");
-    fireEvent.click(control);
-    expect(control.getAttribute("aria-checked")).toBe("false");
+      const control = screen.getByRole("switch");
+      expect(control.getAttribute("aria-checked")).toBe("true");
+      fireEvent.click(control);
+      expect(control.getAttribute("aria-checked")).toBe("false");
+    } finally {
+      controlledModeError.mockRestore();
+    }
   });
 
   it("keeps its form reset subscription across name prop updates", () => {
@@ -140,7 +151,7 @@ describe("Switch", () => {
     fireEvent.click(control);
 
     expect(label.className).toBe(initialClassName);
-    expect(label.classList.contains("font-gs-medium")).toBe(false);
+    expect(label.classList.contains("gs-switch-label")).toBe(true);
   });
 
   it("resets to the initial defaultChecked snapshot", () => {
@@ -206,12 +217,15 @@ describe("Switch", () => {
 
     fireEvent.click(control);
     expect(control.getAttribute("aria-checked")).toBe("true");
-    expect(control.classList.contains("group")).toBe(true);
+    expect(control.classList.contains("gs-switch")).toBe(true);
     expect(
       control
         .querySelector(".gs-switch-thumb")
-        ?.classList.contains("translate-x-gs-switch-travel"),
+        ?.classList.contains("gs-switch-thumb-checked"),
     ).toBe(true);
+    expect(
+      control.querySelector(".gs-switch-thumb")?.getAttribute("data-checked"),
+    ).toBe("true");
   });
 
   it("forwards description props and composes accessible descriptions", () => {
@@ -241,7 +255,27 @@ describe("Switch", () => {
     expect(control.querySelector(".gs-switch-spinner")).toBeNull();
   });
 
-  it("maps loading and small size to Tailwind utilities", () => {
+  it("renders an error message and exposes invalid semantics", () => {
+    render(
+      <Switch>
+        Notifications
+        <Switch.ErrorMessage id="notifications-error" className="custom-error">
+          Choose a notification preference
+        </Switch.ErrorMessage>
+      </Switch>,
+    );
+
+    const control = screen.getByRole("switch", { name: "Notifications" });
+    const error = screen.getByRole("alert");
+    expect(error.id).toBe("notifications-error");
+    expect(error.classList.contains("custom-error")).toBe(true);
+    expect(control.getAttribute("aria-invalid")).toBe("true");
+    expect(control.getAttribute("aria-describedby")?.split(" ")).toContain(
+      error.id,
+    );
+  });
+
+  it("maps loading and small size to native-CSS state hooks", () => {
     render(
       <Switch size="sm" loading checked>
         Notifications
@@ -253,11 +287,11 @@ describe("Switch", () => {
     const spinner = control.querySelector(".gs-switch-spinner")!;
     const description = control.querySelector(".gs-switch-description")!;
 
-    expect(
-      track.classList.contains("[--gs-switch-track-w:var(--space-8)]"),
-    ).toBe(true);
-    expect(spinner.classList.contains("animate-gs-spinner")).toBe(true);
-    expect(spinner.classList.contains("motion-reduce:animate-none")).toBe(true);
+    expect(track.classList.contains("gs-switch-track-size-sm")).toBe(true);
+    expect(track.getAttribute("data-size")).toBe("sm");
+    expect(track.getAttribute("data-checked")).toBe("true");
+    expect(spinner.classList.contains("gs-switch-spinner")).toBe(true);
+    expect(control.getAttribute("aria-busy")).toBe("true");
     expect(spinner.textContent).toBe("");
     expect(description.textContent).toBe("Saving");
   });
@@ -268,23 +302,28 @@ describe("Switch", () => {
     const track = control.querySelector(".gs-switch-track")!;
 
     expect(control.getAttribute("data-size")).toBe("lg");
-    expect(
-      track.classList.contains("[--gs-switch-track-w:var(--space-12)]"),
-    ).toBe(true);
-    expect(control.classList.contains("text-gs-md")).toBe(true);
+    expect(track.classList.contains("gs-switch-track-size-lg")).toBe(true);
+    expect(control.classList.contains("gs-switch-size-lg")).toBe(true);
   });
 
   it("keeps checked and unchecked track backgrounds mutually exclusive", () => {
-    const { rerender } = render(<Switch>Notifications</Switch>);
-    let track = screen.getByRole("switch").querySelector(".gs-switch-track")!;
+    const controlledModeError = silenceConsoleErrorMatching(
+      reactControlledModeWarnings,
+    );
+    try {
+      const { rerender } = render(<Switch>Notifications</Switch>);
+      let track = screen.getByRole("switch").querySelector(".gs-switch-track")!;
 
-    expect(track.classList.contains("bg-gs-surface-mist")).toBe(true);
-    expect(track.classList.contains("bg-gs-primary")).toBe(false);
+      expect(track.getAttribute("data-checked")).toBeNull();
+      expect(track.classList.contains("gs-switch-track-checked")).toBe(false);
 
-    rerender(<Switch checked>Notifications</Switch>);
-    track = screen.getByRole("switch").querySelector(".gs-switch-track")!;
+      rerender(<Switch checked>Notifications</Switch>);
+      track = screen.getByRole("switch").querySelector(".gs-switch-track")!;
 
-    expect(track.classList.contains("bg-gs-primary")).toBe(true);
-    expect(track.classList.contains("bg-gs-surface-mist")).toBe(false);
+      expect(track.getAttribute("data-checked")).toBe("true");
+      expect(track.classList.contains("gs-switch-track-checked")).toBe(true);
+    } finally {
+      controlledModeError.mockRestore();
+    }
   });
 });

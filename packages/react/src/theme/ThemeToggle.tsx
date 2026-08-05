@@ -1,5 +1,11 @@
 import type { MouseEvent, ReactNode } from "react";
-import { Button } from "../button";
+import { clsx } from "clsx";
+import { Button, type ButtonVariant } from "../button";
+import {
+  iconToggleLayerClasses,
+  iconToggleStackClasses,
+  iconToggleStateClasses,
+} from "../shared/icon-toggle-classes";
 import { MoonIcon, SunIcon } from "../shared/theme-icons";
 import {
   useThemeToggle,
@@ -10,7 +16,7 @@ import {
 export type ThemeToggleProps = UseThemeToggleOptions & {
   className?: string | undefined;
   disabled?: boolean | undefined;
-  variant?: "primary" | "secondary" | "ghost" | "text" | undefined;
+  variant?: ButtonVariant | undefined;
   tone?: "default" | "danger" | undefined;
   size?: "sm" | "md" | "lg" | undefined;
   /** Replace the default sun/moon icon content. */
@@ -54,7 +60,7 @@ export function ThemeToggle({
       ? internalTheme.resolvedTheme
       : (theme ?? internalTheme.resolvedTheme);
   const nextLabel = resolvedTheme === "dark" ? lightLabel : darkLabel;
-  const NextIcon = resolvedTheme === "dark" ? SunIcon : MoonIcon;
+  const showLightIcon = resolvedTheme === "dark";
 
   return (
     <Button
@@ -77,7 +83,20 @@ export function ThemeToggle({
     >
       {children ?? (
         <Button.Leading>
-          <NextIcon aria-hidden="true" />
+          <span className={iconToggleStackClasses} aria-hidden="true">
+            <SunIcon
+              className={clsx(
+                iconToggleLayerClasses,
+                iconToggleStateClasses(showLightIcon),
+              )}
+            />
+            <MoonIcon
+              className={clsx(
+                iconToggleLayerClasses,
+                iconToggleStateClasses(!showLightIcon),
+              )}
+            />
+          </span>
         </Button.Leading>
       )}
     </Button>

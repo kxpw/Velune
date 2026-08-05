@@ -1,7 +1,7 @@
 {
   "name": "velune",
   "version": "0.1.0-beta.3",
-  "description": "Accessible React components and semantic Tailwind CSS utilities",
+  "description": "Accessible React components with native CSS and semantic design tokens",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -129,6 +129,11 @@
     "react": ">=18",
     "react-dom": ">=18",
     "tailwindcss": ">=4"
+  },
+  "peerDependenciesMeta": {
+    "tailwindcss": {
+      "optional": true
+    }
   },
   "main": "./dist/index.cjs",
   "module": "./dist/index.mjs",

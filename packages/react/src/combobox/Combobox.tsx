@@ -25,7 +25,7 @@ import {
 } from "../shared/compound-slot";
 import { useComposedRefs } from "../shared/compose-refs";
 import { findEnabledIndex } from "../shared/keyboard-navigation";
-import { inputFieldClasses } from "../shared/input-tailwind-classes";
+import { inputFieldClasses } from "../shared/input-classes";
 import { Portal } from "../shared/portal";
 import {
   floatingLayerStyle,
@@ -159,6 +159,7 @@ function ComboboxImpl(
     className,
     id,
     "aria-label": ariaLabel,
+    "aria-labelledby": ariaLabelledBy,
     onKeyDown,
     onBlur,
     ...props
@@ -382,7 +383,10 @@ function ComboboxImpl(
     if (!open) {
       return;
     }
-    if (activeIndex >= filteredOptions.length) {
+    if (
+      !filteredOptions[activeIndex] ||
+      filteredOptions[activeIndex]?.disabled
+    ) {
       const firstEnabled = filteredOptions.findIndex(
         (option) => !option.disabled,
       );
@@ -492,12 +496,7 @@ function ComboboxImpl(
       ref={setFloatingNode}
       className={comboboxPanelClasses}
       data-gs-overlay-branch=""
-      style={{
-        ...floatingLayerStyle,
-        minInlineSize: "var(--gs-popover-trigger-width)",
-        inlineSize: "max-content",
-        maxInlineSize: "min(100vw - 1rem, 40rem)",
-      }}
+      style={floatingLayerStyle}
     >
       <div
         ref={listboxRef}
@@ -579,7 +578,7 @@ function ComboboxImpl(
           aria-invalid={isInvalid || undefined}
           aria-required={required || undefined}
           aria-label={label?.children == null ? ariaLabel : undefined}
-          aria-labelledby={label?.children != null ? labelId : undefined}
+          aria-labelledby={label?.children != null ? labelId : ariaLabelledBy}
           aria-describedby={describedBy || undefined}
           className={comboboxInputClasses({ disabled })}
           placeholder={placeholder}

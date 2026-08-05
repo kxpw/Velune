@@ -3,16 +3,22 @@
 :root,
 .gs-theme-root[data-theme="light"],
 .gs-theme-root[data-theme="system"] {
-  --color-neutral: oklch(61.09% 0.0264 79.65deg);
-  --color-neutral-0: oklch(100% 0 0deg);
-  --color-neutral-100: oklch(93% 0.012 79.65deg);
-  --color-neutral-200: oklch(86% 0.012 79.65deg);
-  --color-neutral-300: oklch(76% 0.012 79.65deg);
-  --color-neutral-400: oklch(66% 0.012 79.65deg);
-  --color-neutral-500: oklch(56% 0.012 79.65deg);
-  --color-neutral-600: oklch(48% 0.012 79.65deg);
-  --color-neutral-700: oklch(40% 0.012 79.65deg);
-  --color-neutral-800: oklch(31% 0.012 79.65deg);
-  --color-neutral-900: oklch(22% 0.012 79.65deg);
-  --color-neutral-1000: oklch(9% 0.008 79.65deg);
+  --color-neutral: oklch(63.01% 0.0257 82.07deg);
+  --color-neutral-0: oklch(100% 0 89.88deg);
+  --color-neutral-25: oklch(99.18% 0.0045 78.3deg);
+  --color-neutral-50: oklch(98.6% 0.0073 80.72deg);
+  --color-neutral-75: oklch(98.06% 0.009 78.28deg);
+  --color-neutral-80: oklch(97.38% 0.0086 84.57deg);
+  --color-neutral-100: oklch(96.53% 0.0102 81.8deg);
+  --color-neutral-200: oklch(93.29% 0.0149 80.71deg);
+  --color-neutral-300: oklch(87.58% 0.0197 80.11deg);
+  --color-neutral-400: oklch(77.64% 0.0232 80.66deg);
+  --color-neutral-500: oklch(63.01% 0.0257 82.07deg);
+  --color-neutral-550: oklch(55.92% 0.008 88.68deg);
+  --color-neutral-560: oklch(55.44% 0.004 39.46deg);
+  --color-neutral-600: oklch(52.6% 0.006 67.7deg);
+  --color-neutral-700: oklch(38.93% 0.0134 76.45deg);
+  --color-neutral-800: oklch(29.45% 0.0099 80.65deg);
+  --color-neutral-900: oklch(22.68% 0.0041 84.59deg);
+  --color-neutral-1000: var(--color-neutral-900);
 }

@@ -1,0 +1,945 @@
+@layer components {
+  .gs-box {
+    box-sizing: border-box;
+  }
+
+  .gs-box[data-padding="0"],
+  .gs-box-padding-0 {
+    padding: var(--space-0);
+  }
+
+  .gs-box[data-padding="1"],
+  .gs-box-padding-1 {
+    padding: var(--space-1);
+  }
+
+  .gs-box[data-padding="2"],
+  .gs-box-padding-2 {
+    padding: var(--space-2);
+  }
+
+  .gs-box[data-padding="3"],
+  .gs-box-padding-3 {
+    padding: var(--space-3);
+  }
+
+  .gs-box[data-padding="4"],
+  .gs-box-padding-4 {
+    padding: var(--space-4);
+  }
+
+  .gs-box[data-padding="5"],
+  .gs-box-padding-5 {
+    padding: var(--space-5);
+  }
+
+  .gs-box[data-padding="6"],
+  .gs-box-padding-6 {
+    padding: var(--space-6);
+  }
+
+  .gs-box[data-padding="7"],
+  .gs-box-padding-7 {
+    padding: var(--space-7);
+  }
+
+  .gs-box[data-padding="8"],
+  .gs-box-padding-8 {
+    padding: var(--space-8);
+  }
+
+  .gs-box[data-padding="9"],
+  .gs-box-padding-9 {
+    padding: var(--space-9);
+  }
+
+  .gs-box[data-padding="10"],
+  .gs-box-padding-10 {
+    padding: var(--space-10);
+  }
+
+  .gs-box[data-padding="11"],
+  .gs-box-padding-11 {
+    padding: var(--space-11);
+  }
+
+  .gs-box[data-padding="12"],
+  .gs-box-padding-12 {
+    padding: var(--space-12);
+  }
+
+  .gs-box[data-padding="16"],
+  .gs-box-padding-16 {
+    padding: var(--space-16);
+  }
+
+  .gs-box[data-padding="20"],
+  .gs-box-padding-20 {
+    padding: var(--space-20);
+  }
+
+  .gs-box[data-margin="0"],
+  .gs-box-margin-0 {
+    margin: var(--space-0);
+  }
+
+  .gs-box[data-margin="1"],
+  .gs-box-margin-1 {
+    margin: var(--space-1);
+  }
+
+  .gs-box[data-margin="2"],
+  .gs-box-margin-2 {
+    margin: var(--space-2);
+  }
+
+  .gs-box[data-margin="3"],
+  .gs-box-margin-3 {
+    margin: var(--space-3);
+  }
+
+  .gs-box[data-margin="4"],
+  .gs-box-margin-4 {
+    margin: var(--space-4);
+  }
+
+  .gs-box[data-margin="5"],
+  .gs-box-margin-5 {
+    margin: var(--space-5);
+  }
+
+  .gs-box[data-margin="6"],
+  .gs-box-margin-6 {
+    margin: var(--space-6);
+  }
+
+  .gs-box[data-margin="7"],
+  .gs-box-margin-7 {
+    margin: var(--space-7);
+  }
+
+  .gs-box[data-margin="8"],
+  .gs-box-margin-8 {
+    margin: var(--space-8);
+  }
+
+  .gs-box[data-margin="9"],
+  .gs-box-margin-9 {
+    margin: var(--space-9);
+  }
+
+  .gs-box[data-margin="10"],
+  .gs-box-margin-10 {
+    margin: var(--space-10);
+  }
+
+  .gs-box[data-margin="11"],
+  .gs-box-margin-11 {
+    margin: var(--space-11);
+  }
+
+  .gs-box[data-margin="12"],
+  .gs-box-margin-12 {
+    margin: var(--space-12);
+  }
+
+  .gs-box[data-margin="16"],
+  .gs-box-margin-16 {
+    margin: var(--space-16);
+  }
+
+  .gs-box[data-margin="20"],
+  .gs-box-margin-20 {
+    margin: var(--space-20);
+  }
+
+  .gs-box[data-display="block"],
+  .gs-box-display-block {
+    display: block;
+  }
+
+  .gs-box[data-display="inline"],
+  .gs-box-display-inline {
+    display: inline;
+  }
+
+  .gs-box[data-display="inline-block"],
+  .gs-box-display-inline-block {
+    display: inline-block;
+  }
+
+  .gs-box[data-display="flex"],
+  .gs-box-display-flex {
+    display: flex;
+  }
+
+  .gs-box[data-display="inline-flex"],
+  .gs-box-display-inline-flex {
+    display: inline-flex;
+  }
+
+  .gs-box[data-display="grid"],
+  .gs-box-display-grid {
+    display: grid;
+  }
+
+  .gs-box[data-display="none"],
+  .gs-box-display-none {
+    display: none;
+  }
+
+  /* Mirrors the --breakpoint-sm design token; custom properties are not valid in media conditions. */
+  @media (width >= 40rem) {
+    .gs-box-padding-sm-0 {
+      padding: var(--space-0);
+    }
+
+    .gs-box-padding-sm-1 {
+      padding: var(--space-1);
+    }
+
+    .gs-box-padding-sm-2 {
+      padding: var(--space-2);
+    }
+
+    .gs-box-padding-sm-3 {
+      padding: var(--space-3);
+    }
+
+    .gs-box-padding-sm-4 {
+      padding: var(--space-4);
+    }
+
+    .gs-box-padding-sm-5 {
+      padding: var(--space-5);
+    }
+
+    .gs-box-padding-sm-6 {
+      padding: var(--space-6);
+    }
+
+    .gs-box-padding-sm-7 {
+      padding: var(--space-7);
+    }
+
+    .gs-box-padding-sm-8 {
+      padding: var(--space-8);
+    }
+
+    .gs-box-padding-sm-9 {
+      padding: var(--space-9);
+    }
+
+    .gs-box-padding-sm-10 {
+      padding: var(--space-10);
+    }
+
+    .gs-box-padding-sm-11 {
+      padding: var(--space-11);
+    }
+
+    .gs-box-padding-sm-12 {
+      padding: var(--space-12);
+    }
+
+    .gs-box-padding-sm-16 {
+      padding: var(--space-16);
+    }
+
+    .gs-box-padding-sm-20 {
+      padding: var(--space-20);
+    }
+
+    .gs-box-margin-sm-0 {
+      margin: var(--space-0);
+    }
+
+    .gs-box-margin-sm-1 {
+      margin: var(--space-1);
+    }
+
+    .gs-box-margin-sm-2 {
+      margin: var(--space-2);
+    }
+
+    .gs-box-margin-sm-3 {
+      margin: var(--space-3);
+    }
+
+    .gs-box-margin-sm-4 {
+      margin: var(--space-4);
+    }
+
+    .gs-box-margin-sm-5 {
+      margin: var(--space-5);
+    }
+
+    .gs-box-margin-sm-6 {
+      margin: var(--space-6);
+    }
+
+    .gs-box-margin-sm-7 {
+      margin: var(--space-7);
+    }
+
+    .gs-box-margin-sm-8 {
+      margin: var(--space-8);
+    }
+
+    .gs-box-margin-sm-9 {
+      margin: var(--space-9);
+    }
+
+    .gs-box-margin-sm-10 {
+      margin: var(--space-10);
+    }
+
+    .gs-box-margin-sm-11 {
+      margin: var(--space-11);
+    }
+
+    .gs-box-margin-sm-12 {
+      margin: var(--space-12);
+    }
+
+    .gs-box-margin-sm-16 {
+      margin: var(--space-16);
+    }
+
+    .gs-box-margin-sm-20 {
+      margin: var(--space-20);
+    }
+
+    .gs-box-display-sm-block {
+      display: block;
+    }
+
+    .gs-box-display-sm-inline {
+      display: inline;
+    }
+
+    .gs-box-display-sm-inline-block {
+      display: inline-block;
+    }
+
+    .gs-box-display-sm-flex {
+      display: flex;
+    }
+
+    .gs-box-display-sm-inline-flex {
+      display: inline-flex;
+    }
+
+    .gs-box-display-sm-grid {
+      display: grid;
+    }
+
+    .gs-box-display-sm-none {
+      display: none;
+    }
+  }
+
+  /* Mirrors the --breakpoint-md design token; custom properties are not valid in media conditions. */
+  @media (width >= 48rem) {
+    .gs-box-padding-md-0 {
+      padding: var(--space-0);
+    }
+
+    .gs-box-padding-md-1 {
+      padding: var(--space-1);
+    }
+
+    .gs-box-padding-md-2 {
+      padding: var(--space-2);
+    }
+
+    .gs-box-padding-md-3 {
+      padding: var(--space-3);
+    }
+
+    .gs-box-padding-md-4 {
+      padding: var(--space-4);
+    }
+
+    .gs-box-padding-md-5 {
+      padding: var(--space-5);
+    }
+
+    .gs-box-padding-md-6 {
+      padding: var(--space-6);
+    }
+
+    .gs-box-padding-md-7 {
+      padding: var(--space-7);
+    }
+
+    .gs-box-padding-md-8 {
+      padding: var(--space-8);
+    }
+
+    .gs-box-padding-md-9 {
+      padding: var(--space-9);
+    }
+
+    .gs-box-padding-md-10 {
+      padding: var(--space-10);
+    }
+
+    .gs-box-padding-md-11 {
+      padding: var(--space-11);
+    }
+
+    .gs-box-padding-md-12 {
+      padding: var(--space-12);
+    }
+
+    .gs-box-padding-md-16 {
+      padding: var(--space-16);
+    }
+
+    .gs-box-padding-md-20 {
+      padding: var(--space-20);
+    }
+
+    .gs-box-margin-md-0 {
+      margin: var(--space-0);
+    }
+
+    .gs-box-margin-md-1 {
+      margin: var(--space-1);
+    }
+
+    .gs-box-margin-md-2 {
+      margin: var(--space-2);
+    }
+
+    .gs-box-margin-md-3 {
+      margin: var(--space-3);
+    }
+
+    .gs-box-margin-md-4 {
+      margin: var(--space-4);
+    }
+
+    .gs-box-margin-md-5 {
+      margin: var(--space-5);
+    }
+
+    .gs-box-margin-md-6 {
+      margin: var(--space-6);
+    }
+
+    .gs-box-margin-md-7 {
+      margin: var(--space-7);
+    }
+
+    .gs-box-margin-md-8 {
+      margin: var(--space-8);
+    }
+
+    .gs-box-margin-md-9 {
+      margin: var(--space-9);
+    }
+
+    .gs-box-margin-md-10 {
+      margin: var(--space-10);
+    }
+
+    .gs-box-margin-md-11 {
+      margin: var(--space-11);
+    }
+
+    .gs-box-margin-md-12 {
+      margin: var(--space-12);
+    }
+
+    .gs-box-margin-md-16 {
+      margin: var(--space-16);
+    }
+
+    .gs-box-margin-md-20 {
+      margin: var(--space-20);
+    }
+
+    .gs-box-display-md-block {
+      display: block;
+    }
+
+    .gs-box-display-md-inline {
+      display: inline;
+    }
+
+    .gs-box-display-md-inline-block {
+      display: inline-block;
+    }
+
+    .gs-box-display-md-flex {
+      display: flex;
+    }
+
+    .gs-box-display-md-inline-flex {
+      display: inline-flex;
+    }
+
+    .gs-box-display-md-grid {
+      display: grid;
+    }
+
+    .gs-box-display-md-none {
+      display: none;
+    }
+  }
+
+  /* Mirrors the --breakpoint-lg design token; custom properties are not valid in media conditions. */
+  @media (width >= 64rem) {
+    .gs-box-padding-lg-0 {
+      padding: var(--space-0);
+    }
+
+    .gs-box-padding-lg-1 {
+      padding: var(--space-1);
+    }
+
+    .gs-box-padding-lg-2 {
+      padding: var(--space-2);
+    }
+
+    .gs-box-padding-lg-3 {
+      padding: var(--space-3);
+    }
+
+    .gs-box-padding-lg-4 {
+      padding: var(--space-4);
+    }
+
+    .gs-box-padding-lg-5 {
+      padding: var(--space-5);
+    }
+
+    .gs-box-padding-lg-6 {
+      padding: var(--space-6);
+    }
+
+    .gs-box-padding-lg-7 {
+      padding: var(--space-7);
+    }
+
+    .gs-box-padding-lg-8 {
+      padding: var(--space-8);
+    }
+
+    .gs-box-padding-lg-9 {
+      padding: var(--space-9);
+    }
+
+    .gs-box-padding-lg-10 {
+      padding: var(--space-10);
+    }
+
+    .gs-box-padding-lg-11 {
+      padding: var(--space-11);
+    }
+
+    .gs-box-padding-lg-12 {
+      padding: var(--space-12);
+    }
+
+    .gs-box-padding-lg-16 {
+      padding: var(--space-16);
+    }
+
+    .gs-box-padding-lg-20 {
+      padding: var(--space-20);
+    }
+
+    .gs-box-margin-lg-0 {
+      margin: var(--space-0);
+    }
+
+    .gs-box-margin-lg-1 {
+      margin: var(--space-1);
+    }
+
+    .gs-box-margin-lg-2 {
+      margin: var(--space-2);
+    }
+
+    .gs-box-margin-lg-3 {
+      margin: var(--space-3);
+    }
+
+    .gs-box-margin-lg-4 {
+      margin: var(--space-4);
+    }
+
+    .gs-box-margin-lg-5 {
+      margin: var(--space-5);
+    }
+
+    .gs-box-margin-lg-6 {
+      margin: var(--space-6);
+    }
+
+    .gs-box-margin-lg-7 {
+      margin: var(--space-7);
+    }
+
+    .gs-box-margin-lg-8 {
+      margin: var(--space-8);
+    }
+
+    .gs-box-margin-lg-9 {
+      margin: var(--space-9);
+    }
+
+    .gs-box-margin-lg-10 {
+      margin: var(--space-10);
+    }
+
+    .gs-box-margin-lg-11 {
+      margin: var(--space-11);
+    }
+
+    .gs-box-margin-lg-12 {
+      margin: var(--space-12);
+    }
+
+    .gs-box-margin-lg-16 {
+      margin: var(--space-16);
+    }
+
+    .gs-box-margin-lg-20 {
+      margin: var(--space-20);
+    }
+
+    .gs-box-display-lg-block {
+      display: block;
+    }
+
+    .gs-box-display-lg-inline {
+      display: inline;
+    }
+
+    .gs-box-display-lg-inline-block {
+      display: inline-block;
+    }
+
+    .gs-box-display-lg-flex {
+      display: flex;
+    }
+
+    .gs-box-display-lg-inline-flex {
+      display: inline-flex;
+    }
+
+    .gs-box-display-lg-grid {
+      display: grid;
+    }
+
+    .gs-box-display-lg-none {
+      display: none;
+    }
+  }
+
+  /* Mirrors the --breakpoint-xl design token; custom properties are not valid in media conditions. */
+  @media (width >= 80rem) {
+    .gs-box-padding-xl-0 {
+      padding: var(--space-0);
+    }
+
+    .gs-box-padding-xl-1 {
+      padding: var(--space-1);
+    }
+
+    .gs-box-padding-xl-2 {
+      padding: var(--space-2);
+    }
+
+    .gs-box-padding-xl-3 {
+      padding: var(--space-3);
+    }
+
+    .gs-box-padding-xl-4 {
+      padding: var(--space-4);
+    }
+
+    .gs-box-padding-xl-5 {
+      padding: var(--space-5);
+    }
+
+    .gs-box-padding-xl-6 {
+      padding: var(--space-6);
+    }
+
+    .gs-box-padding-xl-7 {
+      padding: var(--space-7);
+    }
+
+    .gs-box-padding-xl-8 {
+      padding: var(--space-8);
+    }
+
+    .gs-box-padding-xl-9 {
+      padding: var(--space-9);
+    }
+
+    .gs-box-padding-xl-10 {
+      padding: var(--space-10);
+    }
+
+    .gs-box-padding-xl-11 {
+      padding: var(--space-11);
+    }
+
+    .gs-box-padding-xl-12 {
+      padding: var(--space-12);
+    }
+
+    .gs-box-padding-xl-16 {
+      padding: var(--space-16);
+    }
+
+    .gs-box-padding-xl-20 {
+      padding: var(--space-20);
+    }
+
+    .gs-box-margin-xl-0 {
+      margin: var(--space-0);
+    }
+
+    .gs-box-margin-xl-1 {
+      margin: var(--space-1);
+    }
+
+    .gs-box-margin-xl-2 {
+      margin: var(--space-2);
+    }
+
+    .gs-box-margin-xl-3 {
+      margin: var(--space-3);
+    }
+
+    .gs-box-margin-xl-4 {
+      margin: var(--space-4);
+    }
+
+    .gs-box-margin-xl-5 {
+      margin: var(--space-5);
+    }
+
+    .gs-box-margin-xl-6 {
+      margin: var(--space-6);
+    }
+
+    .gs-box-margin-xl-7 {
+      margin: var(--space-7);
+    }
+
+    .gs-box-margin-xl-8 {
+      margin: var(--space-8);
+    }
+
+    .gs-box-margin-xl-9 {
+      margin: var(--space-9);
+    }
+
+    .gs-box-margin-xl-10 {
+      margin: var(--space-10);
+    }
+
+    .gs-box-margin-xl-11 {
+      margin: var(--space-11);
+    }
+
+    .gs-box-margin-xl-12 {
+      margin: var(--space-12);
+    }
+
+    .gs-box-margin-xl-16 {
+      margin: var(--space-16);
+    }
+
+    .gs-box-margin-xl-20 {
+      margin: var(--space-20);
+    }
+
+    .gs-box-display-xl-block {
+      display: block;
+    }
+
+    .gs-box-display-xl-inline {
+      display: inline;
+    }
+
+    .gs-box-display-xl-inline-block {
+      display: inline-block;
+    }
+
+    .gs-box-display-xl-flex {
+      display: flex;
+    }
+
+    .gs-box-display-xl-inline-flex {
+      display: inline-flex;
+    }
+
+    .gs-box-display-xl-grid {
+      display: grid;
+    }
+
+    .gs-box-display-xl-none {
+      display: none;
+    }
+  }
+
+  /* Mirrors the --breakpoint-2xl design token; custom properties are not valid in media conditions. */
+  @media (width >= 96rem) {
+    .gs-box-padding-2xl-0 {
+      padding: var(--space-0);
+    }
+
+    .gs-box-padding-2xl-1 {
+      padding: var(--space-1);
+    }
+
+    .gs-box-padding-2xl-2 {
+      padding: var(--space-2);
+    }
+
+    .gs-box-padding-2xl-3 {
+      padding: var(--space-3);
+    }
+
+    .gs-box-padding-2xl-4 {
+      padding: var(--space-4);
+    }
+
+    .gs-box-padding-2xl-5 {
+      padding: var(--space-5);
+    }
+
+    .gs-box-padding-2xl-6 {
+      padding: var(--space-6);
+    }
+
+    .gs-box-padding-2xl-7 {
+      padding: var(--space-7);
+    }
+
+    .gs-box-padding-2xl-8 {
+      padding: var(--space-8);
+    }
+
+    .gs-box-padding-2xl-9 {
+      padding: var(--space-9);
+    }
+
+    .gs-box-padding-2xl-10 {
+      padding: var(--space-10);
+    }
+
+    .gs-box-padding-2xl-11 {
+      padding: var(--space-11);
+    }
+
+    .gs-box-padding-2xl-12 {
+      padding: var(--space-12);
+    }
+
+    .gs-box-padding-2xl-16 {
+      padding: var(--space-16);
+    }
+
+    .gs-box-padding-2xl-20 {
+      padding: var(--space-20);
+    }
+
+    .gs-box-margin-2xl-0 {
+      margin: var(--space-0);
+    }
+
+    .gs-box-margin-2xl-1 {
+      margin: var(--space-1);
+    }
+
+    .gs-box-margin-2xl-2 {
+      margin: var(--space-2);
+    }
+
+    .gs-box-margin-2xl-3 {
+      margin: var(--space-3);
+    }
+
+    .gs-box-margin-2xl-4 {
+      margin: var(--space-4);
+    }
+
+    .gs-box-margin-2xl-5 {
+      margin: var(--space-5);
+    }
+
+    .gs-box-margin-2xl-6 {
+      margin: var(--space-6);
+    }
+
+    .gs-box-margin-2xl-7 {
+      margin: var(--space-7);
+    }
+
+    .gs-box-margin-2xl-8 {
+      margin: var(--space-8);
+    }
+
+    .gs-box-margin-2xl-9 {
+      margin: var(--space-9);
+    }
+
+    .gs-box-margin-2xl-10 {
+      margin: var(--space-10);
+    }
+
+    .gs-box-margin-2xl-11 {
+      margin: var(--space-11);
+    }
+
+    .gs-box-margin-2xl-12 {
+      margin: var(--space-12);
+    }
+
+    .gs-box-margin-2xl-16 {
+      margin: var(--space-16);
+    }
+
+    .gs-box-margin-2xl-20 {
+      margin: var(--space-20);
+    }
+
+    .gs-box-display-2xl-block {
+      display: block;
+    }
+
+    .gs-box-display-2xl-inline {
+      display: inline;
+    }
+
+    .gs-box-display-2xl-inline-block {
+      display: inline-block;
+    }
+
+    .gs-box-display-2xl-flex {
+      display: flex;
+    }
+
+    .gs-box-display-2xl-inline-flex {
+      display: inline-flex;
+    }
+
+    .gs-box-display-2xl-grid {
+      display: grid;
+    }
+
+    .gs-box-display-2xl-none {
+      display: none;
+    }
+  }
+}

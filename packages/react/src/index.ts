@@ -187,7 +187,7 @@ export type {
   DialogTitleProps,
 } from "./dialog";
 export { Pagination } from "./pagination";
-export type { PaginationProps } from "./pagination";
+export type { PaginationProps, PaginationVariant } from "./pagination";
 export { Popover } from "./popover";
 export type {
   PopoverContentProps,
@@ -240,7 +240,12 @@ export type { SpinnerProps, SpinnerSize, SpinnerTone } from "./spinner";
 export { Stack } from "./stack";
 export type { StackProps } from "./stack";
 export { Switch } from "./switch";
-export type { SwitchDescriptionProps, SwitchProps, SwitchSize } from "./switch";
+export type {
+  SwitchDescriptionProps,
+  SwitchErrorMessageProps,
+  SwitchProps,
+  SwitchSize,
+} from "./switch";
 export { Table } from "./table";
 export type {
   TableAlign,

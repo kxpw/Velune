@@ -4,8 +4,10 @@
 .gs-theme-root[data-theme="light"],
 .gs-theme-root[data-theme="system"] {
   --radius-none: 0;
-  --radius-xs: 8px;
-  --radius-sm: 10px;
-  --radius-lg: 24px;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
   --radius-full: 9999px;
 }

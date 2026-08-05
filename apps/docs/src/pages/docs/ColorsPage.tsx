@@ -1,11 +1,5 @@
 import { Box, Flex, Tag, Text } from "velune/react";
-import {
-  DocCallout,
-  DocCode,
-  DocSection,
-  DocsShell,
-  sectionSlug,
-} from "./DocsShell";
+import { DocCallout, DocCode, DocSection, DocsShell } from "./DocsShell";
 
 type ColorRole = {
   name: string;
@@ -18,7 +12,7 @@ const colorRoles: ColorRole[] = [
   {
     name: "Accent",
     description:
-      "The single product accent for focus, selection, and the most important action.",
+      "The product accent marks focus, selection, and the highest-priority action.",
     swatches: [
       { label: "Primary", token: "--color-primary" },
       { label: "Strong", token: "--color-primary-strong" },
@@ -28,7 +22,7 @@ const colorRoles: ColorRole[] = [
   {
     name: "Surfaces",
     description:
-      "Canvas and layered surfaces establish hierarchy through lightness rather than decorative color.",
+      "Canvas and layered surfaces establish depth through lightness instead of decorative color.",
     swatches: [
       { label: "Canvas", token: "--color-canvas" },
       { label: "Surface", token: "--color-surface" },
@@ -45,18 +39,22 @@ const colorRoles: ColorRole[] = [
   {
     name: "Foreground",
     description:
-      "Primary, secondary, and accent text roles adapt to the active theme and background.",
+      "Primary, secondary, and accent text roles adapt to the active theme and surface.",
     swatches: [
       { label: "Primary", token: "--color-text-primary" },
       { label: "Secondary", token: "--color-text-secondary" },
       { label: "Accent", token: "--color-text-accent" },
     ],
-    utilities: ["text-gs-text", "text-gs-text-secondary", "text-gs-text-accent"],
+    utilities: [
+      "text-gs-text",
+      "text-gs-text-secondary",
+      "text-gs-text-accent",
+    ],
   },
   {
     name: "Status",
     description:
-      "Reserved semantic colors communicate outcomes and risk without replacing text labels.",
+      "Status colors communicate outcomes and risk. Pair them with text or an icon, never color alone.",
     swatches: [
       { label: "Success", token: "--color-success" },
       { label: "Warning", token: "--color-warning" },
@@ -73,7 +71,7 @@ const colorRoles: ColorRole[] = [
   {
     name: "Borders",
     description:
-      "Quiet boundaries structure content; focus borders remain visually distinct and accessible.",
+      "Quiet boundaries structure content while focus borders remain distinct and accessible.",
     swatches: [
       { label: "Default", token: "--color-border-default" },
       { label: "Strong", token: "--color-border-strong" },
@@ -87,63 +85,55 @@ const colorRoles: ColorRole[] = [
   },
 ];
 
-function ColorRoleRow({ role }: { role: ColorRole }) {
+function ColorRoleSection({ role }: { role: ColorRole }) {
   return (
-    <Box
-      as="section"
-      id={sectionSlug(role.name)}
-      className="scroll-mt-24 rounded-gs-sm bg-gs-surface-mist p-gs-5"
-    >
-      <Box display="grid" className="gap-gs-5 md:grid-cols-[180px_minmax(0,1fr)]">
-        <Box>
-          <Text as="h2" size="md" weight="medium" className="tracking-tight">
-            {role.name}
-          </Text>
-          <Text as="p" size="sm" tone="muted" className="mt-gs-2 leading-6">
-            {role.description}
-          </Text>
-        </Box>
-        <Box className="min-w-gs-0">
-          <Box display="grid" className="grid-cols-2 gap-gs-2 sm:grid-cols-4">
-            {role.swatches.map((swatch) => (
-              <Box key={swatch.token} className="min-w-gs-0">
-                <Box
-                  className="h-gs-16 rounded-gs-xs border border-gs-border-default"
-                  style={{ background: `var(${swatch.token})` }}
-                />
-                <Text as="p" size="xs" weight="medium" className="mt-gs-2">
-                  {swatch.label}
-                </Text>
-                <Text
-                  as="code"
-                  family="mono"
-                  size="2xs"
-                  tone="muted"
-                  className="mt-gs-1 block truncate"
-                >
-                  {swatch.token}
-                </Text>
-              </Box>
-            ))}
+    <DocSection title={role.name} description={role.description}>
+      <Box
+        display="grid"
+        className="grid-cols-1 gap-x-gs-3 gap-y-gs-6 sm:grid-cols-2 lg:grid-cols-4"
+      >
+        {role.swatches.map((swatch) => (
+          <Box key={swatch.token} className="min-w-gs-0">
+            <Box
+              role="img"
+              aria-label={`${swatch.label} color using ${swatch.token}`}
+              className="h-gs-16 rounded-gs-xs border border-gs-border-default"
+              style={{ background: `var(${swatch.token})` }}
+            />
+            <Text as="p" size="sm" weight="medium" className="mt-gs-2">
+              {swatch.label}
+            </Text>
+            <Text
+              as="code"
+              family="mono"
+              size="2xs"
+              tone="muted"
+              className="mt-gs-1 block whitespace-nowrap"
+            >
+              {swatch.token}
+            </Text>
           </Box>
-          <Flex gap="2" wrap className="mt-gs-4">
-            {role.utilities.map((utility) => (
-              <Tag key={utility} size="sm" tone="muted">
-                {utility}
-              </Tag>
-            ))}
-          </Flex>
-        </Box>
+        ))}
       </Box>
-    </Box>
+      <Flex align="center" gap="2" wrap className="mt-gs-5 border-t border-gs-border-default pt-gs-4">
+        <Text as="span" size="xs" tone="muted">
+          Utilities
+        </Text>
+        {role.utilities.map((utility) => (
+          <Tag key={utility} size="sm" tone="muted">
+            {utility}
+          </Tag>
+        ))}
+      </Flex>
+    </DocSection>
   );
 }
 
 export function ColorsPage() {
   return (
     <DocsShell
-      title="Colors"
-      description="Velune colors express semantic intent. Components consume a compact set of roles that remain stable across light, dark, and high-contrast themes."
+      title="Semantic color"
+      description="Use stable color roles instead of palette values so components remain legible across light, dark, and high-contrast themes."
       previous="/docs/quick-start"
       next="/docs/theme"
       toc={[
@@ -153,24 +143,23 @@ export function ColorsPage() {
         "Status",
         "Borders",
         "Use colors",
-        "Customize a theme",
+        "Customize color",
       ]}
     >
       <DocCallout>
-        Prefer semantic utilities and component tones. Raw CSS variables are the
-        customization contract, not the default authoring syntax inside React
-        components.
+        Prefer component tones and semantic utilities in product code. CSS
+        variables are the customization contract for themes.
       </DocCallout>
 
-      <Box display="grid" className="mt-gs-10 gap-gs-3">
+      <Box className="mt-gs-12">
         {colorRoles.map((role) => (
-          <ColorRoleRow key={role.name} role={role} />
+          <ColorRoleSection key={role.name} role={role} />
         ))}
       </Box>
 
       <DocSection
         title="Use colors"
-        description="Utilities keep property and semantic intent visible without repeating token names."
+        description="Semantic utilities make the property and its intent visible at the call site."
       >
         <DocCode
           code={`<Box className="border border-gs-border-default bg-gs-surface p-gs-4">
@@ -182,8 +171,8 @@ export function ColorsPage() {
       </DocSection>
 
       <DocSection
-        title="Customize a theme"
-        description="Override public semantic variables at an application scope; component variables continue to derive from them."
+        title="Customize color"
+        description="Override public semantic variables at an application scope. Component variables continue to derive from them."
       >
         <DocCode
           language="css"

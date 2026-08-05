@@ -11,9 +11,21 @@ export const Default = {
   render: () => (
     <AspectRatio
       ratio="16/9"
-      className="max-w-md rounded-gs-sm bg-gs-surface-mist"
+      style={{
+        maxInlineSize: 448,
+        borderRadius: "var(--radius-sm)",
+        background: "var(--color-surface-mist)",
+      }}
     >
-      <div className="flex items-center justify-center text-gs-sm text-gs-text-secondary">
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          color: "var(--color-text-secondary)",
+          fontSize: "var(--font-size-sm)",
+        }}
+      >
         16:9
       </div>
     </AspectRatio>

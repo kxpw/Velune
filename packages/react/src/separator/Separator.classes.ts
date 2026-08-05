@@ -6,11 +6,9 @@ import type {
 } from "./Separator.types";
 
 export const variantClasses: Record<SeparatorVariant, string> = {
-  default: "[--gs-divider-color:var(--color-border-default)]",
-  muted:
-    "[--gs-divider-color:color-mix(in_oklab,var(--color-border-default)_75%,transparent)]",
-  subtle:
-    "[--gs-divider-color:color-mix(in_oklab,var(--color-border-default)_50%,transparent)]",
+  default: "gs-divider-variant-default",
+  muted: "gs-divider-variant-muted",
+  subtle: "gs-divider-variant-subtle",
 };
 
 export type SeparatorClassesOptions = {
@@ -34,26 +32,14 @@ export function dividerClasses({
   hasContent = false,
 }: SeparatorClassesOptions = {}): string {
   return clsx(
-    "gs-divider m-gs-0 flex self-stretch items-center text-gs-xs font-gs-medium leading-gs-none text-gs-text-secondary before:min-w-gs-3 before:flex-auto before:border-0 before:border-gs-divider before:content-[''] after:min-w-gs-3 after:flex-auto after:border-0 after:border-gs-divider after:content-['']",
+    "gs-divider",
     variantClasses[variant],
-    orientation === "horizontal" &&
-      "my-gs-1 w-full before:[border-block-start-width:var(--control-border-width)] before:[border-block-start-style:solid] after:[border-block-start-width:var(--control-border-width)] after:[border-block-start-style:solid]",
-    orientation === "horizontal" &&
-      dashed &&
-      "before:[border-block-start-style:dashed] after:[border-block-start-style:dashed]",
-    orientation === "horizontal" &&
-      !hasContent &&
-      "before:min-w-full after:hidden",
-    orientation === "vertical" &&
-      "mx-gs-1 inline-flex min-h-gs-6 w-auto flex-col self-stretch [border-inline-start:var(--control-border-width)_solid_var(--gs-divider-color)] before:hidden after:hidden",
-    orientation === "vertical" &&
-      dashed &&
-      "[border-inline-start-style:dashed]",
-    hasContent && align === "start" && "before:grow-0 before:basis-4",
-    hasContent && align === "end" && "after:grow-0 after:basis-4",
+    `gs-divider-orientation-${orientation}`,
+    dashed && "gs-divider-dashed",
+    hasContent ? "gs-divider-with-content" : "gs-divider-without-content",
+    hasContent && `gs-divider-align-${align}`,
   );
 }
 
 /** Classes for the inline label rendered between the divider rules. */
-export const dividerContentClasses =
-  "gs-divider-content shrink-0 whitespace-nowrap px-gs-3 text-inherit";
+export const dividerContentClasses = "gs-divider-content";

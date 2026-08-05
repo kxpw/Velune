@@ -15,7 +15,7 @@ import {
   PaginationHideOnSinglePagePreview,
 } from "../demos";
 
-export function NavigationExampleVariants({
+export function getNavigationExampleVariant({
   entry,
   exampleId,
 }: {
@@ -190,6 +190,7 @@ export function NavigationExampleVariants({
             <Tabs.Trigger value="activity">Activity</Tabs.Trigger>
           </Tabs.List>
           <Tabs.Content value="overview">Project overview</Tabs.Content>
+          <Tabs.Content value="activity">Recent project activity</Tabs.Content>
         </Tabs>
       );
     case "tabs:vertical":

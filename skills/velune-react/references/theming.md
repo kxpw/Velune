@@ -4,7 +4,7 @@
 
 - Theme provider
 - ThemeToggle and useThemeToggle
-- Semantic utilities
+- Optional semantic utilities
 - CSS variable overrides
 - Generated themes
 - Theme verification
@@ -90,7 +90,11 @@ export function CustomThemeToggle() {
 
 Hook surface: `theme`, `resolvedTheme`, `setTheme`, `toggleTheme`. Options: `defaultTheme`, `storageKey`, `persist`, `applyToDocument`.
 
-## Semantic Utilities
+## Optional Semantic Utilities
+
+The component library does not require Tailwind. When an application already
+uses Tailwind CSS 4, importing `velune/react/tailwind.css` enables namespaced
+utilities for application layout and decoration:
 
 Use concise property-aware Velune names:
 
@@ -126,7 +130,8 @@ Override public semantic variables in a scoped root:
 }
 ```
 
-Velune maps these variables to namespaced Tailwind utilities in `velune/react/tailwind.css`. Keep CSS variable names semantic and utility names namespaced.
+The optional adapter maps these variables to namespaced Tailwind utilities.
+Keep CSS variable names semantic and utility names namespaced.
 
 Do not replace fixed semantic utilities with arbitrary values:
 

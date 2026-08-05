@@ -16,8 +16,9 @@ import {
 import {
   inputFieldClasses,
   inputLabelSizeClasses,
-} from "../shared/input-tailwind-classes";
+} from "../shared/input-classes";
 import { FieldChrome, getFieldDescribedBy } from "../shared/field-chrome";
+import { useNativeFormReset } from "../shared/native-form-control";
 import type {
   TextAreaAutosize,
   TextAreaDescriptionProps,
@@ -193,15 +194,11 @@ function TextAreaImpl(
     currentValue,
   ]);
 
-  useIsomorphicLayoutEffect(() => {
-    const form = localRef.current?.form;
-    if (!form || isControlled) {
-      return;
-    }
-    const handleReset = () => setCurrentValue(initialValueRef.current);
-    form.addEventListener("reset", handleReset);
-    return () => form.removeEventListener("reset", handleReset);
-  }, [isControlled, textAreaDomProps.form, setCurrentValue]);
+  useNativeFormReset(localRef, {
+    enabled: !isControlled,
+    form: textAreaDomProps.form,
+    onReset: () => setCurrentValue(initialValueRef.current),
+  });
 
   const handleChange = (event: ChangeEvent<HTMLTextAreaElement>) => {
     setCurrentValue(event.currentTarget.value);
@@ -264,6 +261,8 @@ function TextAreaImpl(
         maxLength={maxLength}
         aria-invalid={isInvalid || undefined}
         aria-describedby={describedBy || undefined}
+        data-resize={autosizeConfig.enabled ? "none" : resize}
+        data-autosize={autosizeConfig.enabled ? "true" : undefined}
         className={textAreaControlClasses({
           resize,
           autosize: autosizeConfig.enabled,

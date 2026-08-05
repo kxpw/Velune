@@ -1,12 +1,6 @@
 // @vitest-environment jsdom
 
-import {
-  act,
-  cleanup,
-  fireEvent,
-  render,
-  waitFor,
-} from "@testing-library/react";
+import { cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import { createRef } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Dialog } from "./Dialog";
@@ -147,7 +141,7 @@ describe("Dialog", () => {
     expect(content.contains(document.activeElement)).toBe(true);
   });
 
-  it("preserves consumer styles without losing its overlay layer", async () => {
+  it("preserves consumer styles and stable modal regions", async () => {
     render(
       <Dialog open style={{ backgroundColor: "red", zIndex: 1 }}>
         <Dialog.Content>Dialog</Dialog.Content>
@@ -158,16 +152,12 @@ describe("Dialog", () => {
       const root = document.querySelector<HTMLElement>(".gs-modal")!;
       expect(root.style.backgroundColor).toBe("red");
       expect(root.style.zIndex).toContain("var(--z-modal)");
-      expect(root.classList.contains("fixed")).toBe(true);
-      expect(
-        root
-          .querySelector(".gs-modal-overlay")
-          ?.classList.contains("animate-gs-modal-overlay-in"),
-      ).toBe(true);
+      expect(root.classList.contains("gs-modal")).toBe(true);
+      expect(root.querySelector(".gs-modal-overlay")).not.toBeNull();
     });
   });
 
-  it("maps fullscreen content to Tailwind ancestor variants", async () => {
+  it("exposes fullscreen sizing through stable modal state", async () => {
     render(
       <Dialog open size="fullscreen">
         <Dialog.Content>Dialog</Dialog.Content>
@@ -175,13 +165,12 @@ describe("Dialog", () => {
     );
 
     await waitFor(() => {
-      const content = document.querySelector(".gs-modal-content")!;
-      expect(
-        content.classList.contains("[[data-size=fullscreen]_&]:size-full"),
-      ).toBe(true);
-      expect(content.classList.contains("animate-gs-modal-content-in")).toBe(
-        true,
-      );
+      const root = document.querySelector(".gs-modal")!;
+      const content = root.querySelector(".gs-modal-content")!;
+      expect(root.getAttribute("data-size")).toBe("fullscreen");
+      expect(content.classList.contains("gs-modal-content")).toBe(true);
+      expect(content.getAttribute("role")).toBe("dialog");
+      expect(content.getAttribute("aria-modal")).toBe("true");
     });
   });
 
@@ -206,18 +195,13 @@ describe("Dialog", () => {
       const footer = document.querySelector(".gs-modal-footer")!;
       const close = document.querySelector(".gs-modal-close")!;
 
-      expect(overlay.classList.contains("items-end")).toBe(true);
-      expect(overlay.classList.contains("sm:items-center")).toBe(true);
-      expect(content.classList.contains("relative")).toBe(true);
-      expect(content.classList.contains("overflow-hidden")).toBe(true);
-      expect(content.classList.contains("p-gs-6")).toBe(true);
-      expect(body.classList.contains("overflow-y-auto")).toBe(true);
-      expect(footer.classList.contains("mt-gs-5")).toBe(true);
-      expect(close.classList.contains("absolute")).toBe(true);
-      expect(close.classList.contains("active:scale-95")).toBe(true);
-      expect(close.classList.contains("motion-reduce:transition-none")).toBe(
-        true,
-      );
+      expect(overlay.classList.contains("gs-modal-overlay")).toBe(true);
+      expect(content.classList.contains("gs-modal-content")).toBe(true);
+      expect(body.classList.contains("gs-modal-body")).toBe(true);
+      expect(footer.classList.contains("gs-modal-footer")).toBe(true);
+      expect(close.classList.contains("gs-modal-close")).toBe(true);
+      expect(close.classList.contains("gs-dismiss-control-chrome")).toBe(true);
+      expect(close.classList.contains("gs-press-interaction")).toBe(true);
     });
   });
 
@@ -404,43 +388,5 @@ describe("Dialog", () => {
     rerender(renderDialog(false));
     await waitFor(() => expect(document.activeElement).toBe(outside));
     expect(onCloseAutoFocus).toHaveBeenCalledOnce();
-  });
-
-  it("warns only when an open dialog has no accessible name", async () => {
-    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
-    // The name check is deferred a macrotask so Title parts can register;
-    // flushing one setTimeout(0) lets the deferred check run.
-    const flushDeferredCheck = () =>
-      act(async () => {
-        await new Promise((resolve) => setTimeout(resolve, 0));
-      });
-    try {
-      const { unmount } = render(
-        <Dialog open>
-          <Dialog.Content>Body only</Dialog.Content>
-        </Dialog>,
-      );
-      await flushDeferredCheck();
-      expect(warn).toHaveBeenCalledWith(
-        expect.stringContaining("has no accessible name"),
-      );
-
-      unmount();
-      warn.mockClear();
-
-      render(
-        <Dialog open>
-          <Dialog.Content>
-            <Dialog.Title>Project settings</Dialog.Title>
-          </Dialog.Content>
-        </Dialog>,
-      );
-      await flushDeferredCheck();
-      expect(warn).not.toHaveBeenCalledWith(
-        expect.stringContaining("has no accessible name"),
-      );
-    } finally {
-      warn.mockRestore();
-    }
   });
 });

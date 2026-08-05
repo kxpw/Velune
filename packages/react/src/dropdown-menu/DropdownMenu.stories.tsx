@@ -28,6 +28,20 @@ const stageStyle: CSSProperties = {
   padding: "var(--space-8)",
 };
 
+const linkTriggerStyle: CSSProperties = {
+  display: "inline-flex",
+  minBlockSize: "var(--space-11)",
+  alignItems: "center",
+  paddingInline: "var(--space-4)",
+  border: "var(--control-border-width) solid var(--color-border-default)",
+  borderRadius: "var(--radius-sm)",
+  background: "var(--button-bg-secondary)",
+  color: "var(--color-text-primary)",
+  fontSize: "var(--font-size-sm)",
+  fontWeight: "var(--font-weight-medium)",
+  textDecoration: "none",
+};
+
 export const Default = {
   render: () => (
     <div style={stageStyle}>
@@ -117,10 +131,7 @@ export const DisabledTriggers = {
       </DropdownMenu>
       <DropdownMenu disabled>
         <DropdownMenu.Trigger>
-          <a
-            href="#settings"
-            className="inline-flex min-h-gs-11 items-center rounded-gs-sm border border-gs-border-default bg-gs-button-bg-secondary px-gs-4 text-gs-sm font-gs-medium text-gs-text no-underline"
-          >
+          <a href="#settings" style={linkTriggerStyle}>
             Disabled link
           </a>
         </DropdownMenu.Trigger>

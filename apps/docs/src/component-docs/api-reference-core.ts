@@ -22,6 +22,8 @@ export type ComponentApiReference = {
   aliases: ApiTypeAlias[];
 };
 
+export type ApiTypeAliasLookup = ReadonlyMap<string, string>;
+
 /** Advance past `/* ... *\/` or `// ...` starting at `index`, or return null. */
 function skipComment(source: string, index: number): number | null {
   if (source[index] !== "/") return null;
@@ -307,6 +309,7 @@ function summarizeUnionInheritance(value: string): string {
 
 export function parseComponentApiReference(
   source: string | undefined,
+  externalAliases: ApiTypeAliasLookup = new Map(),
 ): ComponentApiReference {
   if (!source) return { groups: [], aliases: [] };
 
@@ -421,7 +424,15 @@ export function parseComponentApiReference(
       }
     }
 
-    if (value && value.length <= 360) aliases.push({ name, value });
+    if (value && value.length <= 360) {
+      let resolvedValue = value;
+      const visited = new Set<string>();
+      while (externalAliases.has(resolvedValue) && !visited.has(resolvedValue)) {
+        visited.add(resolvedValue);
+        resolvedValue = externalAliases.get(resolvedValue)!;
+      }
+      aliases.push({ name, value: resolvedValue });
+    }
     declarationPattern.lastIndex = aliasEnd + 1;
   }
 

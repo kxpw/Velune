@@ -38,7 +38,7 @@ describe("Tooltip", () => {
     expect(Tooltip.Content.displayName).toBe("Tooltip.Content");
   });
 
-  it("uses ready-state Tailwind animation utilities", () => {
+  it("uses stable floating-panel classes and placement state", () => {
     render(
       <TestTooltip content="Details" defaultOpen>
         <button>Trigger</button>
@@ -46,10 +46,12 @@ describe("Tooltip", () => {
     );
     const panel = document.querySelector(".gs-tooltip")!;
 
-    expect(
-      panel.classList.contains("data-[ready=true]:animate-gs-float-in"),
-    ).toBe(true);
-    expect(panel.classList.contains("motion-reduce:animate-none")).toBe(true);
+    expect(panel.classList.contains("gs-tooltip")).toBe(true);
+    expect(panel.classList.contains("gs-floating-panel-transition")).toBe(true);
+    expect(panel.getAttribute("data-side")).toBe("top");
+    expect(panel.getAttribute("data-align")).toBe("center");
+    expect(panel.getAttribute("role")).toBe("tooltip");
+    expect(panel.hasAttribute("data-gs-overlay-branch")).toBe(true);
   });
 
   it("composes panel hover handlers and respects preventDefault", () => {

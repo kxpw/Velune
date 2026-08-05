@@ -87,6 +87,22 @@ describe("Wizard a11y", () => {
     expect(progress.getAttribute("aria-valuenow")).toBe("1");
   });
 
+  it("announces an optional current step in progress mode", () => {
+    render(
+      <Wizard defaultStep="profile" indicator="progress">
+        <Wizard.Step value="profile" optional>
+          <Wizard.Title>Profile</Wizard.Title>
+          Profile fields
+        </Wizard.Step>
+      </Wizard>,
+    );
+
+    expect(screen.getByText("Optional")).toBeTruthy();
+    expect(document.querySelector('[aria-live="polite"]')?.textContent).toBe(
+      "Step 1 of 1: Profile, Optional",
+    );
+  });
+
   it("hides inactive panels from assistive technology", () => {
     renderWizard();
 

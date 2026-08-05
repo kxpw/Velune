@@ -82,6 +82,8 @@ function MenuChevron({ open }: { open: boolean }) {
   return (
     <svg
       className={sidebarMenuButtonChevronClasses({ open, iconCollapsed })}
+      data-open={open ? "true" : undefined}
+      data-icon-collapsed={iconCollapsed ? "true" : undefined}
       viewBox="0 0 16 16"
       fill="none"
       aria-hidden="true"
@@ -107,6 +109,7 @@ function SidebarMenuImpl(
     <ul
       ref={ref}
       data-slot="sidebar-menu"
+      data-icon-collapsed={iconCollapsed ? "true" : undefined}
       className={clsx(sidebarMenuClasses({ iconCollapsed }), className)}
       {...props}
     />
@@ -161,6 +164,7 @@ function SidebarMenuItemImpl(
         ref={ref}
         data-slot="sidebar-menu-item"
         data-state={hasSubmenu ? (open ? "open" : "closed") : undefined}
+        data-icon-collapsed={iconCollapsed ? "true" : undefined}
         className={clsx(sidebarMenuItemClasses({ iconCollapsed }), className)}
         {...props}
       >
@@ -215,15 +219,12 @@ function SidebarMenuButtonImpl(
       href: resolvedAs === "a" ? (props as { href?: string }).href : undefined,
       "data-slot": "sidebar-menu-button",
       "data-current": current ? "true" : undefined,
+      "data-icon-collapsed": iconCollapsed ? "true" : undefined,
       "aria-current": current ? "page" : undefined,
       "aria-label": resolvedAriaLabel,
       "aria-expanded": submenuCollapsible ? menuItem!.open : undefined,
       "aria-controls": submenuCollapsible ? menuItem!.contentId : undefined,
-      className: clsx(
-        sidebarMenuButtonClasses({ iconCollapsed }),
-        "peer/menu-button",
-        className,
-      ),
+      className: clsx(sidebarMenuButtonClasses({ iconCollapsed }), className),
       onClick: handleClick,
     },
     children,
@@ -267,6 +268,7 @@ function SidebarMenuActionImpl(
     type: as === "button" ? type : undefined,
     "data-slot": "sidebar-menu-action",
     "data-show-on-hover": showOnHover ? "true" : undefined,
+    "data-icon-collapsed": iconCollapsed ? "true" : undefined,
     className: clsx(
       sidebarMenuActionClasses({ iconCollapsed, showOnHover }),
       className,
@@ -286,6 +288,7 @@ function SidebarMenuBadgeImpl(
     <div
       ref={ref}
       data-slot="sidebar-menu-badge"
+      data-icon-collapsed={iconCollapsed ? "true" : undefined}
       className={clsx(sidebarMenuBadgeClasses({ iconCollapsed }), className)}
       {...props}
     />
@@ -319,6 +322,7 @@ function SidebarMenuSubImpl(
       ref={ref}
       id={menuItem?.contentId}
       data-slot="sidebar-menu-sub"
+      data-icon-collapsed={iconCollapsed ? "true" : undefined}
       className={clsx(sidebarMenuSubClasses({ iconCollapsed }), className)}
       {...props}
     />

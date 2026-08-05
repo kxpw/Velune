@@ -1,0 +1,35 @@
+@layer components {
+  .gs-form {
+    display: flex;
+    min-inline-size: var(--space-0);
+    flex-direction: column;
+    gap: var(--space-4);
+    color: var(--color-text-primary);
+    font: inherit;
+  }
+
+  .gs-form-item {
+    display: grid;
+    min-inline-size: var(--space-0);
+    gap: var(--space-1);
+  }
+
+  .gs-form-control {
+    max-inline-size: 100%;
+    min-inline-size: var(--space-0);
+  }
+
+  .gs-form-error {
+    margin: var(--space-0);
+    color: var(--color-error);
+    font-size: var(--font-size-xs);
+    line-height: var(--line-height-caption);
+    overflow-wrap: anywhere;
+  }
+
+  @media (forced-colors: active) {
+    .gs-form-error {
+      color: CanvasText;
+    }
+  }
+}

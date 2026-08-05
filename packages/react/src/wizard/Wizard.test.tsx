@@ -63,6 +63,51 @@ describe("Wizard", () => {
     );
   });
 
+  it("renders optional state with concise copy", () => {
+    render(
+      <Wizard defaultStep="profile">
+        <Wizard.Step value="profile" optional>
+          <Wizard.Title>Profile</Wizard.Title>
+          Profile fields
+        </Wizard.Step>
+      </Wizard>,
+    );
+
+    const step = screen.getByRole("button", { name: "Profile Optional" });
+    expect(step.textContent).toContain("Optional");
+    expect(document.querySelector('[aria-live="polite"]')?.textContent).toBe(
+      "Step 1 of 1: Profile, Optional",
+    );
+  });
+
+  it("supports localized optional and completed labels", async () => {
+    render(
+      <Wizard
+        defaultStep="profile"
+        optionalLabel="可选"
+        completedLabel="已完成"
+      >
+        <Wizard.Step value="profile" optional>
+          <Wizard.Title>资料</Wizard.Title>
+          Profile fields
+        </Wizard.Step>
+        <Wizard.Step value="review">
+          <Wizard.Title>确认</Wizard.Title>
+          Review
+        </Wizard.Step>
+        <Wizard.Navigation />
+      </Wizard>,
+    );
+
+    expect(screen.getByRole("button", { name: "资料 可选" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Next" }));
+    await waitFor(() => {
+      expect(
+        screen.getByRole("button", { name: /资料.*可选.*已完成/ }),
+      ).toBeTruthy();
+    });
+  });
+
   it("ignores stale async navigation after the controlled step changes", async () => {
     let resolveNavigation!: (value: boolean) => void;
     const onValueChange = vi.fn();
@@ -156,9 +201,12 @@ describe("Wizard", () => {
     });
 
     expect(onBeforeNext).toHaveBeenCalledOnce();
+    const root = document.querySelector<HTMLElement>(".gs-wizard")!;
+    expect(root.dataset.busy).toBe("true");
+    expect(root.getAttribute("aria-busy")).toBe("true");
   });
 
-  it("maps step and progress indicators to Tailwind utilities", () => {
+  it("maps step and progress indicators to stable component hooks", () => {
     const { rerender } = render(
       <Wizard defaultStep="one" data-indicator="none" data-busy="true">
         <Wizard.Step value="one">
@@ -174,7 +222,7 @@ describe("Wizard", () => {
     expect(
       document
         .querySelector(".gs-wizard-steps")
-        ?.classList.contains("max-[40em]:flex-col"),
+        ?.classList.contains("gs-wizard-steps"),
     ).toBe(true);
     const root = document.querySelector<HTMLElement>(".gs-wizard")!;
     expect(root.dataset.indicator).toBe("steps");
@@ -182,18 +230,14 @@ describe("Wizard", () => {
     expect(
       document
         .querySelector(".gs-wizard-marker")
-        ?.classList.contains("bg-gs-primary-strong"),
+        ?.classList.contains("gs-wizard-marker-current"),
     ).toBe(true);
     expect(
       document
         .querySelector(".gs-wizard-marker")
-        ?.classList.contains("group-active:scale-95"),
+        ?.classList.contains("gs-group-press-interaction"),
     ).toBe(true);
-    expect(
-      document
-        .querySelector(".gs-wizard-marker")
-        ?.classList.contains("motion-reduce:transition-none"),
-    ).toBe(true);
+    expect(root.getAttribute("aria-busy")).toBeNull();
 
     rerender(
       <Wizard defaultStep="one" indicator="progress">
@@ -211,7 +255,7 @@ describe("Wizard", () => {
       screen
         .getByRole("progressbar")
         .querySelector(".gs-wizard-progress-fill")
-        ?.classList.contains("motion-reduce:transition-none"),
+        ?.classList.contains("gs-wizard-progress-fill"),
     ).toBe(true);
   });
 

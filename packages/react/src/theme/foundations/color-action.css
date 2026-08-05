@@ -50,7 +50,7 @@
 @media (forced-colors: active) {
   :root,
   .gs-theme-root {
-    --color-action-hover: Highlight !important;
-    --color-action-active: Highlight !important;
+    --color-action-hover: ButtonFace !important;
+    --color-action-active: ButtonFace !important;
   }
 }

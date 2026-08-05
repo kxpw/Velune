@@ -30,7 +30,7 @@ export const components: ComponentEntry[] = [
     name: "Alert",
     category: "Feedback",
     description:
-      "Communicate contextual status with tone accents, badge icons, and dismissible or controlled visibility.",
+      "Show important status or feedback without interrupting the current task.",
     status: "Updated",
   },
   {
@@ -45,8 +45,7 @@ export const components: ComponentEntry[] = [
     slug: "combobox",
     name: "Combobox",
     category: "Inputs",
-    description:
-      "Filter and pick options with Empty and NoMatches states for searchable listboxes.",
+    description: "Find and choose an option from a searchable list.",
     status: "Updated",
   },
   {
@@ -61,8 +60,7 @@ export const components: ComponentEntry[] = [
     slug: "relief-card",
     name: "ReliefCard",
     category: "Data display",
-    description:
-      "A subtle relief card for one intentional decorative moment per page.",
+    description: "Highlight an important empty state or focused call to action.",
     status: "New",
     importName: "ReliefCard",
   },
@@ -70,8 +68,7 @@ export const components: ComponentEntry[] = [
     slug: "avatar",
     name: "Avatar",
     category: "Data display",
-    description:
-      "Represent people and entities with images, initials, and grouped stacks.",
+    description: "Identify a person, team, or other entity.",
   },
   {
     slug: "badge",
@@ -84,22 +81,20 @@ export const components: ComponentEntry[] = [
     name: "Box",
     category: "Layout",
     description:
-      "Token-aware primitive for spacing and semantic HTML composition.",
+      "Apply spacing or choose a semantic wrapper when no dedicated layout is needed.",
   },
   {
     slug: "button",
     name: "Button",
     category: "Inputs",
-    description:
-      "Trigger commands with variants, danger tone, loading, asChild, and buttonClasses().",
+    description: "Trigger an action or navigate to a destination.",
     status: "Updated",
   },
   {
     slug: "card",
     name: "Card",
     category: "Data display",
-    description:
-      "Group related content with header actions and filled, elevated, or interactive surfaces.",
+    description: "Group related information and actions in one surface.",
     status: "Updated",
   },
   {
@@ -114,16 +109,14 @@ export const components: ComponentEntry[] = [
     slug: "accordion",
     name: "Accordion",
     category: "Data display",
-    description:
-      "Progressively disclose sections with accessible accordion behavior.",
+    description: "Show and hide related sections of content.",
     status: "Updated",
   },
   {
     slug: "container",
     name: "Container",
     category: "Layout",
-    description:
-      "Constrain content width consistently across application surfaces.",
+    description: "Set consistent page widths and horizontal boundaries.",
   },
   {
     slug: "date-picker",
@@ -145,8 +138,7 @@ export const components: ComponentEntry[] = [
     slug: "separator",
     name: "Separator",
     category: "Layout",
-    description:
-      "Separate related regions with subtle horizontal or vertical rules.",
+    description: "Divide sections or groups to clarify their structure.",
   },
   {
     slug: "sheet",
@@ -165,60 +157,54 @@ export const components: ComponentEntry[] = [
     slug: "dropdown-menu",
     name: "DropdownMenu",
     category: "Inputs",
-    description:
-      "Present keyboard-accessible actions, grouped commands, and selectable options.",
+    description: "Present a compact list of actions or selectable options.",
     status: "New",
   },
   {
     slug: "flex",
     name: "Flex",
     category: "Layout",
-    description:
-      "Compose one-dimensional responsive layouts using design tokens.",
+    description: "Build primary one-dimensional layouts and align content.",
   },
   {
     slug: "form",
     name: "Form",
     category: "Inputs",
-    description:
-      "Coordinate field values with rules or Standard Schema validation and submission state.",
+    description: "Collect, validate, and submit related field values.",
     status: "Updated",
   },
   {
     slug: "grid",
     name: "Grid",
     category: "Layout",
-    description:
-      "Create responsive grid structures with predictable tracks and gaps.",
+    description: "Build primary two-dimensional layouts with responsive tracks.",
   },
   {
     slug: "input",
     name: "Input",
     category: "Inputs",
-    description:
-      "Capture text with sizes, clearable values, labels, adornments, and validation.",
+    description: "Enter and validate a single-line value.",
     status: "Updated",
   },
   {
     slug: "icon",
     name: "Icon",
     category: "Foundations",
-    description: "Render accessible icons with consistent sizing and labels.",
+    description: "Add an icon with the correct accessible treatment.",
     status: "New",
   },
   {
     slug: "kbd",
     name: "Kbd",
     category: "Foundations",
-    description: "Present keyboard shortcuts with a compact keycap treatment.",
+    description: "Show a keyboard key or shortcut in instructions.",
     status: "New",
   },
   {
     slug: "list",
     name: "List",
     category: "Data display",
-    description:
-      "Display scan-friendly collections with interactive item states.",
+    description: "Present a collection of related items for quick scanning.",
   },
   {
     slug: "dialog",
@@ -230,8 +216,7 @@ export const components: ComponentEntry[] = [
     slug: "pagination",
     name: "Pagination",
     category: "Navigation",
-    description:
-      "Navigate large result sets, with optional hiding when only one page exists.",
+    description: "Move between pages in a large result set.",
     status: "Updated",
   },
   {
@@ -244,8 +229,7 @@ export const components: ComponentEntry[] = [
     slug: "progress",
     name: "Progress",
     category: "Feedback",
-    description:
-      "Single-glaze progress track — one material thinning into depth.",
+    description: "Show completion of a measurable task or process.",
     status: "New",
   },
   {
@@ -258,23 +242,21 @@ export const components: ComponentEntry[] = [
     slug: "select",
     name: "Select",
     category: "Inputs",
-    description:
-      "Choose from searchable or grouped lists with Empty and NoMatches states.",
+    description: "Choose one or more options from a list.",
     status: "Updated",
   },
   {
     slug: "scroll-area",
     name: "Scroll Area",
     category: "Layout",
-    description: "Provide a styled scroll viewport with accessible overflow behavior.",
+    description: "Create an accessible scroll region for bounded content.",
     status: "New",
   },
   {
     slug: "sidebar",
     name: "Sidebar",
     category: "Navigation",
-    description:
-      "Composable application navigation rail with collapse, groups, menus, and mobile drawer behavior.",
+    description: "Navigate between primary areas of an application.",
     status: "New",
   },
   {
@@ -288,16 +270,14 @@ export const components: ComponentEntry[] = [
     slug: "spinner",
     name: "Spinner",
     category: "Feedback",
-    description:
-      "Communicate indeterminate progress with sizes, tones, and accessible labels.",
+    description: "Show that an operation is in progress when completion is unknown.",
     status: "Updated",
   },
   {
     slug: "stack",
     name: "Stack",
     category: "Layout",
-    description:
-      "Arrange children with tokenized gap spacing, responsive values, and optional dividers.",
+    description: "Add consistent vertical spacing between related items.",
     status: "Updated",
   },
   {
@@ -327,7 +307,7 @@ export const components: ComponentEntry[] = [
     slug: "tabs",
     name: "Tabs",
     category: "Navigation",
-    description: "Switch peer views using underline or block presentation.",
+    description: "Switch between related views in the same context.",
     status: "Updated",
   },
   {
@@ -341,8 +321,7 @@ export const components: ComponentEntry[] = [
     slug: "text",
     name: "Text",
     category: "Foundations",
-    description:
-      "Apply the type scale, weight, tone, and semantic element consistently.",
+    description: "Apply consistent hierarchy and meaning to text.",
   },
   {
     slug: "text-area",
@@ -351,7 +330,7 @@ export const components: ComponentEntry[] = [
     description:
       "Capture longer text with resize modes, autosizing, and validation support.",
     importName: "TextArea",
-    publicSubpath: "textarea",
+    publicSubpath: "text-area",
     status: "Updated",
   },
   {
@@ -387,6 +366,29 @@ export const categories: ComponentCategory[] = [
   "Data display",
   "Layout",
 ];
+
+export const componentCount = components.length;
+
+export const componentsBySlug = new Map(
+  components.map((component) => [component.slug, component] as const),
+);
+
+export const componentsByCategory = new Map(
+  categories.map((category) => [
+    category,
+    components.filter((component) => component.category === category),
+  ]),
+);
+
+export const componentSelectGroups = categories
+  .map((category) => ({
+    category,
+    options: (componentsByCategory.get(category) ?? []).map((component) => ({
+      value: component.slug,
+      label: component.name,
+    })),
+  }))
+  .filter((group) => group.options.length > 0);
 
 export function componentImport(entry: ComponentEntry) {
   const importName = entry.importName ?? entry.name.replaceAll(" ", "");

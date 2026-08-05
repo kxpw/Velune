@@ -15,8 +15,9 @@ DropdownMenu, `Tabs.Content`).
 
 ## Layout And Typography
 
-Use Velune primitives for semantic structure. Layout props accept breakpoint
-objects; use Tailwind only for exceptional responsive layout:
+Use `Flex` for one-dimensional layouts and `Grid` for two-dimensional layouts.
+These are the primary layout systems, and their layout props accept breakpoint
+objects. Use the application's styling system only for exceptional layouts:
 
 ```tsx
 <Container size="lg">
@@ -35,8 +36,11 @@ objects; use Tailwind only for exceptional responsive layout:
 </Container>
 ```
 
-Use `Box` for polymorphic regions, `Flex` for one-dimensional alignment, `Grid` for tracks, `Stack` for vertical rhythm, and `AspectRatio` for media frames.
-Use `gap` for Stack spacing; `spacing` is not supported.
+Use `Container` for page width infrastructure and `Separator` to divide
+structural regions. `Box` and `Stack` are convenience primitives for semantic
+wrappers and vertical rhythm; use `gap` for Stack spacing because `spacing` is
+not supported. Use `AspectRatio` for media frames and `ScrollArea` for bounded,
+accessible scroll regions.
 
 ## Forms And Selection
 
@@ -113,7 +117,7 @@ Always render a matching panel for each tab trigger. Use `Accordion` for disclos
 - Table extras: column `sortValue` / `sorter`, `fixed: "start" | "end"` with `scroll.x` and numeric `width`, and `tree` for nested `children` (sibling-only sort; selection is visible rows only).
 - Use semantic `Tag`, `Badge`, and text tones (`muted`, `accent`, status) instead of custom status colors.
 - Wrap third-party SVG icons with `Icon` (`label` when meaningful; omit for decorative).
-- Use `Kbd` for shortcut hints and `ScrollArea` for focused overflow viewports.
+- Use `Kbd` for shortcut hints.
 
 ## Accessibility Checks
 

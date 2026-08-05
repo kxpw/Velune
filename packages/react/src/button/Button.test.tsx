@@ -30,10 +30,9 @@ describe("Button", () => {
 
     expect(markup).toContain('data-loading="true"');
     expect(markup).toContain('data-testid="leading-icon"');
-    expect(markup).toContain('class="gs-button-spinner ');
-    expect(markup).toContain("animate-gs-button-spinner");
-    expect(markup).toContain("gs-button-label inline-flex");
-    expect(markup).toContain("opacity-0");
+    expect(markup).toContain('class="gs-button-spinner"');
+    expect(markup).toContain("gs-button-spinner-svg");
+    expect(markup).toContain("gs-button-label gs-button-content-loading");
   });
 
   it("marks loading icon-only buttons for square sizing", () => {
@@ -58,15 +57,22 @@ describe("Button", () => {
 
   it("keeps href anchors as links", () => {
     const onClick = vi.fn();
-    render(
-      <Button as="a" href="/settings" onClick={onClick}>
-        Settings
-      </Button>,
-    );
+    const navigationError = vi
+      .spyOn(console, "error")
+      .mockImplementation(() => {});
+    try {
+      render(
+        <Button as="a" href="/settings" onClick={onClick}>
+          Settings
+        </Button>,
+      );
 
-    const link = screen.getByRole("link", { name: "Settings" });
-    fireEvent.keyDown(link, { key: " " });
-    expect(onClick).not.toHaveBeenCalled();
+      const link = screen.getByRole("link", { name: "Settings" });
+      fireEvent.keyDown(link, { key: " " });
+      expect(onClick).not.toHaveBeenCalled();
+    } finally {
+      navigationError.mockRestore();
+    }
   });
 
   it("gives href-less anchors button keyboard behavior", () => {
@@ -94,7 +100,7 @@ describe("Button", () => {
     expect(onKeyDown).toHaveBeenCalledOnce();
   });
 
-  it("maps variants, size, and icon-only state to Tailwind utilities", () => {
+  it("maps variants, size, and icon-only state to stable class hooks", () => {
     render(
       <Button variant="primary" tone="danger" size="lg" aria-label="Delete">
         <Button.Leading>
@@ -104,9 +110,11 @@ describe("Button", () => {
     );
     const button = screen.getByRole("button", { name: "Delete" });
 
-    expect(button.classList.contains("min-h-gs-11")).toBe(true);
-    expect(button.classList.contains("size-gs-11")).toBe(true);
-    expect(button.classList.contains("border-gs-error")).toBe(true);
+    expect(button.classList.contains("gs-button-size-lg")).toBe(true);
+    expect(button.classList.contains("gs-button-icon-only")).toBe(true);
+    expect(button.classList.contains("gs-button-tone-danger")).toBe(true);
+    expect(button.classList.contains("gs-press-interaction")).toBe(true);
+    expect(button.dataset.size).toBe("lg");
   });
 
   it("keeps danger variant colors behind Button-local tokens", () => {
@@ -117,19 +125,27 @@ describe("Button", () => {
     );
     const button = screen.getByRole("button", { name: "Delete" });
 
-    expect(button.classList.contains("border-gs-error")).toBe(true);
-    expect(button.classList.contains("text-gs-error")).toBe(true);
-    expect(button.classList.contains("hover:bg-gs-error-subtle")).toBe(true);
+    expect(button.classList.contains("gs-button-variant-secondary")).toBe(true);
+    expect(button.classList.contains("gs-button-tone-danger")).toBe(true);
+  });
+
+  it("exposes tertiary as a distinct public variant", () => {
+    render(<Button variant="tertiary">Details</Button>);
+    const button = screen.getByRole("button", { name: "Details" });
+
+    expect(button.getAttribute("data-variant")).toBe("tertiary");
+    expect(button.classList.contains("gs-button-variant-tertiary")).toBe(true);
+    expect(button.classList.contains("gs-button-label-text")).toBe(false);
   });
 
   it("stretches with fullWidth", () => {
     const { rerender } = render(<Button fullWidth>Save</Button>);
     const button = screen.getByRole("button", { name: "Save" });
-    expect(button.classList.contains("w-full")).toBe(true);
+    expect(button.classList.contains("gs-button-full-width")).toBe(true);
     expect(button.getAttribute("data-full-width")).toBe("true");
 
     rerender(<Button fullWidth={false}>Save</Button>);
-    expect(button.classList.contains("w-full")).toBe(false);
+    expect(button.classList.contains("gs-button-full-width")).toBe(false);
   });
 
   it("applies the danger tone to non-primary variants", () => {
@@ -142,7 +158,7 @@ describe("Button", () => {
 
     expect(button.getAttribute("data-variant")).toBe("ghost");
     expect(button.getAttribute("data-tone")).toBe("danger");
-    expect(button.classList.contains("text-gs-error")).toBe(true);
+    expect(button.classList.contains("gs-button-tone-danger")).toBe(true);
   });
 
   it("renders onto the child element with asChild", () => {
@@ -179,35 +195,5 @@ describe("Button", () => {
     fireEvent.click(link);
     expect(onClick).not.toHaveBeenCalled();
     expect(childOnClick).not.toHaveBeenCalled();
-  });
-
-  it("warns when an icon-only button has no accessible name", () => {
-    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
-    try {
-      render(
-        <Button>
-          <Button.Leading>
-            <svg data-testid="icon" />
-          </Button.Leading>
-        </Button>,
-      );
-      expect(warn).toHaveBeenCalledWith(
-        expect.stringContaining("icon-only button needs an accessible name"),
-      );
-
-      warn.mockClear();
-      render(
-        <Button aria-label="Add item">
-          <Button.Leading>
-            <svg />
-          </Button.Leading>
-        </Button>,
-      );
-      expect(warn).not.toHaveBeenCalledWith(
-        expect.stringContaining("icon-only button needs an accessible name"),
-      );
-    } finally {
-      warn.mockRestore();
-    }
   });
 });

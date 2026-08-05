@@ -3,6 +3,10 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import {
+  reactControlledModeWarnings,
+  silenceConsoleErrorMatching,
+} from "../test-utils/console-warnings";
 import { Tooltip } from "./Tooltip";
 import type { TooltipProps } from "./Tooltip.types";
 import { expectNoAxeViolations } from "../test-utils/axe";
@@ -36,26 +40,33 @@ describe("Tooltip a11y", () => {
   });
 
   it("describes its trigger only while the tooltip is visible", () => {
-    const { rerender } = renderTooltip();
-    const trigger = screen.getByRole("button", { name: "Rename" });
-    expect(trigger.getAttribute("aria-describedby")).toBeNull();
-
-    rerender(
-      <Tooltip open trigger="manual">
-        <Tooltip.Trigger>
-          <button type="button">Rename</button>
-        </Tooltip.Trigger>
-        <Tooltip.Content>Rename this project</Tooltip.Content>
-      </Tooltip>,
+    const controlledModeError = silenceConsoleErrorMatching(
+      reactControlledModeWarnings,
     );
+    try {
+      const { rerender } = renderTooltip();
+      const trigger = screen.getByRole("button", { name: "Rename" });
+      expect(trigger.getAttribute("aria-describedby")).toBeNull();
 
-    const tooltip = screen.getByRole("tooltip", { hidden: true });
-    expect(
-      screen
-        .getByRole("button", { name: "Rename" })
-        .getAttribute("aria-describedby"),
-    ).toBe(tooltip.id);
-    expect(tooltip.textContent).toBe("Rename this project");
+      rerender(
+        <Tooltip open trigger="manual">
+          <Tooltip.Trigger>
+            <button type="button">Rename</button>
+          </Tooltip.Trigger>
+          <Tooltip.Content>Rename this project</Tooltip.Content>
+        </Tooltip>,
+      );
+
+      const tooltip = screen.getByRole("tooltip", { hidden: true });
+      expect(
+        screen
+          .getByRole("button", { name: "Rename" })
+          .getAttribute("aria-describedby"),
+      ).toBe(tooltip.id);
+      expect(tooltip.textContent).toBe("Rename this project");
+    } finally {
+      controlledModeError.mockRestore();
+    }
   });
 
   it("opens on keyboard focus without waiting out the hover delay", () => {

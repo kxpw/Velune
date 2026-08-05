@@ -1,5 +1,7 @@
 import type { HTMLAttributes, ReactNode } from "react";
 
+export type PaginationVariant = "outlined" | "filled";
+
 export type PaginationProps = Omit<HTMLAttributes<HTMLElement>, "onChange"> & {
   /** 1-based current page. */
   page?: number;
@@ -18,6 +20,8 @@ export type PaginationProps = Omit<HTMLAttributes<HTMLElement>, "onChange"> & {
   /** Pages on each side of the current page. Default: `1`. */
   siblingCount?: number;
   disabled?: boolean;
+  /** Current-page treatment. Default: `outlined`. */
+  variant?: PaginationVariant;
   /** Accessible name for the pagination landmark. Default: `Pagination`. */
   "aria-label"?: string;
   /** Accessible label for the previous-page command. */

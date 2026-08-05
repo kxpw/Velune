@@ -21,7 +21,7 @@ export function StatesScene({ contrast }: { contrast: ThemeContrastLevel }) {
     <Scene
       id="states"
       title="Empty & loading"
-      description="Empty, Skeleton variants, Spinner labels, and closable success Alert."
+      description="Guide people when projects are empty or workspace data is still loading."
     >
       <Box
         display="grid"

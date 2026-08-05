@@ -1,0 +1,197 @@
+@layer components {
+  .gs-pagination {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1);
+    color: var(--color-text-primary);
+    font: inherit;
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-small);
+    user-select: none;
+  }
+
+  .gs-pagination[data-disabled="true"],
+  .gs-pagination-disabled {
+    opacity: var(--state-disabled-opacity);
+  }
+
+  .gs-pagination-item {
+    display: inline-flex;
+    min-inline-size: var(--space-9);
+    min-block-size: var(--space-9);
+    align-items: center;
+    justify-content: center;
+    margin: var(--space-0);
+    padding-block: var(--space-0);
+    padding-inline: var(--space-1);
+    border: var(--control-border-width) solid var(--color-border-default);
+    border-radius: var(--radius-sm);
+    appearance: none;
+    background: transparent;
+    color: var(--color-text-primary);
+    font: inherit;
+    font-weight: var(--font-weight-regular);
+    cursor: pointer;
+    transition-property:
+      background-color, border-color, color, box-shadow, scale;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--easing-standard);
+  }
+
+  .gs-pagination-item:hover:not(
+      :disabled,
+      [data-active="true"],
+      [aria-current="page"]
+    ) {
+    border-color: var(--color-border-strong);
+    background: var(--color-action-hover);
+  }
+
+  .gs-pagination-item[data-active="true"],
+  .gs-pagination-item[aria-current="page"] {
+    border-color: var(--pagination-current-border);
+    background: var(--pagination-current-bg);
+    color: var(--pagination-current-fg);
+  }
+
+  .gs-pagination[data-variant="filled"]
+    :is(
+      .gs-pagination-item[data-active="true"],
+      .gs-pagination-item[aria-current="page"]
+    ) {
+    border-color: var(--pagination-filled-current-border);
+    background: var(--pagination-filled-current-bg);
+    color: var(--pagination-filled-current-fg);
+  }
+
+  .gs-pagination-item:focus-visible,
+  .gs-pagination-input:focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-focus-ring);
+    outline-offset: calc(var(--control-border-width) * -1);
+  }
+
+  .gs-pagination:not([data-disabled="true"])
+    :is(.gs-pagination-item, .gs-pagination-input):disabled {
+    cursor: not-allowed;
+    opacity: var(--state-disabled-opacity);
+  }
+
+  .gs-pagination-nav > svg,
+  .gs-pagination-chevron {
+    display: block;
+    inline-size: var(--space-4);
+    block-size: var(--space-4);
+  }
+
+  .gs-pagination-chevron:dir(rtl) {
+    transform: scaleX(-1);
+  }
+
+  .gs-pagination-simple {
+    min-inline-size: var(--space-10);
+    padding-inline: var(--space-2);
+    color: var(--color-text-secondary);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+
+  .gs-pagination-ellipsis {
+    display: inline-flex;
+    min-inline-size: var(--space-9);
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-secondary);
+  }
+
+  .gs-pagination-size,
+  .gs-pagination-jumper {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-inline-start: var(--space-2);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-xs);
+  }
+
+  .gs-pagination-select {
+    min-inline-size: var(--space-16);
+  }
+
+  .gs-pagination-select .gs-select-trigger {
+    min-block-size: var(--space-9);
+  }
+
+  .gs-pagination-input {
+    inline-size: var(--space-12);
+    min-block-size: var(--space-9);
+    padding-block: var(--space-0);
+    padding-inline: var(--space-2);
+    border: var(--control-border-width) solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    color: var(--color-text-primary);
+    font: inherit;
+    font-size: var(--font-size-md);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    transition-property: border-color, box-shadow;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--easing-standard);
+  }
+
+  .gs-pagination-input:focus-visible {
+    border-color: var(--color-border-focus);
+  }
+
+  /* Mirrors --breakpoint-sm; custom properties are invalid in media queries. */
+  @media (width >= 40rem) {
+    .gs-pagination-input {
+      font-size: var(--font-size-sm);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gs-pagination-item,
+    .gs-pagination-input {
+      transition: none;
+    }
+  }
+
+  [data-reduced-motion="true"]
+    :where(.gs-pagination-item, .gs-pagination-input) {
+    transition: none;
+  }
+
+  @media (forced-colors: active) {
+    .gs-pagination[data-disabled="true"],
+    .gs-pagination-disabled {
+      opacity: 1;
+    }
+
+    .gs-pagination-item,
+    .gs-pagination-input {
+      border-color: ButtonText;
+      color: ButtonText;
+      forced-color-adjust: auto;
+    }
+
+    .gs-pagination-item[data-active="true"],
+    .gs-pagination-item[aria-current="page"] {
+      background: Highlight;
+      color: HighlightText;
+    }
+
+    .gs-pagination-item:focus-visible,
+    .gs-pagination-input:focus-visible {
+      outline-color: Highlight;
+    }
+
+    .gs-pagination-item:disabled,
+    .gs-pagination-input:disabled {
+      border-color: GrayText;
+      background: Canvas;
+      color: GrayText;
+    }
+  }
+}

@@ -62,7 +62,8 @@ function TagImpl(
   )
     ? labelParts.join("")
     : null;
-  const interactive = !!onClick && !disabled;
+  const hasRootAction = !closable && !!onClick;
+  const interactive = hasRootAction && !disabled;
 
   const handleClose = (event: MouseEvent<HTMLButtonElement>) => {
     event.stopPropagation();
@@ -90,12 +91,20 @@ function TagImpl(
       data-closable={closable ? "true" : undefined}
       data-interactive={interactive ? "true" : undefined}
       data-disabled={disabled ? "true" : undefined}
-      role={role ?? (onClick ? "button" : undefined)}
-      tabIndex={onClick ? (disabled ? -1 : (tabIndex ?? 0)) : tabIndex}
-      aria-disabled={disabled || ariaDisabled}
+      role={closable ? undefined : (role ?? (onClick ? "button" : undefined))}
+      tabIndex={
+        closable
+          ? undefined
+          : onClick
+            ? disabled
+              ? -1
+              : (tabIndex ?? 0)
+            : tabIndex
+      }
+      aria-disabled={closable ? undefined : disabled || ariaDisabled}
       onClick={interactive ? onClick : undefined}
       onKeyDown={
-        onClick
+        hasRootAction
           ? (event) => {
               onKeyDown?.(event);
               if (
@@ -112,7 +121,11 @@ function TagImpl(
       }
     >
       {icon?.children ? (
-        <span {...icon} className={clsx(tagIconClasses(size), icon.className)}>
+        <span
+          {...icon}
+          className={clsx(tagIconClasses(size), icon.className)}
+          data-size={size}
+        >
           {icon.children}
         </span>
       ) : null}

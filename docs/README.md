@@ -11,6 +11,8 @@ by the React/Vite application in `apps/docs/`.
 | `README.md` | Explains where documentation source, tests, policies, and assets live |
 | `api-naming.md` | Public API naming conventions (callbacks, slots, shadcn-aligned names) |
 | `component-guidelines.md` | Component code structure, styling, implementation, and a11y rules |
+| `css-component-library-design.md` | Native CSS and Lightning CSS architecture for replacing component Tailwind styles |
+| `design-tokens.md` | Warm Editorial Utility color, typography, radius, elevation, and motion tokens |
 | `assets/velune-mark.svg` | Repository and documentation logo used by the root README |
 
 ## Documentation Source Map

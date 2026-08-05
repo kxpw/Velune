@@ -48,8 +48,8 @@ describe("Tabs", () => {
 
     const trigger = screen.getByRole("tab", { name: "Preview" });
     const label = trigger.querySelector(".gs-tabs-trigger-label");
-    expect(label?.classList.contains("gap-gs-2")).toBe(true);
-    expect(trigger.classList.contains("gap-gs-2")).toBe(false);
+    expect(label).not.toBeNull();
+    expect(trigger.children).toHaveLength(1);
   });
 
   it("follows RTL direction for horizontal arrow navigation", () => {
@@ -71,10 +71,11 @@ describe("Tabs", () => {
 
     expect(document.activeElement).toBe(second);
     expect(second.getAttribute("aria-selected")).toBe("true");
+    expect(second.getAttribute("data-state")).toBe("active");
     expect(
       second
         .querySelector(".gs-tabs-trigger-label")
-        ?.classList.contains("after:scale-x-100"),
+        ?.classList.contains("gs-tabs-trigger-label-selected"),
     ).toBe(true);
   });
 
@@ -125,7 +126,7 @@ describe("Tabs", () => {
     expect(panel.hidden).toBe(true);
   });
 
-  it("maps block, vertical, and full-width variants to Tailwind utilities", () => {
+  it("maps block, vertical, and full-width variants to stable modifiers", () => {
     render(
       <Tabs defaultValue="first" variant="block" orientation="vertical">
         <Tabs.List fullWidth>
@@ -138,17 +139,16 @@ describe("Tabs", () => {
     const list = screen.getByRole("tablist");
     const trigger = screen.getByRole("tab");
     const panel = screen.getByRole("tabpanel");
-    expect(list.classList.contains("bg-gs-surface-mist")).toBe(true);
-    expect(list.classList.contains("bg-transparent")).toBe(false);
-    expect(list.classList.contains("p-gs-0")).toBe(false);
-    expect(
-      trigger.classList.contains("[[data-full-width=true]_&]:flex-[1_0_auto]"),
-    ).toBe(true);
-    expect(list.classList.contains("items-stretch")).toBe(true);
-    expect(trigger.classList.contains("whitespace-nowrap")).toBe(true);
-    expect(trigger.classList.contains("bg-gs-surface")).toBe(true);
-    expect(trigger.classList.contains("bg-transparent")).toBe(false);
-    expect(panel.classList.contains("ps-gs-4")).toBe(true);
+    expect(list.getAttribute("data-variant")).toBe("block");
+    expect(list.getAttribute("data-orientation")).toBe("vertical");
+    expect(list.getAttribute("data-full-width")).toBe("true");
+    expect(list.classList.contains("gs-tabs-list-variant-block")).toBe(true);
+    expect(list.classList.contains("gs-tabs-list-full-width")).toBe(true);
+    expect(trigger.getAttribute("data-state")).toBe("active");
+    expect(trigger.classList.contains("gs-tabs-trigger-selected")).toBe(true);
+    expect(panel.classList.contains("gs-tabs-panel-orientation-vertical")).toBe(
+      true,
+    );
   });
 
   it("protects list semantics and does not emit an unchanged value", () => {
@@ -192,6 +192,30 @@ describe("Tabs", () => {
 
     expect(document.activeElement).toBe(second);
     expect(second.getAttribute("aria-selected")).toBe("false");
+    expect(second.tabIndex).toBe(0);
+    expect(first.tabIndex).toBe(-1);
+  });
+
+  it("preserves the manual tab stop across unrelated rerenders", () => {
+    const renderTabs = (className: string) => (
+      <Tabs defaultValue="first" activationMode="manual" className={className}>
+        <Tabs.List>
+          <Tabs.Trigger value="first">First</Tabs.Trigger>
+          <Tabs.Trigger value="second">Second</Tabs.Trigger>
+        </Tabs.List>
+        <Tabs.Content value="first">First panel</Tabs.Content>
+        <Tabs.Content value="second">Second panel</Tabs.Content>
+      </Tabs>
+    );
+    const { rerender } = render(renderTabs("before"));
+    const first = screen.getByRole("tab", { name: "First" });
+    const second = screen.getByRole("tab", { name: "Second" });
+    first.focus();
+    fireEvent.keyDown(first, { key: "ArrowRight" });
+
+    rerender(renderTabs("after"));
+
+    expect(document.activeElement).toBe(second);
     expect(second.tabIndex).toBe(0);
     expect(first.tabIndex).toBe(-1);
   });

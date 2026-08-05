@@ -7,28 +7,27 @@ describe("Badge", () => {
     expect(Badge.displayName).toBe("Badge");
   });
 
-  it("maps tone and dot state to Tailwind utilities", () => {
+  it("maps tone and dot state to stable component modifiers", () => {
     const markup = renderToStaticMarkup(
       <Badge dot tone="success" className="custom-badge" />,
     );
 
-    expect(markup).toContain("[--gs-badge-bg:var(--color-success)]");
-    expect(markup).toContain("size-gs-2");
-    expect(markup).toContain("bg-gs-error");
+    expect(markup).toContain("gs-badge-tone-success");
+    expect(markup).toContain("gs-badge-pill-dot");
+    expect(markup).toContain('data-dot="true"');
     expect(markup).toContain("custom-badge");
   });
 
-  it("positions an attached pill with Tailwind utilities", () => {
+  it("marks an attached pill for native CSS positioning", () => {
     const markup = renderToStaticMarkup(
       <Badge count={4}>
         <button type="button">Inbox</button>
       </Badge>,
     );
 
-    expect(markup).toContain("gs-badge-attached relative");
-    expect(markup).toContain("absolute end-gs-0 top-gs-0");
-    expect(markup).toContain("translate-x-2/5");
-    expect(markup).toContain("rtl:-translate-x-2/5");
-    expect(markup).toContain("-translate-y-2/5");
+    expect(markup).toContain("gs-badge-attached");
+    expect(markup).toContain("gs-badge-pill-attached");
+    expect(markup).toContain('data-attached="true"');
+    expect(markup).not.toContain("translate-");
   });
 });

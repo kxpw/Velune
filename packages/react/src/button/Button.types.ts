@@ -6,7 +6,12 @@ import type {
   ReactElement,
 } from "react";
 
-export type ButtonVariant = "primary" | "secondary" | "ghost" | "text";
+export type ButtonVariant =
+  | "primary"
+  | "secondary"
+  | "tertiary"
+  | "ghost"
+  | "text";
 export type ButtonTone = "default" | "danger";
 export type ButtonSize = ControlSize;
 

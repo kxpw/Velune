@@ -33,7 +33,7 @@ describe("Select a11y", () => {
 
   it("has no axe violations closed and open", async () => {
     render(
-      <Select defaultValue="ready">
+      <Select defaultValue="ready" searchable>
         <Select.Label>Status</Select.Label>
         <Select.Description>Choose the current status.</Select.Description>
         <Select.Trigger />

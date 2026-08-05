@@ -1,6 +1,5 @@
 import { type CSSProperties, type ReactNode } from "react";
 import { Box, Text } from "velune/react";
-import { type PlaygroundMode } from "../playground-config";
 
 export function Scene({
   id,
@@ -41,14 +40,8 @@ export function Scene({
   );
 }
 
-export function overlayThemeProps(
-  mode: PlaygroundMode,
-  previewStyle?: CSSProperties,
-) {
+export function overlayThemeProps(previewStyle?: CSSProperties) {
   return {
-    "data-theme": mode === "dark" ? ("dark" as const) : ("light" as const),
-    "data-high-contrast":
-      mode === "highContrast" ? ("true" as const) : undefined,
     style: previewStyle,
   };
 }

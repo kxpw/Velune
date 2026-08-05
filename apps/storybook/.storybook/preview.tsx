@@ -1,5 +1,4 @@
 import { ThemeProvider } from "velune/react";
-import "velune/react/theme/tokens.css";
 import "../src/storybook.css";
 import { StoryProfiler } from "./profiler";
 

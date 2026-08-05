@@ -8,7 +8,7 @@ import {
 } from "velune/react";
 import type { ComponentEntry } from "../../component-data";
 
-export function FoundationsExampleVariants({
+export function getFoundationsExampleVariant({
   entry,
   exampleId,
 }: {

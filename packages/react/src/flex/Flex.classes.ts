@@ -1,14 +1,8 @@
 import { clsx } from "clsx";
-import type { Responsive } from "../shared/responsive";
 import {
-  responsiveBooleanClasses,
-  responsiveClasses,
+  responsiveModifierClasses,
+  type Responsive,
 } from "../shared/responsive";
-import {
-  alignItemsClasses,
-  gapClasses,
-  justifyContentClasses,
-} from "../shared/tailwind-classes";
 import type { BoxSpacing } from "../box";
 import type {
   FlexAlign,
@@ -16,21 +10,6 @@ import type {
   FlexJustify,
   FlexWrap,
 } from "./Flex.types";
-
-export const directionClasses: Record<FlexDirection, string> = {
-  row: "flex-row",
-  "row-reverse": "flex-row-reverse",
-  column: "flex-col",
-  "column-reverse": "flex-col-reverse",
-};
-
-export const wrapClasses = {
-  true: "flex-wrap",
-  false: "flex-nowrap",
-  wrap: "flex-wrap",
-  nowrap: "flex-nowrap",
-  "wrap-reverse": "flex-wrap-reverse",
-} as const;
 
 export type FlexClassesOptions = {
   /** Default: `"row"`. */
@@ -54,14 +33,13 @@ export function flexClasses({
   fullWidth = false,
 }: FlexClassesOptions = {}): string {
   return clsx(
-    "gs-flex min-w-gs-0",
-    "flex",
-    responsiveBooleanClasses(inline, "inline-flex", "flex"),
-    responsiveBooleanClasses(fullWidth, "w-full", "w-auto"),
-    responsiveClasses(direction, directionClasses, "row"),
-    responsiveClasses(align, alignItemsClasses),
-    responsiveClasses(justify, justifyContentClasses),
-    responsiveClasses(gap, gapClasses),
-    responsiveClasses(wrap, wrapClasses, false),
+    "gs-flex",
+    responsiveModifierClasses(direction, "gs-flex-direction", "row"),
+    responsiveModifierClasses(align, "gs-flex-align"),
+    responsiveModifierClasses(justify, "gs-flex-justify"),
+    responsiveModifierClasses(gap, "gs-flex-gap"),
+    responsiveModifierClasses(wrap, "gs-flex-wrap", false),
+    responsiveModifierClasses(inline, "gs-flex-inline", false),
+    responsiveModifierClasses(fullWidth, "gs-flex-full-width", false),
   );
 }

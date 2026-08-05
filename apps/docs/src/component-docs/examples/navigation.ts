@@ -170,6 +170,7 @@ export const navigationExampleSpecs: Record<string, ExampleSpec[]> = {
     <Tabs.Trigger value="activity">Activity</Tabs.Trigger>
   </Tabs.List>
   <Tabs.Content value="overview">Project overview</Tabs.Content>
+  <Tabs.Content value="activity">Recent project activity</Tabs.Content>
 </Tabs>`,
     },
     {

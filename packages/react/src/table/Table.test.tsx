@@ -18,12 +18,10 @@ describe("Table", () => {
       />,
     );
 
-    expect(markup).toContain("relative isolate");
-    expect(markup).toContain("sticky top-gs-0");
-    expect(markup).toContain("z-gs-sticky");
-    expect(markup).toContain("items-center justify-center align-middle");
-    expect(markup).toContain("[&amp;_.gs-checkbox-control]:mt-gs-0");
-    expect(markup).toContain("[&amp;_.gs-checkbox-control]:self-center");
+    expect(markup).toContain("gs-table-wrap");
+    expect(markup).toContain("gs-table-header-cell-sticky");
+    expect(markup).toContain("gs-table-selection-header-cell");
+    expect(markup).toContain("gs-table-selection-checkbox");
   });
 
   it("stacks the selection column above start-fixed cells while scrolling", () => {
@@ -270,11 +268,11 @@ describe("Table", () => {
     fireEvent.click(getByRole("button", { name: "Name" }));
 
     expect(statusReads).toBe(3);
+    const sortButton = getByRole("button", { name: "Name" });
+    expect(sortButton.classList.contains("gs-press-interaction")).toBe(true);
     expect(
-      getByRole("button", { name: "Name" }).classList.contains(
-        "active:scale-[.98]",
-      ),
-    ).toBe(true);
+      document.querySelector(".gs-table-sort-up")?.getAttribute("stroke"),
+    ).toBe("currentColor");
   });
 
   it("makes a constrained scroll area keyboard accessible", () => {
@@ -355,7 +353,7 @@ describe("Table", () => {
       />,
     );
 
-    expect(markup).toContain('class="gs-table-wrap ');
+    expect(markup).toContain('class="gs-table-wrap"');
     expect(markup).toContain('aria-busy="true"');
   });
 

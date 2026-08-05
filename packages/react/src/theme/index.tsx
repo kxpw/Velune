@@ -7,10 +7,6 @@ import React, {
 } from "react";
 import { PortalThemeContext } from "../shared/portal-theme-context";
 import { useIsomorphicLayoutEffect } from "../shared/use-isomorphic-layout-effect";
-// Import tokens as a module side-effect. Do not @import them from CSS —
-// Vite/PostCSS can drop `@import url("./tokens.css")` and leave vars empty.
-import "./tokens.css";
-import "./style.css";
 import { tokens } from "./tokens";
 import {
   applyTheme,

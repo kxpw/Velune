@@ -1,80 +1,24 @@
-import { clsx } from "clsx";
-import { createRecipe } from "../shared/recipe";
+import { pressInteractionClasses } from "../shared/interaction-classes";
 import type { ButtonSize, ButtonTone, ButtonVariant } from "./Button.types";
 
-const sizeClasses = createRecipe({
-  variants: {
-    size: {
-      sm: "min-h-gs-11 px-gs-3 py-gs-1.5 text-gs-xs",
-      md: "min-h-gs-11 px-gs-4 py-gs-2 text-gs-sm",
-      lg: "min-h-gs-11 px-gs-6 py-gs-2.5 text-gs-md",
-    },
-  },
-  defaultVariants: { size: "md" },
-});
+const sizeClasses: Record<ButtonSize, string> = {
+  sm: "gs-button-size-sm",
+  md: "gs-button-size-md",
+  lg: "gs-button-size-lg",
+};
 
-const iconOnlyClasses = createRecipe({
-  variants: {
-    size: {
-      sm: "size-gs-11 p-gs-1.5",
-      md: "size-gs-11 p-gs-2",
-      lg: "size-gs-11 p-gs-2.5",
-    },
-  },
-  defaultVariants: { size: "md" },
-});
+const variantClasses: Record<ButtonVariant, string> = {
+  primary: "gs-button-variant-primary",
+  secondary: "gs-button-variant-secondary",
+  tertiary: "gs-button-variant-tertiary",
+  ghost: "gs-button-variant-ghost",
+  text: "gs-button-variant-text",
+};
 
-type ResolvedVariant = ButtonVariant;
-
-function variantToneClasses(
-  variant: ResolvedVariant,
-  tone: ButtonTone,
-  interactive: boolean,
-): string {
-  if (tone === "danger") {
-    return clsx(
-      "focus-visible:shadow-gs-danger-focus",
-      variant === "primary" &&
-        "border-gs-error bg-transparent text-gs-error [[data-high-contrast=true]_&]:border-gs-text",
-      variant === "primary" &&
-        interactive &&
-        "hover:border-gs-error hover:bg-gs-error hover:text-gs-on-primary focus-visible:border-gs-error focus-visible:bg-gs-error focus-visible:text-gs-on-primary active:border-gs-button-bg-danger-active active:bg-gs-button-bg-danger-active active:text-gs-on-primary",
-      variant === "secondary" &&
-        "border-gs-error bg-gs-button-bg-secondary text-gs-error",
-      variant === "secondary" &&
-        interactive &&
-        "hover:bg-gs-error-subtle focus-visible:bg-gs-error-subtle active:bg-gs-error-soft",
-      variant === "ghost" && "border-transparent bg-transparent text-gs-error",
-      variant === "ghost" &&
-        interactive &&
-        "hover:bg-gs-error-subtle focus-visible:bg-gs-error-subtle active:bg-gs-error-soft",
-      variant === "text" &&
-        "border-transparent bg-transparent px-gs-2 text-gs-error",
-    );
-  }
-
-  return clsx(
-    variant === "primary" &&
-      "border-gs-primary-strong bg-gs-primary-strong text-gs-on-primary shadow-gs-surface-sheen focus-visible:shadow-gs-surface-button-focus [[data-high-contrast=true]_&]:border-gs-text",
-    variant === "primary" &&
-      interactive &&
-      "hover:border-gs-primary-strong-hover hover:bg-gs-primary-strong-hover focus-visible:border-gs-primary-strong-hover focus-visible:bg-gs-primary-strong-hover active:border-gs-primary-strong-active active:bg-gs-primary-strong-active",
-    variant === "secondary" &&
-      "border-gs-border-default bg-gs-button-bg-secondary text-gs-text",
-    variant === "secondary" &&
-      interactive &&
-      "hover:border-gs-border-focus hover:bg-gs-action-hover focus-visible:border-gs-border-focus focus-visible:bg-gs-action-hover active:border-gs-border-focus active:bg-gs-action-active",
-    variant === "ghost" && "border-transparent bg-transparent text-gs-text",
-    variant === "ghost" &&
-      interactive &&
-      "hover:bg-gs-action-hover focus-visible:bg-gs-action-hover active:bg-gs-action-active",
-    variant === "text" &&
-      "border-transparent bg-transparent px-gs-2 text-gs-text-secondary",
-    variant === "text" &&
-      interactive &&
-      "hover:text-gs-text-accent focus-visible:text-gs-text-accent active:text-gs-text-accent",
-  );
-}
+const toneClasses: Record<ButtonTone, string> = {
+  default: "gs-button-tone-default",
+  danger: "gs-button-tone-danger",
+};
 
 export type ButtonClassesOptions = {
   /** Default: `"primary"`. */
@@ -109,20 +53,25 @@ export function buttonClasses({
 }: ButtonClassesOptions = {}): string {
   const isDisabled = disabled || loading;
 
-  return clsx(
-    "gs-button relative inline-flex min-w-gs-11 touch-manipulation select-none appearance-none items-center justify-center overflow-hidden whitespace-nowrap rounded-gs-sm border text-center font-inherit font-gs-medium leading-gs-none tracking-gs-normal no-underline align-middle transition-[background-color,border-color,color,box-shadow,opacity] duration-gs-fast ease-gs-standard [-webkit-tap-highlight-color:transparent] focus-visible:outline-none focus-visible:shadow-gs-button-focus motion-reduce:transition-none [[data-reduced-motion=true]_&]:transition-none",
-    sizeClasses({ size }),
-    variantToneClasses(variant, tone, !isDisabled),
-    iconOnly ? iconOnlyClasses({ size }) : fullWidth && "flex w-full",
-    isDisabled ? "cursor-not-allowed opacity-gs-disabled" : "cursor-pointer",
-    loading && "cursor-progress opacity-100",
-  );
+  return [
+    "gs-button",
+    pressInteractionClasses,
+    sizeClasses[size],
+    variantClasses[variant],
+    toneClasses[tone],
+    iconOnly ? "gs-button-icon-only" : undefined,
+    fullWidth && !iconOnly ? "gs-button-full-width" : undefined,
+    isDisabled ? "gs-button-disabled" : "gs-button-enabled",
+    loading ? "gs-button-loading" : undefined,
+  ]
+    .filter(Boolean)
+    .join(" ");
 }
 
 export const iconSizeClasses: Record<ButtonSize, string> = {
-  sm: "size-gs-3",
-  md: "size-gs-4",
-  lg: "size-gs-5",
+  sm: "gs-button-icon-size-sm",
+  md: "gs-button-icon-size-md",
+  lg: "gs-button-icon-size-lg",
 };
 
 /**
@@ -130,26 +79,19 @@ export const iconSizeClasses: Record<ButtonSize, string> = {
  * rather than translate, so the spin animation's `transform` cannot pull
  * the spinner off-center.
  */
-export const buttonSpinnerClasses =
-  "gs-button-spinner pointer-events-none absolute inset-gs-0 z-gs-base flex items-center justify-center";
+export const buttonSpinnerClasses = "gs-button-spinner";
 
 /** Classes for the spinning SVG inside the loading shell. */
 export function buttonSpinnerSvgClasses(size: ButtonSize): string {
-  return clsx(
-    "block origin-center animate-gs-button-spinner motion-reduce:animate-none [[data-reduced-motion=true]_&]:animate-none",
-    iconSizeClasses[size],
-  );
+  return `gs-button-spinner-svg ${iconSizeClasses[size]}`;
 }
 
 /** Classes for the spinner's faded track circle. */
-export const buttonSpinnerTrackClasses = "gs-button-spinner-track opacity-28";
+export const buttonSpinnerTrackClasses = "gs-button-spinner-track";
 
 /** Classes for the content wrapper inside the button. */
 export function buttonContentClasses(size: ButtonSize): string {
-  return clsx(
-    "gs-button-content pointer-events-none relative z-gs-base inline-flex min-w-gs-0 items-center justify-center gap-gs-2",
-    size === "sm" && "gap-gs-1",
-  );
+  return `gs-button-content gs-button-content-size-${size}`;
 }
 
 export type ButtonIconClassesOptions = {
@@ -162,11 +104,13 @@ export function buttonIconClasses({
   size,
   loading = false,
 }: ButtonIconClassesOptions): string {
-  return clsx(
-    "gs-button-icon inline-flex shrink-0 items-center justify-center [&>*]:block [&>*]:size-full",
+  return [
+    "gs-button-icon",
     iconSizeClasses[size],
-    loading && "opacity-0",
-  );
+    loading ? "gs-button-content-loading" : undefined,
+  ]
+    .filter(Boolean)
+    .join(" ");
 }
 
 export type ButtonLabelClassesOptions = {
@@ -179,10 +123,11 @@ export function buttonLabelClasses({
   variant,
   loading = false,
 }: ButtonLabelClassesOptions = {}): string {
-  return clsx(
-    "gs-button-label inline-flex min-w-gs-0 items-center",
-    variant === "text" &&
-      "underline decoration-[length:var(--control-border-width)] [text-underline-offset:var(--space-1)]",
-    loading && "opacity-0",
-  );
+  return [
+    "gs-button-label",
+    variant === "text" ? "gs-button-label-text" : undefined,
+    loading ? "gs-button-content-loading" : undefined,
+  ]
+    .filter(Boolean)
+    .join(" ");
 }

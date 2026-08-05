@@ -67,21 +67,22 @@ describe("Avatar", () => {
     expect(image.getAttribute("src")).toBe("/owned.png");
     expect(image.getAttribute("alt")).toBe("Owned image");
     expect(image.classList.contains("gs-avatar-image")).toBe(true);
-    expect(image.classList.contains("size-full")).toBe(true);
-    expect(image.classList.contains("object-cover")).toBe(true);
+    expect(image.className).not.toContain("size-");
+    expect(image.className).not.toContain("shadow-");
     expect(image.classList.contains("consumer-image")).toBe(true);
-    expect(root.classList.contains("size-gs-10")).toBe(true);
+    expect(root.classList.contains("gs-avatar-size-md")).toBe(true);
   });
 
-  it("maps size and shape to Tailwind utilities", () => {
+  it("maps size and shape to stable component modifiers", () => {
     const { container } = render(
       <Avatar size="xl" shape="square" name="Kai" />,
     );
     const root = container.firstElementChild!;
 
-    expect(root.classList.contains("size-gs-16")).toBe(true);
-    expect(root.classList.contains("text-gs-xl")).toBe(true);
-    expect(root.classList.contains("rounded-gs-sm")).toBe(true);
+    expect(root.classList.contains("gs-avatar-size-xl")).toBe(true);
+    expect(root.classList.contains("gs-avatar-shape-square")).toBe(true);
+    expect(root.getAttribute("data-size")).toBe("xl");
+    expect(root.getAttribute("data-shape")).toBe("square");
   });
 
   it("uses a custom group overflow label", () => {
@@ -100,6 +101,9 @@ describe("Avatar", () => {
       name: "2 additional members",
     });
     expect(overflow.textContent).toBe("+2");
-    expect(overflow.classList.contains("-ms-gs-2")).toBe(true);
+    expect(overflow.classList.contains("gs-avatar-group-item-overlap")).toBe(
+      true,
+    );
+    expect(overflow.classList.contains("gs-avatar-group-item")).toBe(true);
   });
 });

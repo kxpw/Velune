@@ -11,7 +11,7 @@ export type TextSize =
   | "2xl"
   | "3xl"
   | "4xl";
-export type TextWeight = "light" | "regular" | "medium";
+export type TextWeight = "light" | "regular" | "medium" | "semibold";
 export type TextTone =
   | "default"
   | "muted"
@@ -25,7 +25,7 @@ export type TextFamily = "sans" | "serif" | "mono";
 export interface TextOwnProps {
   /** Token-backed text size. Defaults to `md`. */
   size?: TextSize;
-  /** Defaults to `regular`; `4xl` defaults to `light`. */
+  /** Defaults to `semibold` for heading sizes (`xl`–`4xl`) and `regular` otherwise. */
   weight?: TextWeight;
   tone?: TextTone;
   /** Text alignment. */

@@ -11,11 +11,7 @@ import {
   type SearchEntry,
 } from "./index";
 
-function Harness({
-  onNavigate,
-}: {
-  onNavigate: (entry: SearchEntry) => void;
-}) {
+function Harness({ onNavigate }: { onNavigate: (entry: SearchEntry) => void }) {
   const [open, setOpen] = useState(false);
   useCommandPaletteShortcut(useCallback(() => setOpen((value) => !value), []));
   return (
@@ -63,7 +59,11 @@ async function nextFrame() {
 async function pressKey(target: EventTarget, init: KeyboardEventInit) {
   await act(async () => {
     target.dispatchEvent(
-      new KeyboardEvent("keydown", { bubbles: true, cancelable: true, ...init }),
+      new KeyboardEvent("keydown", {
+        bubbles: true,
+        cancelable: true,
+        ...init,
+      }),
     );
   });
 }
@@ -91,9 +91,9 @@ describe("search index", () => {
   it("indexes component pages and static pages", () => {
     const ids = searchEntries.map((entry) => entry.id);
     expect(ids).toContain("component:button");
-    expect(ids).toContain("page:/tokens");
+    expect(ids).toContain("page:/docs/colors");
     expect(ids).toContain("page:/docs/getting-started");
-    expect(ids).toContain("page:/theme-playground");
+    expect(ids).toContain("page:/themes");
   });
 
   it("filters by name, description, and category", () => {
@@ -102,9 +102,9 @@ describe("search index", () => {
 
     const byCategory = filterSearchEntries("overlays");
     expect(byCategory.length).toBeGreaterThan(0);
-    expect(byCategory.every((entry) => entry.haystack.includes("overlays"))).toBe(
-      true,
-    );
+    expect(
+      byCategory.every((entry) => entry.haystack.includes("overlays")),
+    ).toBe(true);
 
     expect(filterSearchEntries("zzz-no-match")).toHaveLength(0);
     expect(filterSearchEntries("")).toHaveLength(searchEntries.length);
@@ -151,9 +151,9 @@ describe("CommandPalette", () => {
     await pressKey(window, { key: "k", ctrlKey: true });
     expect(getOptions().length).toBe(searchEntries.length);
 
-    await typeQuery(getInput(), "design tokens");
+    await typeQuery(getInput(), "semantic colors");
     const titles = getOptions().map((option) => option.textContent);
-    expect(titles.some((title) => title?.includes("Design tokens"))).toBe(true);
+    expect(titles.some((title) => title?.includes("Colors"))).toBe(true);
     expect(getOptions().length).toBeLessThan(searchEntries.length);
 
     await typeQuery(getInput(), "zzz-no-match");

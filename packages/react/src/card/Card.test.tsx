@@ -34,8 +34,8 @@ describe("Card", () => {
     expect(onClick).toHaveBeenCalledOnce();
     expect(onClick.mock.calls[0]![0].nativeEvent).toBeInstanceOf(MouseEvent);
     const card = screen.getByRole("button", { name: "Project" });
-    expect(card.classList.contains("touch-manipulation")).toBe(true);
-    expect(card.classList.contains("focus-visible:outline-none")).toBe(true);
+    expect(card.classList.contains("gs-card-interactive")).toBe(true);
+    expect(card.getAttribute("data-interactive")).toBe("true");
   });
 
   it("ignores keyboard events from nested controls", () => {
@@ -78,7 +78,7 @@ describe("Card", () => {
     );
   });
 
-  it("maps variant, size, and section layout to Tailwind utilities", () => {
+  it("maps variant, size, and section layout to stable class hooks", () => {
     render(
       <Card variant="filled" size="sm">
         <Card.Header>
@@ -92,25 +92,19 @@ describe("Card", () => {
     );
     const card = screen.getByText("Body").parentElement!;
 
-    expect(card.classList.contains("[--gs-card-padding:var(--space-6)]")).toBe(
-      true,
-    );
-    expect(
-      card.classList.contains("[--gs-card-bg:var(--color-surface-mist)]"),
-    ).toBe(true);
-    expect(
-      screen
-        .getByText("Title")
-        .classList.contains("[[data-size=sm]_&]:text-gs-sm"),
-    ).toBe(true);
+    expect(card.classList.contains("gs-card-size-sm")).toBe(true);
+    expect(card.classList.contains("gs-card-variant-filled")).toBe(true);
+    expect(card.dataset.size).toBe("sm");
     expect(
       screen.getByRole("heading", { name: "Title", level: 3 }),
     ).toBeTruthy();
-    expect(screen.getByText("Action").classList.contains("col-start-2")).toBe(
-      true,
-    );
     expect(
-      screen.getByText("Footer").classList.contains("justify-between"),
+      screen.getByText("Action").classList.contains("gs-card-action"),
+    ).toBe(true);
+    expect(
+      screen
+        .getByText("Footer")
+        .classList.contains("gs-card-footer-align-between"),
     ).toBe(true);
   });
 });

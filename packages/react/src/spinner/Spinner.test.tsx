@@ -7,15 +7,19 @@ describe("Spinner", () => {
     expect(Spinner.displayName).toBe("Spinner");
   });
 
-  it("maps visual props to Tailwind utilities", () => {
+  it("maps visual props to stable class and data hooks", () => {
     const markup = renderToStaticMarkup(
       <Spinner size="lg" tone="success" className="custom-spinner" />,
     );
 
-    expect(markup).toContain("size-gs-6");
-    expect(markup).toContain("text-gs-success");
-    expect(markup).toContain("animate-gs-spinner");
-    expect(markup).toContain("motion-reduce:animate-none");
+    expect(markup).toContain("gs-spinner-size-lg");
+    expect(markup).toContain("gs-spinner-tone-success");
+    expect(markup).toContain('data-size="lg"');
+    expect(markup).toContain('data-tone="success"');
+    expect(markup).toContain('class="gs-spinner-svg"');
+    expect(markup).toContain('class="gs-spinner-track"');
+    expect(markup).toContain('class="gs-spinner-arc"');
+    expect(markup).toContain('aria-hidden="true"');
     expect(markup).toContain("custom-spinner");
   });
 

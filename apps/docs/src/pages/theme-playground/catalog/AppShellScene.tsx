@@ -32,7 +32,7 @@ export function AppShellScene({
     <Scene
       id="app-shell"
       title="App shell"
-      description="Page chrome with breadcrumbs, badges, and actions that open Dialog, Popover, and Toast."
+      description="Review a release, share it with teammates, and manage project updates."
     >
       <Box className="bg-gs-canvas">
         <Flex

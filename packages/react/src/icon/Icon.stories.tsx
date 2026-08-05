@@ -31,7 +31,14 @@ export const Default = {
 
 export const Sizes = {
   render: () => (
-    <div className="flex items-center gap-gs-4 text-gs-text">
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        gap: "var(--space-4)",
+        color: "var(--color-text-primary)",
+      }}
+    >
       <Icon size="sm" label="Small">
         <SampleGlyph />
       </Icon>

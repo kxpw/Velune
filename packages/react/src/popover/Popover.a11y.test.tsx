@@ -43,30 +43,43 @@ describe("Popover a11y", () => {
     await expectNoAxeViolations(document.body);
   });
 
-  it("advertises the dialog popup from its trigger", async () => {
+  it("does not impose dialog semantics on generic content", async () => {
     renderPopover();
     const trigger = screen.getByRole("button", { name: "Project settings" });
 
-    expect(trigger.getAttribute("aria-haspopup")).toBe("dialog");
+    expect(trigger.getAttribute("aria-haspopup")).toBeNull();
     expect(trigger.getAttribute("aria-expanded")).toBe("false");
     expect(trigger.getAttribute("aria-controls")).toBeNull();
 
     fireEvent.click(trigger);
 
     expect(trigger.getAttribute("aria-expanded")).toBe("true");
-    const panel = await screen.findByRole("dialog", {
-      name: "Project settings",
-    });
+    const panel = document.querySelector<HTMLElement>(".gs-popover")!;
+    expect(panel.getAttribute("role")).toBeNull();
     expect(trigger.getAttribute("aria-controls")).toBe(panel.id);
   });
 
-  it("names its panel so screen readers announce the dialog", async () => {
-    renderPopover({ defaultOpen: true });
+  it("supports an explicitly named dialog popover", async () => {
+    render(
+      <Popover defaultOpen>
+        <Popover.Trigger>
+          <button type="button">Project settings</button>
+        </Popover.Trigger>
+        <Popover.Content role="dialog" aria-label="Project settings">
+          <button type="button">Rename</button>
+        </Popover.Content>
+      </Popover>,
+    );
 
     const panel = await screen.findByRole("dialog", {
       name: "Project settings",
     });
     expect(panel.getAttribute("role")).toBe("dialog");
+    expect(
+      screen
+        .getByRole("button", { name: "Project settings" })
+        .getAttribute("aria-haspopup"),
+    ).toBe("dialog");
   });
 
   it("closes on Escape and returns focus to the trigger", async () => {
@@ -85,7 +98,7 @@ describe("Popover a11y", () => {
   it("keeps panel content reachable in the accessibility tree", async () => {
     renderPopover({ defaultOpen: true });
 
-    const panel = await screen.findByRole("dialog");
+    const panel = document.querySelector<HTMLElement>(".gs-popover")!;
     expect(panel.getAttribute("aria-hidden")).toBeNull();
     expect(panel.contains(screen.getByRole("button", { name: "Rename" }))).toBe(
       true,

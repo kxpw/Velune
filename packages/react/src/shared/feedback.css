@@ -1,0 +1,153 @@
+@layer components {
+  .gs-feedback-tone-default {
+    --gs-feedback-accent: var(--color-text-primary);
+  }
+
+  .gs-feedback-tone-info {
+    --gs-feedback-accent: var(--color-info);
+  }
+
+  .gs-feedback-tone-success {
+    --gs-feedback-accent: var(--color-success);
+  }
+
+  .gs-feedback-tone-warning {
+    --gs-feedback-accent: var(--color-warning);
+  }
+
+  .gs-feedback-tone-error {
+    --gs-feedback-accent: var(--color-error);
+  }
+
+  .gs-feedback-tone-badge {
+    display: inline-flex;
+    inline-size: var(--space-6);
+    block-size: var(--space-6);
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    margin-block-start: calc(var(--space-1) / 2);
+    border-radius: var(--radius-full);
+    background: color-mix(in oklab, var(--gs-feedback-accent) 12%, transparent);
+    color: var(--gs-feedback-accent);
+  }
+
+  .gs-feedback-tone-badge > * {
+    display: block;
+    inline-size: var(--space-4);
+    block-size: var(--space-4);
+  }
+
+  .gs-dismiss-control {
+    display: inline-flex;
+    inline-size: var(--space-11);
+    block-size: var(--space-11);
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-0);
+    border: var(--space-0) solid transparent;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    cursor: pointer;
+    transition-property: background-color, color, opacity, box-shadow;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--easing-standard);
+  }
+
+  .gs-dismiss-control:focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-focus-ring);
+    outline-offset: var(--space-1);
+  }
+
+  .gs-dismiss-control > svg {
+    display: block;
+  }
+
+  .gs-dismiss-control-inline,
+  .gs-dismiss-control-reveal {
+    color: var(--color-text-secondary);
+    opacity: 0.6;
+  }
+
+  .gs-dismiss-control-inline > svg,
+  .gs-dismiss-control-reveal > svg {
+    inline-size: calc(var(--space-3) + var(--control-border-width));
+    block-size: calc(var(--space-3) + var(--control-border-width));
+  }
+
+  .gs-dismiss-control-inline:hover,
+  .gs-dismiss-control-reveal:hover,
+  .gs-dismiss-control-inline:focus-visible,
+  .gs-dismiss-control-reveal:focus-visible {
+    background: var(--color-action-hover);
+    color: var(--color-text-primary);
+    opacity: 1;
+  }
+
+  .gs-dismiss-control-on-tone {
+    margin-inline-end: calc(var(--space-1) * -1);
+    color: inherit;
+    opacity: 0.72;
+  }
+
+  .gs-dismiss-control-on-tone:hover,
+  .gs-dismiss-control-on-tone:focus-visible {
+    background: color-mix(in oklab, currentcolor 12%, transparent);
+    opacity: 1;
+  }
+
+  .gs-dismiss-control-on-tone > svg {
+    inline-size: var(--space-3);
+    block-size: var(--space-3);
+  }
+
+  .gs-dismiss-control-chrome {
+    color: var(--color-text-secondary);
+  }
+
+  .gs-dismiss-control-chrome:hover {
+    background: var(--color-action-hover);
+    color: var(--color-text-primary);
+  }
+
+  .gs-dismiss-control-chrome > svg {
+    inline-size: var(--space-4);
+    block-size: var(--space-4);
+  }
+
+  @media (width >= 40rem) {
+    .gs-toast:not(:hover, :focus-within) .gs-dismiss-control-reveal {
+      pointer-events: none;
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gs-dismiss-control {
+      transition: none;
+    }
+  }
+
+  [data-reduced-motion="true"] .gs-dismiss-control {
+    transition: none;
+  }
+
+  @media (forced-colors: active) {
+    .gs-feedback-tone-badge {
+      border: var(--control-border-width) solid CanvasText;
+      background: Canvas;
+      color: CanvasText;
+    }
+
+    .gs-dismiss-control:focus-visible {
+      outline-color: Highlight;
+    }
+
+    .gs-dismiss-control-inline:is(:hover, :focus-visible),
+    .gs-dismiss-control-reveal:is(:hover, :focus-visible),
+    .gs-dismiss-control-chrome:hover {
+      color: ButtonText;
+    }
+  }
+}

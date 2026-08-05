@@ -26,10 +26,11 @@ import { useDirection } from "../shared/use-direction";
 import {
   inputFieldClasses,
   inputLabelSizeClasses,
-} from "../shared/input-tailwind-classes";
+} from "../shared/input-classes";
 import { useDismissibleFloating } from "../shared/use-dismissible-floating";
 import { FieldChrome, getFieldDescribedBy } from "../shared/field-chrome";
 import { useLatestRef } from "../shared/use-latest-ref";
+import { useFocusOnClose } from "../shared/use-focus-on-close";
 import {
   dispatchNativeChangeWhenCommitted,
   useNativeFormReset,
@@ -239,10 +240,15 @@ function DateRangePickerImpl(
     [disabled, readOnly, setStateOpen],
   );
 
+  const prepareFocusOnClose = useFocusOnClose(
+    isOpen,
+    () => calendarButtonRef.current,
+  );
+
   const closeAndRestoreFocus = useCallback(() => {
+    prepareFocusOnClose();
     setOpenState(false);
-    requestAnimationFrame(() => calendarButtonRef.current?.focus());
-  }, [setOpenState]);
+  }, [prepareFocusOnClose, setOpenState]);
 
   const setOpenStateRef = useLatestRef(setOpenState);
 
@@ -255,6 +261,7 @@ function DateRangePickerImpl(
     ],
     onDismiss: (reason) => {
       if (reason === "outside") {
+        prepareFocusOnClose(false);
         setOpenStateRef.current(false);
       } else {
         closeAndRestoreFocus();
@@ -370,6 +377,9 @@ function DateRangePickerImpl(
           invalid: isInvalid,
           disabled,
         })}
+        data-size={size}
+        data-disabled={disabled ? "true" : undefined}
+        aria-disabled={disabled || undefined}
         {...(describedBy ? { "aria-describedby": describedBy } : {})}
         {...(isInvalid ? { "aria-invalid": true } : {})}
       >
@@ -382,6 +392,7 @@ function DateRangePickerImpl(
           locale={resolvedLocale}
           disabled={disabled}
           readOnly={readOnly}
+          dir={dir}
         />
 
         <span className={dateRangePickerSeparatorClasses} aria-hidden="true">
@@ -397,6 +408,7 @@ function DateRangePickerImpl(
           locale={resolvedLocale}
           disabled={disabled}
           readOnly={readOnly}
+          dir={dir}
         />
 
         <span className={dateRangePickerActionsClasses}>

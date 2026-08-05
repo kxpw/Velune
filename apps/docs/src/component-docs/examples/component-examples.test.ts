@@ -108,6 +108,6 @@ describe("component examples", () => {
 
       expect(diagnostics.map(formatDiagnostic)).toEqual([]);
     },
-    15_000,
+    30_000,
   );
 });

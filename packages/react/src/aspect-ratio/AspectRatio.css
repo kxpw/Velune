@@ -1,0 +1,21 @@
+@layer components {
+  .gs-aspect-ratio {
+    position: relative;
+    inline-size: 100%;
+    overflow: hidden;
+  }
+
+  .gs-aspect-ratio > * {
+    position: absolute;
+    inset: var(--space-0);
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .gs-aspect-ratio > :where(img, video, canvas) {
+    border-radius: inherit;
+    outline: var(--control-border-width) solid
+      color-mix(in oklab, var(--color-text-primary) 10%, transparent);
+    outline-offset: calc(var(--control-border-width) * -1);
+  }
+}

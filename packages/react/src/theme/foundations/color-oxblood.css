@@ -3,15 +3,15 @@
 :root,
 .gs-theme-root[data-theme="light"],
 .gs-theme-root[data-theme="system"] {
-  --color-oxblood: oklch(45.64% 0.1105 29.97deg);
-  --color-oxblood-50: oklch(97% 0.0641 29.97deg);
-  --color-oxblood-100: oklch(93% 0.0734 29.97deg);
-  --color-oxblood-200: oklch(86% 0.0827 29.97deg);
-  --color-oxblood-300: oklch(76% 0.0919 29.97deg);
-  --color-oxblood-400: oklch(66% 0.1012 29.97deg);
-  --color-oxblood-500: oklch(56% 0.1105 29.97deg);
-  --color-oxblood-600: oklch(48% 0.1012 29.97deg);
-  --color-oxblood-700: oklch(40% 0.0919 29.97deg);
-  --color-oxblood-800: oklch(31% 0.0827 29.97deg);
-  --color-oxblood-900: oklch(22% 0.0734 29.97deg);
+  --color-oxblood: oklch(52.13% 0.1345 26.18deg);
+  --color-oxblood-50: oklch(95.78% 0.0118 51.32deg);
+  --color-oxblood-100: oklch(94.32% 0.0177 26.1deg);
+  --color-oxblood-200: oklch(86% 0.1006 26.18deg);
+  --color-oxblood-300: oklch(71.45% 0.0971 26.91deg);
+  --color-oxblood-400: oklch(52.44% 0.17 25.25deg);
+  --color-oxblood-500: oklch(52.13% 0.1345 26.18deg);
+  --color-oxblood-600: oklch(46.85% 0.1257 27.3deg);
+  --color-oxblood-700: oklch(41.8% 0.1135 26.65deg);
+  --color-oxblood-800: oklch(31% 0.1006 26.18deg);
+  --color-oxblood-900: oklch(22% 0.0893 26.18deg);
 }

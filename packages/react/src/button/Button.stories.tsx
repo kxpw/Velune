@@ -37,7 +37,13 @@ const labelStyle: CSSProperties = {
   textTransform: "uppercase",
 };
 
-const variants: ButtonVariant[] = ["primary", "secondary", "ghost", "text"];
+const variants: ButtonVariant[] = [
+  "primary",
+  "secondary",
+  "tertiary",
+  "ghost",
+  "text",
+];
 const sizes: ButtonSize[] = ["sm", "md", "lg"];
 
 export const Default = {
@@ -205,7 +211,13 @@ export const States = {
           <Button variant="secondary" disabled>
             Disabled
           </Button>
+          <Button variant="tertiary" disabled>
+            Disabled
+          </Button>
           <Button variant="ghost" disabled>
+            Disabled
+          </Button>
+          <Button variant="text" disabled>
             Disabled
           </Button>
           <Button tone="danger" disabled aria-label="Delete disabled">

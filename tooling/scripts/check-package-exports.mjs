@@ -40,6 +40,7 @@ for (const entry of packageDirs) {
 
 await checkReactComponentExportCoverage();
 const aggregateReactExportCount = await checkAggregateReactExportCoverage();
+await checkReactCssBundle();
 
 if (failures.length > 0) {
   throw new Error(`Package export checks failed:\n${failures.join("\n")}`);
@@ -55,6 +56,61 @@ function collectTargets(value) {
   }
   if (!value || typeof value !== "object") return [];
   return Object.values(value).flatMap(collectTargets);
+}
+
+async function checkReactCssBundle() {
+  const cssPath = join(root, "packages/react/dist/theme/index.css");
+  let css;
+  try {
+    css = await readFile(cssPath, "utf8");
+  } catch {
+    failures.push(
+      "packages/react/dist/theme/index.css is missing; run the React package build first",
+    );
+    return;
+  }
+
+  if (/@import\b/.test(css)) {
+    failures.push(
+      "packages/react/dist/theme/index.css must bundle all CSS imports",
+    );
+  }
+  if (/@(?:source|tailwind|theme|utility)\b/.test(css)) {
+    failures.push(
+      "packages/react/dist/theme/index.css contains Tailwind-only at-rules",
+    );
+  }
+
+  const orderedLayers = ["reset", "tokens", "base", "components", "utilities"];
+  const firstLayerDeclarations = [];
+  for (const match of css.matchAll(/@layer\s+([^;{]+)/g)) {
+    for (const layer of match[1].split(",").map((name) => name.trim())) {
+      if (
+        orderedLayers.includes(layer) &&
+        !firstLayerDeclarations.includes(layer)
+      ) {
+        firstLayerDeclarations.push(layer);
+      }
+    }
+  }
+  if (firstLayerDeclarations.join(",") !== orderedLayers.join(",")) {
+    failures.push(
+      `packages/react/dist/theme/index.css has cascade layers ${firstLayerDeclarations.join(", ") || "none"}; expected ${orderedLayers.join(", ")}`,
+    );
+  }
+
+  for (const requiredFragment of [
+    "box-sizing:border-box",
+    "--color-canvas:",
+    ":focus-visible",
+    "prefers-reduced-motion",
+  ]) {
+    if (!css.includes(requiredFragment)) {
+      failures.push(
+        `packages/react/dist/theme/index.css is missing ${requiredFragment}`,
+      );
+    }
+  }
 }
 
 async function findPatternMatches(packageDir, target) {

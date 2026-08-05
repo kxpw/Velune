@@ -31,7 +31,7 @@ function interleaveDivider(
 function StackImpl(
   {
     as = "div",
-    gap,
+    gap = "4",
     align,
     justify,
     reverse = false,
@@ -56,7 +56,7 @@ function StackImpl(
         stackClasses({ gap, align, justify, reverse, fullWidth }),
         className,
       ),
-      "data-gap": typeof gap === "string" ? gap : "4",
+      "data-gap": typeof gap === "string" ? gap : undefined,
       "data-align": typeof align === "string" ? align : undefined,
       "data-justify": typeof justify === "string" ? justify : undefined,
       "data-reverse":

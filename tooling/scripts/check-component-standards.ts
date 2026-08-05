@@ -40,6 +40,7 @@ const requiredFiles = (name: string, implementation: string) => [
   implementation,
   `${name}.types.ts`,
   `${name}.classes.ts`,
+  `${name}.css`,
   `${name}.test.tsx`,
   `${name}.a11y.test.tsx`,
   `${name}.stories.tsx`,
@@ -69,6 +70,10 @@ async function main(): Promise<void> {
   const rootIndexSource = await readFile(join(reactSrcDir, "index.ts"), "utf8");
   const buildConfigSource = await readFile(
     join(process.cwd(), "packages/react/tsup.config.ts"),
+    "utf8",
+  );
+  const componentStylesSource = await readFile(
+    join(reactSrcDir, "component-styles.css"),
     "utf8",
   );
   const readmeSource = await readFile(join(process.cwd(), "README.md"), "utf8");
@@ -172,6 +177,14 @@ async function main(): Promise<void> {
       failures.push(`${dir}: missing packages/react/tsup.config.ts entry`);
     }
 
+    if (
+      !componentStylesSource.includes(
+        `@import "./${dir}/${componentName}.css";`,
+      )
+    ) {
+      failures.push(`${dir}: missing component-styles.css import`);
+    }
+
     const registryEntry = componentRegistry.find((entry) => entry.slug === dir);
     const publicSubpath = registryEntry?.publicSubpath ?? dir;
     if (
@@ -206,6 +219,14 @@ async function main(): Promise<void> {
         `${slug}: component registration has no React component directory`,
       );
     }
+  }
+
+  const manifestImports = [
+    ...componentStylesSource.matchAll(/@import\s+"(.+?\.css)";/g),
+  ].map((match) => match[1]);
+  const sortedManifestImports = [...manifestImports].sort();
+  if (manifestImports.join("\n") !== sortedManifestImports.join("\n")) {
+    failures.push("component-styles.css imports must be sorted by path");
   }
 
   if (failures.length > 0) {

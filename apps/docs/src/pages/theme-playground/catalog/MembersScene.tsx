@@ -131,7 +131,7 @@ export function MembersScene({
     <Scene
       id="members"
       title="Members directory"
-      description="Searchable Select with NoMatches, DateRangePicker, selectable Table, Pagination.hideOnSinglePage, and Checkbox.Group filters in a Sheet."
+      description="Find, filter, and manage people across your workspace."
     >
       <Box className="border-b border-gs-border-default px-gs-4 py-gs-3">
         <Flex align="center" justify="between" gap="3" wrap>
@@ -213,6 +213,7 @@ export function MembersScene({
           Showing {(page - 1) * 10 + 1}–{Math.min(page * 10, 120)} of 120
         </Text>
         <Pagination
+          variant="filled"
           page={page}
           total={120}
           pageSize={10}

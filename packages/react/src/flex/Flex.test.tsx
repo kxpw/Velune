@@ -11,7 +11,7 @@ describe("Flex", () => {
     expect(Flex.displayName).toBe("Flex");
   });
 
-  it("maps flex props to Tailwind utilities", () => {
+  it("maps flex props to stable component modifiers", () => {
     render(
       <Flex
         data-testid="flex"
@@ -27,13 +27,13 @@ describe("Flex", () => {
 
     expect(Array.from(screen.getByTestId("flex").classList)).toEqual(
       expect.arrayContaining([
-        "inline-flex",
-        "flex-col-reverse",
-        "items-center",
-        "justify-between",
-        "gap-gs-6",
-        "flex-wrap",
-        "w-full",
+        "gs-flex-inline-true",
+        "gs-flex-direction-column-reverse",
+        "gs-flex-align-center",
+        "gs-flex-justify-between",
+        "gs-flex-gap-6",
+        "gs-flex-wrap-true",
+        "gs-flex-full-width-true",
       ]),
     );
   });
@@ -49,12 +49,12 @@ describe("Flex", () => {
     );
     expect(Array.from(screen.getByTestId("flex").classList)).toEqual(
       expect.arrayContaining([
-        "flex-col",
-        "md:flex-row",
-        "gap-gs-2",
-        "lg:gap-gs-6",
-        "flex-nowrap",
-        "md:flex-wrap",
+        "gs-flex-direction-column",
+        "gs-flex-direction-md-row",
+        "gs-flex-gap-2",
+        "gs-flex-gap-lg-6",
+        "gs-flex-wrap-nowrap",
+        "gs-flex-wrap-md-wrap",
       ]),
     );
   });

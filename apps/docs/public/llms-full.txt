@@ -6,14 +6,11 @@
 
 Setup essentials:
 
-- Install: `npm install velune` (requires React 18+ and Tailwind CSS v4).
-- Global CSS, loaded in this order — Tailwind first, then Velune tokens and utility registration:
+- Install: `npm install velune` (requires React 18+).
+- Load Velune's complete native stylesheet in your global CSS:
 
 ```css
-@import "tailwindcss";
-@import "velune/react/theme/tokens.css";
-@import "velune/react/theme/base.css";
-@import "velune/react/tailwind.css";
+@import "velune/react/theme.css";
 ```
 
 - Import components from the aggregate entry point (`import { Button } from "velune/react";`) or from a dedicated subpath (`import { Button } from "velune/react/button";`).
@@ -23,8 +20,8 @@ Setup essentials:
 
 Velune styles every component through a semantic design-token contract:
 
-- `velune/react/theme/tokens.css` defines the token custom properties (colors, typography, spacing, radius, shadows, motion) for light, dark, and high-contrast modes.
-- `velune/react/tailwind.css` registers semantic Tailwind utilities such as `bg-gs-surface`, `text-gs-text`, `text-gs-text-secondary`, `border-gs-border-default`, `rounded-gs-sm`, and `shadow-gs-1`. Prefer these utilities over hard-coded values.
+- `velune/react/theme.css` includes the token custom properties, accessibility baseline, and native styles for every component.
+- Components consume semantic design tokens for colors, typography, spacing, radius, shadows, and motion. Override those CSS variables to customize the system.
 - `ThemeProvider` (imported from `velune/react`) controls theme state at the application root:
 
 ```tsx
@@ -54,14 +51,15 @@ export function App() {
 
 ## Design tokens
 
-Token groups exposed as CSS custom properties and semantic utilities:
+Token groups exposed as semantic CSS custom properties:
 
-- Surfaces: `bg-gs-canvas`, `bg-gs-surface`, `bg-gs-surface-raised`, `bg-gs-surface-mist`
-- Text: `text-gs-text`, `text-gs-text-secondary`, `text-gs-text-accent`, `text-gs-success`, `text-gs-warning`, `text-gs-error`
-- Borders: `border-gs-border-default`, `border-gs-border-strong`, `border-gs-focus`
-- Shape and elevation: `rounded-gs-xs`, `rounded-gs-sm`, `rounded-gs-lg`, `rounded-gs-full`, `shadow-gs-0`, `shadow-gs-1`, `shadow-gs-2`, `shadow-gs-3`
-- Type and space: `text-gs-sm`, `font-gs-medium`, `leading-gs-normal`, `gap-gs-4`, `p-gs-4`
-- Motion: `duration-gs-fast` (via `--transition-duration-gs-fast`), `ease-gs-standard`, `ease-gs-glide`
+- Surfaces: `--color-canvas`, `--color-surface`, `--color-surface-raised`, `--color-surface-mist`
+- Text: `--color-text-primary`, `--color-text-secondary`, `--color-text-accent`, plus semantic status colors
+- Borders: `--color-border-default`, `--color-border-strong`, `--color-border-focus`
+- Shape and elevation: `--radius-xs` through `--radius-full`, and `--shadow-level-0` through `--shadow-level-4`
+- Type and space: `--font-size-*`, `--font-weight-*`, `--line-height-*`, and `--space-*`
+- Motion: `--duration-fast`, `--duration-normal`, `--easing-standard`, `--easing-enter`, and `--easing-exit`
+- Optional Tailwind adapter: import `velune/react/tailwind.css` in an existing Tailwind CSS 4 application to expose namespaced semantic utilities.
 
 Override public semantic variables (for example `--color-primary`, `--color-surface`, `--color-text-primary`) in a scoped root instead of targeting component internals. The full contract is documented at https://velune.dev/tokens.
 
@@ -69,7 +67,7 @@ Override public semantic variables (for example `--color-primary`, `--color-surf
 
 ### Icon
 
-Render accessible icons with consistent sizing and labels. Documentation: https://velune.dev/components/icon
+Add an icon with the correct accessible treatment. Documentation: https://velune.dev/components/icon
 
 ```tsx
 import { Icon } from "velune/react";
@@ -110,7 +108,7 @@ export function IconLabeledExample() {
 
 ### Kbd
 
-Present keyboard shortcuts with a compact keycap treatment. Documentation: https://velune.dev/components/kbd
+Show a keyboard key or shortcut in instructions. Documentation: https://velune.dev/components/kbd
 
 ```tsx
 import { Kbd } from "velune/react";
@@ -149,7 +147,7 @@ export function KbdShortcutExample() {
 
 ### Text
 
-Apply the type scale, weight, tone, and semantic element consistently. Documentation: https://velune.dev/components/text
+Apply consistent hierarchy and meaning to text. Documentation: https://velune.dev/components/text
 
 ```tsx
 import { Text } from "velune/react";
@@ -164,7 +162,7 @@ import { Text } from "velune/react/text";
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | size | `TextSize` | no | — | Token-backed text size. Defaults to md. |
-| weight | `TextWeight` | no | — | Defaults to regular; 4xl defaults to light. |
+| weight | `TextWeight` | no | — | Defaults to semibold for heading sizes (xl–4xl) and regular otherwise. |
 | tone | `TextTone` | no | — | — |
 | align | `TextAlign` | no | — | Text alignment. |
 | family | `TextFamily` | no | — | Font family token. Defaults to sans. |
@@ -175,7 +173,7 @@ import { Text } from "velune/react/text";
 Type aliases:
 
 - `TextSize` = `"2xs" | "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "4xl"`
-- `TextWeight` = `"light" | "regular" | "medium"`
+- `TextWeight` = `"light" | "regular" | "medium" | "semibold"`
 - `TextTone` = `"default" | "muted" | "accent" | "success" | "warning" | "error"`
 - `TextAlign` = `"start" | "center" | "end" | "justify"`
 - `TextFamily` = `"sans" | "serif" | "mono"`
@@ -223,7 +221,7 @@ export function TextTonesExample() {
 
 ### Combobox
 
-Filter and pick options with Empty and NoMatches states for searchable listboxes. Documentation: https://velune.dev/components/combobox
+Find and choose an option from a searchable list. Documentation: https://velune.dev/components/combobox
 
 ```tsx
 import { Combobox } from "velune/react";
@@ -456,7 +454,7 @@ export function SliderFormatExample() {
 
 ### Button
 
-Trigger commands with variants, danger tone, loading, asChild, and buttonClasses(). Documentation: https://velune.dev/components/button
+Trigger an action or navigate to a destination. Documentation: https://velune.dev/components/button
 
 ```tsx
 import { Button } from "velune/react";
@@ -487,7 +485,7 @@ import { Button } from "velune/react/button";
 
 Type aliases:
 
-- `ButtonVariant` = `"primary" | "secondary" | "ghost" | "text"`
+- `ButtonVariant` = `"primary" | "secondary" | "tertiary" | "ghost" | "text"`
 - `ButtonTone` = `"default" | "danger"`
 - `ButtonSize` = `ControlSize`
 - `ButtonLeadingProps` = `HTMLAttributes<HTMLSpanElement>`
@@ -505,6 +503,7 @@ export function ButtonVariantsExample() {
     <>
       <Button>Continue</Button>
       <Button variant="secondary">Save draft</Button>
+      <Button variant="tertiary">View details</Button>
       <Button variant="ghost">Cancel</Button>
       <Button variant="text">Learn more</Button>
       <Button tone="danger">Delete</Button>
@@ -958,7 +957,7 @@ export function DateRangePickerStatesExample() {
 
 ### DropdownMenu
 
-Present keyboard-accessible actions, grouped commands, and selectable options. Documentation: https://velune.dev/components/dropdown-menu
+Present a compact list of actions or selectable options. Documentation: https://velune.dev/components/dropdown-menu
 
 ```tsx
 import { DropdownMenu } from "velune/react";
@@ -1130,7 +1129,7 @@ export function DropdownMenuSelectionExample() {
 
 ### Form
 
-Coordinate field values with rules or Standard Schema validation and submission state. Documentation: https://velune.dev/components/form
+Collect, validate, and submit related field values. Documentation: https://velune.dev/components/form
 
 ```tsx
 import { Form } from "velune/react";
@@ -1311,7 +1310,7 @@ export function FormSchemaExample() {
 
 ### Input
 
-Capture text with sizes, clearable values, labels, adornments, and validation. Documentation: https://velune.dev/components/input
+Enter and validate a single-line value. Documentation: https://velune.dev/components/input
 
 ```tsx
 import { Input } from "velune/react";
@@ -1533,7 +1532,7 @@ export function RadioStatesExample() {
 
 ### Select
 
-Choose from searchable or grouped lists with Empty and NoMatches states. Documentation: https://velune.dev/components/select
+Choose one or more options from a list. Documentation: https://velune.dev/components/select
 
 ```tsx
 import { Select } from "velune/react";
@@ -1813,7 +1812,7 @@ Capture longer text with resize modes, autosizing, and validation support. Docum
 ```tsx
 import { TextArea } from "velune/react";
 // or from the dedicated subpath:
-import { TextArea } from "velune/react/textarea";
+import { TextArea } from "velune/react/text-area";
 ```
 
 #### Props
@@ -1975,7 +1974,7 @@ export function BreadcrumbSeparatorExample() {
 
 ### Pagination
 
-Navigate large result sets, with optional hiding when only one page exists. Documentation: https://velune.dev/components/pagination
+Move between pages in a large result set. Documentation: https://velune.dev/components/pagination
 
 ```tsx
 import { Pagination } from "velune/react";
@@ -2002,6 +2001,7 @@ import { Pagination } from "velune/react/pagination";
 | showQuickJumper | `boolean` | no | — | — |
 | siblingCount | `number` | no | 1 | Pages on each side of the current page. Default: 1. |
 | disabled | `boolean` | no | — | — |
+| variant | `PaginationVariant` | no | outlined | Current-page treatment. Default: outlined. |
 | aria-label | `string` | no | Pagination | Accessible name for the pagination landmark. Default: Pagination. |
 | previousPageLabel | `string` | no | — | Accessible label for the previous-page command. |
 | nextPageLabel | `string` | no | — | Accessible label for the next-page command. |
@@ -2009,6 +2009,10 @@ import { Pagination } from "velune/react/pagination";
 | rowsPerPageLabel | `ReactNode` | no | — | Visible label for the page-size selector. |
 | goToPageLabel | `ReactNode` | no | — | Visible label before the quick-jump input. |
 | jumpToPageLabel | `string` | no | — | Accessible label for the quick-jump input. |
+
+Type aliases:
+
+- `PaginationVariant` = `"outlined" | "filled"`
 
 #### Example: Pagination
 
@@ -2076,7 +2080,7 @@ export function PaginationHideOnSinglePageExample() {
 
 ### Sidebar
 
-Composable application navigation rail with collapse, groups, menus, and mobile drawer behavior. Documentation: https://velune.dev/components/sidebar
+Navigate between primary areas of an application. Documentation: https://velune.dev/components/sidebar
 
 ```tsx
 import { Sidebar } from "velune/react";
@@ -2294,7 +2298,7 @@ export function SidebarCompositionExample() {
 
 ### Tabs
 
-Switch peer views using underline or block presentation. Documentation: https://velune.dev/components/tabs
+Switch between related views in the same context. Documentation: https://velune.dev/components/tabs
 
 ```tsx
 import { Tabs } from "velune/react";
@@ -2360,6 +2364,7 @@ export function TabsUnderlineExample() {
           <Tabs.Trigger value="activity">Activity</Tabs.Trigger>
         </Tabs.List>
         <Tabs.Content value="overview">Project overview</Tabs.Content>
+        <Tabs.Content value="activity">Recent project activity</Tabs.Content>
       </Tabs>
     </>
   );
@@ -2459,6 +2464,8 @@ import { Wizard } from "velune/react/wizard";
 | linear | `boolean` | no | true | When true, users can only move sequentially (no jumping ahead). Default: true. |
 | stepsLabel | `string` | no | Wizard steps | Accessible label for the step indicator. Default: Wizard steps. |
 | progressLabel | `string` | no | Wizard progress | Accessible label for the progress indicator. Default: Wizard progress. |
+| optionalLabel | `string` | no | Optional | Visible and announced label for optional steps. Default: Optional. |
+| completedLabel | `string` | no | completed | Announced label for completed steps. Default: completed. |
 | children | `ReactNode` | no | — | — |
 
 **WizardStepProps** (extends Omit< HTMLAttributes<HTMLDivElement>, "title" >)
@@ -2552,7 +2559,7 @@ export function WizardProgressExample() {
 
 ### Alert
 
-Communicate contextual status with tone accents, badge icons, and dismissible or controlled visibility. Documentation: https://velune.dev/components/alert
+Show important status or feedback without interrupting the current task. Documentation: https://velune.dev/components/alert
 
 ```tsx
 import { Alert } from "velune/react";
@@ -2748,7 +2755,7 @@ export function EmptyDefaultExample() {
 
 ### Progress
 
-Single-glaze progress track — one material thinning into depth. Documentation: https://velune.dev/components/progress
+Show completion of a measurable task or process. Documentation: https://velune.dev/components/progress
 
 ```tsx
 import { Progress } from "velune/react";
@@ -2876,7 +2883,7 @@ export function SkeletonVariantsExample() {
 
 ### Spinner
 
-Communicate indeterminate progress with sizes, tones, and accessible labels. Documentation: https://velune.dev/components/spinner
+Show that an operation is in progress when completion is unknown. Documentation: https://velune.dev/components/spinner
 
 ```tsx
 import { Spinner } from "velune/react";
@@ -3594,7 +3601,7 @@ export function TooltipClickExample() {
 
 ### ReliefCard
 
-A subtle relief card for one intentional decorative moment per page. Documentation: https://velune.dev/components/relief-card
+Highlight an important empty state or focused call to action. Documentation: https://velune.dev/components/relief-card
 
 ```tsx
 import { ReliefCard } from "velune/react";
@@ -3730,7 +3737,7 @@ export function ReliefCardAnimationExample() {
 
 ### Avatar
 
-Represent people and entities with images, initials, and grouped stacks. Documentation: https://velune.dev/components/avatar
+Identify a person, team, or other entity. Documentation: https://velune.dev/components/avatar
 
 ```tsx
 import { Avatar } from "velune/react";
@@ -3856,7 +3863,7 @@ export function BadgeCountsExample() {
 
 #### Example: Semantic tones
 
-Communicate status without introducing custom colors.
+Use labelled dots for compact status indicators.
 
 ```tsx
 import { Badge } from "velune/react";
@@ -3864,12 +3871,12 @@ import { Badge } from "velune/react";
 export function BadgeTonesExample() {
   return (
     <>
-      <Badge tone="default">Default</Badge>
-      <Badge tone="primary">Primary</Badge>
-      <Badge tone="success">Success</Badge>
-      <Badge tone="warning">Pending</Badge>
-      <Badge tone="error">Failed</Badge>
-      <Badge tone="info">Info</Badge>
+      <Badge dot tone="default" aria-label="Default status" />
+      <Badge dot tone="primary" aria-label="Primary status" />
+      <Badge dot tone="success" aria-label="Success status" />
+      <Badge dot tone="warning" aria-label="Pending status" />
+      <Badge dot tone="error" aria-label="Failed status" />
+      <Badge dot tone="info" aria-label="Information status" />
     </>
   );
 }
@@ -3877,7 +3884,7 @@ export function BadgeTonesExample() {
 
 ### Card
 
-Group related content with header actions and filled, elevated, or interactive surfaces. Documentation: https://velune.dev/components/card
+Group related information and actions in one surface. Documentation: https://velune.dev/components/card
 
 ```tsx
 import { Card } from "velune/react";
@@ -4048,7 +4055,7 @@ export function CardActionExample() {
 
 ### Accordion
 
-Progressively disclose sections with accessible accordion behavior. Documentation: https://velune.dev/components/accordion
+Show and hide related sections of content. Documentation: https://velune.dev/components/accordion
 
 ```tsx
 import { Accordion } from "velune/react";
@@ -4181,7 +4188,7 @@ export function AccordionPlainExample() {
 
 ### List
 
-Display scan-friendly collections with interactive item states. Documentation: https://velune.dev/components/list
+Present a collection of related items for quick scanning. Documentation: https://velune.dev/components/list
 
 ```tsx
 import { List } from "velune/react";
@@ -4197,7 +4204,7 @@ import { List } from "velune/react/list";
 | --- | --- | --- | --- | --- |
 | size | `ListSize` | no | — | — |
 | divided | `boolean` | no | true | Show dividers between items. Default: true. |
-| hoverable | `boolean` | no | true | Soft hover surface on items. Default: true. |
+| hoverable | `boolean` | no | false | Soft hover surface on static items. Interactive items always retain feedback. Default: false. |
 | loading | `boolean` | no | — | Show the loading state instead of items. |
 | loadingLabel | `string` | no | loading-state copy | Default loading-state copy. Default: Loading…. |
 | emptyLabel | `string` | no | empty-state copy | Default empty-state copy. Default: No items. |
@@ -4626,25 +4633,11 @@ import { Tag } from "velune/react";
 import { Tag } from "velune/react/tag";
 ```
 
-#### Props
-
-**TagProps** (extends Omit< HTMLAttributes<HTMLSpanElement>, "onClick" >)
-
-| Prop | Type | Required | Default | Description |
-| --- | --- | --- | --- | --- |
-| size | `TagSize` | no | — | — |
-| tone | `TagTone` | no | — | — |
-| closable | `boolean` | no | — | Show a dismiss control. |
-| getRemoveLabel | `(label: string \| null) => string` | no | — | Builds the accessible dismiss label from plain-text tag content. |
-| onClose | `(event: MouseEvent<HTMLButtonElement>) => void` | no | — | — |
-| onClick | `(event: MouseEvent<HTMLElement>) => void` | no | — | Makes the whole tag interactive (button-like). |
-| disabled | `boolean` | no | — | — |
-| children | `ReactNode` | no | — | — |
-
 Type aliases:
 
 - `TagSize` = `"sm" | "md"`
 - `TagTone` = `"default" | "primary" | "success" | "warning" | "error" | "info" | "muted"`
+- `TagProps` = `TagBaseProps & (ClosableTagProps | NonClosableTagProps)`
 - `TagIconProps` = `HTMLAttributes<HTMLSpanElement>`
 
 #### Example: Semantic tags
@@ -4736,7 +4729,7 @@ export function AspectRatioMediaExample() {
 
 ### Box
 
-Token-aware primitive for spacing and semantic HTML composition. Documentation: https://velune.dev/components/box
+Apply spacing or choose a semantic wrapper when no dedicated layout is needed. Documentation: https://velune.dev/components/box
 
 ```tsx
 import { Box } from "velune/react";
@@ -4813,7 +4806,7 @@ export function BoxResponsiveExample() {
 
 ### Container
 
-Constrain content width consistently across application surfaces. Documentation: https://velune.dev/components/container
+Set consistent page widths and horizontal boundaries. Documentation: https://velune.dev/components/container
 
 ```tsx
 import { Container } from "velune/react";
@@ -4892,7 +4885,7 @@ export function ContainerSemanticExample() {
 
 ### Separator
 
-Separate related regions with subtle horizontal or vertical rules. Documentation: https://velune.dev/components/separator
+Divide sections or groups to clarify their structure. Documentation: https://velune.dev/components/separator
 
 ```tsx
 import { Separator } from "velune/react";
@@ -4954,7 +4947,7 @@ export function SeparatorLabelExample() {
 
 ### Flex
 
-Compose one-dimensional responsive layouts using design tokens. Documentation: https://velune.dev/components/flex
+Build primary one-dimensional layouts and align content. Documentation: https://velune.dev/components/flex
 
 ```tsx
 import { Flex } from "velune/react";
@@ -5043,7 +5036,7 @@ export function FlexResponsiveExample() {
 
 ### Grid
 
-Create responsive grid structures with predictable tracks and gaps. Documentation: https://velune.dev/components/grid
+Build primary two-dimensional layouts with responsive tracks. Documentation: https://velune.dev/components/grid
 
 ```tsx
 import { Grid } from "velune/react";
@@ -5116,7 +5109,7 @@ export function GridResponsiveExample() {
 
 ### Scroll Area
 
-Provide a styled scroll viewport with accessible overflow behavior. Documentation: https://velune.dev/components/scroll-area
+Create an accessible scroll region for bounded content. Documentation: https://velune.dev/components/scroll-area
 
 ```tsx
 import { ScrollArea } from "velune/react";
@@ -5164,7 +5157,7 @@ export function ScrollAreaVerticalExample() {
 
 ### Stack
 
-Arrange children with tokenized gap spacing, responsive values, and optional dividers. Documentation: https://velune.dev/components/stack
+Add consistent vertical spacing between related items. Documentation: https://velune.dev/components/stack
 
 ```tsx
 import { Stack } from "velune/react";

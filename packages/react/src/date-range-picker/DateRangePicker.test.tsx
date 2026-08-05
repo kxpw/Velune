@@ -9,6 +9,10 @@ import {
   waitFor,
 } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import {
+  reactControlledModeWarnings,
+  silenceConsoleErrorMatching,
+} from "../test-utils/console-warnings";
 import { DateRangePicker } from "./DateRangePicker";
 
 afterEach(() => {
@@ -87,35 +91,49 @@ describe("DateRangePicker", () => {
   });
 
   it("preserves the last controlled range when changing modes", () => {
-    const controlledValue = {
-      start: new Date(2026, 6, 13),
-      end: new Date(2026, 6, 18),
-    };
-    const { container, rerender } = render(
-      <form>
-        <DateRangePicker
-          startName="from"
-          endName="to"
-          value={controlledValue}
-        />
-      </form>,
+    const controlledModeError = silenceConsoleErrorMatching(
+      reactControlledModeWarnings,
     );
+    try {
+      const controlledValue = {
+        start: new Date(2026, 6, 13),
+        end: new Date(2026, 6, 18),
+      };
+      const { container, rerender } = render(
+        <form>
+          <DateRangePicker
+            startName="from"
+            endName="to"
+            value={controlledValue}
+          />
+        </form>,
+      );
 
-    rerender(
-      <form>
-        <DateRangePicker startName="from" endName="to" />
-      </form>,
-    );
+      rerender(
+        <form>
+          <DateRangePicker startName="from" endName="to" />
+        </form>,
+      );
 
-    const data = new FormData(container.querySelector("form")!);
-    expect(data.get("from")).toBe("2026-07-13");
-    expect(data.get("to")).toBe("2026-07-18");
+      const data = new FormData(container.querySelector("form")!);
+      expect(data.get("from")).toBe("2026-07-13");
+      expect(data.get("to")).toBe("2026-07-18");
+    } finally {
+      controlledModeError.mockRestore();
+    }
   });
 
   it("selects a range from the shared calendar", async () => {
     mockElementGeometry();
     const onValueChange = vi.fn();
-    render(<DateRangePicker defaultOpen onValueChange={onValueChange} />);
+    render(
+      <DateRangePicker
+        defaultOpen
+        min={new Date(2026, 6, 1)}
+        max={new Date(2026, 6, 31)}
+        onValueChange={onValueChange}
+      />,
+    );
 
     // The calendar panel is lazy-loaded; allow for slow full-suite runs.
     const firstDay = await screen.findByRole(
@@ -123,10 +141,8 @@ describe("DateRangePicker", () => {
       { name: /July 20, 2026/ },
       { timeout: 8000 },
     );
-    expect(firstDay.classList.contains("active:scale-95")).toBe(true);
-    expect(firstDay.classList.contains("motion-reduce:transition-none")).toBe(
-      true,
-    );
+    expect(firstDay.classList.contains("gs-press-interaction")).toBe(true);
+    expect(firstDay.classList.contains("gs-date-range-picker-day")).toBe(true);
     fireEvent.click(firstDay);
     fireEvent.click(screen.getByRole("button", { name: /July 23, 2026/ }));
 
@@ -140,7 +156,13 @@ describe("DateRangePicker", () => {
     mockElementGeometry();
     const { container } = render(
       <form>
-        <DateRangePicker startName="from" endName="to" defaultOpen />
+        <DateRangePicker
+          startName="from"
+          endName="to"
+          defaultOpen
+          min={new Date(2026, 6, 1)}
+          max={new Date(2026, 6, 31)}
+        />
       </form>,
     );
     const form = container.querySelector("form")!;
@@ -331,6 +353,41 @@ describe("DateRangePicker", () => {
         }) as HTMLButtonElement
       ).disabled,
     ).toBe(false);
+  });
+
+  it("disables month navigation outside the selectable range", async () => {
+    render(
+      <DateRangePicker
+        defaultOpen
+        defaultValue={{
+          start: new Date(2026, 6, 12),
+          end: new Date(2026, 6, 18),
+        }}
+        min={new Date(2026, 6, 10)}
+        max={new Date(2026, 6, 20)}
+      />,
+    );
+
+    expect(
+      (
+        screen.getByRole("button", {
+          name: "Previous month",
+        }) as HTMLButtonElement
+      ).disabled,
+    ).toBe(true);
+    expect(
+      (screen.getByRole("button", { name: "Next month" }) as HTMLButtonElement)
+        .disabled,
+    ).toBe(true);
+    await waitFor(() =>
+      expect(
+        (
+          document.querySelector(
+            '[role="grid"] button[tabindex="0"]',
+          ) as HTMLButtonElement
+        ).disabled,
+      ).toBe(false),
+    );
   });
 
   it("clamps typed field values into the min and max window", () => {

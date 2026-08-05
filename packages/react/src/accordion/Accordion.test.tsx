@@ -107,11 +107,13 @@ describe("Accordion", () => {
     expect(document.activeElement).toBe(first);
     expect(root.getAttribute("dir")).toBe("rtl");
     expect(root.getAttribute("data-orientation")).toBe("horizontal");
-    expect(root.classList.contains("flex-row")).toBe(true);
+    expect(root.classList.contains("gs-collapse-orientation-horizontal")).toBe(
+      true,
+    );
     expect(
       first
         .closest(".gs-collapse-item")
-        ?.classList.contains("flex-[1_1_12rem]"),
+        ?.classList.contains("gs-collapse-item-orientation-horizontal"),
     ).toBe(true);
 
     fireEvent.keyDown(first, { key: "ArrowDown" });
@@ -201,10 +203,13 @@ describe("Accordion", () => {
     expect(ref).toHaveBeenCalledOnce();
     expect(ref).toHaveBeenLastCalledWith(content);
     expect(content?.hasAttribute("inert")).toBe(false);
-    expect(content?.classList.contains("grid-rows-[1fr]")).toBe(true);
-    expect(content?.classList.contains("transition-[grid-template-rows]")).toBe(
-      true,
-    );
+    expect(content?.getAttribute("data-state")).toBe("open");
+    expect(content?.classList.contains("gs-collapse-content-open")).toBe(true);
+    expect(
+      content
+        ?.querySelector(".gs-collapse-content-inner")
+        ?.classList.contains("gs-collapse-content-inner-open"),
+    ).toBe(true);
   });
 
   it("normalizes uncontrolled values when type changes to single", () => {

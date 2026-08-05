@@ -57,21 +57,6 @@ describe("ScrollArea a11y", () => {
     expect(element.getAttribute("role")).toBe("region");
   });
 
-  it("warns when an explicit tab stop lacks an accessible name", () => {
-    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
-
-    render(
-      <ScrollArea data-testid="scroll-area" tabIndex={0}>
-        Content
-      </ScrollArea>,
-    );
-
-    expect(screen.getByTestId("scroll-area").tabIndex).toBe(0);
-    expect(warn).toHaveBeenCalledWith(
-      expect.stringContaining("accessible name"),
-    );
-  });
-
   it("preserves an explicit role override", () => {
     render(
       <ScrollArea role="group" aria-label="Filters">

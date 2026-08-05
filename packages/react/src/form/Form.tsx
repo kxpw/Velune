@@ -57,6 +57,7 @@ function FormImpl(
     onValueChange,
     onSubmit,
     onSubmitFailed,
+    onReset,
     validateOnChange = true,
     className,
     children,
@@ -67,6 +68,9 @@ function FormImpl(
   const isControlled = valuesProp !== undefined;
   const [innerValues, setInnerValues] = useState<FormValues>(initialValues);
   const values = isControlled ? (valuesProp as FormValues) : innerValues;
+  const valuesRef = useRef(values);
+  valuesRef.current = values;
+  const initialValuesRef = useRef(initialValues);
   const [errors, setErrors] = useState<FormErrors>({});
   const [metas, setMetas] = useState<Record<string, FieldMeta | undefined>>({});
   const rulesRef = useRef(new Map<string, FormRule[]>());
@@ -86,16 +90,6 @@ function FormImpl(
       validationRuns.clear();
     };
   }, []);
-
-  const setValues = useCallback(
-    (next: FormValues, changed: FormValues) => {
-      if (!isControlled) {
-        setInnerValues(next);
-      }
-      onValueChange?.(changed, next);
-    },
-    [isControlled, onValueChange],
-  );
 
   const registerField = useCallback((name: string, rules: FormRule[]) => {
     rulesRef.current.set(name, rules);
@@ -119,11 +113,15 @@ function FormImpl(
 
   const setFieldValue = useCallback(
     (name: string, value: unknown) => {
-      const next = setValueByName(values, name, value);
-      setValues(next, { [name]: value });
+      const next = setValueByName(valuesRef.current, name, value);
+      if (!isControlled) {
+        valuesRef.current = next;
+        setInnerValues((prev) => setValueByName(prev, name, value));
+      }
+      onValueChange?.({ [name]: value }, next);
       return next;
     },
-    [setValues, values],
+    [isControlled, onValueChange],
   );
 
   const setFieldTouched = useCallback((name: string, touched = true) => {
@@ -237,6 +235,22 @@ function FormImpl(
     await onSubmit?.(submitValues);
   };
 
+  const handleReset = (event: FormEvent<HTMLFormElement>) => {
+    onReset?.(event);
+    if (event.defaultPrevented) {
+      return;
+    }
+
+    submitRunRef.current += 1;
+    validationRunsRef.current.clear();
+    setErrors({});
+    setMetas({});
+    if (!isControlled) {
+      valuesRef.current = initialValuesRef.current;
+      setInnerValues(initialValuesRef.current);
+    }
+  };
+
   const ctx = useMemo<FormContextValue>(
     () => ({
       values,
@@ -272,6 +286,7 @@ function FormImpl(
         className={clsx(formClasses(), className)}
         noValidate
         onSubmit={handleSubmit}
+        onReset={handleReset}
         {...props}
       >
         {children}

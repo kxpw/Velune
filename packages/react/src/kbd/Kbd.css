@@ -1,0 +1,38 @@
+@layer components {
+  .gs-kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: var(--space-5);
+    padding-inline: var(--space-1);
+    border: var(--control-border-width) solid var(--color-border-default);
+    border-radius: var(--radius-xs);
+    background: var(--color-surface-raised);
+    color: var(--color-text-secondary);
+    box-shadow: var(--surface-sheen), var(--shadow-level-1);
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--font-size-xs);
+    white-space: nowrap;
+  }
+
+  .gs-kbd[data-size="sm"],
+  .gs-kbd-size-sm {
+    min-block-size: var(--space-4);
+  }
+
+  .gs-kbd[data-size="md"],
+  .gs-kbd-size-md {
+    min-block-size: var(--space-5);
+  }
+
+  @media (forced-colors: active) {
+    .gs-kbd {
+      border-color: CanvasText;
+      color: CanvasText;
+      forced-color-adjust: auto;
+    }
+  }
+}

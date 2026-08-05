@@ -114,6 +114,7 @@ function renderItem(props: DropdownMenuItemProps, behavior: MenuBehavior) {
     role,
     tabIndex: -1,
     "data-tone": tone,
+    "data-has-leading": leading?.children != null ? "true" : "false",
     "data-text-value": searchText || undefined,
     ...(behavior.selectionMode !== "none" ? { "aria-checked": selected } : {}),
     ...(disabled ? { "aria-disabled": true as const } : {}),

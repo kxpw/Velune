@@ -213,11 +213,19 @@ function SliderImpl(
           ) : null}
         </div>
       ) : null}
-      <div className={sliderTrackClasses(horizontal)}>
-        <span aria-hidden="true" className={sliderRailClasses(horizontal)} />
+      <div
+        className={sliderTrackClasses(horizontal)}
+        data-orientation={orientation}
+      >
+        <span
+          aria-hidden="true"
+          className={sliderRailClasses(horizontal)}
+          data-orientation={orientation}
+        />
         <span
           aria-hidden="true"
           className={sliderFillClasses(horizontal)}
+          data-orientation={orientation}
           style={
             horizontal
               ? {
@@ -225,7 +233,7 @@ function SliderImpl(
                   inlineSize: `${endPercent - startPercent}%`,
                 }
               : {
-                  bottom: `${startPercent}%`,
+                  insetBlockEnd: `${startPercent}%`,
                   blockSize: `${endPercent - startPercent}%`,
                 }
           }
@@ -245,7 +253,10 @@ function SliderImpl(
           return (
             <Fragment key={index}>
               {thumbName.description != null ? (
-                <span id={thumbDescriptionId} className="sr-only">
+                <span
+                  id={thumbDescriptionId}
+                  className="gs-slider-thumb-description"
+                >
                   {thumbName.description}
                 </span>
               ) : null}
@@ -256,6 +267,8 @@ function SliderImpl(
                   multiThumb: values.length > 1,
                   disabled,
                 })}
+                data-orientation={orientation}
+                data-multiple={values.length > 1 ? "true" : undefined}
                 min={min}
                 max={max}
                 step={step}

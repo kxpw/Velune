@@ -58,6 +58,14 @@ export const WithExtras = {
   },
 };
 
+export const Filled = {
+  render: () => (
+    <div style={frame}>
+      <Pagination variant="filled" total={96} pageSize={10} defaultPage={2} />
+    </div>
+  ),
+};
+
 export const Simple = {
   render: () => (
     <div style={frame}>

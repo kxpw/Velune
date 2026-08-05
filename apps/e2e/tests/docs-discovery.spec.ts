@@ -50,7 +50,7 @@ test("Cmd/Ctrl+K searches pages and supports keyboard navigation", async ({
   await expectNoSeriousAxeViolations(page);
 
   await search.press("Enter");
-  await expect(page).toHaveURL(/\/theme-playground(?:\?.*)?$/);
+  await expect(page).toHaveURL(/\/themes(?:\?.*)?$/);
   await expect(page.getByRole("heading", { name: "New theme" })).toBeVisible();
 });
 
@@ -58,7 +58,7 @@ test("theme builder updates tokens, URL configuration, and preview scenes", asyn
   page,
 }) => {
   test.setTimeout(60_000);
-  await page.goto("/theme-playground");
+  await page.goto("/themes");
 
   const preview = page.getByTestId("theme-playground-preview");
   const initialBrand = await preview.evaluate((element) =>
@@ -205,7 +205,7 @@ test("theme builder exports CSS and React configuration without mobile overflow"
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/theme-playground");
+  await page.goto("/themes");
 
   await expect
     .poll(() =>

@@ -44,7 +44,7 @@ export function ProjectScene() {
     <Scene
       id="project"
       title="Project overview"
-      description="Tabs, metric Cards, Progress, AspectRatio, List, ReliefCard.Action, VirtualTable, and ScrollArea."
+      description="Track delivery health, recent activity, files, and launch readiness."
     >
       <Box className="p-gs-4 sm:p-gs-5">
         <Tabs defaultValue="overview" variant="underline">

@@ -11,17 +11,11 @@ describe("Container", () => {
     expect(Container.displayName).toBe("Container");
   });
 
-  it("uses a token-backed Tailwind max width", () => {
+  it("uses a token-backed size modifier", () => {
     render(<Container data-testid="container" size="xl" />);
 
     expect(Array.from(screen.getByTestId("container").classList)).toEqual(
-      expect.arrayContaining([
-        "mx-auto",
-        "box-border",
-        "w-full",
-        "px-gs-4",
-        "max-w-gs-breakpoint-2xl",
-      ]),
+      expect.arrayContaining(["gs-container", "gs-container-size-xl"]),
     );
   });
 
@@ -31,8 +25,8 @@ describe("Container", () => {
     );
     expect(Array.from(screen.getByTestId("container").classList)).toEqual(
       expect.arrayContaining([
-        "max-w-gs-breakpoint-md",
-        "lg:max-w-gs-breakpoint-2xl",
+        "gs-container-size-sm",
+        "gs-container-size-lg-xl",
       ]),
     );
   });

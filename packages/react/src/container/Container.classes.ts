@@ -1,14 +1,16 @@
 import { clsx } from "clsx";
-import type { Responsive } from "../shared/responsive";
-import { responsiveClasses } from "../shared/responsive";
+import {
+  responsiveModifierClasses,
+  type Responsive,
+} from "../shared/responsive";
 import type { ContainerSize } from "./Container.types";
 
 export const sizeClasses: Record<ContainerSize, string> = {
-  xs: "max-w-gs-breakpoint-sm",
-  sm: "max-w-gs-breakpoint-md",
-  md: "max-w-gs-breakpoint-lg",
-  lg: "max-w-gs-breakpoint-xl",
-  xl: "max-w-gs-breakpoint-2xl",
+  xs: "gs-container-size-xs",
+  sm: "gs-container-size-sm",
+  md: "gs-container-size-md",
+  lg: "gs-container-size-lg",
+  xl: "gs-container-size-xl",
 };
 
 export type ContainerClassesOptions = {
@@ -21,7 +23,7 @@ export function containerClasses({
   size = "lg",
 }: ContainerClassesOptions = {}): string {
   return clsx(
-    "gs-container mx-auto box-border w-full px-gs-4",
-    responsiveClasses(size, sizeClasses, "lg"),
+    "gs-container",
+    responsiveModifierClasses(size, "gs-container-size", "lg"),
   );
 }

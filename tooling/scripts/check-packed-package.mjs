@@ -24,7 +24,10 @@ const npmBin = process.platform === "win32" ? "npm.cmd" : "npm";
 const packageJson = JSON.parse(
   await readFile(join(packageDir, "package.json"), "utf8"),
 );
-const requiredPeers = ["react", "react-dom", "tailwindcss"];
+const docsPackageJson = JSON.parse(
+  await readFile(join(root, "apps/docs/package.json"), "utf8"),
+);
+const requiredPeers = ["react", "react-dom"];
 for (const peer of requiredPeers) {
   if (!packageJson.peerDependencies?.[peer]) {
     throw new Error(
@@ -36,6 +39,16 @@ for (const peer of requiredPeers) {
       `packages/velune/package.json must not mark required peer "${peer}" as optional (installers would suppress missing-peer warnings)`,
     );
   }
+}
+if (!packageJson.peerDependencies?.tailwindcss) {
+  throw new Error(
+    'packages/velune/package.json must retain the legacy "tailwindcss" peer while the adapter is exported',
+  );
+}
+if (packageJson.peerDependenciesMeta?.tailwindcss?.optional !== true) {
+  throw new Error(
+    'packages/velune/package.json must mark the legacy "tailwindcss" peer optional',
+  );
 }
 
 const componentNames = (await readdir(reactSourceDir, { withFileTypes: true }))
@@ -89,6 +102,9 @@ try {
     "dist/index.cjs",
     "dist/index.d.ts",
     "dist/index.d.cts",
+    "dist/react/theme/index.css",
+    "dist/react/tailwind.css",
+    "dist/react/button/Button.css",
   ]) {
     if (!packedPaths.has(requiredPath)) {
       throw new Error(`Packed package is missing ${requiredPath}`);
@@ -127,7 +143,20 @@ try {
       tarballPath,
       "react@18.3.1",
       "react-dom@18.3.1",
-      "tailwindcss@4",
+    ],
+    { cwd: consumerDir, capture: true },
+  );
+  run(
+    process.execPath,
+    [
+      "--input-type=module",
+      "--eval",
+      `try {
+  await import("tailwindcss");
+  throw new Error("Tailwind CSS was installed for the native CSS consumer");
+} catch (error) {
+  if (error?.code !== "ERR_MODULE_NOT_FOUND") throw error;
+}`,
     ],
     { cwd: consumerDir, capture: true },
   );
@@ -176,7 +205,6 @@ if (!markup.includes("Continue") || !markup.includes("Ada")) {
 import { createRoot } from "react-dom/client";
 import { Button, Card, ThemeProvider } from "velune/react";
 import "velune/react/theme.css";
-import "velune/react/tailwind.css";
 
 createRoot(document.getElementById("root")).render(
   React.createElement(ThemeProvider, null,
@@ -187,6 +215,23 @@ createRoot(document.getElementById("root")).render(
   );
   run(viteBin, ["build"], { cwd: consumerDir, capture: true });
   await access(join(consumerDir, "dist/index.html"));
+
+  const installedThemeCss = await readFile(
+    join(consumerDir, "node_modules/velune/dist/react/theme/index.css"),
+    "utf8",
+  );
+  for (const selector of [".gs-button", ".gs-input", ".gs-table"]) {
+    if (!installedThemeCss.includes(selector)) {
+      throw new Error(
+        `Packed native stylesheet is missing representative selector ${selector}`,
+      );
+    }
+  }
+  if (/@(?:import|source|theme|utility)\b/.test(installedThemeCss)) {
+    throw new Error(
+      "Packed native stylesheet contains unresolved imports or Tailwind-only at-rules",
+    );
+  }
 
   run(
     npmBin,
@@ -214,6 +259,75 @@ createRoot(document.getElementById("root")).render(
     { cwd: consumerDir, capture: true },
   );
 
+  run(
+    npmBin,
+    [
+      "install",
+      "--ignore-scripts",
+      "--no-audit",
+      "--no-fund",
+      "--package-lock=false",
+      "--loglevel=error",
+      `tailwindcss@${docsPackageJson.devDependencies.tailwindcss}`,
+      `@tailwindcss/vite@${docsPackageJson.devDependencies["@tailwindcss/vite"]}`,
+      `vite@${docsPackageJson.devDependencies.vite}`,
+    ],
+    { cwd: consumerDir, capture: true },
+  );
+  await writeFile(
+    join(consumerDir, "vite.config.mjs"),
+    `import tailwindcss from "@tailwindcss/vite";
+
+export default { plugins: [tailwindcss()] };
+`,
+  );
+  await writeFile(
+    join(consumerDir, "index.html"),
+    '<div id="root"></div><script type="module" src="/src/legacy.js"></script>\n',
+  );
+  await writeFile(
+    join(consumerDir, "src/legacy.js"),
+    `import "./legacy.css";
+
+document.getElementById("root").innerHTML =
+  '<button class="gs-button bg-gs-surface">Legacy adapter</button>';
+`,
+  );
+  await writeFile(
+    join(consumerDir, "src/legacy.css"),
+    `@import "tailwindcss";
+@import "velune/react/tailwind.css";
+@source "./legacy.js";
+`,
+  );
+  const consumerViteBin = join(
+    consumerDir,
+    "node_modules/.bin",
+    `vite${executableExtension}`,
+  );
+  run(consumerViteBin, ["build"], { cwd: consumerDir, capture: true });
+  const legacyAssets = await readdir(join(consumerDir, "dist/assets"));
+  const legacyCssPath = legacyAssets.find((asset) => asset.endsWith(".css"));
+  if (!legacyCssPath) {
+    throw new Error("Legacy Tailwind adapter consumer emitted no CSS asset");
+  }
+  const legacyCss = await readFile(
+    join(consumerDir, "dist/assets", legacyCssPath),
+    "utf8",
+  );
+  for (const selector of [".gs-button", ".bg-gs-surface"]) {
+    if (!legacyCss.includes(selector)) {
+      throw new Error(
+        `Legacy Tailwind adapter output is missing selector ${selector}`,
+      );
+    }
+  }
+  if (/@(?:import|source|theme|utility)\b/.test(legacyCss)) {
+    throw new Error(
+      "Legacy Tailwind adapter output contains unresolved Tailwind at-rules",
+    );
+  }
+
   const assetSpecifiers = [
     "velune/react/tailwind.css",
     "velune/react/theme.css",
@@ -233,7 +347,7 @@ createRoot(document.getElementById("root")).render(
   );
 
   console.log(
-    `Packed velune, resolved ${entrypoints.length} JavaScript entrypoints, and verified SSR/Vite consumers on React 18 and 19.`,
+    `Packed velune, resolved ${entrypoints.length} JavaScript entrypoints, and verified native CSS plus legacy Tailwind adapter consumers on React 18 and 19.`,
   );
 } finally {
   await rm(temporaryDirectory, { recursive: true, force: true });

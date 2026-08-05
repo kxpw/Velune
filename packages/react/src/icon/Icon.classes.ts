@@ -2,12 +2,12 @@ import { createRecipe } from "../shared/recipe";
 
 /** Style recipe for the Icon wrapper. */
 export const iconClasses = createRecipe({
-  base: "gs-icon inline-flex shrink-0 items-center justify-center text-current [&_svg]:block [&_svg]:size-full",
+  base: "gs-icon",
   variants: {
     size: {
-      sm: "size-gs-3",
-      md: "size-gs-4",
-      lg: "size-gs-5",
+      sm: "gs-icon-size-sm",
+      md: "gs-icon-size-md",
+      lg: "gs-icon-size-lg",
     },
   },
   defaultVariants: {

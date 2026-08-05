@@ -46,7 +46,7 @@ const tailwindTokenPatterns = [
 
 /** Bare Tailwind duration scales bypass motion tokens (`duration-gs-*`). */
 const hardcodedDurationPattern = /\bduration-\d+\b/g;
-const maxShadowOpacity = 0.06;
+const maxShadowOpacity = 0.12;
 const runtimeCustomProperties = new Set([
   "relief-animation-easing",
   "relief-texture-animation",

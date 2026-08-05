@@ -44,6 +44,7 @@ function BadgeImpl(
       className={badgePillClasses({ dot, attached })}
       data-tone={tone}
       data-dot={dot ? "true" : undefined}
+      data-attached={attached ? "true" : undefined}
       aria-hidden={dot ? true : undefined}
     >
       {label}
@@ -57,6 +58,7 @@ function BadgeImpl(
         {...props}
         className={clsx(badgeRootClasses({ attached: false, tone }), className)}
         data-tone={tone}
+        data-attached="false"
       >
         {pill}
       </span>
@@ -69,6 +71,7 @@ function BadgeImpl(
       {...props}
       className={clsx(badgeRootClasses({ attached: true, tone }), className)}
       data-tone={tone}
+      data-attached="true"
     >
       <span className={badgeTargetClasses}>{children}</span>
       {pill}

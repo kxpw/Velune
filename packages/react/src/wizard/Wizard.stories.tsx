@@ -40,7 +40,7 @@ export const Default = {
               </Input>
             </div>
           </Wizard.Step>
-          <Wizard.Step value="workspace">
+          <Wizard.Step value="workspace" optional>
             <Wizard.Title>Workspace</Wizard.Title>
             <Wizard.Description>Team setup</Wizard.Description>
             <Text size="sm">

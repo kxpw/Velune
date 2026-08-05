@@ -6,7 +6,7 @@ export interface ListProps extends HTMLAttributes<HTMLUListElement> {
   size?: ListSize;
   /** Show dividers between items. Default: `true`. */
   divided?: boolean;
-  /** Soft hover surface on items. Default: `true`. */
+  /** Soft hover surface on static items. Interactive items always retain feedback. Default: `false`. */
   hoverable?: boolean;
   /** Show the loading state instead of items. */
   loading?: boolean;

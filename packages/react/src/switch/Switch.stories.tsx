@@ -62,6 +62,19 @@ export const WithDescription = {
   ),
 };
 
+export const Invalid = {
+  render: () => (
+    <div style={stackStyle}>
+      <Switch invalid>
+        Product updates
+        <Switch.ErrorMessage>
+          Choose whether to receive product updates.
+        </Switch.ErrorMessage>
+      </Switch>
+    </div>
+  ),
+};
+
 export const States = {
   render: () => (
     <div style={stackStyle}>

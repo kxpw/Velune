@@ -34,14 +34,12 @@ describe("Alert", () => {
     expect(element.getAttribute("data-state")).toBe("ready");
   });
 
-  it("maps tones to data-tone and accent utilities", () => {
+  it("maps tones to data-tone and stable tone classes", () => {
     const { rerender } = render(<Alert data-testid="alert">Note</Alert>);
     const alert = screen.getByTestId("alert");
     expect(alert.getAttribute("data-tone")).toBe("info");
-    expect(alert.classList.contains("bg-gs-alert-info")).toBe(true);
-    expect(
-      alert.className.includes("[--gs-feedback-accent:var(--color-info)]"),
-    ).toBe(true);
+    expect(alert.classList.contains("gs-alert-tone-info")).toBe(true);
+    expect(alert.classList.contains("gs-feedback-tone-info")).toBe(true);
 
     rerender(
       <Alert data-testid="alert" tone="error">
@@ -49,7 +47,8 @@ describe("Alert", () => {
       </Alert>,
     );
     expect(alert.getAttribute("data-tone")).toBe("error");
-    expect(alert.classList.contains("bg-gs-alert-error")).toBe(true);
+    expect(alert.classList.contains("gs-alert-tone-error")).toBe(true);
+    expect(alert.classList.contains("gs-feedback-tone-error")).toBe(true);
   });
 
   it("renders title, description, and action slots with plain children", () => {
@@ -65,9 +64,6 @@ describe("Alert", () => {
 
     expect(
       screen.getByText("Deploy complete").classList.contains("gs-alert-title"),
-    ).toBe(true);
-    expect(
-      screen.getByText("Deploy complete").classList.contains("text-gs-text"),
     ).toBe(true);
     expect(
       screen
@@ -130,10 +126,9 @@ describe("Alert", () => {
     );
 
     const close = screen.getByRole("button", { name: "Dismiss" });
-    expect(close.classList.contains("hover:bg-gs-action-hover")).toBe(true);
-    expect(close.classList.contains("motion-reduce:transition-none")).toBe(
-      true,
-    );
+    expect(close.classList.contains("gs-alert-close")).toBe(true);
+    expect(close.classList.contains("gs-dismiss-control")).toBe(true);
+    expect(close.classList.contains("gs-dismiss-control-inline")).toBe(true);
     fireEvent.click(close);
     expect(onClose).toHaveBeenCalledTimes(1);
     expect(screen.queryByTestId("alert")).toBeNull();

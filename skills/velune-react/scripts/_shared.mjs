@@ -42,6 +42,7 @@ export const components = [
   ["ReliefCard", "relief-card"],
   ["ScrollArea", "scroll-area"],
   ["Select", "select"],
+  ["Sidebar", "sidebar"],
   ["Skeleton", "skeleton"],
   ["Slider", "slider"],
   ["Spinner", "spinner"],
@@ -57,6 +58,14 @@ export const components = [
   ["VirtualTable", "virtual-table"],
   ["Wizard", "wizard"],
 ].map(([name, slug]) => ({ name, slug }));
+
+export const sourceDirectories = {
+  collapse: "accordion",
+  divider: "separator",
+  drawer: "sheet",
+  dropdown: "dropdown-menu",
+  modal: "dialog",
+};
 
 export function findComponent(value) {
   const normalized = value.toLowerCase().replace(/[^a-z0-9]/g, "");

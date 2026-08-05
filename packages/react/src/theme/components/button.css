@@ -3,15 +3,235 @@
 :root,
 .gs-theme-root[data-theme="light"],
 .gs-theme-root[data-theme="system"] {
-  --button-bg-secondary: transparent;
-  --button-bg-danger-active: color-mix(
+  --button-bg-primary: var(--color-primary-strong);
+  --button-bg-primary-hover: var(--color-primary-strong-hover);
+  --button-bg-primary-active: var(--color-primary-strong-active);
+  --button-fg-primary: var(--color-on-primary);
+  --button-border-primary: var(--color-primary-strong);
+  --button-border-primary-hover: var(--color-primary-strong-hover);
+  --button-border-primary-active: var(--color-primary-strong-active);
+  --button-bg-secondary: var(--color-surface);
+  --button-bg-secondary-hover: var(--color-surface-mist);
+  --button-bg-secondary-active: var(--color-action-active);
+  --button-fg-secondary: var(--color-biscuit-700);
+  --button-border-secondary: var(--color-primary);
+  --button-border-secondary-hover: var(--color-primary-strong-hover);
+  --button-border-secondary-active: var(--color-primary-strong-active);
+  --button-bg-tertiary: var(--color-surface);
+  --button-bg-tertiary-hover: var(--color-surface-mist);
+  --button-bg-tertiary-active: var(--color-action-active);
+  --button-fg-tertiary: var(--color-text-primary);
+  --button-border-tertiary: var(--color-border-decorative);
+  --button-border-tertiary-hover: var(--color-border-default);
+  --button-border-tertiary-active: var(--color-border-strong);
+  --button-bg-ghost: transparent;
+  --button-fg-ghost: var(--color-neutral-600);
+  --button-bg-ghost-hover: var(--color-action-hover);
+  --button-bg-ghost-active: var(--color-action-active);
+  --button-border-ghost: transparent;
+  --button-border-ghost-hover: transparent;
+  --button-border-ghost-active: transparent;
+  --button-bg-danger: var(--color-error);
+  --button-bg-danger-hover: var(--color-oxblood-600);
+  --button-bg-danger-active: var(--color-oxblood-700);
+  --button-fg-danger: var(--color-on-danger);
+  --button-fg-danger-subtle: var(--color-error);
+  --button-border-danger: var(--color-error);
+  --button-border-danger-hover: var(--color-oxblood-600);
+  --button-border-danger-active: var(--color-oxblood-700);
+  --button-bg-disabled: var(--color-neutral-300);
+  --button-fg-disabled: var(--color-neutral-550);
+  --button-border-disabled: var(--color-border-decorative);
+}
+
+[data-theme="dark"],
+.gs-theme-root[data-theme="dark"] {
+  --button-bg-primary: var(--color-primary);
+  --button-bg-primary-hover: var(--color-primary-hover);
+  --button-bg-primary-active: var(--color-primary-active);
+  --button-fg-primary: var(--color-on-primary);
+  --button-border-primary: var(--color-primary);
+  --button-border-primary-hover: var(--color-primary-hover);
+  --button-border-primary-active: var(--color-primary-active);
+  --button-bg-secondary: var(--color-surface);
+  --button-bg-secondary-hover: var(--color-action-hover);
+  --button-bg-secondary-active: var(--color-action-active);
+  --button-fg-secondary: var(--color-text-accent);
+  --button-border-secondary: var(--color-border-strong);
+  --button-border-secondary-hover: var(--color-border-focus);
+  --button-border-secondary-active: var(--color-border-focus);
+  --button-bg-tertiary: var(--color-surface);
+  --button-bg-tertiary-hover: var(--color-action-hover);
+  --button-bg-tertiary-active: var(--color-action-active);
+  --button-fg-tertiary: var(--color-text-primary);
+  --button-border-tertiary: var(--color-border-strong);
+  --button-border-tertiary-hover: var(--color-border-focus);
+  --button-border-tertiary-active: var(--color-border-focus);
+  --button-bg-ghost: transparent;
+  --button-fg-ghost: var(--color-text-secondary);
+  --button-bg-ghost-hover: var(--color-action-hover);
+  --button-bg-ghost-active: var(--color-action-active);
+  --button-border-ghost: transparent;
+  --button-border-ghost-hover: transparent;
+  --button-border-ghost-active: transparent;
+  --button-bg-danger: var(--color-error);
+  --button-bg-danger-hover: color-mix(
     in oklab,
-    var(--color-text-primary) 16%,
+    var(--color-canvas) 14%,
     var(--color-error)
   );
+  --button-bg-danger-active: color-mix(
+    in oklab,
+    var(--color-canvas) 24%,
+    var(--color-error)
+  );
+  --button-fg-danger: var(--color-on-danger);
+  --button-fg-danger-subtle: var(--color-oxblood-300);
+  --button-border-danger: var(--color-error);
+  --button-border-danger-hover: var(--color-error);
+  --button-border-danger-active: var(--color-error);
+  --button-bg-disabled: var(--color-surface-mist);
+  --button-fg-disabled: var(--color-text-disabled);
+  --button-border-disabled: var(--color-border-decorative);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]),
+  .gs-theme-root[data-theme="system"] {
+    --button-bg-primary: var(--color-primary);
+    --button-bg-primary-hover: var(--color-primary-hover);
+    --button-bg-primary-active: var(--color-primary-active);
+    --button-fg-primary: var(--color-on-primary);
+    --button-border-primary: var(--color-primary);
+    --button-border-primary-hover: var(--color-primary-hover);
+    --button-border-primary-active: var(--color-primary-active);
+    --button-bg-secondary: var(--color-surface);
+    --button-bg-secondary-hover: var(--color-action-hover);
+    --button-bg-secondary-active: var(--color-action-active);
+    --button-fg-secondary: var(--color-text-accent);
+    --button-border-secondary: var(--color-border-strong);
+    --button-border-secondary-hover: var(--color-border-focus);
+    --button-border-secondary-active: var(--color-border-focus);
+    --button-bg-tertiary: var(--color-surface);
+    --button-bg-tertiary-hover: var(--color-action-hover);
+    --button-bg-tertiary-active: var(--color-action-active);
+    --button-fg-tertiary: var(--color-text-primary);
+    --button-border-tertiary: var(--color-border-strong);
+    --button-border-tertiary-hover: var(--color-border-focus);
+    --button-border-tertiary-active: var(--color-border-focus);
+    --button-bg-ghost: transparent;
+    --button-fg-ghost: var(--color-text-secondary);
+    --button-bg-ghost-hover: var(--color-action-hover);
+    --button-bg-ghost-active: var(--color-action-active);
+    --button-border-ghost: transparent;
+    --button-border-ghost-hover: transparent;
+    --button-border-ghost-active: transparent;
+    --button-bg-danger: var(--color-error);
+    --button-bg-danger-hover: color-mix(
+      in oklab,
+      var(--color-canvas) 14%,
+      var(--color-error)
+    );
+    --button-bg-danger-active: color-mix(
+      in oklab,
+      var(--color-canvas) 24%,
+      var(--color-error)
+    );
+    --button-fg-danger: var(--color-on-danger);
+    --button-fg-danger-subtle: var(--color-oxblood-300);
+    --button-border-danger: var(--color-error);
+    --button-border-danger-hover: var(--color-error);
+    --button-border-danger-active: var(--color-error);
+    --button-bg-disabled: var(--color-surface-mist);
+    --button-fg-disabled: var(--color-text-disabled);
+    --button-border-disabled: var(--color-border-decorative);
+  }
 }
 
 [data-high-contrast="true"],
 .gs-theme-root[data-high-contrast="true"] {
+  --button-bg-primary: var(--color-primary);
+  --button-bg-primary-hover: var(--color-primary-hover);
+  --button-bg-primary-active: var(--color-primary-active);
+  --button-fg-primary: var(--color-on-primary);
+  --button-border-primary: var(--color-primary);
+  --button-border-primary-hover: var(--color-primary-hover);
+  --button-border-primary-active: var(--color-primary-active);
   --button-bg-secondary: var(--color-surface);
+  --button-bg-secondary-hover: var(--color-action-hover);
+  --button-bg-secondary-active: var(--color-action-active);
+  --button-fg-secondary: var(--color-text-primary);
+  --button-border-secondary: var(--color-border-strong);
+  --button-border-secondary-hover: var(--color-border-focus);
+  --button-border-secondary-active: var(--color-border-focus);
+  --button-bg-tertiary: var(--color-surface);
+  --button-bg-tertiary-hover: var(--color-action-hover);
+  --button-bg-tertiary-active: var(--color-action-active);
+  --button-fg-tertiary: var(--color-text-primary);
+  --button-border-tertiary: var(--color-border-strong);
+  --button-border-tertiary-hover: var(--color-border-focus);
+  --button-border-tertiary-active: var(--color-border-focus);
+  --button-bg-ghost: transparent;
+  --button-fg-ghost: var(--color-text-primary);
+  --button-bg-ghost-hover: var(--color-action-hover);
+  --button-bg-ghost-active: var(--color-action-active);
+  --button-border-ghost: transparent;
+  --button-border-ghost-hover: transparent;
+  --button-border-ghost-active: transparent;
+  --button-bg-danger: var(--color-error);
+  --button-bg-danger-hover: var(--color-error);
+  --button-bg-danger-active: var(--color-error);
+  --button-fg-danger: var(--color-on-danger);
+  --button-fg-danger-subtle: var(--color-error);
+  --button-border-danger: var(--color-error);
+  --button-border-danger-hover: var(--color-error);
+  --button-border-danger-active: var(--color-error);
+  --button-bg-disabled: var(--color-surface);
+  --button-fg-disabled: var(--color-text-disabled);
+  --button-border-disabled: var(--color-border-strong);
+}
+
+@media (forced-colors: active) {
+  :root,
+  .gs-theme-root {
+    --button-bg-primary: Highlight !important;
+    --button-bg-primary-hover: Highlight !important;
+    --button-bg-primary-active: Highlight !important;
+    --button-fg-primary: HighlightText !important;
+    --button-border-primary: Highlight !important;
+    --button-border-primary-hover: Highlight !important;
+    --button-border-primary-active: Highlight !important;
+    --button-bg-secondary: Canvas !important;
+    --button-bg-secondary-hover: Canvas !important;
+    --button-bg-secondary-active: Canvas !important;
+    --button-fg-secondary: CanvasText !important;
+    --button-border-secondary: CanvasText !important;
+    --button-border-secondary-hover: Highlight !important;
+    --button-border-secondary-active: Highlight !important;
+    --button-bg-tertiary: Canvas !important;
+    --button-bg-tertiary-hover: Canvas !important;
+    --button-bg-tertiary-active: Canvas !important;
+    --button-fg-tertiary: CanvasText !important;
+    --button-border-tertiary: CanvasText !important;
+    --button-border-tertiary-hover: Highlight !important;
+    --button-border-tertiary-active: Highlight !important;
+    --button-bg-ghost: Canvas !important;
+    --button-fg-ghost: CanvasText !important;
+    --button-bg-ghost-hover: Canvas !important;
+    --button-bg-ghost-active: Canvas !important;
+    --button-border-ghost: Canvas !important;
+    --button-border-ghost-hover: Highlight !important;
+    --button-border-ghost-active: Highlight !important;
+    --button-bg-danger: Highlight !important;
+    --button-bg-danger-hover: Highlight !important;
+    --button-bg-danger-active: Highlight !important;
+    --button-fg-danger: HighlightText !important;
+    --button-fg-danger-subtle: CanvasText !important;
+    --button-border-danger: Highlight !important;
+    --button-border-danger-hover: Highlight !important;
+    --button-border-danger-active: Highlight !important;
+    --button-bg-disabled: Canvas !important;
+    --button-fg-disabled: GrayText !important;
+    --button-border-disabled: GrayText !important;
+  }
 }

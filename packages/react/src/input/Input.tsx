@@ -4,16 +4,13 @@ import type {
   MouseEvent as ReactMouseEvent,
   ReactNode,
 } from "react";
-import {
-  forwardRef,
-  useCallback,
-  useEffect,
-  useId,
-  useRef,
-  useState,
-} from "react";
+import { forwardRef, useCallback, useId, useRef, useState } from "react";
 import { clsx } from "clsx";
 import { useControllableState } from "@velune/hooks";
+import {
+  iconToggleLayerClasses,
+  iconToggleStateClasses,
+} from "../shared/icon-toggle-classes";
 import {
   createCompoundSlot,
   dispatchCompoundSlots,
@@ -21,11 +18,13 @@ import {
 import {
   inputFieldClasses,
   inputLabelSizeClasses,
-} from "../shared/input-tailwind-classes";
+} from "../shared/input-classes";
 import { FieldChrome, getFieldDescribedBy } from "../shared/field-chrome";
+import { useNativeFormReset } from "../shared/native-form-control";
 import {
   inputActionClasses,
   inputActionIconClasses,
+  inputActionIconStackClasses,
   inputActionsClasses,
   inputAffixClasses,
   inputClearActionClasses,
@@ -88,17 +87,17 @@ function CloseIcon() {
       <path
         d="M7 7L17 17M17 7L7 17"
         stroke="currentColor"
-        strokeWidth="2"
+        strokeWidth="1.5"
         strokeLinecap="round"
       />
     </svg>
   );
 }
 
-function EyeIcon() {
+function EyeIcon({ className }: { className?: string | undefined }) {
   return (
     <svg
-      className={inputActionIconClasses}
+      className={clsx(inputActionIconClasses, className)}
       viewBox="0 0 24 24"
       fill="none"
       aria-hidden="true"
@@ -107,18 +106,18 @@ function EyeIcon() {
       <path
         d="M2.5 12S6 6.5 12 6.5 21.5 12 21.5 12 18 17.5 12 17.5 2.5 12 2.5 12Z"
         stroke="currentColor"
-        strokeWidth="2"
+        strokeWidth="1.5"
         strokeLinejoin="round"
       />
-      <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="2" />
+      <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="1.5" />
     </svg>
   );
 }
 
-function EyeOffIcon() {
+function EyeOffIcon({ className }: { className?: string | undefined }) {
   return (
     <svg
-      className={inputActionIconClasses}
+      className={clsx(inputActionIconClasses, className)}
       viewBox="0 0 24 24"
       fill="none"
       aria-hidden="true"
@@ -127,13 +126,13 @@ function EyeOffIcon() {
       <path
         d="M4 4L20 20"
         stroke="currentColor"
-        strokeWidth="2"
+        strokeWidth="1.5"
         strokeLinecap="round"
       />
       <path
         d="M10.1 10.2A3 3 0 0 0 12 15a3 3 0 0 0 2.2-.9M7.2 7.4C5.1 8.6 3.5 10.4 2.5 12c0 0 3.5 5.5 9.5 5.5 1.4 0 2.7-.3 3.8-.7M14 6.8C13.4 6.6 12.7 6.5 12 6.5 6 6.5 2.5 12 2.5 12"
         stroke="currentColor"
-        strokeWidth="2"
+        strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
@@ -237,15 +236,11 @@ function InputImpl(
     onChange?.(event);
   };
 
-  useEffect(() => {
-    const form = inputRef.current?.form;
-    if (!form || isControlled) {
-      return;
-    }
-    const handleReset = () => setCurrentValue(initialValueRef.current);
-    form.addEventListener("reset", handleReset);
-    return () => form.removeEventListener("reset", handleReset);
-  }, [isControlled, inputDomProps.form, setCurrentValue]);
+  useNativeFormReset(inputRef, {
+    enabled: !isControlled,
+    form: inputDomProps.form,
+    onReset: () => setCurrentValue(initialValueRef.current),
+  });
 
   const clearInput = (input: HTMLInputElement) => {
     Object.getOwnPropertyDescriptor(
@@ -332,6 +327,7 @@ function InputImpl(
               type="button"
               className={inputActionClasses}
               data-action="password"
+              data-visible={passwordVisible ? "true" : "false"}
               aria-label={
                 passwordVisible ? hidePasswordLabel : showPasswordLabel
               }
@@ -340,7 +336,20 @@ function InputImpl(
               onMouseDown={preventBlur}
               onClick={() => setPasswordVisible((next) => !next)}
             >
-              {passwordVisible ? <EyeOffIcon /> : <EyeIcon />}
+              <span className={inputActionIconStackClasses} aria-hidden="true">
+                <EyeIcon
+                  className={clsx(
+                    iconToggleLayerClasses,
+                    iconToggleStateClasses(!passwordVisible),
+                  )}
+                />
+                <EyeOffIcon
+                  className={clsx(
+                    iconToggleLayerClasses,
+                    iconToggleStateClasses(passwordVisible),
+                  )}
+                />
+              </span>
             </button>
           ) : null}
         </span>

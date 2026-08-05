@@ -22,23 +22,27 @@ const typography = [
 ] as const;
 
 const radii = [
-  ["radius-xs", "8px"],
-  ["radius-sm", "10px"],
-  ["radius-lg", "24px"],
+  ["radius-xs", "4px"],
+  ["radius-sm", "8px"],
+  ["radius-md", "10px"],
+  ["radius-lg", "16px"],
+  ["radius-xl", "24px"],
 ] as const;
 
 const elevations = [
   ["Level 0", "shadow-level-0", "Inline surface"],
   ["Level 1", "shadow-level-1", "Subtle elevation"],
   ["Level 2", "shadow-level-2", "Dialog or popover"],
-  ["Level 3", "shadow-level-3", "Highest transient layer"],
+  ["Level 3", "shadow-level-3", "Transient overlay"],
+  ["Level 4", "shadow-level-4", "Highest transient layer"],
 ] as const;
 
 const motion = [
-  ["Fast", "duration-fast", "200ms"],
-  ["Normal", "duration-normal", "240ms"],
-  ["Slow", "duration-slow", "320ms"],
-  ["Glaze", "duration-glaze", "500ms"],
+  ["Instant", "duration-instant", "100ms"],
+  ["Press", "duration-press", "120ms"],
+  ["Fast", "duration-fast", "150ms"],
+  ["Normal", "duration-normal", "200ms"],
+  ["Slow", "duration-slow", "300ms"],
 ] as const;
 
 export const CeramicSurface: Story = {
@@ -132,8 +136,8 @@ export const Radius: Story = {
           Radius
         </Text>
         <Text as="p" tone="muted">
-          Containers stay soft without becoming toy-like. Full radius is
-          reserved for intrinsically circular controls.
+          Controls use 8–10px corners, while larger surfaces can step up to
+          16–24px. Full radius is reserved for circular controls.
         </Text>
       </div>
       <div className="gs-story-foundation-grid">
@@ -164,8 +168,8 @@ export const Elevation: Story = {
           Elevation
         </Text>
         <Text as="p" tone="muted">
-          Border establishes hierarchy first. Four levels cap shadow opacity at
-          six percent.
+          Borders establish structure first. Five restrained levels add depth
+          only where the surface hierarchy requires it.
         </Text>
       </div>
       <div className="gs-story-foundation-grid">

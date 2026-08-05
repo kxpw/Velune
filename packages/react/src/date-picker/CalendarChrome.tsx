@@ -38,6 +38,8 @@ export type CalendarHeaderProps = {
   nextMonthLabel: string;
   dir: "ltr" | "rtl";
   onChangeMonth: (amount: number) => void;
+  previousMonthDisabled?: boolean | undefined;
+  nextMonthDisabled?: boolean | undefined;
   headerClassName?: string | undefined;
   monthLabelClassName?: string | undefined;
   navButtonClassName?: string | undefined;
@@ -50,6 +52,8 @@ export const CalendarHeader = memo(function CalendarHeader({
   nextMonthLabel,
   dir,
   onChangeMonth,
+  previousMonthDisabled,
+  nextMonthDisabled,
   headerClassName,
   monthLabelClassName,
   navButtonClassName,
@@ -60,6 +64,7 @@ export const CalendarHeader = memo(function CalendarHeader({
         type="button"
         className={clsx(calendarNavButtonClasses, navButtonClassName)}
         aria-label={previousMonthLabel}
+        disabled={previousMonthDisabled}
         onClick={() => onChangeMonth(-1)}
       >
         <CalendarChevron direction={dir === "rtl" ? "next" : "prev"} />
@@ -74,6 +79,7 @@ export const CalendarHeader = memo(function CalendarHeader({
         type="button"
         className={clsx(calendarNavButtonClasses, navButtonClassName)}
         aria-label={nextMonthLabel}
+        disabled={nextMonthDisabled}
         onClick={() => onChangeMonth(1)}
       >
         <CalendarChevron direction={dir === "rtl" ? "prev" : "next"} />

@@ -130,6 +130,39 @@ export function clampDate(
   return next;
 }
 
+export function canNavigateToMonth(
+  viewMonth: Date,
+  amount: number,
+  min?: Date | null,
+  max?: Date | null,
+): boolean {
+  const target = startOfMonth(addMonths(viewMonth, amount));
+  if (min && target.getTime() < startOfMonth(min).getTime()) return false;
+  if (max && target.getTime() > startOfMonth(max).getTime()) return false;
+  return true;
+}
+
+export function resolveMonthNavigation(
+  viewMonth: Date,
+  focusDate: Date,
+  amount: number,
+  min?: Date | null,
+  max?: Date | null,
+): { month: Date; focusDate: Date } {
+  if (!canNavigateToMonth(viewMonth, amount, min, max)) {
+    return { month: viewMonth, focusDate: clampDate(focusDate, min, max) };
+  }
+
+  const month = startOfMonth(addMonths(viewMonth, amount));
+  const candidate = clampDate(addMonths(focusDate, amount), min, max);
+  return {
+    month,
+    focusDate: isSameMonth(candidate, month)
+      ? candidate
+      : clampDate(month, min, max),
+  };
+}
+
 /** 6×7 calendar grid starting on weekStartsOn. */
 export function getMonthMatrix(
   month: Date,

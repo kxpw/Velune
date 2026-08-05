@@ -1,8 +1,11 @@
-/* Scan only component sources and published bundles from this file's location. */
-@source "./**/*.ts";
-@source "./**/*.tsx";
-@source "./**/*.mjs";
-@source "./**/*.cjs";
+/*
+ * Optional compatibility adapter for applications that still use Velune's
+ * semantic Tailwind utilities. Native component styles come from the
+ * canonical theme entry and do not require Tailwind.
+ */
+
+/* Keep the native reset below its component rules after Tailwind fixes layer order. */
+@import "./theme/index.css" layer(components);
 
 /* Runtime responsive props compose these variants from token-backed maps. */
 @source inline("{sm:,md:,lg:,xl:,2xl:}{p,m,gap}-gs-{0,1,2,3,4,5,6,7,8,9,10,11,12,16,20}");
@@ -100,31 +103,29 @@
     linear infinite;
   --animate-gs-skeleton-pulse: gs-skeleton-pulse calc(var(--duration-slow) * 4)
     var(--easing-standard) infinite;
-  --animate-gs-progress-slide: gs-progress-slide 1.4s var(--easing-glide)
+  --animate-gs-progress-slide: gs-progress-slide 1.4s var(--easing-standard)
     infinite;
   --animate-gs-modal-overlay-in: gs-modal-overlay-in var(--duration-fast)
-    var(--easing-standard);
+    var(--easing-enter);
   --animate-gs-modal-content-in: gs-modal-content-in var(--duration-normal)
-    var(--easing-standard);
+    var(--easing-enter);
   --animate-gs-drawer-slide-left: gs-drawer-slide-left var(--duration-normal)
-    var(--easing-standard);
+    var(--easing-enter);
   --animate-gs-toast-enter: gs-toast-enter var(--duration-normal)
-    var(--easing-standard);
+    var(--easing-enter);
   --animate-gs-toast-enter-up: gs-toast-enter-up var(--duration-normal)
-    var(--easing-standard);
-  --animate-gs-toast-exit: gs-toast-exit var(--duration-fast)
-    var(--easing-standard) forwards;
+    var(--easing-enter);
+  --animate-gs-toast-exit: gs-toast-exit var(--duration-fast) var(--easing-exit)
+    forwards;
   --animate-gs-drawer-slide-top: gs-drawer-slide-top var(--duration-normal)
-    var(--easing-standard);
+    var(--easing-enter);
   --animate-gs-drawer-slide-right: gs-drawer-slide-right var(--duration-normal)
-    var(--easing-standard);
+    var(--easing-enter);
   --animate-gs-drawer-slide-bottom: gs-drawer-slide-bottom
-    var(--duration-normal) var(--easing-standard);
+    var(--duration-normal) var(--easing-enter);
   --animate-gs-drawer-overlay-in: gs-drawer-overlay-in var(--duration-fast)
-    var(--easing-standard);
-  --animate-gs-float-in: gs-float-in var(--duration-fast) var(--easing-standard);
+    var(--easing-enter);
   --background-image-gs-skeleton-shimmer: var(--skeleton-shimmer);
-  --background-image-gs-progress-fill: var(--progress-fill);
   --background-image-gs-surface-highlight: var(--surface-highlight);
   --border-width-gs-border-default-width: var(--control-border-width);
   --color-gs-action-active: var(--color-action-active);
@@ -172,18 +173,27 @@
   --color-gs-surface-done: var(--wizard-marker-bg-done);
   --transition-duration-gs-fast: var(--duration-fast);
   --transition-duration-gs-normal: var(--duration-normal);
+  --transition-duration-gs-press: var(--duration-press);
   --ease-gs-standard: var(--easing-standard);
-  --ease-gs-glide: var(--easing-glide);
+  --ease-gs-enter: var(--easing-enter);
   --font-gs-mono: var(--font-family-mono);
   --font-gs-sans: var(--font-family-sans);
   --font-gs-serif: var(--font-family-serif);
   --font-weight-gs-light: var(--font-weight-light);
   --font-weight-gs-medium: var(--font-weight-medium);
   --font-weight-gs-regular: var(--font-weight-regular);
-  --leading-gs-none: 1;
+  --font-weight-gs-semibold: var(--font-weight-semibold);
+  --leading-gs-none: var(--line-height-none);
   --leading-gs-body: var(--line-height-body);
+  --leading-gs-body-large: var(--line-height-body-large);
+  --leading-gs-caption: var(--line-height-caption);
+  --leading-gs-display: var(--line-height-display);
+  --leading-gs-heading-1: var(--line-height-heading-1);
+  --leading-gs-heading-2: var(--line-height-heading-2);
+  --leading-gs-heading-3: var(--line-height-heading-3);
   --leading-gs-normal: var(--line-height-normal);
   --leading-gs-relaxed: var(--line-height-relaxed);
+  --leading-gs-small: var(--line-height-small);
   --leading-gs-tight: var(--line-height-tight);
   --opacity-gs-relief-texture-opacity: var(--relief-texture-opacity);
   --opacity-gs-relief-texture-opacity-hover: var(
@@ -200,7 +210,9 @@
   --radius-gs-none: var(--radius-none);
   --radius-gs-xs: var(--radius-xs);
   --radius-gs-sm: var(--radius-sm);
+  --radius-gs-md: var(--radius-md);
   --radius-gs-lg: var(--radius-lg);
+  --radius-gs-xl: var(--radius-xl);
   --radius-gs-full: var(--radius-full);
   --spacing-gs-breakpoint-2xl: var(--breakpoint-2xl);
   --spacing-gs-breakpoint-lg: var(--breakpoint-lg);
@@ -231,6 +243,7 @@
   --spacing-gs-select-list-max-height: var(--select-list-max-height);
   --spacing-gs-slider-thumb-size: var(--checkbox-size-lg);
   --shadow-gs-3: var(--shadow-level-3);
+  --shadow-gs-4: var(--shadow-level-4);
   --shadow-gs-2: var(--shadow-level-2);
   --shadow-gs-1: var(--shadow-level-1);
   --shadow-gs-0: var(--shadow-level-0);
@@ -303,149 +316,4 @@
 
 @utility rounded-inherit {
   border-radius: inherit;
-}
-
-/* Tailwind animation primitives shared by Velune components. */
-@keyframes gs-skeleton-pulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: var(--state-disabled-opacity);
-  }
-}
-
-@keyframes gs-skeleton-wave {
-  to {
-    transform: translateX(100%);
-  }
-}
-
-@keyframes gs-progress-slide {
-  from {
-    inset-inline-start: -40%;
-  }
-
-  to {
-    inset-inline-start: 100%;
-  }
-}
-
-@keyframes gs-modal-overlay-in {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes gs-modal-content-in {
-  from {
-    opacity: 0;
-    transform: translateY(var(--space-2)) scale(0.97);
-  }
-}
-
-@keyframes gs-drawer-overlay-in {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes gs-drawer-slide-right {
-  from {
-    transform: translateX(100%);
-  }
-}
-
-@keyframes gs-drawer-slide-left {
-  from {
-    transform: translateX(-100%);
-  }
-}
-
-@keyframes gs-drawer-slide-top {
-  from {
-    transform: translateY(-100%);
-  }
-}
-
-@keyframes gs-drawer-slide-bottom {
-  from {
-    transform: translateY(100%);
-  }
-}
-
-@keyframes gs-toast-enter {
-  from {
-    opacity: 0;
-    transform: translateY(calc(var(--space-2) * -1));
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes gs-toast-enter-up {
-  from {
-    opacity: 0;
-    transform: translateY(var(--space-2));
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes gs-toast-exit {
-  to {
-    opacity: 0;
-    scale: 0.95;
-  }
-}
-
-/*
- * Entrance animation for floating layers (popover, tooltip, select panel...).
- * Uses the individual `translate`/`scale` properties so it composes with the
- * `transform: translate3d(...)` used for floating positioning. The slide
- * direction adapts to placement through --gs-float-from.
- */
-@keyframes gs-float-in {
-  from {
-    opacity: 0;
-    scale: 0.97;
-    translate: var(--gs-float-from, 0 calc(var(--space-1) * -1));
-  }
-
-  to {
-    opacity: 1;
-    scale: 1;
-    translate: 0 0;
-  }
-}
-
-@keyframes gs-relief-drift {
-  0%,
-  100% {
-    mask-position: 100% 100%;
-  }
-
-  50% {
-    mask-position: calc(100% - var(--relief-texture-drift-x))
-      calc(100% - var(--space-2\.5));
-  }
-}
-
-@keyframes gs-relief-pulse {
-  0%,
-  100% {
-    opacity: var(--relief-texture-opacity);
-  }
-
-  50% {
-    opacity: var(--relief-texture-opacity-hover);
-  }
 }

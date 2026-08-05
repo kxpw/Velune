@@ -89,6 +89,26 @@ describe("Combobox", () => {
     expect(options[0]!.textContent).toBe("Vue");
   });
 
+  it("moves the active option when the first filtered item is disabled", async () => {
+    render(
+      <Combobox aria-label="Framework">
+        <Combobox.Item value="svelte" disabled>
+          Svelte
+        </Combobox.Item>
+        <Combobox.Item value="solid">Solid</Combobox.Item>
+      </Combobox>,
+    );
+
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "s" } });
+
+    await waitFor(() =>
+      expect(
+        document.querySelector('.gs-combobox-option[data-active="true"]')
+          ?.textContent,
+      ).toContain("Solid"),
+    );
+  });
+
   it("shows the empty slot when nothing matches", () => {
     render(
       <Combobox aria-label="Framework">
@@ -339,6 +359,21 @@ describe("Combobox", () => {
     );
     expect(screen.getByRole("combobox").getAttribute("aria-invalid")).toBe(
       "true",
+    );
+  });
+
+  it("preserves aria-labelledby when no label slot is composed", () => {
+    render(
+      <>
+        <span id="framework-label">Framework</span>
+        <Combobox aria-labelledby="framework-label">
+          <Combobox.Item value="react">React</Combobox.Item>
+        </Combobox>
+      </>,
+    );
+
+    expect(screen.getByRole("combobox").getAttribute("aria-labelledby")).toBe(
+      "framework-label",
     );
   });
 

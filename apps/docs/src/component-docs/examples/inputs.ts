@@ -8,6 +8,7 @@ export const inputsExampleSpecs: Record<string, ExampleSpec[]> = {
       description: "Match action emphasis to its meaning in the workflow.",
       body: `<Button>Continue</Button>
 <Button variant="secondary">Save draft</Button>
+<Button variant="tertiary">View details</Button>
 <Button variant="ghost">Cancel</Button>
 <Button variant="text">Learn more</Button>
 <Button tone="danger">Delete</Button>`,

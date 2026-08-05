@@ -80,9 +80,17 @@ export const Truncate = {
 export const Cjk = {
   render: () => (
     <div style={shell}>
-      <Text cjk as="p">
-        CJK typography uses relaxed line height and spacing.
-      </Text>
+      <Stack gap="4">
+        <Text lang="zh" as="p">
+          中文排版会根据语言自动使用适合中日韩文字的字距与行高。
+        </Text>
+        <Text lang="ja" as="p">
+          日本語の組版では、言語に適した文字間隔と行間を使用します。
+        </Text>
+        <Text lang="en" cjk as="p">
+          Explicit CJK typography for content without a matching language tag.
+        </Text>
+      </Stack>
     </div>
   ),
 };

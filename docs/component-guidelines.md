@@ -14,7 +14,8 @@ and contains exactly these files (PascalCase, matching the export name):
 | --- | --- | --- |
 | `Component.tsx` | Implementation and compound slot assembly | yes |
 | `Component.types.ts` | All public prop and value types | yes |
-| `Component.classes.ts` | Style recipes; no React imports | yes |
+| `Component.classes.ts` | Stable semantic class recipes; no React imports | yes |
+| `Component.css` | Token-backed native CSS in the `components` layer | yes |
 | `Component.test.tsx` | Behavior, keyboard, ref forwarding, prop passthrough | yes |
 | `Component.a11y.test.tsx` | axe-core checks across key states | yes |
 | `Component.stories.tsx` | Storybook coverage of variants and states | yes |
@@ -47,16 +48,29 @@ unless size forces a colocated module.
 - Export a public `componentClasses(options)` recipe so consumers can apply
   the look to arbitrary elements (the `buttonClasses` pattern). Slot-level
   class helpers are exported alongside it.
-- Use `gs-*` semantic token utilities only; hard-coded colors, px values, or
-  raw Tailwind palette classes are not allowed. New visual values start as
-  tokens under `src/theme/` (see `tooling/scripts/build-tokens.ts`).
+- Recipes return only stable `gs-*` component and modifier classes. Tailwind
+  utilities, arbitrary-value classes, and visual declarations do not belong
+  in TypeScript.
 - Class roots keep the historical `gs-` prefix and may compress multi-word
   names (`gs-textarea`). They are not required to match the export name.
-- Motion always carries the reduced-motion guards:
-  `motion-reduce:… [[data-reduced-motion=true]_&]:…`. High-contrast
-  overrides use `[[data-high-contrast=true]_&]:…`.
-- Interactive states (`hover:` / `focus-visible:` / `active:`) are gated on
-  an `interactive` flag so disabled/loading elements do not style-react.
+- Interactive variants still accept an `interactive` flag so disabled and
+  loading elements do not receive an enabled-state modifier.
+
+## Native CSS (`Component.css`)
+
+- Wrap component rules in `@layer components` and keep selectors low
+  specificity: one stable class plus a native, ARIA, or `data-*` state.
+- Components consume semantic CSS variables only. Hard-coded colors, spacing,
+  radius, type, shadows, or motion values are not allowed. New visual values
+  start as tokens under `src/theme/`.
+- Use logical properties for direction-sensitive layout. Components must work
+  under `dir="rtl"` without a mirrored stylesheet.
+- Motion names exact properties and honors both
+  `prefers-reduced-motion: reduce` and `data-reduced-motion="true"`.
+- Interactive selectors exclude disabled and loading states. Visual state
+  attributes must have the matching native or ARIA state in the component.
+- Register every stylesheet in `src/component-styles.css`; Lightning CSS
+  bundles that manifest into the public `theme.css` entry.
 
 ## Implementation (`Component.tsx`)
 

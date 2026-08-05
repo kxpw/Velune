@@ -1,0 +1,353 @@
+@layer components {
+  .gs-table-wrap {
+    position: relative;
+    isolation: isolate;
+    min-inline-size: var(--space-0);
+    overflow: hidden;
+    border: var(--control-border-width) solid var(--table-frame-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-text-primary);
+    box-shadow: var(--shadow-level-1);
+    font: inherit;
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-small);
+  }
+
+  .gs-table-loading {
+    position: absolute;
+    inset: var(--space-0);
+    z-index: var(--z-dropdown);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--table-loading-bg);
+  }
+
+  .gs-table-scroll {
+    max-inline-size: 100%;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  .gs-table {
+    inline-size: 100%;
+    border-spacing: var(--space-0);
+    border-collapse: collapse;
+  }
+
+  .gs-table-wrap[data-loading="true"] .gs-table,
+  .gs-table-loading-content {
+    opacity: var(--table-loading-content-opacity);
+  }
+
+  .gs-table-caption {
+    position: absolute;
+    inline-size: var(--control-border-width);
+    block-size: var(--control-border-width);
+    margin: calc(var(--control-border-width) * -1);
+    padding: var(--space-0);
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    border: var(--space-0);
+    white-space: nowrap;
+  }
+
+  .gs-table-cell {
+    padding-block: var(--space-3);
+    padding-inline: var(--space-4);
+    overflow-wrap: anywhere;
+    text-align: start;
+    vertical-align: middle;
+  }
+
+  .gs-table-wrap[data-size="sm"] .gs-table-cell,
+  .gs-table-cell-size-sm {
+    padding-block: var(--space-2);
+  }
+
+  .gs-table-cell[data-align="center"] {
+    text-align: center;
+  }
+
+  .gs-table-cell[data-align="end"] {
+    text-align: end;
+  }
+
+  .gs-table-header-cell {
+    border-block-end: var(--control-border-width) solid
+      var(--table-divider-color);
+    background: var(--table-header-bg);
+    color: var(--table-header-fg);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-caption);
+    white-space: nowrap;
+  }
+
+  .gs-table-header-cell-sticky {
+    position: sticky;
+    inset-block-start: var(--space-0);
+    z-index: var(--z-sticky);
+  }
+
+  .gs-table-header-cell-static {
+    position: static;
+  }
+
+  .gs-table-selection-cell {
+    box-sizing: border-box;
+    inline-size: var(--space-12);
+    min-inline-size: var(--space-12);
+    max-inline-size: var(--space-12);
+    padding-inline: var(--space-0);
+    text-align: center;
+  }
+
+  .gs-table-selection-header-cell {
+    border-block-end: var(--control-border-width) solid
+      var(--table-divider-color);
+    background: var(--table-header-bg);
+    color: var(--table-header-fg);
+    font-weight: var(--font-weight-medium);
+    white-space: nowrap;
+  }
+
+  .gs-table-selection-checkbox {
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+  }
+
+  .gs-table-selection-checkbox .gs-checkbox-control {
+    align-self: center;
+    margin-block-start: var(--space-0);
+  }
+
+  .gs-table-sort-button {
+    display: inline-flex;
+    min-inline-size: var(--space-11);
+    min-block-size: var(--space-11);
+    align-items: center;
+    gap: var(--space-1);
+    margin-block: calc(var(--space-4) * -1);
+    padding: var(--space-0);
+    border: var(--space-0) solid transparent;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    transition-property: background-color, color, box-shadow;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--easing-standard);
+  }
+
+  .gs-table-sort-button:hover {
+    color: var(--color-text-primary);
+  }
+
+  .gs-table-sort-button:focus-visible,
+  .gs-table-tree-expand:focus-visible,
+  .gs-table-row-clickable:focus-visible {
+    background: var(--table-control-focus-bg);
+    color: var(--color-text-primary);
+    outline: var(--focus-ring-width) solid var(--color-focus-ring);
+    outline-offset: calc(var(--control-border-width) * -1);
+  }
+
+  .gs-table-sort-icon {
+    display: inline-flex;
+    inline-size: var(--space-3);
+    block-size: var(--space-3);
+    color: var(--color-text-secondary);
+    opacity: var(--table-sort-icon-opacity);
+  }
+
+  .gs-table-sort-icon > svg {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .gs-table-sort-icon-active {
+    color: var(--color-border-focus);
+    opacity: 1;
+  }
+
+  .gs-table-sort-icon-inactive {
+    opacity: var(--table-sort-icon-inactive-opacity);
+  }
+
+  .gs-table-empty {
+    min-block-size: var(--space-20);
+    padding-block: var(--space-10);
+    padding-inline: var(--space-4);
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-small);
+    text-align: center;
+  }
+
+  .gs-table-fixed-cell {
+    position: sticky;
+    background: var(--color-surface);
+  }
+
+  .gs-table-header-cell.gs-table-fixed-cell,
+  .gs-table-selection-header-cell.gs-table-fixed-cell {
+    background: var(--table-header-bg);
+  }
+
+  .gs-table-fixed-start-edge {
+    box-shadow: var(--table-fixed-start-shadow);
+  }
+
+  .gs-table-fixed-end-edge {
+    box-shadow: var(--table-fixed-end-shadow);
+  }
+
+  .gs-table-wrap:dir(rtl) .gs-table-fixed-start-edge {
+    box-shadow: var(--table-fixed-end-shadow);
+  }
+
+  .gs-table-wrap:dir(rtl) .gs-table-fixed-end-edge {
+    box-shadow: var(--table-fixed-start-shadow);
+  }
+
+  .gs-table-tree-cell {
+    display: inline-flex;
+    min-inline-size: var(--space-0);
+    align-items: center;
+    gap: var(--space-1);
+  }
+
+  .gs-table-tree-expand,
+  .gs-table-tree-expand-spacer {
+    display: inline-flex;
+    inline-size: var(--space-6);
+    block-size: var(--space-6);
+    flex-shrink: 0;
+  }
+
+  .gs-table-tree-expand {
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-0);
+    border: var(--space-0) solid transparent;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition-property: background-color, color;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--easing-standard);
+  }
+
+  .gs-table-tree-expand:hover {
+    background: var(--color-action-hover);
+    color: var(--color-text-primary);
+  }
+
+  .gs-table-tree-expand > svg {
+    display: block;
+    inline-size: var(--space-3);
+    block-size: var(--space-3);
+  }
+
+  .gs-table-wrap:dir(rtl) .gs-table-tree-expand > svg {
+    scale: -1 1;
+  }
+
+  .gs-table-tree-content {
+    min-inline-size: var(--space-0);
+  }
+
+  .gs-table-row {
+    border-block-end: var(--control-border-width) solid
+      var(--table-divider-color);
+    transition-property: background-color;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--easing-standard);
+  }
+
+  .gs-table-row:last-child {
+    border-block-end-width: var(--space-0);
+  }
+
+  .gs-table-row:hover {
+    background: var(--color-action-hover);
+  }
+
+  .gs-table-row[data-selected="true"],
+  .gs-table-row-selected,
+  .gs-table-row-selected:hover {
+    background: var(--table-row-selected-bg);
+  }
+
+  .gs-table-row[data-clickable="true"],
+  .gs-table-row-clickable {
+    cursor: pointer;
+  }
+
+  /* Mirrors --breakpoint-sm; custom properties are invalid in media queries. */
+  @media (width <= 40rem) {
+    .gs-table-cell {
+      padding-inline: var(--space-3);
+    }
+
+    .gs-table-selection-cell {
+      inline-size: var(--space-10);
+      min-inline-size: var(--space-10);
+      max-inline-size: var(--space-10);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gs-table-sort-button,
+    .gs-table-tree-expand,
+    .gs-table-row {
+      transition: none;
+    }
+  }
+
+  [data-reduced-motion="true"]
+    :where(.gs-table-sort-button, .gs-table-tree-expand, .gs-table-row) {
+    transition: none;
+  }
+
+  @media (forced-colors: active) {
+    .gs-table-wrap,
+    .gs-table-row {
+      border-color: CanvasText;
+      forced-color-adjust: auto;
+    }
+
+    .gs-table-fixed-start-edge,
+    .gs-table-fixed-end-edge {
+      box-shadow: none;
+    }
+
+    .gs-table-sort-button,
+    .gs-table-tree-expand {
+      color: ButtonText;
+      forced-color-adjust: auto;
+    }
+
+    .gs-table-row:not([data-selected="true"], .gs-table-row-selected):hover {
+      color: ButtonText;
+    }
+
+    .gs-table-row[data-selected="true"],
+    .gs-table-row-selected {
+      outline: var(--control-border-width) solid Highlight;
+      outline-offset: calc(var(--control-border-width) * -1);
+    }
+
+    .gs-table-sort-button:focus-visible,
+    .gs-table-tree-expand:focus-visible,
+    .gs-table-row-clickable:focus-visible,
+    .gs-table-scroll:focus-visible {
+      outline-color: Highlight;
+    }
+  }
+}

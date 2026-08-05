@@ -2,12 +2,12 @@ import { createRecipe } from "../shared/recipe";
 
 /** Style recipe for the ScrollArea viewport. */
 export const scrollAreaClasses = createRecipe({
-  base: "gs-scroll-area relative min-w-gs-0 overscroll-contain",
+  base: "gs-scroll-area",
   variants: {
     orientation: {
-      vertical: "overflow-y-auto overflow-x-hidden",
-      horizontal: "overflow-x-auto overflow-y-hidden",
-      both: "overflow-auto",
+      vertical: "gs-scroll-area-orientation-vertical",
+      horizontal: "gs-scroll-area-orientation-horizontal",
+      both: "gs-scroll-area-orientation-both",
     },
   },
   defaultVariants: {

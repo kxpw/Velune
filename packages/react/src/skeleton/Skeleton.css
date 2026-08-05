@@ -1,0 +1,99 @@
+@layer components {
+  .gs-skeleton {
+    display: block;
+    overflow: hidden;
+    background: var(--color-action-hover);
+    box-shadow: inset 0 0 0 var(--control-border-width)
+      var(--color-border-decorative);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .gs-skeleton-variant-text,
+  .gs-skeleton-variant-rounded,
+  .gs-skeleton-variant-rectangular {
+    inline-size: var(--gs-skeleton-width, 100%);
+    block-size: var(--gs-skeleton-height, 1em);
+  }
+
+  .gs-skeleton-variant-text,
+  .gs-skeleton-variant-rounded {
+    border-radius: var(--radius-sm);
+  }
+
+  .gs-skeleton-variant-text {
+    block-size: var(--gs-skeleton-height, 0.75em);
+    margin-block: 0.125em;
+  }
+
+  .gs-skeleton-variant-rectangular {
+    border-radius: var(--radius-none);
+  }
+
+  .gs-skeleton-variant-circular {
+    inline-size: var(--gs-skeleton-width, var(--space-10));
+    block-size: var(
+      --gs-skeleton-height,
+      var(--gs-skeleton-width, var(--space-10))
+    );
+    border-radius: var(--radius-full);
+  }
+
+  .gs-skeleton-animation-pulse {
+    animation: gs-skeleton-pulse calc(var(--duration-slow) * 4)
+      var(--easing-standard) infinite;
+  }
+
+  .gs-skeleton-animation-wave {
+    position: relative;
+  }
+
+  .gs-skeleton-animation-wave::after {
+    position: absolute;
+    inset: var(--space-0);
+    background-image: var(--skeleton-shimmer);
+    content: "";
+    translate: -100% var(--space-0);
+    animation: gs-skeleton-wave calc(var(--duration-slow) * 5) linear infinite;
+  }
+
+  :dir(rtl) .gs-skeleton-animation-wave::after {
+    animation-direction: reverse;
+  }
+
+  @keyframes gs-skeleton-pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: var(--state-disabled-opacity);
+    }
+  }
+
+  @keyframes gs-skeleton-wave {
+    to {
+      translate: 100% var(--space-0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gs-skeleton-animation-pulse,
+    .gs-skeleton-animation-wave::after {
+      animation: none;
+    }
+  }
+
+  [data-reduced-motion="true"] .gs-skeleton-animation-pulse,
+  [data-reduced-motion="true"] .gs-skeleton-animation-wave::after {
+    animation: none;
+  }
+
+  @media (forced-colors: active) {
+    .gs-skeleton {
+      border: var(--control-border-width) solid GrayText;
+      background: Canvas;
+    }
+  }
+}

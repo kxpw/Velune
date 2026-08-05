@@ -86,7 +86,7 @@ describe("DropdownMenu", () => {
     await waitFor(() => expect(document.activeElement).toBe(trigger));
   }, 20000);
 
-  it("accepts value as the item key alongside the deprecated id", async () => {
+  it("accepts value as the item key", async () => {
     mockElementGeometry();
     const onAction = vi.fn();
     render(
@@ -112,12 +112,22 @@ describe("DropdownMenu", () => {
     render(<BasicDropdown />);
     const trigger = screen.getByRole("button", { name: "Actions" });
 
-    expect(trigger.parentElement?.classList.contains("w-fit")).toBe(true);
-    expect(trigger.parentElement?.classList.contains("w-full")).toBe(false);
+    expect(
+      trigger.parentElement?.classList.contains(
+        "gs-dropdown-trigger-fit-content",
+      ),
+    ).toBe(true);
+    expect(
+      trigger.parentElement?.classList.contains(
+        "gs-dropdown-trigger-full-width",
+      ),
+    ).toBe(false);
     fireEvent.click(trigger);
     expect(
-      document.querySelector<HTMLElement>(".gs-dropdown")?.style.width,
-    ).toBe("clamp(13rem, var(--gs-popover-trigger-width, 13rem), 22rem)");
+      document
+        .querySelector(".gs-dropdown")
+        ?.classList.contains("gs-dropdown-fit-content"),
+    ).toBe(true);
   });
 
   it("fills its parent width when fullWidth is set", () => {
@@ -133,13 +143,16 @@ describe("DropdownMenu", () => {
     );
 
     const trigger = screen.getByRole("button", { name: "Wide actions" });
-    expect(trigger.parentElement?.classList.contains("w-full")).toBe(true);
-    expect(trigger.parentElement?.classList.contains("[&>*]:w-full")).toBe(
-      true,
-    );
     expect(
-      document.querySelector<HTMLElement>(".gs-dropdown")?.style.width,
-    ).toBe("var(--gs-popover-trigger-width, 100%)");
+      trigger.parentElement?.classList.contains(
+        "gs-dropdown-trigger-full-width",
+      ),
+    ).toBe(true);
+    expect(
+      document
+        .querySelector(".gs-dropdown")
+        ?.classList.contains("gs-dropdown-full-width"),
+    ).toBe(true);
   });
 
   it("supports an explicit compact width", () => {
@@ -155,9 +168,15 @@ describe("DropdownMenu", () => {
     );
 
     const trigger = screen.getByRole("button", { name: "Compact actions" });
-    expect(trigger.parentElement?.classList.contains("w-fit")).toBe(true);
     expect(
-      document.querySelector(".gs-dropdown")?.classList.contains("min-w-52"),
+      trigger.parentElement?.classList.contains(
+        "gs-dropdown-trigger-fit-content",
+      ),
+    ).toBe(true);
+    expect(
+      document
+        .querySelector(".gs-dropdown")
+        ?.classList.contains("gs-dropdown-fit-content"),
     ).toBe(true);
   });
 
@@ -347,7 +366,8 @@ describe("DropdownMenu", () => {
 
     const item = screen.getByText("Edit").closest("[role=menuitem]")!;
     expect(item.querySelector(".gs-dropdown-item-leading")).toBeNull();
-    expect(item.classList.contains("grid-cols-[minmax(0,1fr)_auto]")).toBe(
+    expect(item.getAttribute("data-has-leading")).toBe("false");
+    expect(item.classList.contains("gs-dropdown-item-without-leading")).toBe(
       true,
     );
   });
@@ -441,7 +461,7 @@ describe("DropdownMenu", () => {
       screen
         .getByText("Delete workspace")
         .closest("[role=menuitem]")
-        ?.classList.contains("text-gs-error"),
+        ?.classList.contains("gs-dropdown-item-tone-danger"),
     ).toBe(true);
   });
 
@@ -483,6 +503,33 @@ describe("DropdownMenu", () => {
     await waitFor(() => expect(getMenu("Project actions")).toBeNull());
     await waitFor(() => expect(document.activeElement).not.toBe(trigger));
   }, 20000);
+
+  it("does not leak rejected Tab focus policy into a later close", async () => {
+    mockElementGeometry();
+    const onOpenChange = vi.fn();
+    const renderMenu = (open: boolean) => (
+      <DropdownMenu open={open} onOpenChange={onOpenChange}>
+        <DropdownMenu.Trigger>
+          <Button>Actions</Button>
+        </DropdownMenu.Trigger>
+        <DropdownMenu.Content aria-label="Controlled menu">
+          <DropdownMenu.Item value="edit">Edit</DropdownMenu.Item>
+        </DropdownMenu.Content>
+      </DropdownMenu>
+    );
+    const { rerender } = render(renderMenu(true));
+    const trigger = screen.getByRole("button", { name: "Actions" });
+    const item = await screen.findByRole("menuitem");
+    item.focus();
+
+    fireEvent.keyDown(item, { key: "Tab" });
+    expect(onOpenChange).toHaveBeenCalledWith(false);
+    expect(getMenu("Controlled menu")).not.toBeNull();
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+
+    rerender(renderMenu(false));
+    await waitFor(() => expect(document.activeElement).toBe(trigger));
+  });
 
   it("moves focus with typeahead from item labels", async () => {
     mockElementGeometry();

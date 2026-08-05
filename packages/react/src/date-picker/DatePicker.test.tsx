@@ -8,6 +8,10 @@ import {
   waitFor,
 } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import {
+  reactControlledModeWarnings,
+  silenceConsoleErrorMatching,
+} from "../test-utils/console-warnings";
 import { DatePicker } from "./DatePicker";
 import { parseDate, serializeDate } from "./date-picker-utils";
 
@@ -73,6 +77,36 @@ describe("DatePicker", () => {
         document.querySelector('.gs-datepicker-day[data-selected="true"]'),
       ),
     );
+  });
+
+  it("disables month navigation outside the selectable range", () => {
+    render(
+      <DatePicker
+        defaultOpen
+        defaultValue={new Date(2026, 6, 13)}
+        min={new Date(2026, 6, 10)}
+        max={new Date(2026, 6, 20)}
+      />,
+    );
+
+    expect(
+      (
+        screen.getByRole("button", {
+          name: "Previous month",
+        }) as HTMLButtonElement
+      ).disabled,
+    ).toBe(true);
+    expect(
+      (screen.getByRole("button", { name: "Next month" }) as HTMLButtonElement)
+        .disabled,
+    ).toBe(true);
+    expect(
+      (
+        document.querySelector(
+          '[role="grid"] button[tabindex="0"]',
+        ) as HTMLButtonElement
+      ).disabled,
+    ).toBe(false);
   });
 
   it("participates in external form validation and submission", () => {
@@ -173,24 +207,31 @@ describe("DatePicker", () => {
   });
 
   it("preserves the last controlled value when changing modes", () => {
-    const renderPicker = (controlled: boolean) => (
-      <form>
-        <DatePicker
-          name="due"
-          defaultValue={new Date(2026, 6, 1)}
-          clearable
-          {...(controlled ? { value: new Date(2026, 6, 13) } : {})}
-        />
-      </form>
+    const controlledModeError = silenceConsoleErrorMatching(
+      reactControlledModeWarnings,
     );
-    const { container, rerender } = render(renderPicker(true));
+    try {
+      const renderPicker = (controlled: boolean) => (
+        <form>
+          <DatePicker
+            name="due"
+            defaultValue={new Date(2026, 6, 1)}
+            clearable
+            {...(controlled ? { value: new Date(2026, 6, 13) } : {})}
+          />
+        </form>
+      );
+      const { container, rerender } = render(renderPicker(true));
 
-    rerender(renderPicker(false));
+      rerender(renderPicker(false));
 
-    const form = container.querySelector("form")!;
-    expect(new FormData(form).get("due")).toBe("2026-07-13");
-    fireEvent.click(screen.getByRole("button", { name: "Clear date" }));
-    expect(new FormData(form).get("due")).toBe("");
+      const form = container.querySelector("form")!;
+      expect(new FormData(form).get("due")).toBe("2026-07-13");
+      fireEvent.click(screen.getByRole("button", { name: "Clear date" }));
+      expect(new FormData(form).get("due")).toBe("");
+    } finally {
+      controlledModeError.mockRestore();
+    }
   });
 
   it("keeps its form reset subscription across name prop updates", () => {
@@ -233,28 +274,35 @@ describe("DatePicker", () => {
     expect(onChange).not.toHaveBeenCalled();
   });
 
-  it("keeps day typography stable across calendar states", () => {
+  it("keeps stable day hooks across calendar states", () => {
     render(<DatePicker defaultValue={new Date(2026, 6, 13)} defaultOpen />);
     const days = document.querySelectorAll<HTMLElement>(".gs-datepicker-day");
 
     expect(
       Array.from(days).every((day) =>
-        day.classList.contains("font-gs-regular"),
+        day.classList.contains("gs-datepicker-day"),
       ),
     ).toBe(true);
     expect(
-      Array.from(days).some((day) =>
-        day.classList.contains("data-[selected=true]:font-gs-medium"),
-      ),
-    ).toBe(false);
-    expect(days[0]?.classList.contains("active:scale-95")).toBe(true);
-    expect(days[0]?.classList.contains("motion-reduce:transition-none")).toBe(
-      true,
-    );
+      document
+        .querySelector('.gs-datepicker-day[data-selected="true"]')
+        ?.classList.contains("gs-press-interaction"),
+    ).toBe(true);
+    expect(days[0]?.classList.contains("gs-press-interaction")).toBe(true);
     expect(
       document
         .querySelector(".gs-datepicker-today")
-        ?.classList.contains("active:scale-95"),
+        ?.classList.contains("gs-press-interaction"),
+    ).toBe(true);
+    expect(
+      document
+        .querySelector(".gs-datepicker-trigger")
+        ?.classList.contains("gs-datepicker-trigger-size-md"),
+    ).toBe(true);
+    expect(
+      document
+        .querySelector(".gs-datepicker-button")
+        ?.classList.contains("gs-datepicker-button-size-md"),
     ).toBe(true);
   });
 

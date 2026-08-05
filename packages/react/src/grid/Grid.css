@@ -1,0 +1,828 @@
+@layer components {
+  .gs-grid {
+    display: grid;
+    min-inline-size: var(--space-0);
+  }
+
+  .gs-grid[data-columns="1"],
+  .gs-grid-columns-1 {
+    grid-template-columns: repeat(1, minmax(var(--space-0), 1fr));
+  }
+
+  .gs-grid[data-columns="2"],
+  .gs-grid-columns-2 {
+    grid-template-columns: repeat(2, minmax(var(--space-0), 1fr));
+  }
+
+  .gs-grid[data-columns="3"],
+  .gs-grid-columns-3 {
+    grid-template-columns: repeat(3, minmax(var(--space-0), 1fr));
+  }
+
+  .gs-grid[data-columns="4"],
+  .gs-grid-columns-4 {
+    grid-template-columns: repeat(4, minmax(var(--space-0), 1fr));
+  }
+
+  .gs-grid[data-columns="6"],
+  .gs-grid-columns-6 {
+    grid-template-columns: repeat(6, minmax(var(--space-0), 1fr));
+  }
+
+  .gs-grid[data-columns="12"],
+  .gs-grid-columns-12 {
+    grid-template-columns: repeat(12, minmax(var(--space-0), 1fr));
+  }
+
+  .gs-grid[data-gap="0"],
+  .gs-grid-gap-0 {
+    gap: var(--space-0);
+  }
+
+  .gs-grid[data-gap="1"],
+  .gs-grid-gap-1 {
+    gap: var(--space-1);
+  }
+
+  .gs-grid[data-gap="2"],
+  .gs-grid-gap-2 {
+    gap: var(--space-2);
+  }
+
+  .gs-grid[data-gap="3"],
+  .gs-grid-gap-3 {
+    gap: var(--space-3);
+  }
+
+  .gs-grid[data-gap="4"],
+  .gs-grid-gap-4 {
+    gap: var(--space-4);
+  }
+
+  .gs-grid[data-gap="5"],
+  .gs-grid-gap-5 {
+    gap: var(--space-5);
+  }
+
+  .gs-grid[data-gap="6"],
+  .gs-grid-gap-6 {
+    gap: var(--space-6);
+  }
+
+  .gs-grid[data-gap="7"],
+  .gs-grid-gap-7 {
+    gap: var(--space-7);
+  }
+
+  .gs-grid[data-gap="8"],
+  .gs-grid-gap-8 {
+    gap: var(--space-8);
+  }
+
+  .gs-grid[data-gap="9"],
+  .gs-grid-gap-9 {
+    gap: var(--space-9);
+  }
+
+  .gs-grid[data-gap="10"],
+  .gs-grid-gap-10 {
+    gap: var(--space-10);
+  }
+
+  .gs-grid[data-gap="11"],
+  .gs-grid-gap-11 {
+    gap: var(--space-11);
+  }
+
+  .gs-grid[data-gap="12"],
+  .gs-grid-gap-12 {
+    gap: var(--space-12);
+  }
+
+  .gs-grid[data-gap="16"],
+  .gs-grid-gap-16 {
+    gap: var(--space-16);
+  }
+
+  .gs-grid[data-gap="20"],
+  .gs-grid-gap-20 {
+    gap: var(--space-20);
+  }
+
+  .gs-grid[data-align="start"],
+  .gs-grid-align-start {
+    align-items: flex-start;
+  }
+
+  .gs-grid[data-align="center"],
+  .gs-grid-align-center {
+    align-items: center;
+  }
+
+  .gs-grid[data-align="end"],
+  .gs-grid-align-end {
+    align-items: flex-end;
+  }
+
+  .gs-grid[data-align="stretch"],
+  .gs-grid-align-stretch {
+    align-items: stretch;
+  }
+
+  .gs-grid[data-align="baseline"],
+  .gs-grid-align-baseline {
+    align-items: baseline;
+  }
+
+  .gs-grid[data-justify="start"],
+  .gs-grid-justify-start {
+    justify-items: start;
+  }
+
+  .gs-grid[data-justify="center"],
+  .gs-grid-justify-center {
+    justify-items: center;
+  }
+
+  .gs-grid[data-justify="end"],
+  .gs-grid-justify-end {
+    justify-items: end;
+  }
+
+  .gs-grid[data-justify="stretch"],
+  .gs-grid-justify-stretch {
+    justify-items: stretch;
+  }
+
+  .gs-grid[data-full-width="true"],
+  .gs-grid-full-width-true {
+    inline-size: 100%;
+  }
+
+  .gs-grid-full-width-false {
+    inline-size: auto;
+  }
+
+  /* Responsive collapse applies strictly below the md breakpoint. */
+  @media (width < 48rem) {
+    .gs-grid.gs-grid-responsive-collapse,
+    .gs-grid[data-responsive="true"][data-columns] {
+      grid-template-columns: repeat(1, minmax(var(--space-0), 1fr));
+    }
+  }
+
+  /* Mirrors the --breakpoint-sm design token; custom properties are not valid in media conditions. */
+  @media (width >= 40rem) {
+    .gs-grid-columns-sm-1 {
+      grid-template-columns: repeat(1, minmax(var(--space-0), 1fr));
+    }
+
+    .gs-grid-columns-sm-2 {
+      grid-template-columns: repeat(2, minmax(var(--space-0), 1fr));
+    }
+
+    .gs-grid-columns-sm-3 {
+      grid-template-columns: repeat(3, minmax(var(--space-0), 1fr));
+    }
+
+    .gs-grid-columns-sm-4 {
+      grid-template-columns: repeat(4, minmax(var(--space-0), 1fr));
+    }
+
+    .gs-grid-columns-sm-6 {
+      grid-template-columns: repeat(6, minmax(var(--space-0), 1fr));
+    }
+
+    .gs-grid-columns-sm-12 {
+      grid-template-columns: repeat(12, minmax(var(--space-0), 1fr));
+    }
+
+    .gs-grid-gap-sm-0 {
+      gap: var(--space-0);
+    }
+
+    .gs-grid-gap-sm-1 {
+      gap: var(--space-1);
+    }
+
+    .gs-grid-gap-sm-2 {
+      gap: var(--space-2);
+    }
+
+    .gs-grid-gap-sm-3 {
+      gap: var(--space-3);
+    }
+
+    .gs-grid-gap-sm-4 {
+      gap: var(--space-4);
+    }
+
+    .gs-grid-gap-sm-5 {
+      gap: var(--space-5);
+    }
+
+    .gs-grid-gap-sm-6 {
+      gap: var(--space-6);
+    }
+
+    .gs-grid-gap-sm-7 {
+      gap: var(--space-7);
+    }
+
+    .gs-grid-gap-sm-8 {
+      gap: var(--space-8);
+    }
+
+    .gs-grid-gap-sm-9 {
+      gap: var(--space-9);
+    }
+
+    .gs-grid-gap-sm-10 {
+      gap: var(--space-10);
+    }
+
+    .gs-grid-gap-sm-11 {
+      gap: var(--space-11);
+    }
+
+    .gs-grid-gap-sm-12 {
+      gap: var(--space-12);
+    }
+
+    .gs-grid-gap-sm-16 {
+      gap: var(--space-16);
+    }
+
+    .gs-grid-gap-sm-20 {
+      gap: var(--space-20);
+    }
+
+    .gs-grid-align-sm-start {
+      align-items: flex-start;
+    }
+
+    .gs-grid-align-sm-center {
+      align-items: center;
+    }
+
+    .gs-grid-align-sm-end {
+      align-items: flex-end;
+    }
+
+    .gs-grid-align-sm-stretch {
+      align-items: stretch;
+    }
+
+    .gs-grid-align-sm-baseline {
+      align-items: baseline;
+    }
+
+    .gs-grid-justify-sm-start {
+      justify-items: start;
+    }
+
+    .gs-grid-justify-sm-center {
+      justify-items: center;
+    }
+
+    .gs-grid-justify-sm-end {
+      justify-items: end;
+    }
+
+    .gs-grid-justify-sm-stretch {
+      justify-items: stretch;
+    }
+
+    .gs-grid-full-width-sm-true {
+      inline-size: 100%;
+    }
+
+    .gs-grid-full-width-sm-false {
+      inline-size: auto;
+    }
+  }
+
+  /* Mirrors the --breakpoint-md design token; custom properties are not valid in media conditions. */
+  @media (width >= 48rem) {
+    .gs-grid-columns-md-1 {
+      grid-template-columns: repeat(1, minmax(var(--space-0), 1fr));
+    }
+
+    .gs-grid-columns-md-2 {
+      grid-template-columns: repeat(2, minmax(var(--space-0), 1fr));
+    }
+
+    .gs-grid-columns-md-3 {
+      grid-template-columns: repeat(3, minmax(var(--space-0), 1fr));
+    }
+
+    .gs-grid-columns-md-4 {
+      grid-template-columns: repeat(4, minmax(var(--space-0), 1fr));
+    }
+
+    .gs-grid-columns-md-6 {
+      grid-template-columns: repeat(6, minmax(var(--space-0), 1fr));
+    }
+
+    .gs-grid-columns-md-12 {
+      grid-template-columns: repeat(12, minmax(var(--space-0), 1fr));
+    }
+
+    .gs-grid-gap-md-0 {
+      gap: var(--space-0);
+    }
+
+    .gs-grid-gap-md-1 {
+      gap: var(--space-1);
+    }
+
+    .gs-grid-gap-md-2 {
+      gap: var(--space-2);
+    }
+
+    .gs-grid-gap-md-3 {
+      gap: var(--space-3);
+    }
+
+    .gs-grid-gap-md-4 {
+      gap: var(--space-4);
+    }
+
+    .gs-grid-gap-md-5 {
+      gap: var(--space-5);
+    }
+
+    .gs-grid-gap-md-6 {
+      gap: var(--space-6);
+    }
+
+    .gs-grid-gap-md-7 {
+      gap: var(--space-7);
+    }
+
+    .gs-grid-gap-md-8 {
+      gap: var(--space-8);
+    }
+
+    .gs-grid-gap-md-9 {
+      gap: var(--space-9);
+    }
+
+    .gs-grid-gap-md-10 {
+      gap: var(--space-10);
+    }
+
+    .gs-grid-gap-md-11 {
+      gap: var(--space-11);
+    }
+
+    .gs-grid-gap-md-12 {
+      gap: var(--space-12);
+    }
+
+    .gs-grid-gap-md-16 {
+      gap: var(--space-16);
+    }
+
+    .gs-grid-gap-md-20 {
+      gap: var(--space-20);
+    }
+
+    .gs-grid-align-md-start {
+      align-items: flex-start;
+    }
+
+    .gs-grid-align-md-center {
+      align-items: center;
+    }
+
+    .gs-grid-align-md-end {
+      align-items: flex-end;
+    }
+
+    .gs-grid-align-md-stretch {
+      align-items: stretch;
+    }
+
+    .gs-grid-align-md-baseline {
+      align-items: baseline;
+    }
+
+    .gs-grid-justify-md-start {
+      justify-items: start;
+    }
+
+    .gs-grid-justify-md-center {
+      justify-items: center;
+    }
+
+    .gs-grid-justify-md-end {
+      justify-items: end;
+    }
+
+    .gs-grid-justify-md-stretch {
+      justify-items: stretch;
+    }
+
+    .gs-grid-full-width-md-true {
+      inline-size: 100%;
+    }
+
+    .gs-grid-full-width-md-false {
+      inline-size: auto;
+    }
+  }
+
+  /* Mirrors the --breakpoint-lg design token; custom properties are not valid in media conditions. */
+  @media (width >= 64rem) {
+    .gs-grid-columns-lg-1 {
+      grid-template-columns: repeat(1, minmax(var(--space-0), 1fr));
+    }
+
+    .gs-grid-columns-lg-2 {
+      grid-template-columns: repeat(2, minmax(var(--space-0), 1fr));
+    }
+
+    .gs-grid-columns-lg-3 {
+      grid-template-columns: repeat(3, minmax(var(--space-0), 1fr));
+    }
+
+    .gs-grid-columns-lg-4 {
+      grid-template-columns: repeat(4, minmax(var(--space-0), 1fr));
+    }
+
+    .gs-grid-columns-lg-6 {
+      grid-template-columns: repeat(6, minmax(var(--space-0), 1fr));
+    }
+
+    .gs-grid-columns-lg-12 {
+      grid-template-columns: repeat(12, minmax(var(--space-0), 1fr));
+    }
+
+    .gs-grid-gap-lg-0 {
+      gap: var(--space-0);
+    }
+
+    .gs-grid-gap-lg-1 {
+      gap: var(--space-1);
+    }
+
+    .gs-grid-gap-lg-2 {
+      gap: var(--space-2);
+    }
+
+    .gs-grid-gap-lg-3 {
+      gap: var(--space-3);
+    }
+
+    .gs-grid-gap-lg-4 {
+      gap: var(--space-4);
+    }
+
+    .gs-grid-gap-lg-5 {
+      gap: var(--space-5);
+    }
+
+    .gs-grid-gap-lg-6 {
+      gap: var(--space-6);
+    }
+
+    .gs-grid-gap-lg-7 {
+      gap: var(--space-7);
+    }
+
+    .gs-grid-gap-lg-8 {
+      gap: var(--space-8);
+    }
+
+    .gs-grid-gap-lg-9 {
+      gap: var(--space-9);
+    }
+
+    .gs-grid-gap-lg-10 {
+      gap: var(--space-10);
+    }
+
+    .gs-grid-gap-lg-11 {
+      gap: var(--space-11);
+    }
+
+    .gs-grid-gap-lg-12 {
+      gap: var(--space-12);
+    }
+
+    .gs-grid-gap-lg-16 {
+      gap: var(--space-16);
+    }
+
+    .gs-grid-gap-lg-20 {
+      gap: var(--space-20);
+    }
+
+    .gs-grid-align-lg-start {
+      align-items: flex-start;
+    }
+
+    .gs-grid-align-lg-center {
+      align-items: center;
+    }
+
+    .gs-grid-align-lg-end {
+      align-items: flex-end;
+    }
+
+    .gs-grid-align-lg-stretch {
+      align-items: stretch;
+    }
+
+    .gs-grid-align-lg-baseline {
+      align-items: baseline;
+    }
+
+    .gs-grid-justify-lg-start {
+      justify-items: start;
+    }
+
+    .gs-grid-justify-lg-center {
+      justify-items: center;
+    }
+
+    .gs-grid-justify-lg-end {
+      justify-items: end;
+    }
+
+    .gs-grid-justify-lg-stretch {
+      justify-items: stretch;
+    }
+
+    .gs-grid-full-width-lg-true {
+      inline-size: 100%;
+    }
+
+    .gs-grid-full-width-lg-false {
+      inline-size: auto;
+    }
+  }
+
+  /* Mirrors the --breakpoint-xl design token; custom properties are not valid in media conditions. */
+  @media (width >= 80rem) {
+    .gs-grid-columns-xl-1 {
+      grid-template-columns: repeat(1, minmax(var(--space-0), 1fr));
+    }
+
+    .gs-grid-columns-xl-2 {
+      grid-template-columns: repeat(2, minmax(var(--space-0), 1fr));
+    }
+
+    .gs-grid-columns-xl-3 {
+      grid-template-columns: repeat(3, minmax(var(--space-0), 1fr));
+    }
+
+    .gs-grid-columns-xl-4 {
+      grid-template-columns: repeat(4, minmax(var(--space-0), 1fr));
+    }
+
+    .gs-grid-columns-xl-6 {
+      grid-template-columns: repeat(6, minmax(var(--space-0), 1fr));
+    }
+
+    .gs-grid-columns-xl-12 {
+      grid-template-columns: repeat(12, minmax(var(--space-0), 1fr));
+    }
+
+    .gs-grid-gap-xl-0 {
+      gap: var(--space-0);
+    }
+
+    .gs-grid-gap-xl-1 {
+      gap: var(--space-1);
+    }
+
+    .gs-grid-gap-xl-2 {
+      gap: var(--space-2);
+    }
+
+    .gs-grid-gap-xl-3 {
+      gap: var(--space-3);
+    }
+
+    .gs-grid-gap-xl-4 {
+      gap: var(--space-4);
+    }
+
+    .gs-grid-gap-xl-5 {
+      gap: var(--space-5);
+    }
+
+    .gs-grid-gap-xl-6 {
+      gap: var(--space-6);
+    }
+
+    .gs-grid-gap-xl-7 {
+      gap: var(--space-7);
+    }
+
+    .gs-grid-gap-xl-8 {
+      gap: var(--space-8);
+    }
+
+    .gs-grid-gap-xl-9 {
+      gap: var(--space-9);
+    }
+
+    .gs-grid-gap-xl-10 {
+      gap: var(--space-10);
+    }
+
+    .gs-grid-gap-xl-11 {
+      gap: var(--space-11);
+    }
+
+    .gs-grid-gap-xl-12 {
+      gap: var(--space-12);
+    }
+
+    .gs-grid-gap-xl-16 {
+      gap: var(--space-16);
+    }
+
+    .gs-grid-gap-xl-20 {
+      gap: var(--space-20);
+    }
+
+    .gs-grid-align-xl-start {
+      align-items: flex-start;
+    }
+
+    .gs-grid-align-xl-center {
+      align-items: center;
+    }
+
+    .gs-grid-align-xl-end {
+      align-items: flex-end;
+    }
+
+    .gs-grid-align-xl-stretch {
+      align-items: stretch;
+    }
+
+    .gs-grid-align-xl-baseline {
+      align-items: baseline;
+    }
+
+    .gs-grid-justify-xl-start {
+      justify-items: start;
+    }
+
+    .gs-grid-justify-xl-center {
+      justify-items: center;
+    }
+
+    .gs-grid-justify-xl-end {
+      justify-items: end;
+    }
+
+    .gs-grid-justify-xl-stretch {
+      justify-items: stretch;
+    }
+
+    .gs-grid-full-width-xl-true {
+      inline-size: 100%;
+    }
+
+    .gs-grid-full-width-xl-false {
+      inline-size: auto;
+    }
+  }
+
+  /* Mirrors the --breakpoint-2xl design token; custom properties are not valid in media conditions. */
+  @media (width >= 96rem) {
+    .gs-grid-columns-2xl-1 {
+      grid-template-columns: repeat(1, minmax(var(--space-0), 1fr));
+    }
+
+    .gs-grid-columns-2xl-2 {
+      grid-template-columns: repeat(2, minmax(var(--space-0), 1fr));
+    }
+
+    .gs-grid-columns-2xl-3 {
+      grid-template-columns: repeat(3, minmax(var(--space-0), 1fr));
+    }
+
+    .gs-grid-columns-2xl-4 {
+      grid-template-columns: repeat(4, minmax(var(--space-0), 1fr));
+    }
+
+    .gs-grid-columns-2xl-6 {
+      grid-template-columns: repeat(6, minmax(var(--space-0), 1fr));
+    }
+
+    .gs-grid-columns-2xl-12 {
+      grid-template-columns: repeat(12, minmax(var(--space-0), 1fr));
+    }
+
+    .gs-grid-gap-2xl-0 {
+      gap: var(--space-0);
+    }
+
+    .gs-grid-gap-2xl-1 {
+      gap: var(--space-1);
+    }
+
+    .gs-grid-gap-2xl-2 {
+      gap: var(--space-2);
+    }
+
+    .gs-grid-gap-2xl-3 {
+      gap: var(--space-3);
+    }
+
+    .gs-grid-gap-2xl-4 {
+      gap: var(--space-4);
+    }
+
+    .gs-grid-gap-2xl-5 {
+      gap: var(--space-5);
+    }
+
+    .gs-grid-gap-2xl-6 {
+      gap: var(--space-6);
+    }
+
+    .gs-grid-gap-2xl-7 {
+      gap: var(--space-7);
+    }
+
+    .gs-grid-gap-2xl-8 {
+      gap: var(--space-8);
+    }
+
+    .gs-grid-gap-2xl-9 {
+      gap: var(--space-9);
+    }
+
+    .gs-grid-gap-2xl-10 {
+      gap: var(--space-10);
+    }
+
+    .gs-grid-gap-2xl-11 {
+      gap: var(--space-11);
+    }
+
+    .gs-grid-gap-2xl-12 {
+      gap: var(--space-12);
+    }
+
+    .gs-grid-gap-2xl-16 {
+      gap: var(--space-16);
+    }
+
+    .gs-grid-gap-2xl-20 {
+      gap: var(--space-20);
+    }
+
+    .gs-grid-align-2xl-start {
+      align-items: flex-start;
+    }
+
+    .gs-grid-align-2xl-center {
+      align-items: center;
+    }
+
+    .gs-grid-align-2xl-end {
+      align-items: flex-end;
+    }
+
+    .gs-grid-align-2xl-stretch {
+      align-items: stretch;
+    }
+
+    .gs-grid-align-2xl-baseline {
+      align-items: baseline;
+    }
+
+    .gs-grid-justify-2xl-start {
+      justify-items: start;
+    }
+
+    .gs-grid-justify-2xl-center {
+      justify-items: center;
+    }
+
+    .gs-grid-justify-2xl-end {
+      justify-items: end;
+    }
+
+    .gs-grid-justify-2xl-stretch {
+      justify-items: stretch;
+    }
+
+    .gs-grid-full-width-2xl-true {
+      inline-size: 100%;
+    }
+
+    .gs-grid-full-width-2xl-false {
+      inline-size: auto;
+    }
+  }
+}

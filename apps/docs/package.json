@@ -14,9 +14,9 @@
   "dependencies": {
     "@tanstack/react-router": "^1.170.17",
     "lucide-react": "^1.24.0",
-    "prism-react-renderer": "^2.4.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
+    "shiki": "^4.4.2",
     "velune": "workspace:*"
   },
   "devDependencies": {

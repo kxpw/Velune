@@ -2,6 +2,10 @@
 
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import {
+  reactControlledModeWarnings,
+  silenceConsoleErrorMatching,
+} from "../test-utils/console-warnings";
 import { TextArea } from "./TextArea";
 
 afterEach(cleanup);
@@ -26,15 +30,22 @@ describe("TextArea", () => {
   });
 
   it("preserves the last controlled value when changing modes", () => {
-    const { rerender } = render(
-      <TextArea aria-label="Notes" value="Controlled" />,
+    const controlledModeError = silenceConsoleErrorMatching(
+      reactControlledModeWarnings,
     );
+    try {
+      const { rerender } = render(
+        <TextArea aria-label="Notes" value="Controlled" />,
+      );
 
-    rerender(<TextArea aria-label="Notes" />);
+      rerender(<TextArea aria-label="Notes" />);
 
-    expect((screen.getByRole("textbox") as HTMLTextAreaElement).value).toBe(
-      "Controlled",
-    );
+      expect((screen.getByRole("textbox") as HTMLTextAreaElement).value).toBe(
+        "Controlled",
+      );
+    } finally {
+      controlledModeError.mockRestore();
+    }
   });
 
   it("does not detach a forwarded ref while its value updates", () => {
@@ -70,23 +81,31 @@ describe("TextArea", () => {
     );
   });
 
-  it("maps the resize prop to resize utilities", () => {
+  it("maps the resize prop to stable class hooks and data state", () => {
     const { rerender } = render(<TextArea />);
     const textArea = screen.getByRole("textbox");
-    expect(textArea.classList.contains("resize-y")).toBe(true);
+    expect(textArea.classList.contains("gs-textarea-resize-vertical")).toBe(
+      true,
+    );
+    expect(textArea.dataset.resize).toBe("vertical");
 
     rerender(<TextArea resize="none" />);
-    expect(textArea.classList.contains("resize-none")).toBe(true);
-    expect(textArea.classList.contains("resize-y")).toBe(false);
+    expect(textArea.classList.contains("gs-textarea-resize-none")).toBe(true);
+    expect(textArea.classList.contains("gs-textarea-resize-vertical")).toBe(
+      false,
+    );
+    expect(textArea.dataset.resize).toBe("none");
 
     rerender(<TextArea resize="both" />);
-    expect(textArea.classList.contains("resize")).toBe(true);
+    expect(textArea.classList.contains("gs-textarea-resize-both")).toBe(true);
+    expect(textArea.dataset.resize).toBe("both");
   });
 
   it("keeps autosize resize behavior regardless of the resize prop", () => {
     render(<TextArea autosize resize="both" />);
     const textArea = screen.getByRole("textbox");
-    expect(textArea.classList.contains("resize-none")).toBe(true);
+    expect(textArea.classList.contains("gs-textarea-autosize")).toBe(true);
+    expect(textArea.dataset.resize).toBe("none");
   });
 
   it("applies className and style to the same visual root", () => {
