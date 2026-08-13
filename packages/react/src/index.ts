@@ -385,6 +385,8 @@ export type {
 } from "./alert";
 export { Breadcrumb } from "./breadcrumb";
 export type { BreadcrumbItemProps, BreadcrumbProps } from "./breadcrumb";
+export { Link } from "./link";
+export type { LinkProps, LinkVariant } from "./link";
 export { Combobox } from "./combobox";
 export type {
   ComboboxDescriptionProps,

@@ -1,11 +1,10 @@
 /*
- * Optional compatibility adapter for applications that still use Velune's
- * semantic Tailwind utilities. Native component styles come from the
- * canonical theme entry and do not require Tailwind.
+ * Private docs-site Tailwind aliases. The published UI package intentionally
+ * exposes only its native CSS theme entry.
  */
 
 /* Keep the native reset below its component rules after Tailwind fixes layer order. */
-@import "./theme/index.css" layer(components);
+@import "velune/react/theme.css" layer(components);
 
 /* Runtime responsive props compose these variants from token-backed maps. */
 @source inline("{sm:,md:,lg:,xl:,2xl:}{p,m,gap}-gs-{0,1,2,3,4,5,6,7,8,9,10,11,12,16,20}");

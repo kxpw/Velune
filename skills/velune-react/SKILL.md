@@ -31,9 +31,8 @@ Set `SKILL_DIR` to the directory containing this file. Keep the shell working di
 - Do not use removed packages such as `@velune/core`, `@velune/theme`, `@velune/icons`, or any Velune AI package.
 - Do not invent `velune/vue`, `velune/solid`, or `velune/svelte` APIs. Those framework entry points are planned, not implemented.
 - Use React 18+ and import `velune/react/theme.css` once in global CSS.
-- The package's default styling is native CSS. Import `velune/react/tailwind.css`
-  only when the application already uses Tailwind CSS 4 and needs Velune's
-  namespaced semantic utilities.
+- The package styling contract is native CSS and semantic CSS variables; it
+  does not expose a utility-framework adapter.
 - Prefer compound APIs: compose headings and supporting copy with component title and description slots; declare selection items with `Select.Content`, `Select.Group`, and `Select.Item`; compose action menus with `DropdownMenu.Trigger`, `DropdownMenu.Content`, and `DropdownMenu.Item` (`value`, not `id`); use structural parts such as `Card.Header`, `Sheet.Content`, `Dialog.Content`, `Tabs.List`, and `Wizard.Step`.
 - Prefer `ThemeToggle` for light/dark switching; use `useThemeToggle` only for custom chrome. Destructive buttons use `tone="danger"`, not a removed `variant="danger"`. Alert tones use `default`, not `neutral`. Text weights are `light | regular | medium | semibold`; tones include `accent` (not a Text `primary` alias).
 - Preserve controlled and uncontrolled component contracts. Do not mirror props into local state without a behavioral reason.
@@ -44,7 +43,6 @@ Set `SKILL_DIR` to the directory containing this file. Keep the shell working di
 
 - Prefer component props and layout primitives before adding application CSS.
 - Use semantic CSS variables for custom styling; avoid copying component internals or hard-coding token values.
-- Projects that explicitly import the optional `velune/react/tailwind.css` adapter may use namespaced utilities such as `bg-gs-surface`, `text-gs-text`, and `p-gs-4`.
 - Component styles are public CSS exports; prefer the package stylesheet and
   component props over copying implementation classes into application code.
 - Customize semantic CSS variables at an application scope; do not target component internals when a public prop expresses the intent.

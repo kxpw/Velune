@@ -19,7 +19,6 @@
     "react",
     "components",
     "design-system",
-    "tailwindcss",
     "accessibility",
     "typescript"
   ],
@@ -66,7 +65,6 @@
         "default": "./dist/react/index.cjs"
       }
     },
-    "./react/tailwind.css": "./dist/react/tailwind.css",
     "./react/theme.css": "./dist/react/theme/index.css",
     "./react/theme": {
       "import": {
@@ -95,7 +93,6 @@
     "./react/theme/components/*.css": "./dist/react/theme/components/*.css",
     "./react/theme/tokens.css": "./dist/react/theme/tokens.css",
     "./react/theme/tokens.json": "./dist/react/theme/tokens.json",
-    "./react/theme/tokens.tailwind.cjs": "./dist/react/theme/tokens.tailwind.cjs",
     "./package.json": "./package.json",
     "./react/textarea": {
       "import": {
@@ -127,13 +124,7 @@
   },
   "peerDependencies": {
     "react": ">=18",
-    "react-dom": ">=18",
-    "tailwindcss": ">=4"
-  },
-  "peerDependenciesMeta": {
-    "tailwindcss": {
-      "optional": true
-    }
+    "react-dom": ">=18"
   },
   "main": "./dist/index.cjs",
   "module": "./dist/index.mjs",

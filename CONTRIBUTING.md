@@ -85,8 +85,7 @@ files synchronized with their sources.
 - Preserve controlled and uncontrolled behavior, native form participation,
   keyboard interaction, focus restoration, and server rendering.
 - Use public semantic tokens in component CSS instead of hard-coded visual
-  values. Keep Tailwind utilities limited to applications or the optional
-  compatibility adapter.
+  values. Keep utility-framework classes limited to application code.
 - Let Prettier, ESLint, and Stylelint own formatting. Do not disable a rule
   without explaining why the local exception is necessary.
 
@@ -242,8 +241,7 @@ context will help reviewers assess the change.
 
 Open a focused issue when the documented setup fails or when the expected API
 is unclear. Include the relevant Node, pnpm, React, browser, and Velune versions
-plus a minimal reproduction. Include the Tailwind version only when the
-optional adapter is involved. Security reports must use the private process in
+plus a minimal reproduction. Security reports must use the private process in
 [SECURITY.md](SECURITY.md).
 
 ## License

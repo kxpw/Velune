@@ -38,6 +38,8 @@ export interface TextOwnProps {
   lines?: 1 | 2 | 3 | 4 | 5;
   /** Applies CJK-friendly line-height and letter-spacing. */
   cjk?: boolean;
+  /** Use fluid typography (responsive font size). Only applies to heading sizes (xl–4xl). */
+  fluid?: boolean;
 }
 
 export type TextProps<TElement extends ElementType = "span"> = PolymorphicProps<

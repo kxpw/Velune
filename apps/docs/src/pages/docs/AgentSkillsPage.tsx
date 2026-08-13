@@ -13,7 +13,7 @@ const capabilities = [
     icon: FileCode2,
     title: "Native CSS guidance",
     description:
-      "Package setup, semantic tokens, component styles, and optional Tailwind utilities.",
+      "Package setup, semantic tokens, component styles, and native CSS usage.",
   },
   {
     icon: SearchCode,

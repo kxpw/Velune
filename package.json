@@ -3,6 +3,15 @@
   "private": true,
   "packageManager": "pnpm@9.15.4",
   "pnpm": {
+    "overrides": {
+      "brace-expansion@1": "1.1.18",
+      "brace-expansion@5": "5.0.9",
+      "fast-uri": "3.1.5",
+      "js-yaml@3": "3.15.1",
+      "js-yaml@4": "4.3.1",
+      "nanoid@3": "3.3.17",
+      "undici": "7.29.0"
+    },
     "auditConfig": {
       "ignoreGhsas": [
         "GHSA-mh99-v99m-4gvg"
@@ -29,16 +38,12 @@
     "typecheck": "pnpm build:packages && tsc -b",
     "release": "pnpm build && pnpm package:check && changeset publish",
     "test:e2e": "pnpm build:packages && pnpm --filter @velune/docs build && node tooling/scripts/run-e2e.mjs",
-    "verify": "pnpm build:tokens && pnpm format:check && pnpm lint && pnpm lint:architecture && pnpm lint:components && pnpm lint:tokens && pnpm lint:dependencies && pnpm typecheck && pnpm test && pnpm build && pnpm rsc:check && pnpm docs:size:check && pnpm exports:check && pnpm api:check && pnpm package:check && pnpm performance:check",
+    "verify": "pnpm build:tokens && pnpm format:check && pnpm lint && pnpm lint:architecture && pnpm lint:components && pnpm lint:tokens && pnpm lint:dependencies && pnpm typecheck && pnpm test && pnpm build && pnpm rsc:check && pnpm docs:size:check && pnpm exports:check && pnpm api:check && pnpm package:check",
     "verify:ci": "pnpm test:e2e && pnpm verify",
     "changeset": "changeset",
     "syncpack:list-mismatches": "syncpack lint",
     "docs:llms": "tsx tooling/scripts/generate-llms.ts",
     "docs:size:check": "node tooling/scripts/check-docs-bundle.mjs",
-    "performance:check": "node tooling/scripts/check-storybook-performance.mjs",
-    "performance:interactions:check": "node tooling/scripts/check-storybook-performance.mjs --interactions-only",
-    "performance:audit": "node tooling/scripts/check-storybook-performance.mjs --audit",
-    "performance:audit:interactions": "node tooling/scripts/check-storybook-performance.mjs --audit --interactions-only",
     "exports:check": "node tooling/scripts/check-package-exports.mjs",
     "api:check": "node tooling/scripts/check-public-api.mjs",
     "api:update": "node tooling/scripts/check-public-api.mjs --update",

@@ -54,6 +54,9 @@ export const textClasses = createRecipe({
       4: "gs-text-lines-4",
       5: "gs-text-lines-5",
     },
+    fluid: {
+      true: "gs-text-fluid",
+    },
   },
   defaultVariants: {
     size: "md",

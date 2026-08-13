@@ -9,14 +9,14 @@
 
 [data-theme="dark"],
 .gs-theme-root[data-theme="dark"] {
-  --color-error: var(--color-oxblood-400);
+  --color-error: var(--color-oxblood-300);
   --color-on-danger: var(--color-neutral-0);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]),
   .gs-theme-root[data-theme="system"] {
-    --color-error: var(--color-oxblood-400);
+    --color-error: var(--color-oxblood-300);
     --color-on-danger: var(--color-neutral-0);
   }
 }

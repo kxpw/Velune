@@ -10,10 +10,6 @@ const resetCss = await readFile(
   new URL("./reset.css", import.meta.url),
   "utf8",
 );
-const componentStylesCss = await readFile(
-  new URL("../component-styles.css", import.meta.url),
-  "utf8",
-);
 const tokensCss = await readFile(
   new URL("./tokens.css", import.meta.url),
   "utf8",
@@ -47,10 +43,6 @@ const switchTokenCss = await readFile(
   new URL("./components/switch.css", import.meta.url),
   "utf8",
 );
-const tailwindCss = await readFile(
-  new URL("../tailwind.css", import.meta.url),
-  "utf8",
-);
 const tagCss = await readFile(
   new URL("../tag/Tag.css", import.meta.url),
   "utf8",
@@ -72,8 +64,6 @@ describe("theme CSS coverage", () => {
       ["./style.css", "base"],
       ["../component-styles.css", null],
     ]);
-    expect(componentStylesCss).not.toContain("@tailwind");
-    expect(componentStylesCss).not.toContain("@theme");
   });
 
   it("provides a minimal reset and accessibility baseline", () => {
@@ -86,16 +76,6 @@ describe("theme CSS coverage", () => {
     expect(baseCss).toContain('[data-reduced-motion="true"]');
     expect(baseCss).toContain("animation-duration: 0.01ms !important");
     expect(baseCss).toContain("transition-duration: 0.01ms !important");
-  });
-
-  it("keeps Tailwind utilities as an optional compatibility adapter", () => {
-    expect(tailwindCss).toContain(
-      '@import "./theme/index.css" layer(components);',
-    );
-    expect(tailwindCss).not.toContain('@source "./**/*.tsx"');
-    expect(tailwindCss).not.toContain('@source "./**/*.mjs"');
-    expect(tailwindCss).toContain("@theme inline");
-    expect(tailwindCss).not.toContain("@keyframes gs-");
   });
 
   it("aggregates foundation and component sheets without inlining values", () => {
@@ -145,14 +125,14 @@ describe("theme CSS coverage", () => {
     expect(foundationCss).toContain("--color-biscuit:");
     expect(foundationCss).toContain("--font-size-4xl:");
     expect(foundationCss).not.toContain("--font-size-display:");
-    expect(foundationCss).toContain("--radius-md: 10px");
-    expect(foundationCss).toContain("--radius-xl: 24px");
+    expect(foundationCss).toContain("--radius-md: 0.625rem");
+    expect(foundationCss).toContain("--radius-xl: 1.5rem");
     expect(foundationCss).toContain("--easing-enter:");
     expect(foundationCss).toContain("--easing-exit:");
     expect(foundationCss).not.toContain("--spacing-sm:");
-    expect(foundationCss).toContain("--line-height-body: 24px");
+    expect(foundationCss).toContain("--line-height-body: 1.5rem");
     expect(foundationCss).toContain("--line-height-none: 1");
-    expect(foundationCss).toContain("--space-11: 44px");
+    expect(foundationCss).toContain("--space-11: 2.75rem");
     expect(foundationCss).not.toContain("--control-hit-target:");
     expect(foundationCss).toContain("--shadow-level-3:");
     expect(foundationCss).toContain("--shadow-level-4:");
@@ -267,121 +247,6 @@ describe("theme CSS coverage", () => {
     expect(buttonCss).toContain("--button-bg-danger-active:");
     expect(buttonCss).toContain("--button-bg-primary:");
     expect(buttonCss).not.toContain("--input-bg:");
-  });
-
-  it("keeps namespaced color aliases for component internals", () => {
-    expect(tailwindCss).toContain("--color-gs-surface: var(--color-surface);");
-    expect(tailwindCss).toContain(
-      "--color-gs-border-default: var(--color-border-default);",
-    );
-    expect(tailwindCss).toContain(
-      "--color-gs-text-accent: var(--color-text-accent);",
-    );
-    expect(tailwindCss).toContain(
-      "--color-gs-action-hover: var(--color-action-hover);",
-    );
-  });
-
-  it("does not point Tailwind aliases at deleted theme tokens", () => {
-    const defined = new Set<string>();
-    const collectNames = (value: unknown) => {
-      if (!value || typeof value !== "object") return;
-      for (const [name, child] of Object.entries(value)) {
-        if (typeof child === "string") defined.add(`--${name}`);
-        else collectNames(child);
-      }
-    };
-    collectNames(tokens);
-
-    const dangling = Array.from(
-      tailwindCss.matchAll(
-        /--(?:color|spacing|text|border-width)-gs-[^:]+:\s*var\((--[^,)]+)\);/g,
-      ),
-      // CSS may escape `.` in custom properties (`--space-1\.5`); token
-      // maps keep the unescaped key (`space-1.5`).
-      (match) => match[1]!.replace(/\\(.)/g, "$1"),
-    ).filter((name) => !name.startsWith("--gs-") && !defined.has(name));
-
-    expect(dangling).toEqual([]);
-  });
-
-  it("exposes concise semantic color utilities to applications", () => {
-    expect(tailwindCss).toContain(
-      "--color-gs-text: var(--color-text-primary);",
-    );
-    expect(tailwindCss).toContain(
-      "--color-gs-text-secondary: var(--color-text-secondary);",
-    );
-    expect(tailwindCss).toContain(
-      "--color-gs-text-accent: var(--color-text-accent);",
-    );
-    expect(tailwindCss).toContain(
-      "--color-gs-border-default: var(--color-border-default);",
-    );
-    expect(tailwindCss).toContain("--color-gs-canvas: var(--color-canvas);");
-    expect(tailwindCss).not.toContain("--color-gs-bg:");
-    expect(tailwindCss).not.toContain("--color-gs-text-muted:");
-    expect(tailwindCss).not.toContain("--color-gs-surface-mist-hover:");
-    expect(tailwindCss).not.toContain("--color-gs-error-tint:");
-    expect(tailwindCss).not.toContain("--color-gs-error-muted:");
-    expect(tailwindCss).not.toContain("--color-gs-surface-muted:");
-    expect(tailwindCss).not.toContain("@utility outline-gs-focus");
-    expect(tailwindCss).not.toContain("@utility bg-gs-text-secondary");
-    expect(tailwindCss).toContain("@utility border-gs-focus");
-  });
-
-  it("exposes concise foundation token utilities", () => {
-    expect(tailwindCss).toContain("--radius-gs-none: var(--radius-none);");
-    expect(tailwindCss).toContain("--radius-gs-xs: var(--radius-xs);");
-    expect(tailwindCss).toContain("--radius-gs-sm: var(--radius-sm);");
-    expect(tailwindCss).toContain("--radius-gs-lg: var(--radius-lg);");
-    expect(tailwindCss).toContain("--radius-gs-full: var(--radius-full);");
-    expect(tailwindCss).toContain("--radius-gs-md: var(--radius-md);");
-    expect(tailwindCss).toContain("--radius-gs-xl: var(--radius-xl);");
-    expect(tailwindCss).toContain("--shadow-gs-1: var(--shadow-level-1);");
-    expect(tailwindCss).toContain("--shadow-gs-2: var(--shadow-level-2);");
-    expect(tailwindCss).toContain("--shadow-gs-3: var(--shadow-level-3);");
-    expect(tailwindCss).toContain("--shadow-gs-4: var(--shadow-level-4);");
-    expect(tailwindCss).toContain("--shadow-gs-0: var(--shadow-level-0);");
-    expect(tailwindCss).toContain(
-      "--leading-gs-none: var(--line-height-none);",
-    );
-    expect(tailwindCss).toContain("--tracking-gs-normal: 0;");
-    expect(tailwindCss).toContain("--z-index-gs-modal: var(--z-modal);");
-    expect(tailwindCss).toContain("--z-index-gs-popover: var(--z-popover);");
-    expect(tailwindCss).toContain("--z-index-gs-toast: var(--z-toast);");
-    expect(tailwindCss).toContain("--spacing-gs-4: var(--space-4);");
-    expect(tailwindCss).not.toContain("--spacing-gs-sm:");
-    expect(tailwindCss).toContain(
-      "--transition-duration-gs-fast: var(--duration-fast);",
-    );
-  });
-
-  it("does not expose per-component radius aliases", () => {
-    expect(tailwindCss).not.toMatch(/--radius-gs-\w+-radius:/);
-  });
-
-  it("does not expose per-component shadow or z-index aliases", () => {
-    expect(tailwindCss).not.toMatch(/--shadow-gs-\w+-shadow:/);
-    expect(tailwindCss).not.toContain("--z-index-gs-datepicker:");
-    expect(tailwindCss).not.toContain("--z-index-gs-select:");
-    expect(tailwindCss).not.toContain("--z-index-gs-tooltip:");
-  });
-
-  it("does not expose pure component font/space passthrough aliases", () => {
-    expect(tailwindCss).not.toContain("--text-gs-button-font-size:");
-    expect(tailwindCss).not.toContain("--spacing-gs-button-height-md:");
-    expect(tailwindCss).not.toContain("--font-weight-gs-button-font-weight:");
-    expect(tailwindCss).not.toContain("--spacing-gs-avatar-size-md:");
-    expect(tailwindCss).not.toMatch(/--spacing-gs-space-\d+:/);
-    expect(tailwindCss).not.toMatch(/--spacing-gs-font-size-/);
-  });
-
-  it("exposes reusable inheritance utilities", () => {
-    expect(tailwindCss).toContain("@utility font-inherit");
-    expect(tailwindCss).toContain("@utility text-size-inherit");
-    expect(tailwindCss).toContain("@utility leading-inherit");
-    expect(tailwindCss).toContain("@utility rounded-inherit");
   });
 
   it("preserves every foundation declaration across generated slices", async () => {

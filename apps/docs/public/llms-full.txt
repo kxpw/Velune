@@ -1,6 +1,6 @@
 # Velune — full component reference
 
-> Complete reference for the Velune React component library (npm package `velune`): installation, theming, design tokens, and the import statement, props API, and code examples for each of the 48 components. Component documentation lives at https://velune.dev/components/<slug>.
+> Complete reference for the Velune React component library (npm package `velune`): installation, theming, design tokens, and the import statement, props API, and code examples for each of the 49 components. Component documentation lives at https://velune.dev/components/<slug>.
 
 ## Installation
 
@@ -59,7 +59,6 @@ Token groups exposed as semantic CSS custom properties:
 - Shape and elevation: `--radius-xs` through `--radius-full`, and `--shadow-level-0` through `--shadow-level-4`
 - Type and space: `--font-size-*`, `--font-weight-*`, `--line-height-*`, and `--space-*`
 - Motion: `--duration-fast`, `--duration-normal`, `--easing-standard`, `--easing-enter`, and `--easing-exit`
-- Optional Tailwind adapter: import `velune/react/tailwind.css` in an existing Tailwind CSS 4 application to expose namespaced semantic utilities.
 
 Override public semantic variables (for example `--color-primary`, `--color-surface`, `--color-text-primary`) in a scoped root instead of targeting component internals. The full contract is documented at https://velune.dev/tokens.
 
@@ -169,6 +168,7 @@ import { Text } from "velune/react/text";
 | truncate | `boolean` | no | — | Single-line ellipsis. |
 | lines | `1 \| 2 \| 3 \| 4 \| 5` | no | — | Multi-line clamp (1–5). |
 | cjk | `boolean` | no | — | Applies CJK-friendly line-height and letter-spacing. |
+| fluid | `boolean` | no | — | Use fluid typography (responsive font size). Only applies to heading sizes (xl–4xl). |
 
 Type aliases:
 
@@ -1967,6 +1967,52 @@ export function BreadcrumbSeparatorExample() {
         <Breadcrumb.Item href="/docs">Docs</Breadcrumb.Item>
         <Breadcrumb.Item>Components</Breadcrumb.Item>
       </Breadcrumb>
+    </>
+  );
+}
+```
+
+### Link
+
+Navigate to another location with clear link semantics. Documentation: https://velune.dev/components/link
+
+```tsx
+import { Link } from "velune/react";
+// or from the dedicated subpath:
+import { Link } from "velune/react/link";
+```
+
+#### Props
+
+**LinkProps** (extends AnchorHTMLAttributes<HTMLAnchorElement>)
+
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| variant | `LinkVariant` | no | — | Visual variant. Defaults to default. |
+| external | `boolean` | no | — | Render as external link (adds icon and target="_blank"). |
+| underline | `"always" \| "hover" \| "none"` | no | — | Underline style. Defaults to hover (underline on hover only). |
+
+Type aliases:
+
+- `LinkVariant` = `"default" | "muted" | "accent"`
+
+#### Example: Link variants
+
+Use semantic anchors for navigation and mark links that open a new context.
+
+```tsx
+import { Link } from "velune/react";
+
+export function LinkVariantsExample() {
+  return (
+    <>
+      <Link href="/docs/getting-started">Get started</Link>
+      <Link href="/components" variant="muted" underline="always">
+        Browse components
+      </Link>
+      <Link href="https://github.com/kxpw/Velune" external>
+        View on GitHub
+      </Link>
     </>
   );
 }
@@ -3841,7 +3887,7 @@ import { Badge } from "velune/react/badge";
 
 Type aliases:
 
-- `BadgeTone` = `"default" | "primary" | "success" | "warning" | "error" | "info"`
+- `BadgeTone` = `"default" | "primary" | "accent" | "success" | "warning" | "error" | "info"`
 
 #### Example: Counts
 

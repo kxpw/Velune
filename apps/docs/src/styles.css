@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "velune/react/tailwind.css";
+@import "./tailwind-theme.css";
 
 /* Tailwind is private site tooling; published components use native CSS. */
 @source "./**/*.{ts,tsx}";

@@ -21,9 +21,7 @@ Load Velune's complete native stylesheet:
 @import "velune/react/theme.css";
 ```
 
-Tailwind is not required. Projects that already use Tailwind CSS 4 may also
-import `velune/react/tailwind.css` to enable Velune's optional semantic
-utilities; that adapter includes the native component stylesheet.
+The published package has no utility-framework dependency or adapter.
 
 ## Root Provider
 
@@ -64,6 +62,5 @@ export function SignInForm() {
 ## Troubleshooting
 
 - Missing component styles: confirm `velune/react/theme.css` is loaded once in global CSS.
-- Missing optional utilities: confirm Tailwind CSS 4 processes `velune/react/tailwind.css` and scans the application's own source files.
 - Old imports: replace `@velune/core` and `@velune/theme` with `velune/react` and CSS subpath exports.
 - Empty overlays: keep `ThemeProvider` at the application root so portal content inherits active theme attributes.

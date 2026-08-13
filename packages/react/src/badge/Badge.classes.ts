@@ -11,6 +11,7 @@ export const badgeRootClasses = createRecipe({
     tone: {
       default: "gs-badge-tone-default",
       primary: "gs-badge-tone-primary",
+      accent: "gs-badge-tone-accent",
       success: "gs-badge-tone-success",
       warning: "gs-badge-tone-warning",
       error: "gs-badge-tone-error",

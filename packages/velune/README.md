@@ -19,9 +19,6 @@ Import the complete native stylesheet once in your application CSS entry:
 @import "velune/react/theme.css";
 ```
 
-The optional `velune/react/tailwind.css` compatibility adapter remains
-available for projects that use Velune's semantic Tailwind utilities.
-
 ## Use
 
 ```tsx
@@ -44,7 +41,7 @@ not currently published.
 
 ## Components
 
-The package publishes **48** components across foundations, layout, inputs,
+The package publishes **49** components across foundations, layout, inputs,
 navigation (including Sidebar), overlays, feedback, and data display. Browse
 the full [component catalog](https://velune.dev/components),
 [theme guide](https://velune.dev/docs/theme), and

@@ -35,7 +35,7 @@ test("system forced colors replace theme colors and preserve focus", async ({
   });
   expect(styles.canvas).toBe("Canvas");
   expect(styles.outlineStyle).toBe("solid");
-  expect(styles.outlineWidth).toBe("2px");
+  expect(styles.outlineWidth).toBe("3px");
 });
 
 test("Tag tones and interactions use system color pairs", async ({ page }) => {
@@ -127,7 +127,7 @@ test("every component preview inherits light and dark semantic tokens", async ({
 
   await page.goto("/components");
   await expect(
-    page.getByRole("heading", { level: 1, name: "Components" }),
+    page.getByRole("heading", { level: 1, name: "Find the right primitive" }),
   ).toBeVisible();
   const componentPaths = Array.from(
     new Set(

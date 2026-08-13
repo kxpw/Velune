@@ -16,6 +16,7 @@ function TextImpl(
     truncate = false,
     lines,
     cjk = false,
+    fluid = false,
     className,
     children,
     ...props
@@ -38,6 +39,7 @@ function TextImpl(
           family: resolvedFamily,
           truncate,
           lines,
+          fluid: fluid && isHeadingRole,
         }),
         className,
       ),
@@ -49,6 +51,7 @@ function TextImpl(
       "data-truncate": truncate ? "true" : undefined,
       "data-lines": lines,
       "data-cjk": cjk ? "true" : undefined,
+      "data-fluid": fluid && isHeadingRole ? "true" : undefined,
       ...props,
     },
     children,

@@ -8,7 +8,7 @@ test("every component preview passes WCAG 2.2 AA Axe rules", async ({
   test.setTimeout(240_000);
   await page.goto("/components");
   await expect(
-    page.getByRole("heading", { level: 1, name: "Components" }),
+    page.getByRole("heading", { level: 1, name: "Find the right primitive" }),
   ).toBeVisible();
   const componentPaths = Array.from(
     new Set(

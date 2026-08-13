@@ -15,37 +15,6 @@ const patterns = [
 const referencePalettePattern = /var\(--color-[a-zA-Z][a-zA-Z0-9-]*-\d+\)/g;
 const blurPattern = /\b(?:backdrop-filter\s*:[^;]*|blur\s*\()/g;
 const gradientPattern = /\b(?:linear|radial|conic)-gradient\s*\(/g;
-const tailwindTokenPatterns = [
-  {
-    name: "color token arbitrary utility",
-    pattern:
-      /(?:bg|text|border|outline|ring|fill|stroke)-\[var\(--color-[^)]+\)\]/g,
-  },
-  {
-    name: "radius token arbitrary utility",
-    pattern: /rounded(?:-[trbl]{1,2})?-\[var\(--radius-[^)]+\)\]/g,
-  },
-  {
-    name: "shadow token arbitrary utility",
-    pattern: /shadow-\[var\(--shadow-[^)]+\)\]/g,
-  },
-  {
-    name: "motion token arbitrary utility",
-    pattern: /(?:duration|ease)-\[var\(--(?:duration|easing)-[^)]+\)\]/g,
-  },
-  {
-    name: "font token arbitrary utility",
-    pattern: /font-\[var\(--font-family-[^)]+\)\]/g,
-  },
-  {
-    name: "spacing token arbitrary utility",
-    pattern:
-      /(?:p[trblxy]?|m[trblxy]?|gap|[hw]|min-[hw]|max-[hw])-\[var\(--(?:space|spacing)-[^)]+\)\]/g,
-  },
-] as const;
-
-/** Bare Tailwind duration scales bypass motion tokens (`duration-gs-*`). */
-const hardcodedDurationPattern = /\bduration-\d+\b/g;
 const maxShadowOpacity = 0.12;
 const runtimeCustomProperties = new Set([
   "relief-animation-easing",
@@ -194,44 +163,13 @@ async function main(): Promise<void> {
     }
   }
 
-  const sourceFiles = (
-    await Promise.all(
-      [join(reactSrcDir), join(workspaceRoot, "apps/docs/src")].map(
-        findSourceFiles,
-      ),
-    )
-  ).flat();
-
-  for (const file of sourceFiles) {
-    const contents = stripComments(await readFile(file, "utf8"));
-    const relativeFile = relative(workspaceRoot, file);
-
-    for (const { name, pattern } of tailwindTokenPatterns) {
-      collectMatches(
-        contents,
-        pattern,
-        relativeFile,
-        `uses ${name}`,
-        violations,
-      );
-    }
-
-    collectMatches(
-      contents,
-      hardcodedDurationPattern,
-      relativeFile,
-      'uses hardcoded duration utility (prefer "duration-gs-fast" / "duration-gs-normal")',
-      violations,
-    );
-  }
-
   if (violations.length > 0) {
     console.error(violations.join("\n"));
     process.exit(1);
   }
 
   console.log(
-    `Checked ${files.length} CSS files, ${componentStyleFiles.length} component recipes, and ${sourceFiles.length} Tailwind source files for token-only visual values.`,
+    `Checked ${files.length} CSS files and ${componentStyleFiles.length} component recipes for token-only visual values.`,
   );
 }
 
@@ -308,21 +246,6 @@ async function findCssFiles(directory: string): Promise<string[]> {
         return findCssFiles(path);
       }
       return entry.isFile() && entry.name.endsWith(".css") ? [path] : [];
-    }),
-  );
-
-  return files.flat();
-}
-
-async function findSourceFiles(directory: string): Promise<string[]> {
-  const entries = await readdir(directory, { withFileTypes: true });
-  const files = await Promise.all(
-    entries.map(async (entry) => {
-      const path = join(directory, entry.name);
-      if (entry.isDirectory()) {
-        return findSourceFiles(path);
-      }
-      return entry.isFile() && /\.(?:ts|tsx)$/.test(entry.name) ? [path] : [];
     }),
   );
 

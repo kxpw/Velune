@@ -151,7 +151,7 @@ Composable application rail. Wrap with `Sidebar.Provider`, then compose `Header`
       </Sidebar.Content>
       <Sidebar.Footer>Account</Sidebar.Footer>
     </Sidebar>
-    <main className="relative flex min-h-full min-w-gs-0 flex-1 flex-col">
+    <main className="workspace-main">
       <Sidebar.Trigger />
     </main>
   </Sidebar.Provider>

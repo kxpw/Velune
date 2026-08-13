@@ -65,7 +65,7 @@
   - Add `"use client"` directives to built component entries for React Server Components.
   - Improve theme provider coordination across portals, high-contrast native controls, generated theme CSS imports, ThemeToggle (sun/moon icons + accessible names), and generated AAA contrast on muted surfaces.
   - Normalize design-system naming and shared recipes (Alert/Toast accents, dismiss chrome, Select/Combobox/Input control surfaces); refine Alert tone bars, badge icons, and Action slot.
-  - Collapse foundation/component token duplicates; unify Tailwind to one utility per role; remove deprecated compatibility aliases (`error-tint`, Alert `neutral`, Button `danger` variant, Table `virtualized` bridge, and related legacy props/utilities).
+  - Collapse foundation/component token duplicates and remove deprecated compatibility aliases (`error-tint`, Alert `neutral`, Button `danger` variant, Table `virtualized` bridge, and related legacy props/utilities).
 
 ## 0.1.0-beta.1
 
@@ -126,7 +126,7 @@
   submission behavior.
 
   Standardize polymorphic `as` typing so intrinsic props and refs follow the
-  rendered element, and standardize parsed compound slots so Tailwind classes,
+  rendered element, and standardize parsed compound slots so consumer classes,
   ARIA attributes, and `data-*` attributes reach their rendered DOM parts.
   Rename high-level state callbacks to semantic names: `onValueChange` for
   Select, DatePicker, Checkbox.Group, and Radio.Group; `onCheckedChange` for
@@ -340,7 +340,6 @@
   controllable-state contract while retaining their synchronous selection store
   for child subscriptions, re-entrant checkbox changes, keyboard navigation, and
   initial-default form resets.
-- 3216bfe: Migrate every React primitive from component CSS to Tailwind v4 utilities. Tailwind v4 is now required to generate styles for Tailwind-native components, with shared animation primitives available from `velune/react/tailwind.css`.
 - 42f4a16: Add pay-as-you-go component, component style, and shared token subpath exports to
   the aggregate package, including ESM auto-style entries for lazy-loading component
   code and CSS within the same bundler boundary.
@@ -366,8 +365,6 @@
 - 607aee6: Improve Button contrast, loading-state stability, and icon-only touch targets.
 - 3216bfe: Map the public `velune/react/textarea` subpath to the built TextArea module so
   per-component imports resolve consistently with the React package manifest.
-- 3216bfe: Register the packaged React build from the Velune Tailwind CSS entry so
-  applications no longer need a node_modules-relative `@source` directive.
 - Reduce the initial bundle cost of DateRangePicker and Dropdown by loading their overlay content on demand.
 - 3216bfe: Replace the warm porcelain canvas and surface backgrounds with neutral light and dark defaults.
 - 471bf90: Polish component density, surface hierarchy, focus states, and touch targets.

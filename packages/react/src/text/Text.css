@@ -72,6 +72,27 @@
     line-height: var(--line-height-display);
   }
 
+  /* Fluid typography for heading sizes */
+  .gs-text[data-fluid="true"][data-size="xl"],
+  .gs-text-fluid.gs-text-size-xl {
+    font-size: var(--font-size-xl-fluid);
+  }
+
+  .gs-text[data-fluid="true"][data-size="2xl"],
+  .gs-text-fluid.gs-text-size-2xl {
+    font-size: var(--font-size-2xl-fluid);
+  }
+
+  .gs-text[data-fluid="true"][data-size="3xl"],
+  .gs-text-fluid.gs-text-size-3xl {
+    font-size: var(--font-size-3xl-fluid);
+  }
+
+  .gs-text[data-fluid="true"][data-size="4xl"],
+  .gs-text-fluid.gs-text-size-4xl {
+    font-size: var(--font-size-4xl-fluid);
+  }
+
   .gs-text:is(:lang(zh), :lang(ja), :lang(ko), [data-cjk="true"]) {
     letter-spacing: var(--font-letter-spacing-cjk);
     line-height: var(--line-height-relaxed);

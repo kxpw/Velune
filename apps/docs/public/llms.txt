@@ -1,6 +1,6 @@
 # Velune
 
-> Velune is an accessible React component library: 48 components, native CSS, design tokens, and themeable light/dark/high-contrast modes. Everything ships in the single npm package `velune`; React components are imported from `velune/react`.
+> Velune is an accessible React component library: 49 components, native CSS, design tokens, and themeable light/dark/high-contrast modes. Everything ships in the single npm package `velune`; React components are imported from `velune/react`.
 
 Setup essentials:
 
@@ -50,6 +50,7 @@ Setup essentials:
 ## Components: Navigation
 
 - [Breadcrumb](https://velune.dev/components/breadcrumb): Show the current page location within a navigable hierarchy.
+- [Link](https://velune.dev/components/link): Navigate to another location with clear link semantics.
 - [Pagination](https://velune.dev/components/pagination): Move between pages in a large result set.
 - [Sidebar](https://velune.dev/components/sidebar): Navigate between primary areas of an application.
 - [Tabs](https://velune.dev/components/tabs): Switch between related views in the same context.

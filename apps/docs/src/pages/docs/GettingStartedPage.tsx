@@ -19,7 +19,7 @@ const principles = [
   {
     title: "Native CSS by default",
     description:
-      "One stylesheet provides tokens, reset, foundations, and component styles. Tailwind remains optional.",
+      "One stylesheet provides tokens, reset, foundations, and component styles. No utility framework is required.",
   },
   {
     title: "Composition stays visible",

@@ -32,8 +32,7 @@ Describe what should happen instead.
 
 - Velune version:
 - React version:
-- Stylesheet entry (`theme.css` or optional Tailwind adapter):
-- Tailwind CSS version (adapter issues only):
+- Stylesheet entry (`theme.css`):
 - Browser and version:
 - Operating system:
 - Package manager:

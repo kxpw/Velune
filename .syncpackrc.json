@@ -7,7 +7,7 @@
     },
     {
       "label": "Ignore intentionally broad React peer ranges",
-      "dependencies": ["react", "react-dom", "tailwindcss"],
+      "dependencies": ["react", "react-dom"],
       "dependencyTypes": ["peer"],
       "isIgnored": true
     },

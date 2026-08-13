@@ -23,6 +23,16 @@
     );
   }
 
+  .gs-badge[data-tone="accent"],
+  .gs-badge-tone-accent {
+    --gs-badge-accent: var(--color-accent);
+    --gs-badge-bg: color-mix(
+      in oklab,
+      var(--color-accent) 10%,
+      var(--color-surface)
+    );
+  }
+
   .gs-badge[data-tone="success"],
   .gs-badge-tone-success {
     --gs-badge-accent: var(--color-success);

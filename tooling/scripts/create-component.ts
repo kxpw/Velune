@@ -254,7 +254,7 @@ export const Default = {
           reactManifest,
           `./${registration.publicSubpath}`,
           `dist/${registration.slug}`,
-          "./tailwind.css",
+          "./theme.css",
         ),
         null,
         2,

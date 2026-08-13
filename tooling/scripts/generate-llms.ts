@@ -240,7 +240,6 @@ export function buildLlmsFullTxt(catalog: VeluneCatalog): string {
     "- Shape and elevation: `--radius-xs` through `--radius-full`, and `--shadow-level-0` through `--shadow-level-4`",
     "- Type and space: `--font-size-*`, `--font-weight-*`, `--line-height-*`, and `--space-*`",
     "- Motion: `--duration-fast`, `--duration-normal`, `--easing-standard`, `--easing-enter`, and `--easing-exit`",
-    "- Optional Tailwind adapter: import `velune/react/tailwind.css` in an existing Tailwind CSS 4 application to expose namespaced semantic utilities.",
     "",
     `Override public semantic variables (for example \`--color-primary\`, \`--color-surface\`, \`--color-text-primary\`) in a scoped root instead of targeting component internals. The full contract is documented at ${DOCS_ORIGIN}/tokens.`,
   ];

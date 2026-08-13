@@ -45,6 +45,7 @@ export default defineConfig([
       "src/grid/index.ts",
       "src/input/index.ts",
       "src/list/index.ts",
+      "src/link/index.ts",
       "src/dialog/index.ts",
       "src/pagination/index.ts",
       "src/popover/index.ts",

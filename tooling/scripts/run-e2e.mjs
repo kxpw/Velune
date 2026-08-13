@@ -1,10 +1,11 @@
 import { spawn } from "node:child_process";
+import { createServer } from "node:net";
 import { join } from "node:path";
 import process from "node:process";
 
 const root = process.cwd();
 const host = "127.0.0.1";
-const port = 4173;
+const port = await resolvePort();
 const docsDir = join(root, "apps/docs");
 const e2eDir = join(root, "apps/e2e");
 const binaryName = (name) =>
@@ -35,7 +36,10 @@ function runPlaywright(args) {
     ["test", ...args],
     {
       cwd: e2eDir,
-      env: process.env,
+      env: {
+        ...process.env,
+        PLAYWRIGHT_BASE_URL: `http://${host}:${port}`,
+      },
       stdio: "inherit",
     },
   );
@@ -48,6 +52,39 @@ function runPlaywright(args) {
       } else {
         resolve(code ?? 1);
       }
+    });
+  });
+}
+
+async function resolvePort() {
+  if (process.env.VELUNE_E2E_PORT) {
+    const configuredPort = Number(process.env.VELUNE_E2E_PORT);
+    if (!Number.isInteger(configuredPort) || configuredPort < 1) {
+      throw new Error("VELUNE_E2E_PORT must be a positive integer");
+    }
+    return configuredPort;
+  }
+
+  for (let candidate = 4173; candidate < 4273; candidate += 1) {
+    if (await isPortAvailable(candidate)) return candidate;
+  }
+
+  throw new Error("Unable to find an available port for Docs preview");
+}
+
+function isPortAvailable(candidate) {
+  return new Promise((resolve, reject) => {
+    const probe = createServer();
+    probe.unref();
+    probe.once("error", (error) => {
+      if (error.code === "EADDRINUSE") resolve(false);
+      else reject(error);
+    });
+    probe.listen(candidate, host, () => {
+      probe.close((error) => {
+        if (error) reject(error);
+        else resolve(true);
+      });
     });
   });
 }

@@ -8,5 +8,5 @@
     var(--color-text-primary) 40%,
     transparent
   );
-  --drawer-size-sm: 280px;
+  --drawer-size-sm: 17.5rem;
 }

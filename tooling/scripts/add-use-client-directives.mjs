@@ -8,11 +8,7 @@ import { join, relative } from "node:path";
 // Components. Design tokens (`theme/tokens.*`) are pure data and must remain
 // importable from Server Components, so they are intentionally skipped.
 const DIRECTIVE = '"use client";';
-const SERVER_SAFE_MODULES = new Set([
-  "theme/tokens.mjs",
-  "theme/tokens.cjs",
-  "theme/tokens.tailwind.cjs",
-]);
+const SERVER_SAFE_MODULES = new Set(["theme/tokens.mjs", "theme/tokens.cjs"]);
 
 const [distArg = "dist"] = process.argv.slice(2);
 const distDir = join(process.cwd(), distArg);

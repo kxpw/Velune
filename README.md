@@ -13,7 +13,7 @@ states.
 
 ## Highlights
 
-- 48 accessible React components with compound APIs and per-component exports
+- 49 accessible React components with compound APIs and per-component exports
 - Application shell pieces including Sidebar, overlays, forms, and data tables
 - Native component CSS backed by public semantic design tokens
 - Light, dark, high-contrast, reduced-motion, and generated brand themes

@@ -207,6 +207,13 @@ export const components: ComponentEntry[] = [
     description: "Present a collection of related items for quick scanning.",
   },
   {
+    slug: "link",
+    name: "Link",
+    category: "Navigation",
+    description: "Navigate to another location with clear link semantics.",
+    status: "New",
+  },
+  {
     slug: "dialog",
     name: "Dialog",
     category: "Overlays",

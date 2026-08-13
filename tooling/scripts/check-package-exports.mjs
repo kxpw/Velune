@@ -75,12 +75,6 @@ async function checkReactCssBundle() {
       "packages/react/dist/theme/index.css must bundle all CSS imports",
     );
   }
-  if (/@(?:source|tailwind|theme|utility)\b/.test(css)) {
-    failures.push(
-      "packages/react/dist/theme/index.css contains Tailwind-only at-rules",
-    );
-  }
-
   const orderedLayers = ["reset", "tokens", "base", "components", "utilities"];
   const firstLayerDeclarations = [];
   for (const match of css.matchAll(/@layer\s+([^;{]+)/g)) {

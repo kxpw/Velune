@@ -8,7 +8,7 @@
     var(--color-text-primary) 34%,
     transparent
   );
-  --modal-width-sm: 360px;
-  --modal-width-md: 480px;
-  --modal-width-lg: 640px;
+  --modal-width-sm: 22.5rem;
+  --modal-width-md: 30rem;
+  --modal-width-lg: 40rem;
 }
