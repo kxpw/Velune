@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 
 import {
+  act,
   cleanup,
   fireEvent,
   render,
@@ -37,7 +38,7 @@ describe("Form", () => {
     expect(ok).toBeUndefined();
   });
 
-  it("renders token-backed Tailwind form utilities", () => {
+  it("renders stable native CSS hooks", () => {
     render(
       <Form data-testid="form">
         <Form.Item name="name" required data-testid="item">
@@ -46,13 +47,10 @@ describe("Form", () => {
       </Form>,
     );
 
-    expect(screen.getByTestId("form").classList.contains("flex-col")).toBe(
+    expect(screen.getByTestId("form").classList.contains("gs-form")).toBe(true);
+    expect(screen.getByTestId("item").classList.contains("gs-form-item")).toBe(
       true,
     );
-    expect(screen.getByTestId("form").classList.contains("gap-gs-4")).toBe(
-      true,
-    );
-    expect(screen.getByTestId("item").classList.contains("grid")).toBe(true);
     expect(
       (screen.getByRole("textbox", { name: "Name" }) as HTMLInputElement)
         .required,
@@ -116,6 +114,96 @@ describe("Form", () => {
     await Promise.resolve();
 
     expect(onSubmitFailed).not.toHaveBeenCalled();
+  });
+
+  it("restores initial values and clears errors and touched state on reset", async () => {
+    const validator = vi.fn((value: unknown) =>
+      value === "invalid" ? "Name is invalid" : undefined,
+    );
+    const { container } = render(
+      <Form initialValues={{ name: "Ada" }}>
+        <Form.Item name="name" rules={[{ validator }]}>
+          <input aria-label="Name" />
+        </Form.Item>
+        <button type="submit">Submit</button>
+      </Form>,
+    );
+    const input = screen.getByLabelText("Name") as HTMLInputElement;
+
+    fireEvent.change(input, { target: { value: "invalid" } });
+    fireEvent.click(screen.getByRole("button", { name: "Submit" }));
+    await waitFor(() =>
+      expect(screen.getByText("Name is invalid")).toBeTruthy(),
+    );
+    expect(validator).toHaveBeenCalledOnce();
+
+    fireEvent.reset(container.querySelector("form")!);
+
+    expect(input.value).toBe("Ada");
+    expect(screen.queryByText("Name is invalid")).toBeNull();
+    fireEvent.change(input, { target: { value: "invalid" } });
+    await Promise.resolve();
+    expect(validator).toHaveBeenCalledOnce();
+  });
+
+  it("discards field validation that completes after reset", async () => {
+    let resolveValidation!: (value: string | undefined) => void;
+    const { container } = render(
+      <Form initialValues={{ name: "Ada" }}>
+        <Form.Item
+          name="name"
+          rules={[
+            {
+              validator: () =>
+                new Promise<string | undefined>((resolve) => {
+                  resolveValidation = resolve;
+                }),
+            },
+          ]}
+        >
+          <input aria-label="Name" />
+        </Form.Item>
+      </Form>,
+    );
+
+    fireEvent.blur(screen.getByLabelText("Name"));
+    fireEvent.reset(container.querySelector("form")!);
+    resolveValidation("Too late");
+    await Promise.resolve();
+
+    expect(screen.queryByText("Too late")).toBeNull();
+  });
+
+  it("preserves multiple field changes committed before a rerender", async () => {
+    const onSubmit = vi.fn();
+    render(
+      <Form initialValues={{ first: "", last: "" }} onSubmit={onSubmit}>
+        <Form.Item name="first">
+          <input aria-label="First name" />
+        </Form.Item>
+        <Form.Item name="last">
+          <input aria-label="Last name" />
+        </Form.Item>
+        <button type="submit">Submit</button>
+      </Form>,
+    );
+
+    act(() => {
+      fireEvent.change(screen.getByLabelText("First name"), {
+        target: { value: "Ada" },
+      });
+      fireEvent.change(screen.getByLabelText("Last name"), {
+        target: { value: "Lovelace" },
+      });
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Submit" }));
+
+    await waitFor(() =>
+      expect(onSubmit).toHaveBeenCalledWith({
+        first: "Ada",
+        last: "Lovelace",
+      }),
+    );
   });
 
   describe("schema validation (Standard Schema / zod)", () => {

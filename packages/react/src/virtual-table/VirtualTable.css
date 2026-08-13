@@ -1,0 +1,9 @@
+@layer components {
+  .gs-virtual-table .gs-table-virtual-spacer {
+    pointer-events: none;
+  }
+
+  .gs-virtual-table .gs-table-virtual-spacer > td {
+    padding: var(--space-0);
+  }
+}

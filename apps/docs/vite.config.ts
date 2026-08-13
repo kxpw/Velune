@@ -21,7 +21,6 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (id.includes("/prism-react-renderer/")) return "syntax";
           const isTanStackVirtual =
             id.includes("/node_modules/.pnpm/@tanstack+react-virtual@") ||
             id.includes("/node_modules/.pnpm/@tanstack+virtual-core@");

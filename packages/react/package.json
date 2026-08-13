@@ -22,10 +22,11 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "pnpm build:tokens && node ../../tooling/scripts/clean-directory.mjs dist && tsup && node ../../tooling/scripts/add-use-client-directives.mjs dist && node ../../tooling/scripts/copy-file.mjs src/tailwind.css dist/tailwind.css && node ../../tooling/scripts/copy-file.mjs tokens.json dist/theme/tokens.json && node ../../tooling/scripts/copy-file.mjs src/theme/tokens.css dist/theme/tokens.css && node ../../tooling/scripts/copy-file.mjs src/theme/foundation.css dist/theme/foundation.css && node ../../tooling/scripts/copy-directory.mjs src/theme/foundations dist/theme/foundations && node ../../tooling/scripts/copy-directory.mjs src/theme/components dist/theme/components && node ../../tooling/scripts/copy-file.mjs src/theme/style.css dist/theme/base.css && node ../../tooling/scripts/copy-file.mjs tokens.tailwind.cjs dist/theme/tokens.tailwind.cjs",
+    "build": "pnpm build:tokens && node ../../tooling/scripts/clean-directory.mjs dist && tsup && node ../../tooling/scripts/add-use-client-directives.mjs dist && pnpm build:css && node ../../tooling/scripts/copy-file.mjs tokens.json dist/theme/tokens.json && node ../../tooling/scripts/copy-file.mjs src/theme/tokens.css dist/theme/tokens.css && node ../../tooling/scripts/copy-file.mjs src/theme/foundation.css dist/theme/foundation.css && node ../../tooling/scripts/copy-directory.mjs src/theme/foundations dist/theme/foundations && node ../../tooling/scripts/copy-directory.mjs src/theme/components dist/theme/components && node ../../tooling/scripts/copy-file.mjs src/theme/style.css dist/theme/base.css",
+    "build:css": "node ../../tooling/scripts/build-react-css.mjs",
     "build:tokens": "tsx ../../tooling/scripts/build-tokens.ts",
-    "dev": "pnpm build:tokens && tsup --watch",
-    "test": "vitest run src",
+    "dev": "pnpm build:tokens && pnpm build:css && node ../../tooling/scripts/watch-react-css.mjs",
+    "test": "node ../../tooling/scripts/run-vitest-clean.mjs src",
     "lint": "eslint src",
     "typecheck": "tsc --noEmit"
   },
@@ -530,7 +531,16 @@
         "default": "./dist/sidebar/index.cjs"
       }
     },
-    "./tailwind.css": "./dist/tailwind.css",
+    "./link": {
+      "import": {
+        "types": "./dist/link/index.d.ts",
+        "default": "./dist/link/index.mjs"
+      },
+      "require": {
+        "types": "./dist/link/index.d.cts",
+        "default": "./dist/link/index.cjs"
+      }
+    },
     "./theme.css": "./dist/theme/index.css",
     "./theme": {
       "import": {
@@ -559,18 +569,11 @@
     "./theme/components/*.css": "./dist/theme/components/*.css",
     "./theme/tokens.css": "./dist/theme/tokens.css",
     "./theme/tokens.json": "./dist/theme/tokens.json",
-    "./theme/tokens.tailwind.cjs": "./dist/theme/tokens.tailwind.cjs",
     "./package.json": "./package.json"
   },
   "peerDependencies": {
     "react": ">=18",
-    "react-dom": ">=18",
-    "tailwindcss": ">=4"
-  },
-  "peerDependenciesMeta": {
-    "tailwindcss": {
-      "optional": true
-    }
+    "react-dom": ">=18"
   },
   "dependencies": {
     "@tanstack/react-virtual": "^3.14.5",

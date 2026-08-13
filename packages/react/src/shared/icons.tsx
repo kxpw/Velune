@@ -72,11 +72,11 @@ export function SearchIcon({
       className={clsx(className)}
       {...props}
     >
-      <circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="2" />
+      <circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="1.5" />
       <path
         d="M16 16L20.5 20.5"
         stroke="currentColor"
-        strokeWidth="2"
+        strokeWidth="1.5"
         strokeLinecap="round"
       />
     </svg>

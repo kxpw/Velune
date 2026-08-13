@@ -3,6 +3,7 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Tag } from "./Tag";
+import type { TagProps } from "./Tag.types";
 import { expectNoAxeViolations } from "../test-utils/axe";
 
 afterEach(cleanup);
@@ -81,6 +82,22 @@ describe("Tag a11y", () => {
   it("has no axe violations for an interactive tag", async () => {
     const { container } = render(<Tag onClick={vi.fn()}>Filter</Tag>);
 
+    await expectNoAxeViolations(container);
+  });
+
+  it("has no nested interactive semantics for an invalid combined state", async () => {
+    const invalidProps = {
+      closable: true,
+      onClick: vi.fn(),
+    } as unknown as TagProps;
+    const { container } = render(
+      <Tag data-testid="tag" {...invalidProps}>
+        Filter
+      </Tag>,
+    );
+
+    expect(screen.getByTestId("tag").getAttribute("role")).toBeNull();
+    expect(screen.getAllByRole("button")).toHaveLength(1);
     await expectNoAxeViolations(container);
   });
 });

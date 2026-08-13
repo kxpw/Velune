@@ -10,25 +10,26 @@ describe("Slider", () => {
   it("keeps the native input target at least 24px across orientations", () => {
     const { rerender } = render(<Slider aria-label="Volume" />);
     expect(
-      screen.getByRole("slider").parentElement?.classList.contains("h-gs-6"),
+      screen
+        .getByRole("slider")
+        .parentElement?.classList.contains("gs-slider-track-horizontal"),
     ).toBe(true);
 
     rerender(<Slider aria-label="Volume" orientation="vertical" />);
     expect(
-      screen.getByRole("slider").parentElement?.classList.contains("w-gs-6"),
+      screen
+        .getByRole("slider")
+        .parentElement?.classList.contains("gs-slider-track-vertical"),
     ).toBe(true);
   });
 
-  it("disables thumb transitions when reduced motion is requested", () => {
+  it("uses stable native-CSS classes for each thumb", () => {
     render(<Slider aria-label="Volume" />);
-    const className = screen.getByRole("slider").className;
+    const slider = screen.getByRole("slider");
 
-    expect(className).toContain(
-      "motion-reduce:[&::-webkit-slider-thumb]:transition-none",
-    );
-    expect(className).toContain(
-      "[[data-reduced-motion=true]_&]:[&::-webkit-slider-thumb]:transition-none",
-    );
+    expect(slider.classList.contains("gs-slider-input")).toBe(true);
+    expect(slider.classList.contains("gs-slider-input-horizontal")).toBe(true);
+    expect(slider.getAttribute("data-orientation")).toBe("horizontal");
   });
 
   it("sets readable displayNames", () => {
@@ -132,17 +133,15 @@ describe("Slider", () => {
     expect(document.querySelector("output")!.textContent).toBe("50%");
   });
 
-  it("centers the rail and fill with standard fraction utilities", () => {
+  it("maps the rail and fill to orientation modifiers", () => {
     render(<Slider defaultValue={40} aria-label="Volume" />);
 
     const rail = document.querySelector(".gs-slider-rail")!;
     const fill = document.querySelector(".gs-slider-fill")!;
 
-    expect(rail.classList.contains("top-1/2")).toBe(true);
-    expect(rail.classList.contains("bg-gs-border-default")).toBe(true);
-    expect(fill.classList.contains("top-1/2")).toBe(true);
-    expect(fill.classList.contains("bg-gs-primary")).toBe(true);
-    expect(rail.className).not.toContain("top-gs-1/2");
-    expect(fill.className).not.toContain("top-gs-1/2");
+    expect(rail.classList.contains("gs-slider-rail-horizontal")).toBe(true);
+    expect(fill.classList.contains("gs-slider-fill-horizontal")).toBe(true);
+    expect(rail.getAttribute("data-orientation")).toBe("horizontal");
+    expect(fill.getAttribute("data-orientation")).toBe("horizontal");
   });
 });

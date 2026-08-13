@@ -3,15 +3,15 @@
 :root,
 .gs-theme-root[data-theme="light"],
 .gs-theme-root[data-theme="system"] {
-  --color-clay: oklch(52.96% 0.0851 80.7deg);
-  --color-clay-50: oklch(97% 0.0494 80.7deg);
-  --color-clay-100: oklch(93% 0.0565 80.7deg);
-  --color-clay-200: oklch(86% 0.0637 80.7deg);
-  --color-clay-300: oklch(76% 0.0708 80.7deg);
-  --color-clay-400: oklch(66% 0.078 80.7deg);
-  --color-clay-500: oklch(56% 0.0851 80.7deg);
-  --color-clay-600: oklch(48% 0.078 80.7deg);
-  --color-clay-700: oklch(40% 0.0708 80.7deg);
-  --color-clay-800: oklch(31% 0.0637 80.7deg);
-  --color-clay-900: oklch(22% 0.0565 80.7deg);
+  --color-clay: oklch(73.03% 0.1366 75.32deg);
+  --color-clay-50: oklch(96.74% 0.0169 76.11deg);
+  --color-clay-100: oklch(96.97% 0.0324 85.48deg);
+  --color-clay-200: oklch(86% 0.1021 75.32deg);
+  --color-clay-300: oklch(83.38% 0.1055 81.89deg);
+  --color-clay-400: oklch(66% 0.1251 75.32deg);
+  --color-clay-500: oklch(73.03% 0.1366 75.32deg);
+  --color-clay-600: oklch(64.91% 0.1365 75.64deg);
+  --color-clay-700: oklch(58.06% 0.1191 67.99deg);
+  --color-clay-800: oklch(48.41% 0.1078 65.91deg);
+  --color-clay-900: oklch(22% 0.0907 75.32deg);
 }

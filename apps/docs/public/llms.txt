@@ -1,17 +1,14 @@
 # Velune
 
-> Velune is an accessible React component library: 48 components, semantic Tailwind CSS v4 utilities, design tokens, and themeable light/dark/high-contrast modes. Everything ships in the single npm package `velune`; React components are imported from `velune/react`.
+> Velune is an accessible React component library: 49 components, native CSS, design tokens, and themeable light/dark/high-contrast modes. Everything ships in the single npm package `velune`; React components are imported from `velune/react`.
 
 Setup essentials:
 
-- Install: `npm install velune` (requires React 18+ and Tailwind CSS v4).
-- Global CSS, loaded in this order — Tailwind first, then Velune tokens and utility registration:
+- Install: `npm install velune` (requires React 18+).
+- Load Velune's complete native stylesheet in your global CSS:
 
 ```css
-@import "tailwindcss";
-@import "velune/react/theme/tokens.css";
-@import "velune/react/theme/base.css";
-@import "velune/react/tailwind.css";
+@import "velune/react/theme.css";
 ```
 
 - Import components from the aggregate entry point (`import { Button } from "velune/react";`) or from a dedicated subpath (`import { Button } from "velune/react/button";`).
@@ -19,7 +16,7 @@ Setup essentials:
 
 ## Documentation
 
-- [Getting started](https://velune.dev/docs/getting-started): Installation, Tailwind CSS v4 setup, and first components
+- [Getting started](https://velune.dev/docs/getting-started): Installation, native CSS setup, and first components
 - [Quick start](https://velune.dev/docs/quick-start): Build a first page with Velune components
 - [Colors](https://velune.dev/docs/colors): Semantic color roles and palettes
 - [Theme](https://velune.dev/docs/theme): Light, dark, high-contrast, reduced-motion, and brand-derived themes
@@ -30,41 +27,42 @@ Setup essentials:
 
 ## Components: Foundations
 
-- [Icon](https://velune.dev/components/icon): Render accessible icons with consistent sizing and labels.
-- [Kbd](https://velune.dev/components/kbd): Present keyboard shortcuts with a compact keycap treatment.
-- [Text](https://velune.dev/components/text): Apply the type scale, weight, tone, and semantic element consistently.
+- [Icon](https://velune.dev/components/icon): Add an icon with the correct accessible treatment.
+- [Kbd](https://velune.dev/components/kbd): Show a keyboard key or shortcut in instructions.
+- [Text](https://velune.dev/components/text): Apply consistent hierarchy and meaning to text.
 
 ## Components: Inputs
 
-- [Combobox](https://velune.dev/components/combobox): Filter and pick options with Empty and NoMatches states for searchable listboxes.
+- [Combobox](https://velune.dev/components/combobox): Find and choose an option from a searchable list.
 - [Slider](https://velune.dev/components/slider): Select a numeric value from a range with keyboard-accessible thumbs.
-- [Button](https://velune.dev/components/button): Trigger commands with variants, danger tone, loading, asChild, and buttonClasses().
+- [Button](https://velune.dev/components/button): Trigger an action or navigate to a destination.
 - [Checkbox](https://velune.dev/components/checkbox): Select independent options with group labels, descriptions, and error messages.
 - [Date Picker](https://velune.dev/components/date-picker): Choose dates with constraints, keyboard navigation, and locale formatting.
 - [Date Range Picker](https://velune.dev/components/date-range-picker): Choose a start and end date with editable segments and a shared range calendar.
-- [DropdownMenu](https://velune.dev/components/dropdown-menu): Present keyboard-accessible actions, grouped commands, and selectable options.
-- [Form](https://velune.dev/components/form): Coordinate field values with rules or Standard Schema validation and submission state.
-- [Input](https://velune.dev/components/input): Capture text with sizes, clearable values, labels, adornments, and validation.
+- [DropdownMenu](https://velune.dev/components/dropdown-menu): Present a compact list of actions or selectable options.
+- [Form](https://velune.dev/components/form): Collect, validate, and submit related field values.
+- [Input](https://velune.dev/components/input): Enter and validate a single-line value.
 - [Radio](https://velune.dev/components/radio): Choose exactly one option from a related set.
-- [Select](https://velune.dev/components/select): Choose from searchable or grouped lists with Empty and NoMatches states.
+- [Select](https://velune.dev/components/select): Choose one or more options from a list.
 - [Switch](https://velune.dev/components/switch): Toggle a setting immediately, with size, loading, and description support.
 - [Text Area](https://velune.dev/components/text-area): Capture longer text with resize modes, autosizing, and validation support.
 
 ## Components: Navigation
 
 - [Breadcrumb](https://velune.dev/components/breadcrumb): Show the current page location within a navigable hierarchy.
-- [Pagination](https://velune.dev/components/pagination): Navigate large result sets, with optional hiding when only one page exists.
-- [Sidebar](https://velune.dev/components/sidebar): Composable application navigation rail with collapse, groups, menus, and mobile drawer behavior.
-- [Tabs](https://velune.dev/components/tabs): Switch peer views using underline or block presentation.
+- [Link](https://velune.dev/components/link): Navigate to another location with clear link semantics.
+- [Pagination](https://velune.dev/components/pagination): Move between pages in a large result set.
+- [Sidebar](https://velune.dev/components/sidebar): Navigate between primary areas of an application.
+- [Tabs](https://velune.dev/components/tabs): Switch between related views in the same context.
 - [Wizard](https://velune.dev/components/wizard): Guide users through a sequenced multi-step workflow.
 
 ## Components: Feedback
 
-- [Alert](https://velune.dev/components/alert): Communicate contextual status with tone accents, badge icons, and dismissible or controlled visibility.
+- [Alert](https://velune.dev/components/alert): Show important status or feedback without interrupting the current task.
 - [Empty](https://velune.dev/components/empty): Explain an empty result and guide the next useful action.
-- [Progress](https://velune.dev/components/progress): Single-glaze progress track — one material thinning into depth.
+- [Progress](https://velune.dev/components/progress): Show completion of a measurable task or process.
 - [Skeleton](https://velune.dev/components/skeleton): Reserve content structure while data is loading without shifting layout.
-- [Spinner](https://velune.dev/components/spinner): Communicate indeterminate progress with sizes, tones, and accessible labels.
+- [Spinner](https://velune.dev/components/spinner): Show that an operation is in progress when completion is unknown.
 - [Toast](https://velune.dev/components/toast): Deliver transient feedback, including promise-driven loading states.
 
 ## Components: Overlays
@@ -76,12 +74,12 @@ Setup essentials:
 
 ## Components: Data display
 
-- [ReliefCard](https://velune.dev/components/relief-card): A subtle relief card for one intentional decorative moment per page.
-- [Avatar](https://velune.dev/components/avatar): Represent people and entities with images, initials, and grouped stacks.
+- [ReliefCard](https://velune.dev/components/relief-card): Highlight an important empty state or focused call to action.
+- [Avatar](https://velune.dev/components/avatar): Identify a person, team, or other entity.
 - [Badge](https://velune.dev/components/badge): Compact status and count indicators for nearby content.
-- [Card](https://velune.dev/components/card): Group related content with header actions and filled, elevated, or interactive surfaces.
-- [Accordion](https://velune.dev/components/accordion): Progressively disclose sections with accessible accordion behavior.
-- [List](https://velune.dev/components/list): Display scan-friendly collections with interactive item states.
+- [Card](https://velune.dev/components/card): Group related information and actions in one surface.
+- [Accordion](https://velune.dev/components/accordion): Show and hide related sections of content.
+- [List](https://velune.dev/components/list): Present a collection of related items for quick scanning.
 - [Table](https://velune.dev/components/table): Sort, select, scroll, pin columns, and expand nested tree rows.
 - [VirtualTable](https://velune.dev/components/virtual-table): Render large structured datasets with a bounded virtualized viewport.
 - [Tag](https://velune.dev/components/tag): Label categories and removable selections with semantic tones.
@@ -89,10 +87,10 @@ Setup essentials:
 ## Components: Layout
 
 - [Aspect Ratio](https://velune.dev/components/aspect-ratio): Constrain media and other content to a stable aspect ratio.
-- [Box](https://velune.dev/components/box): Token-aware primitive for spacing and semantic HTML composition.
-- [Container](https://velune.dev/components/container): Constrain content width consistently across application surfaces.
-- [Separator](https://velune.dev/components/separator): Separate related regions with subtle horizontal or vertical rules.
-- [Flex](https://velune.dev/components/flex): Compose one-dimensional responsive layouts using design tokens.
-- [Grid](https://velune.dev/components/grid): Create responsive grid structures with predictable tracks and gaps.
-- [Scroll Area](https://velune.dev/components/scroll-area): Provide a styled scroll viewport with accessible overflow behavior.
-- [Stack](https://velune.dev/components/stack): Arrange children with tokenized gap spacing, responsive values, and optional dividers.
+- [Box](https://velune.dev/components/box): Apply spacing or choose a semantic wrapper when no dedicated layout is needed.
+- [Container](https://velune.dev/components/container): Set consistent page widths and horizontal boundaries.
+- [Separator](https://velune.dev/components/separator): Divide sections or groups to clarify their structure.
+- [Flex](https://velune.dev/components/flex): Build primary one-dimensional layouts and align content.
+- [Grid](https://velune.dev/components/grid): Build primary two-dimensional layouts with responsive tracks.
+- [Scroll Area](https://velune.dev/components/scroll-area): Create an accessible scroll region for bounded content.
+- [Stack](https://velune.dev/components/stack): Add consistent vertical spacing between related items.

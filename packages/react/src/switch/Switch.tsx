@@ -186,11 +186,20 @@ function SwitchImpl(
             checked: currentChecked,
             disabled: isDisabled,
           })}
+          data-size={size}
+          data-checked={currentChecked ? "true" : undefined}
+          data-disabled={isDisabled ? "true" : undefined}
           aria-hidden="true"
         >
-          <span className={switchThumbClasses(currentChecked)}>
+          <span
+            className={switchThumbClasses(currentChecked)}
+            data-checked={currentChecked ? "true" : undefined}
+          >
             {loading ? (
-              <span className={switchSpinnerClasses(currentChecked)} />
+              <span
+                className={switchSpinnerClasses(currentChecked)}
+                data-checked={currentChecked ? "true" : undefined}
+              />
             ) : null}
           </span>
         </span>
@@ -235,7 +244,11 @@ SwitchRoot.displayName = "Switch";
 
 const SwitchDescription =
   createCompoundSlot<SwitchDescriptionProps>("Switch.Description");
+const SwitchErrorMessage = createCompoundSlot<SwitchErrorMessageProps>(
+  "Switch.ErrorMessage",
+);
 
 export const Switch = Object.assign(SwitchRoot, {
   Description: SwitchDescription,
+  ErrorMessage: SwitchErrorMessage,
 });

@@ -38,7 +38,7 @@ describe("Popover", () => {
     expect(Popover.Content.displayName).toBe("Popover.Content");
   });
 
-  it("uses ready-state and focus Tailwind utilities", () => {
+  it("uses stable floating-panel classes and placement state", () => {
     render(
       <TestPopover content="Panel" defaultOpen>
         <button>Trigger</button>
@@ -46,14 +46,33 @@ describe("Popover", () => {
     );
     const panel = document.querySelector(".gs-popover")!;
 
-    expect(
-      panel.classList.contains("data-[ready=true]:animate-gs-float-in"),
-    ).toBe(true);
-    expect(panel.classList.contains("motion-reduce:animate-none")).toBe(true);
-    expect(panel.classList.contains("focus-visible:outline-none")).toBe(true);
+    expect(panel.classList.contains("gs-popover")).toBe(true);
+    expect(panel.classList.contains("gs-floating-panel-transition")).toBe(true);
     expect(panel.getAttribute("data-state")).toBe("open");
     expect(panel.getAttribute("data-side")).toBe("bottom");
     expect(panel.getAttribute("data-align")).toBe("center");
+    expect(panel.getAttribute("role")).toBeNull();
+    expect(panel.getAttribute("tabindex")).toBe("-1");
+  });
+
+  it("preserves an explicit content role", () => {
+    render(
+      <Popover defaultOpen>
+        <Popover.Trigger>
+          <button>Trigger</button>
+        </Popover.Trigger>
+        <Popover.Content role="dialog" aria-label="Settings">
+          Panel
+        </Popover.Content>
+      </Popover>,
+    );
+
+    expect(screen.getByRole("dialog", { name: "Settings" })).toBeTruthy();
+    expect(
+      screen
+        .getByRole("button", { name: "Trigger" })
+        .getAttribute("aria-haspopup"),
+    ).toBe("dialog");
   });
 
   it("closes when an outside target stops pointerdown propagation", () => {

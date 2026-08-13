@@ -16,6 +16,7 @@ import {
   sidebarHeaderClasses,
   sidebarMobilePanelClasses,
   sidebarPanelClasses,
+  sidebarSheetContentClasses,
 } from "./Sidebar.classes";
 import type {
   SidebarContentProps,
@@ -96,6 +97,7 @@ function SidebarImpl(
         data-side={side}
         data-state="expanded"
         data-collapsible="none"
+        data-width="rail"
         className={clsx(
           sidebarPanelClasses({ side, width: "rail" }),
           className,
@@ -116,7 +118,7 @@ function SidebarImpl(
         size="sm"
       >
         <Sheet.Content
-          className="w-[min(var(--sidebar-width-mobile),100%)] border-0 p-gs-0"
+          className={sidebarSheetContentClasses}
           aria-labelledby={sidebarId}
         >
           <div
@@ -142,8 +144,9 @@ function SidebarImpl(
     <>
       <div
         data-slot="sidebar-gap"
+        data-side={side}
         className={sidebarGapClasses({ side })}
-        style={{ width: offcanvasHidden ? 0 : width }}
+        style={{ inlineSize: offcanvasHidden ? 0 : width }}
       />
       <div
         ref={containerRef}
@@ -155,7 +158,7 @@ function SidebarImpl(
         style={{
           // Keep full rail width while offcanvas slides away so content does
           // not squash; only the gap collapses to reclaim layout space.
-          width,
+          inlineSize: width,
           ...(side === "left"
             ? {
                 insetInlineStart: offcanvasHidden
@@ -179,6 +182,7 @@ function SidebarImpl(
           data-side={side}
           data-state={state}
           data-collapsible={collapsible}
+          data-width="fill"
           className={clsx(
             sidebarPanelClasses({ side, width: "fill" }),
             className,
@@ -204,6 +208,7 @@ function SidebarHeaderImpl(
     <div
       ref={ref}
       data-slot="sidebar-header"
+      data-icon-collapsed={iconCollapsed ? "true" : undefined}
       className={clsx(sidebarHeaderClasses({ iconCollapsed }), className)}
       {...props}
     />
@@ -222,6 +227,7 @@ function SidebarFooterImpl(
     <div
       ref={ref}
       data-slot="sidebar-footer"
+      data-icon-collapsed={iconCollapsed ? "true" : undefined}
       className={clsx(sidebarFooterClasses({ iconCollapsed }), className)}
       {...props}
     />
@@ -240,6 +246,7 @@ function SidebarContentImpl(
     <div
       ref={ref}
       data-slot="sidebar-content"
+      data-icon-collapsed={iconCollapsed ? "true" : undefined}
       className={clsx(sidebarContentClasses({ iconCollapsed }), className)}
       {...props}
     />
@@ -258,6 +265,7 @@ function SidebarGroupImpl(
     <div
       ref={ref}
       data-slot="sidebar-group"
+      data-icon-collapsed={iconCollapsed ? "true" : undefined}
       className={clsx(sidebarGroupClasses({ iconCollapsed }), className)}
       {...props}
     />
@@ -276,6 +284,7 @@ function SidebarGroupLabelImpl(
     <div
       ref={ref}
       data-slot="sidebar-group-label"
+      data-icon-collapsed={iconCollapsed ? "true" : undefined}
       className={clsx(sidebarGroupLabelClasses({ iconCollapsed }), className)}
       {...props}
     />
@@ -302,6 +311,7 @@ function SidebarGroupActionImpl(
     href: as === "a" ? href : undefined,
     type: as === "button" ? type : undefined,
     "data-slot": "sidebar-group-action",
+    "data-icon-collapsed": iconCollapsed ? "true" : undefined,
     className: clsx(sidebarGroupActionClasses({ iconCollapsed }), className),
   });
 }
@@ -318,6 +328,7 @@ function SidebarGroupContentImpl(
     <div
       ref={ref}
       data-slot="sidebar-group-content"
+      data-icon-collapsed={iconCollapsed ? "true" : undefined}
       className={clsx(sidebarGroupContentClasses({ iconCollapsed }), className)}
       {...props}
     />

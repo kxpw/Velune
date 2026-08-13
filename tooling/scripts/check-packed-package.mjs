@@ -24,7 +24,7 @@ const npmBin = process.platform === "win32" ? "npm.cmd" : "npm";
 const packageJson = JSON.parse(
   await readFile(join(packageDir, "package.json"), "utf8"),
 );
-const requiredPeers = ["react", "react-dom", "tailwindcss"];
+const requiredPeers = ["react", "react-dom"];
 for (const peer of requiredPeers) {
   if (!packageJson.peerDependencies?.[peer]) {
     throw new Error(
@@ -37,7 +37,6 @@ for (const peer of requiredPeers) {
     );
   }
 }
-
 const componentNames = (await readdir(reactSourceDir, { withFileTypes: true }))
   .filter(
     (entry) =>
@@ -89,6 +88,8 @@ try {
     "dist/index.cjs",
     "dist/index.d.ts",
     "dist/index.d.cts",
+    "dist/react/theme/index.css",
+    "dist/react/button/Button.css",
   ]) {
     if (!packedPaths.has(requiredPath)) {
       throw new Error(`Packed package is missing ${requiredPath}`);
@@ -127,11 +128,9 @@ try {
       tarballPath,
       "react@18.3.1",
       "react-dom@18.3.1",
-      "tailwindcss@4",
     ],
     { cwd: consumerDir, capture: true },
   );
-
   const serializedSpecifiers = JSON.stringify(specifiers);
   run(
     process.execPath,
@@ -176,7 +175,6 @@ if (!markup.includes("Continue") || !markup.includes("Ada")) {
 import { createRoot } from "react-dom/client";
 import { Button, Card, ThemeProvider } from "velune/react";
 import "velune/react/theme.css";
-import "velune/react/tailwind.css";
 
 createRoot(document.getElementById("root")).render(
   React.createElement(ThemeProvider, null,
@@ -187,6 +185,21 @@ createRoot(document.getElementById("root")).render(
   );
   run(viteBin, ["build"], { cwd: consumerDir, capture: true });
   await access(join(consumerDir, "dist/index.html"));
+
+  const installedThemeCss = await readFile(
+    join(consumerDir, "node_modules/velune/dist/react/theme/index.css"),
+    "utf8",
+  );
+  for (const selector of [".gs-button", ".gs-input", ".gs-table"]) {
+    if (!installedThemeCss.includes(selector)) {
+      throw new Error(
+        `Packed native stylesheet is missing representative selector ${selector}`,
+      );
+    }
+  }
+  if (/@import\b/.test(installedThemeCss)) {
+    throw new Error("Packed native stylesheet contains unresolved imports");
+  }
 
   run(
     npmBin,
@@ -215,11 +228,9 @@ createRoot(document.getElementById("root")).render(
   );
 
   const assetSpecifiers = [
-    "velune/react/tailwind.css",
     "velune/react/theme.css",
     "velune/react/theme/tokens.css",
     "velune/react/theme/tokens.json",
-    "velune/react/theme/tokens.tailwind.cjs",
     "velune/react/theme/foundations/color-primary.css",
     "velune/react/theme/components/input.css",
   ];
@@ -233,7 +244,7 @@ createRoot(document.getElementById("root")).render(
   );
 
   console.log(
-    `Packed velune, resolved ${entrypoints.length} JavaScript entrypoints, and verified SSR/Vite consumers on React 18 and 19.`,
+    `Packed velune, resolved ${entrypoints.length} JavaScript entrypoints, and verified native CSS consumers on React 18 and 19.`,
   );
 } finally {
   await rm(temporaryDirectory, { recursive: true, force: true });

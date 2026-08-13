@@ -49,6 +49,12 @@ const registryComponentName = (
   .split(",")[0]!
   .trim();
 
+function registerComponentStyle(source: string): string {
+  const importLine = `@import "./${kebabName}/${pascalName}.css";`;
+  if (source.includes(importLine)) return source;
+  return `${source.trimEnd()}\n${importLine}\n`;
+}
+
 if (registryComponentName !== pascalName) {
   console.error(
     `Registry export ${registryComponentName} does not match generated component name ${pascalName}.`,
@@ -96,8 +102,18 @@ export interface ${pascalName}Props extends HTMLAttributes<HTMLDivElement> {
 
 /** Style recipe for the ${pascalName} component. */
 export const ${camelName}Classes = createRecipe({
-  base: "gs-${kebabName} text-gs-text",
+  base: "gs-${kebabName}",
 });
+`,
+  );
+
+  await writeFile(
+    join(baseDir, `${pascalName}.css`),
+    `@layer components {
+  .gs-${kebabName} {
+    color: var(--color-text-primary);
+  }
+}
 `,
   );
 
@@ -207,13 +223,21 @@ export const Default = {
   };
   const rootIndexPath = join("packages", "react", "src", "index.ts");
   const buildConfigPath = join("packages", "react", "tsup.config.ts");
+  const componentStylesPath = join(
+    "packages",
+    "react",
+    "src",
+    "component-styles.css",
+  );
   const reactManifestPath = join("packages", "react", "package.json");
   const aggregateManifestPath = join("packages", "velune", "package.json");
-  const [rootIndex, buildConfig, reactManifestSource] = await Promise.all([
-    readFile(rootIndexPath, "utf8"),
-    readFile(buildConfigPath, "utf8"),
-    readFile(reactManifestPath, "utf8"),
-  ]);
+  const [rootIndex, buildConfig, componentStyles, reactManifestSource] =
+    await Promise.all([
+      readFile(rootIndexPath, "utf8"),
+      readFile(buildConfigPath, "utf8"),
+      readFile(componentStylesPath, "utf8"),
+      readFile(reactManifestPath, "utf8"),
+    ]);
   const reactManifest = JSON.parse(reactManifestSource) as Record<
     string,
     unknown
@@ -222,6 +246,7 @@ export const Default = {
   await Promise.all([
     writeFile(rootIndexPath, registerRootExport(rootIndex, registration)),
     writeFile(buildConfigPath, registerBuildEntry(buildConfig, registration)),
+    writeFile(componentStylesPath, registerComponentStyle(componentStyles)),
     writeFile(
       reactManifestPath,
       `${JSON.stringify(
@@ -229,7 +254,7 @@ export const Default = {
           reactManifest,
           `./${registration.publicSubpath}`,
           `dist/${registration.slug}`,
-          "./tailwind.css",
+          "./theme.css",
         ),
         null,
         2,

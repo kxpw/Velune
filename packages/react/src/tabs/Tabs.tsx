@@ -291,6 +291,7 @@ function TabsListImpl(
         className,
       )}
       data-orientation={orientation}
+      data-variant={variant}
       data-full-width={fullWidth ? "true" : undefined}
       onKeyDown={handleKeyDown}
     >
@@ -345,7 +346,7 @@ function TabsTriggerImpl(
 
   useIsomorphicLayoutEffect(() => {
     syncTabStops();
-  }, [disabled, selectedTab, syncTabStops]);
+  });
 
   return (
     <button
@@ -360,6 +361,7 @@ function TabsTriggerImpl(
       )}
       data-value={value}
       data-state={selectedTab ? "active" : "inactive"}
+      data-variant={variant}
       aria-selected={selectedTab}
       aria-controls={controlsContent ? contentId : undefined}
       tabIndex={selectedTab ? 0 : -1}

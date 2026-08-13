@@ -1,0 +1,556 @@
+@layer components {
+  .gs-select {
+    position: relative;
+    display: inline-flex;
+    min-inline-size: calc(var(--space-20) * 2.5);
+    max-inline-size: 100%;
+    color: var(--color-text-primary);
+    font-size: var(--font-size-sm);
+    vertical-align: top;
+  }
+
+  .gs-select[data-size="sm"],
+  .gs-select-size-sm {
+    font-size: var(--font-size-xs);
+  }
+
+  .gs-select[data-size="md"],
+  .gs-select-size-md {
+    font-size: var(--font-size-sm);
+  }
+
+  .gs-select[data-size="lg"],
+  .gs-select-size-lg {
+    font-size: var(--font-size-md);
+  }
+
+  .gs-select[data-full-width="true"],
+  .gs-select-full-width {
+    display: flex;
+    inline-size: 100%;
+  }
+
+  .gs-select-field-full-width {
+    display: grid;
+    inline-size: 100%;
+  }
+
+  .gs-select[data-disabled="true"],
+  .gs-select-disabled {
+    cursor: not-allowed;
+    opacity: var(--state-disabled-opacity);
+  }
+
+  .gs-select-control {
+    box-sizing: border-box;
+    display: inline-flex;
+    inline-size: 100%;
+    min-block-size: var(--space-8);
+    align-items: center;
+    border: var(--control-border-width) solid var(--color-border-default);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-level-0);
+    line-height: var(--line-height-small);
+    transition-property: background-color, border-color, box-shadow, opacity;
+    transition-duration: var(--duration-normal);
+    transition-timing-function: var(--easing-standard);
+  }
+
+  .gs-select:not([data-disabled="true"], [data-invalid="true"]):hover
+    .gs-select-control {
+    border-color: var(--color-border-focus);
+    background-color: var(--color-action-hover);
+  }
+
+  .gs-select:not([data-disabled="true"], [data-invalid="true"])
+    .gs-select-control:has(.gs-select-trigger:active) {
+    border-color: var(--color-border-strong);
+    background-color: var(--color-action-active);
+  }
+
+  .gs-select-control:focus-within {
+    border-color: var(--color-border-focus);
+    background-color: var(--color-surface-raised);
+    box-shadow: var(--shadow-level-0);
+  }
+
+  .gs-select-control:has(.gs-select-trigger:focus-visible) {
+    outline: var(--focus-ring-width) solid var(--color-focus-ring);
+    outline-offset: var(--control-border-width);
+  }
+
+  .gs-select[data-invalid="true"] .gs-select-control,
+  .gs-select-control.gs-listbox-control-invalid {
+    border-color: var(--color-error);
+    background-color: color-mix(
+      in oklab,
+      var(--color-error) 6%,
+      var(--color-surface)
+    );
+    box-shadow: var(--shadow-level-0);
+  }
+
+  .gs-select[data-invalid="true"] .gs-select-control:focus-within,
+  .gs-select-control.gs-listbox-control-invalid:focus-within {
+    border-color: var(--color-error);
+    background-color: color-mix(
+      in oklab,
+      var(--color-error) 6%,
+      var(--color-surface)
+    );
+  }
+
+  .gs-select[data-open="true"] .gs-select-control,
+  .gs-select-control.gs-listbox-control-open {
+    border-color: var(--color-border-focus);
+    background-color: var(--color-surface-raised);
+    box-shadow: var(--shadow-level-0);
+  }
+
+  .gs-select[data-open="true"][data-invalid="true"] .gs-select-control,
+  .gs-select-control.gs-listbox-control-open.gs-listbox-control-invalid {
+    border-color: var(--color-error);
+    background-color: color-mix(
+      in oklab,
+      var(--color-error) 6%,
+      var(--color-surface)
+    );
+    box-shadow: var(--shadow-level-0);
+  }
+
+  .gs-select[data-invalid="true"]
+    .gs-select-control:has(.gs-select-trigger:focus-visible),
+  .gs-select-control.gs-listbox-control-invalid:has(
+      .gs-select-trigger:focus-visible
+    ) {
+    outline-color: var(--focus-ring-invalid);
+  }
+
+  .gs-select[data-size="sm"] .gs-select-control,
+  .gs-select-control.gs-listbox-control-size-sm {
+    block-size: var(--space-8);
+    gap: var(--space-1);
+    padding-inline: var(--space-2);
+    line-height: var(--line-height-caption);
+  }
+
+  .gs-select[data-size="md"] .gs-select-control,
+  .gs-select-control.gs-listbox-control-size-md {
+    block-size: var(--space-9);
+    gap: var(--space-2);
+    padding-inline: var(--space-3);
+    line-height: var(--line-height-small);
+  }
+
+  .gs-select[data-size="lg"] .gs-select-control,
+  .gs-select-control.gs-listbox-control-size-lg {
+    block-size: var(--space-11);
+    gap: var(--space-2);
+    padding-inline: var(--space-4);
+    line-height: var(--line-height-body);
+  }
+
+  .gs-select-trigger {
+    display: inline-flex;
+    min-inline-size: var(--space-0);
+    min-block-size: 100%;
+    flex: 1;
+    align-items: center;
+    margin: var(--space-0);
+    padding: var(--space-0);
+    border: var(--space-0);
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    line-height: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .gs-select-trigger:disabled,
+  .gs-select-trigger-disabled {
+    cursor: not-allowed;
+  }
+
+  .gs-select[data-disabled="true"] .gs-select-control,
+  .gs-select-control.gs-listbox-control-disabled {
+    border-color: var(--color-border-decorative);
+    background-color: var(--color-surface-mist);
+    box-shadow: var(--shadow-level-0);
+  }
+
+  .gs-select-value {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .gs-select-value[data-placeholder="true"] {
+    color: var(--color-text-secondary);
+  }
+
+  .gs-select-indicator {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-secondary);
+    pointer-events: none;
+    rotate: 0deg;
+    transition-property: color, rotate;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--easing-standard);
+  }
+
+  .gs-select-indicator.gs-listbox-indicator-size-sm {
+    inline-size: var(--space-3);
+    block-size: var(--space-3);
+  }
+
+  .gs-select-indicator.gs-listbox-indicator-size-md {
+    inline-size: var(--space-4);
+    block-size: var(--space-4);
+  }
+
+  .gs-select-indicator.gs-listbox-indicator-size-lg {
+    inline-size: var(--space-5);
+    block-size: var(--space-5);
+  }
+
+  .gs-select[data-open="true"] .gs-select-indicator,
+  .gs-select-indicator.gs-listbox-indicator-open {
+    rotate: 180deg;
+  }
+
+  .gs-select-indicator-icon,
+  .gs-select-search-icon {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .gs-select-panel {
+    --gs-float-from: 0 calc(var(--space-1) * -1);
+
+    visibility: hidden;
+    z-index: var(--z-popover);
+    display: grid;
+    min-inline-size: var(--gs-popover-trigger-width);
+    inline-size: max-content;
+    max-inline-size: min(
+      calc(100vw - var(--space-4)),
+      calc(var(--space-20) * 8)
+    );
+    overflow: hidden;
+    border: var(--control-border-width) solid var(--color-border-default);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-raised);
+    box-shadow: var(--shadow-level-2);
+    opacity: 0;
+    translate: var(--gs-float-from);
+    transition-property: opacity, translate;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--easing-enter);
+  }
+
+  .gs-select-panel[data-placement^="top"] {
+    --gs-float-from: 0 var(--space-1);
+  }
+
+  .gs-select-panel[data-ready="true"] {
+    visibility: visible;
+    opacity: 1;
+    translate: var(--space-0) var(--space-0);
+  }
+
+  .gs-select-search-region {
+    padding-block: var(--space-2);
+    padding-inline: var(--space-2);
+    border-block-end: var(--control-border-width) solid
+      var(--color-border-default);
+    background: var(--color-surface-raised);
+  }
+
+  .gs-select-search-bar {
+    display: flex;
+    min-block-size: var(--space-9);
+    align-items: center;
+    gap: var(--space-2);
+    padding-inline: var(--space-3);
+    border: var(--control-border-width) solid var(--color-border-default);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+  }
+
+  .gs-select-search-bar:hover:not(:focus-within) {
+    border-color: var(--color-border-focus);
+    background-color: var(--color-action-hover);
+  }
+
+  .gs-select-search-bar:focus-within {
+    border-color: var(--color-border-focus);
+    background-color: var(--color-surface-raised);
+  }
+
+  .gs-select-search-bar:has(.gs-select-search:focus-visible) {
+    outline: var(--focus-ring-width) solid var(--color-focus-ring);
+    outline-offset: var(--control-border-width);
+  }
+
+  .gs-select-search-leading {
+    display: inline-flex;
+    inline-size: var(--space-4);
+    block-size: var(--space-4);
+    flex-shrink: 0;
+    color: var(--color-text-secondary);
+  }
+
+  .gs-select-search {
+    min-inline-size: var(--space-0);
+    flex: 1;
+    margin: var(--space-0);
+    padding: var(--space-0);
+    border: var(--space-0);
+    outline: none;
+    background: transparent;
+    color: var(--color-text-primary);
+    font: inherit;
+    font-size: var(--font-size-md);
+    line-height: var(--line-height-small);
+  }
+
+  .gs-select-search:focus-visible {
+    outline: none;
+  }
+
+  .gs-select-search::placeholder {
+    color: var(--color-text-secondary);
+    opacity: 1;
+  }
+
+  .gs-select-search[type="search"]::-webkit-search-decoration,
+  .gs-select-search[type="search"]::-webkit-search-cancel-button {
+    display: none;
+    appearance: none;
+  }
+
+  .gs-select-listbox {
+    max-block-size: var(--select-list-max-height);
+    padding: var(--space-1);
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+  }
+
+  .gs-select-listbox-static {
+    display: grid;
+  }
+
+  .gs-select-listbox-virtualized {
+    display: block;
+  }
+
+  .gs-select-virtual-fallback {
+    display: grid;
+  }
+
+  .gs-select-virtual-content {
+    position: relative;
+    inline-size: 100%;
+  }
+
+  .gs-select-virtual-row {
+    position: absolute;
+    inset-block-start: var(--space-0);
+    inset-inline-start: var(--space-0);
+    inline-size: 100%;
+  }
+
+  .gs-select-option {
+    display: flex;
+    inline-size: 100%;
+    min-inline-size: var(--space-0);
+    min-block-size: var(--space-8);
+    align-items: center;
+    gap: var(--space-2);
+    padding-block: var(--space-1);
+    padding-inline: var(--space-3);
+    border-radius: var(--radius-xs);
+    color: var(--color-text-primary);
+    font-weight: var(--font-weight-regular);
+    cursor: pointer;
+    transition-property: background-color, color;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--easing-standard);
+  }
+
+  .gs-select-option[data-active="true"] {
+    background-color: var(--color-action-hover);
+  }
+
+  .gs-select-option[aria-selected="true"],
+  .gs-select-option[data-selected="true"] {
+    color: var(--color-text-accent);
+  }
+
+  .gs-select-option[data-active="true"][aria-selected="true"],
+  .gs-select-option[data-active="true"][data-selected="true"] {
+    background-color: var(--color-action-active);
+  }
+
+  .gs-select-option[aria-disabled="true"],
+  .gs-select-option[data-disabled="true"] {
+    color: var(--color-text-disabled);
+    cursor: not-allowed;
+  }
+
+  .gs-select-option-label,
+  .gs-select-group-label {
+    min-inline-size: var(--space-0);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .gs-select-check {
+    display: inline-flex;
+    inline-size: var(--space-4);
+    block-size: var(--space-4);
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    color: currentcolor;
+  }
+
+  .gs-select-check-trailing {
+    margin-inline-start: auto;
+  }
+
+  .gs-select-check-icon {
+    inline-size: 100%;
+    block-size: 100%;
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--easing-standard);
+  }
+
+  .gs-select-option[aria-selected="true"] .gs-select-check-icon,
+  .gs-select-option[data-selected="true"] .gs-select-check-icon {
+    opacity: 1;
+  }
+
+  .gs-select-group {
+    display: grid;
+    gap: var(--space-0);
+  }
+
+  .gs-select-group + .gs-select-group {
+    margin-block-start: var(--space-1);
+    padding-block-start: var(--space-1);
+    border-block-start: var(--control-border-width) solid
+      var(--color-border-default);
+  }
+
+  .gs-select-group-label {
+    padding-block: var(--space-2) var(--space-1);
+    padding-inline: var(--space-3);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-caption);
+    letter-spacing: var(--font-letter-spacing-cjk);
+    text-transform: uppercase;
+    user-select: none;
+  }
+
+  .gs-select-empty {
+    min-block-size: var(--space-11);
+    padding-block: var(--space-2);
+    padding-inline: var(--space-3);
+    border-radius: var(--radius-xs);
+    color: var(--color-text-secondary);
+    text-wrap: pretty;
+  }
+
+  .gs-select-native {
+    position: absolute;
+    inline-size: var(--control-border-width);
+    block-size: var(--control-border-width);
+    margin: calc(var(--control-border-width) * -1);
+    padding: var(--space-0);
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    border: var(--space-0);
+    white-space: nowrap;
+  }
+
+  .gs-select-label {
+    cursor: default;
+  }
+
+  .gs-select-disabled-text {
+    color: var(--color-text-disabled);
+  }
+
+  /* Mirrors --breakpoint-sm; custom properties are invalid in media queries. */
+  @media (width >= 40rem) {
+    .gs-select-search {
+      font-size: var(--font-size-sm);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gs-select-control,
+    .gs-select-indicator,
+    .gs-select-option,
+    .gs-select-check-icon,
+    .gs-select-panel {
+      transition-duration: var(--duration-instant);
+    }
+
+    .gs-select-panel {
+      translate: none;
+    }
+
+    .gs-select-control {
+      scale: 1;
+    }
+  }
+
+  [data-reduced-motion="true"] .gs-select-panel {
+    translate: none;
+  }
+
+  [data-reduced-motion="true"] .gs-select-control {
+    scale: 1;
+  }
+
+  @media (forced-colors: active) {
+    .gs-select-control,
+    .gs-select-panel,
+    .gs-select-search-bar {
+      border-color: CanvasText;
+      background: Canvas;
+      color: CanvasText;
+      forced-color-adjust: auto;
+    }
+
+    .gs-select-control:has(.gs-select-trigger:focus-visible),
+    .gs-select-search:focus-visible {
+      outline-color: Highlight;
+    }
+
+    .gs-select-option[data-active="true"] {
+      background: Highlight;
+      color: HighlightText;
+    }
+
+    .gs-select-option[aria-disabled="true"] {
+      color: GrayText;
+    }
+  }
+}

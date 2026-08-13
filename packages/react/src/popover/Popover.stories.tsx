@@ -138,7 +138,7 @@ export const FocusLifecycle = {
         <Popover.Trigger>
           <Button variant="secondary">Rename</Button>
         </Popover.Trigger>
-        <Popover.Content>
+        <Popover.Content role="dialog" aria-label="Rename board">
           <Stack gap="2">
             <Text weight="medium">Rename board</Text>
             <Input aria-label="Board name" defaultValue="Roadmap" />

@@ -10,7 +10,7 @@ import {
   DialogPreview,
 } from "../demos";
 
-export function OverlaysExampleVariants({
+export function getOverlaysExampleVariant({
   entry,
   exampleId,
 }: {

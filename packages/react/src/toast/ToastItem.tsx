@@ -354,11 +354,8 @@ function ToastItemImpl(
       className={clsx(
         toastRootClasses,
         toastToneClasses[toast.tone],
-        !exiting &&
-          (enterFromBottom
-            ? "animate-gs-toast-enter-up"
-            : "animate-gs-toast-enter"),
-        exiting && "pointer-events-none animate-gs-toast-exit",
+        !exiting && (enterFromBottom ? "gs-toast-enter-up" : "gs-toast-enter"),
+        exiting && "gs-toast-exit",
         className,
       )}
       data-tone={toast.tone}
@@ -381,9 +378,9 @@ function ToastItemImpl(
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerCancel}
     >
-      <div className="gs-toast-main flex min-w-gs-0 items-start gap-gs-3">
+      <div className="gs-toast-main">
         <ToneIcon tone={toast.tone} />
-        <div className="gs-toast-body grid min-w-gs-0 flex-auto gap-gs-0.5">
+        <div className="gs-toast-body">
           {hasTitle ? (
             <div className={toastTitleClasses}>{toast.title}</div>
           ) : null}
@@ -400,7 +397,7 @@ function ToastItemImpl(
           }}
         >
           <span aria-hidden="true">{toast.action.label}</span>
-          <span className="gs-toast-sr-only absolute size-px overflow-hidden whitespace-nowrap border-0 p-gs-0 [clip:rect(0,0,0,0)] [clip-path:inset(50%)]">
+          <span className="gs-toast-sr-only">
             {toast.action.altText.trim() || toast.action.label}
           </span>
         </ToastAction>

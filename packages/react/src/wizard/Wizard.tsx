@@ -56,6 +56,7 @@ import {
   wizardStepItemClasses,
   wizardStepsClasses,
   wizardStepTitleClasses,
+  wizardVisuallyHiddenClasses,
 } from "./Wizard.classes";
 
 type WizardContextValue = {
@@ -193,6 +194,8 @@ function WizardImpl(
     linear = true,
     stepsLabel = "Wizard steps",
     progressLabel = "Wizard progress",
+    optionalLabel = "Optional",
+    completedLabel = "completed",
     className,
     children,
     ...props
@@ -427,6 +430,7 @@ function WizardImpl(
         className={clsx(wizardClasses, className)}
         data-indicator={indicator}
         data-busy={busy ? "true" : undefined}
+        aria-busy={busy || undefined}
       >
         {indicator === "steps" && steps.length > 0 ? (
           <ol className={wizardStepsClasses} aria-label={stepsLabel}>
@@ -499,9 +503,19 @@ function WizardImpl(
                           {step.description}
                         </span>
                       ) : null}
+                      {step.optional ? (
+                        <>
+                          {" "}
+                          <span className={wizardStepDescriptionClasses}>
+                            {optionalLabel}
+                          </span>
+                        </>
+                      ) : null}
                     </span>
                     {status === "done" ? (
-                      <span className="sr-only">, completed</span>
+                      <span className={wizardVisuallyHiddenClasses}>
+                        {`, ${completedLabel}`}
+                      </span>
                     ) : null}
                   </button>
                 </li>
@@ -515,6 +529,14 @@ function WizardImpl(
             <div className={wizardProgressMetaClasses}>
               <span className={wizardProgressLabelClasses}>
                 {steps[currentIndex]?.title}
+                {steps[currentIndex]?.optional ? (
+                  <>
+                    {" "}
+                    <span className={wizardStepDescriptionClasses}>
+                      {optionalLabel}
+                    </span>
+                  </>
+                ) : null}
               </span>
               <span className={wizardProgressCountClasses}>
                 {currentIndex + 1} / {steps.length}
@@ -530,7 +552,7 @@ function WizardImpl(
             >
               <div
                 className={wizardProgressFillClasses}
-                style={{ width: `${Math.round(progress * 100)}%` }}
+                style={{ inlineSize: `${Math.round(progress * 100)}%` }}
               />
             </div>
           </div>
@@ -540,11 +562,12 @@ function WizardImpl(
           // Focus stays on the Next/Back control across transitions, so an
           // explicit polite announcement is the only step-change feedback
           // screen readers get.
-          <span className="sr-only" aria-live="polite">
+          <span className={wizardVisuallyHiddenClasses} aria-live="polite">
             {`Step ${currentIndex + 1} of ${steps.length}`}
             {typeof steps[currentIndex]?.title === "string"
               ? `: ${steps[currentIndex]?.title as string}`
               : ""}
+            {steps[currentIndex]?.optional ? `, ${optionalLabel}` : ""}
           </span>
         ) : null}
 

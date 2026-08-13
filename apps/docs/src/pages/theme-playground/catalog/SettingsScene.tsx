@@ -17,7 +17,7 @@ export function SettingsScene() {
     <Scene
       id="settings"
       title="Settings"
-      description="Switch sizes, Slider formatOptions, Stack dividers, and Accordion disclosure."
+      description="Choose which updates you receive and find answers to workspace questions."
     >
       <Box
         display="grid"

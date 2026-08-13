@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import {
   addMonths,
   addYears,
+  canNavigateToMonth,
   endOfWeek,
+  resolveMonthNavigation,
   startOfWeek,
   toDateValue,
 } from "./date-utils";
@@ -40,5 +42,27 @@ describe("date utilities", () => {
     expect(endOfWeek(wednesday, 0).getDate()).toBe(18);
     expect(startOfWeek(wednesday, 1).getDate()).toBe(13);
     expect(endOfWeek(wednesday, 1).getDate()).toBe(19);
+  });
+
+  it("keeps month navigation within min and max boundaries", () => {
+    const july = new Date(2026, 6, 1);
+    const min = new Date(2026, 6, 10);
+    const max = new Date(2026, 6, 20);
+
+    expect(canNavigateToMonth(july, -1, min, max)).toBe(false);
+    expect(canNavigateToMonth(july, 1, min, max)).toBe(false);
+  });
+
+  it("moves focus to a selectable date in the target month", () => {
+    const result = resolveMonthNavigation(
+      new Date(2026, 5, 1),
+      new Date(2026, 5, 30),
+      1,
+      new Date(2026, 6, 10),
+      new Date(2026, 7, 20),
+    );
+
+    expect(result.month).toEqual(new Date(2026, 6, 1));
+    expect(result.focusDate).toEqual(new Date(2026, 6, 30));
   });
 });

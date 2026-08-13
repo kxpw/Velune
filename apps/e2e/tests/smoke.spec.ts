@@ -3,11 +3,9 @@ import { expect, test } from "@playwright/test";
 test("docs loads", async ({ page }) => {
   await page.goto("/");
   await expect(
-    page.getByRole("heading", {
-      name: "Interface foundations for serious product work.",
-    }),
+    page.getByRole("heading", { level: 1, name: "Velune" }),
   ).toBeVisible();
   await expect(
-    page.getByRole("button", { name: "Explore components" }),
+    page.getByRole("link", { name: "Browse components" }),
   ).toBeVisible();
 });

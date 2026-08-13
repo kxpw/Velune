@@ -11,7 +11,7 @@ describe("Stack", () => {
     expect(Stack.displayName).toBe("Stack");
   });
 
-  it("maps stack props to Tailwind utilities", () => {
+  it("maps stack props to stable component modifiers", () => {
     render(
       <Stack
         data-testid="stack"
@@ -25,12 +25,12 @@ describe("Stack", () => {
 
     expect(Array.from(screen.getByTestId("stack").classList)).toEqual(
       expect.arrayContaining([
-        "flex",
-        "flex-col-reverse",
-        "gap-gs-5",
-        "items-end",
-        "justify-center",
-        "w-full",
+        "gs-stack",
+        "gs-stack-reverse-true",
+        "gs-stack-gap-5",
+        "gs-stack-align-end",
+        "gs-stack-justify-center",
+        "gs-stack-full-width-true",
       ]),
     );
   });
@@ -73,10 +73,10 @@ describe("Stack", () => {
     );
     expect(Array.from(screen.getByTestId("stack").classList)).toEqual(
       expect.arrayContaining([
-        "gap-gs-2",
-        "md:gap-gs-5",
-        "flex-col",
-        "lg:flex-col-reverse",
+        "gs-stack-gap-2",
+        "gs-stack-gap-md-5",
+        "gs-stack-reverse-false",
+        "gs-stack-reverse-lg-true",
       ]),
     );
   });

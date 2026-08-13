@@ -60,7 +60,7 @@ pnpm storybook
 
 1. Create a focused branch such as `feat/select-empty-state` or
    `fix/date-picker-focus`.
-2. Follow existing component and Tailwind patterns.
+2. Follow the native component CSS and design-token patterns.
 3. Add tests proportional to the behavior and regression risk.
 4. Update stories and user documentation for visible component changes.
 5. Run `pnpm verify` before opening the pull request.
@@ -84,8 +84,8 @@ files synchronized with their sources.
   event handlers, `aria-*`, and `data-*` attributes.
 - Preserve controlled and uncontrolled behavior, native form participation,
   keyboard interaction, focus restoration, and server rendering.
-- Use public semantic tokens and Velune Tailwind utilities instead of hard-coded
-  visual values.
+- Use public semantic tokens in component CSS instead of hard-coded visual
+  values. Keep utility-framework classes limited to application code.
 - Let Prettier, ESLint, and Stylelint own formatting. Do not disable a rule
   without explaining why the local exception is necessary.
 
@@ -137,18 +137,18 @@ separate, predictable APIs.
 Run the smallest relevant checks while iterating, followed by the complete
 gate before review.
 
-| Command                                          | Purpose                                                                             |
-| ------------------------------------------------ | ----------------------------------------------------------------------------------- |
-| `pnpm --filter @velune/react-internal test`      | Run React component tests                                                           |
-| `pnpm --filter @velune/react-internal typecheck` | Type-check React components                                                         |
-| `pnpm format`                                    | Format supported source and documentation files                                     |
-| `pnpm lint`                                      | Run ESLint and Stylelint                                                            |
-| `pnpm lint:components`                           | Check component structure and registry coverage                                     |
-| `pnpm lint:architecture`                         | Check package dependency boundaries                                                 |
-| `pnpm lint:tokens`                               | Check token and visual-value rules                                                  |
-| `pnpm test:e2e`                                  | Run Playwright interaction and visual scenarios                                     |
-| `pnpm verify`                                    | Run the complete local build, lint, type, test, package, size, and performance gate |
-| `pnpm verify:ci`                                 | Run `verify` plus the Playwright suite                                              |
+| Command                                          | Purpose                                                                       |
+| ------------------------------------------------ | ----------------------------------------------------------------------------- |
+| `pnpm --filter @velune/react-internal test`      | Run React component tests                                                     |
+| `pnpm --filter @velune/react-internal typecheck` | Type-check React components                                                   |
+| `pnpm format`                                    | Format supported source and documentation files                               |
+| `pnpm lint`                                      | Run ESLint and Stylelint                                                      |
+| `pnpm lint:components`                           | Check component structure and registry coverage                               |
+| `pnpm lint:architecture`                         | Check package dependency boundaries                                           |
+| `pnpm lint:tokens`                               | Check token and visual-value rules                                            |
+| `pnpm test:e2e`                                  | Run Playwright interaction and visual scenarios                               |
+| `pnpm verify`                                    | Run the complete local build, lint, type, test, package, and performance gate |
+| `pnpm verify:ci`                                 | Run `verify` plus the Playwright suite                                        |
 
 Use Vitest and Testing Library for component tests. Colocate unit tests as
 `*.test.tsx`, accessibility tests as `*.a11y.test.tsx`, and type tests as
@@ -184,7 +184,7 @@ Use Conventional Commit titles, for example:
 ```text
 feat(select): support grouped empty states
 fix(date-picker): preserve focus after month navigation
-docs: clarify Tailwind import order
+docs: clarify native stylesheet setup
 ```
 
 Keep pull requests focused. Include:
@@ -240,9 +240,9 @@ context will help reviewers assess the change.
 ## Getting Help
 
 Open a focused issue when the documented setup fails or when the expected API
-is unclear. Include the relevant Node, pnpm, React, Tailwind, browser, and Velune
-versions plus a minimal reproduction. Security reports must use the private
-process in [SECURITY.md](SECURITY.md).
+is unclear. Include the relevant Node, pnpm, React, browser, and Velune versions
+plus a minimal reproduction. Security reports must use the private process in
+[SECURITY.md](SECURITY.md).
 
 ## License
 

@@ -1,38 +1,35 @@
 import { type ReactNode } from "react";
 import type { ComponentCategory, ComponentEntry } from "../component-data";
-import { FoundationsExampleVariants } from "./variants/foundations";
-import { InputsExampleVariants } from "./variants/inputs";
-import { NavigationExampleVariants } from "./variants/navigation";
-import { FeedbackExampleVariants } from "./variants/feedback";
-import { OverlaysExampleVariants } from "./variants/overlays";
-import { DataDisplayExampleVariants } from "./variants/data-display";
-import { LayoutExampleVariants } from "./variants/layout";
+import { getFoundationsExampleVariant } from "./variants/foundations";
+import { getInputsExampleVariant } from "./variants/inputs";
+import { getNavigationExampleVariant } from "./variants/navigation";
+import { getFeedbackExampleVariant } from "./variants/feedback";
+import { getOverlaysExampleVariant } from "./variants/overlays";
+import { getDataDisplayExampleVariant } from "./variants/data-display";
+import { getLayoutExampleVariant } from "./variants/layout";
 
 const variantsByCategory: Record<
   ComponentCategory,
   (props: { entry: ComponentEntry; exampleId: string }) => ReactNode | null
 > = {
-  Foundations: FoundationsExampleVariants,
-  Inputs: InputsExampleVariants,
-  Navigation: NavigationExampleVariants,
-  Feedback: FeedbackExampleVariants,
-  Overlays: OverlaysExampleVariants,
-  "Data display": DataDisplayExampleVariants,
-  Layout: LayoutExampleVariants,
+  Foundations: getFoundationsExampleVariant,
+  Inputs: getInputsExampleVariant,
+  Navigation: getNavigationExampleVariant,
+  Feedback: getFeedbackExampleVariant,
+  Overlays: getOverlaysExampleVariant,
+  "Data display": getDataDisplayExampleVariant,
+  Layout: getLayoutExampleVariant,
 };
 
-/**
- * Renders the live preview for a documented example. Called as a plain
- * function (not JSX) so a null result can fall back to an error message;
- * the variant switches therefore stay hook-free and delegate stateful
- * previews to the helper components in demos.tsx.
- */
 export function ExampleVariantPreview({
   entry,
   exampleId,
+  fallback = null,
 }: {
   entry: ComponentEntry;
   exampleId: string;
+  fallback?: ReactNode;
 }): ReactNode | null {
-  return variantsByCategory[entry.category]({ entry, exampleId });
+  const preview = variantsByCategory[entry.category]({ entry, exampleId });
+  return preview !== null ? preview : fallback;
 }

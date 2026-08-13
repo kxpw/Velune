@@ -6,6 +6,7 @@ import { Select } from "../select";
 import type { PaginationProps } from "./Pagination.types";
 import { buildPageList, clampPage, getTotalPages } from "./pagination-utils";
 import {
+  paginationChevronClasses,
   paginationClasses,
   paginationEllipsisClasses,
   paginationInputClasses,
@@ -29,7 +30,7 @@ function Chevron({ direction }: { direction: "prev" | "next" }) {
       fill="none"
       aria-hidden="true"
       focusable="false"
-      className="rtl:-scale-x-100"
+      className={paginationChevronClasses}
     >
       {direction === "prev" ? (
         <path
@@ -67,6 +68,7 @@ function PaginationImpl(
     showQuickJumper = false,
     siblingCount = 1,
     disabled = false,
+    variant = "outlined",
     previousPageLabel = "Previous page",
     nextPageLabel = "Next page",
     getPageLabel = defaultGetPageLabel,
@@ -163,9 +165,10 @@ function PaginationImpl(
     <nav
       ref={ref}
       {...props}
-      className={clsx(paginationClasses({ disabled }), className)}
+      className={clsx(paginationClasses({ disabled, variant }), className)}
       data-simple={simple ? "true" : undefined}
       data-disabled={disabled ? "true" : undefined}
+      data-variant={variant}
       aria-label={ariaLabel}
     >
       <button

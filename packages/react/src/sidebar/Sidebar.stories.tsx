@@ -11,11 +11,24 @@ export default {
 
 export const Composition = {
   render: () => (
-    <div className="min-h-svh w-full">
+    <div style={{ minBlockSize: "100svh", inlineSize: "100%" }}>
       <Sidebar.Provider>
         <Sidebar collapsible="icon">
           <Sidebar.Header>
-            <span className="flex size-gs-10 shrink-0 items-center justify-center rounded-gs-sm bg-gs-surface-mist text-gs-sm font-gs-medium">
+            <span
+              style={{
+                display: "flex",
+                inlineSize: "var(--space-10)",
+                blockSize: "var(--space-10)",
+                flexShrink: 0,
+                alignItems: "center",
+                justifyContent: "center",
+                borderRadius: "var(--radius-sm)",
+                background: "var(--color-surface-mist)",
+                fontSize: "var(--font-size-sm)",
+                fontWeight: "var(--font-weight-medium)",
+              }}
+            >
               V
             </span>
           </Sidebar.Header>
@@ -72,14 +85,49 @@ export const Composition = {
             </Sidebar.Menu>
           </Sidebar.Footer>
         </Sidebar>
-        <main className="relative flex min-h-full min-w-gs-0 flex-1 flex-col bg-gs-surface">
-          <header className="flex h-gs-14 items-center gap-gs-2 border-b border-gs-border-default px-gs-4">
+        <main
+          style={{
+            position: "relative",
+            display: "flex",
+            minInlineSize: "var(--space-0)",
+            minBlockSize: "100%",
+            flex: 1,
+            flexDirection: "column",
+            background: "var(--color-surface)",
+          }}
+        >
+          <header
+            style={{
+              display: "flex",
+              blockSize: "calc(var(--space-12) + var(--space-2))",
+              alignItems: "center",
+              gap: "var(--space-2)",
+              paddingInline: "var(--space-4)",
+              borderBlockEnd:
+                "var(--control-border-width) solid var(--color-border-default)",
+            }}
+          >
             <Sidebar.Trigger />
-            <span className="text-gs-sm font-gs-medium">Overview</span>
+            <span
+              style={{
+                fontSize: "var(--font-size-sm)",
+                fontWeight: "var(--font-weight-medium)",
+              }}
+            >
+              Overview
+            </span>
           </header>
           <pre
             tabIndex={0}
-            className="m-gs-0 overflow-auto p-gs-6 font-mono text-gs-xs leading-relaxed text-gs-text-secondary"
+            style={{
+              margin: "var(--space-0)",
+              overflow: "auto",
+              padding: "var(--space-6)",
+              color: "var(--color-text-secondary)",
+              fontFamily: "var(--font-family-mono)",
+              fontSize: "var(--font-size-xs)",
+              lineHeight: "var(--line-height-relaxed)",
+            }}
           >
             {[
               "Sidebar.Provider",

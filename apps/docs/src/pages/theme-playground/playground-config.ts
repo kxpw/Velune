@@ -1,4 +1,3 @@
-import { Moon, ShieldCheck, Sun } from "lucide-react";
 import {
   generateTheme,
   themeTokens,
@@ -7,8 +6,7 @@ import {
   type ThemeMood,
 } from "velune/react";
 
-export type PlaygroundMode = "light" | "dark" | "highContrast";
-export type PreviewView = "components" | "dashboard" | "forms";
+export type ActiveTheme = "light" | "dark";
 export type RadiusPreset = "sharp" | "balanced" | "soft" | "round";
 export type FontPreset = "sans" | "serif" | "system";
 
@@ -17,8 +15,6 @@ export type PlaygroundConfig = {
   mood: ThemeMood;
   base: ThemeBase;
   contrastRatio: ThemeContrastLevel;
-  mode: PlaygroundMode;
-  preview: PreviewView;
   radius: RadiusPreset;
   font: FontPreset;
 };
@@ -30,71 +26,9 @@ export const DEFAULT_CONFIG: PlaygroundConfig = {
   mood: "porcelain",
   base: "porcelain",
   contrastRatio: "AA",
-  mode: "light",
-  preview: "components",
   radius: "balanced",
   font: "sans",
 };
-
-export type ThemeHistory = {
-  config: PlaygroundConfig;
-  past: PlaygroundConfig[];
-  future: PlaygroundConfig[];
-};
-
-export type ThemeHistoryAction =
-  | { type: "update"; patch: Partial<PlaygroundConfig> }
-  | { type: "undo" }
-  | { type: "redo" }
-  | { type: "reset" };
-
-function configsEqual(left: PlaygroundConfig, right: PlaygroundConfig): boolean {
-  return (
-    left.brandColor === right.brandColor &&
-    left.mood === right.mood &&
-    left.base === right.base &&
-    left.contrastRatio === right.contrastRatio &&
-    left.mode === right.mode &&
-    left.preview === right.preview &&
-    left.radius === right.radius &&
-    left.font === right.font
-  );
-}
-
-export function historyReducer(
-  state: ThemeHistory,
-  action: ThemeHistoryAction,
-): ThemeHistory {
-  if (action.type === "undo") {
-    const previous = state.past.at(-1);
-    if (!previous) return state;
-    return {
-      config: previous,
-      past: state.past.slice(0, -1),
-      future: [state.config, ...state.future],
-    };
-  }
-
-  if (action.type === "redo") {
-    const next = state.future[0];
-    if (!next) return state;
-    return {
-      config: next,
-      past: [...state.past.slice(-29), state.config],
-      future: state.future.slice(1),
-    };
-  }
-
-  const next =
-    action.type === "reset" ? DEFAULT_CONFIG : { ...state.config, ...action.patch };
-  if (configsEqual(state.config, next)) return state;
-
-  return {
-    config: next,
-    past: [...state.past.slice(-29), state.config],
-    future: [],
-  };
-}
 
 export const brandPresets = [
   { value: "#96683f", label: "Clay" },
@@ -126,8 +60,8 @@ export const baseOptions: Array<{
     value: "porcelain",
     label: "Porcelain",
     caption: "Warm paper",
-    light: "#F7F2E8",
-    dark: "#1C1915",
+    light: "#FCFAF6",
+    dark: "#191714",
   },
   {
     value: "neutral",
@@ -183,41 +117,45 @@ export const fontOptions: Array<{
 export const fontTokens: Record<FontPreset, string> = {
   sans: "'Inter', 'Noto Sans SC', system-ui, sans-serif",
   serif: "'Source Serif 4', 'Noto Serif SC', Georgia, serif",
-  system: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+  system:
+    "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
 };
 
 export const radiusTokens: Record<RadiusPreset, Record<string, string>> = {
   sharp: {
     "--radius-xs": "2px",
     "--radius-sm": "5px",
+    "--radius-md": "5px",
     "--radius-lg": "8px",
+    "--radius-xl": "8px",
   },
   balanced: {
     "--radius-xs": "6px",
     "--radius-sm": "10px",
+    "--radius-md": "10px",
     "--radius-lg": "16px",
+    "--radius-xl": "16px",
   },
   soft: {
     "--radius-xs": "8px",
     "--radius-sm": "16px",
+    "--radius-md": "16px",
     "--radius-lg": "24px",
+    "--radius-xl": "24px",
   },
   round: {
     "--radius-xs": "12px",
     "--radius-sm": "22px",
+    "--radius-md": "22px",
     "--radius-lg": "30px",
+    "--radius-xl": "30px",
   },
 };
 
 export function previewComponentTokens(
-  mode: PlaygroundMode,
+  theme: ActiveTheme,
 ): Record<string, string> {
-  const overrides =
-    mode === "dark"
-      ? themeTokens.componentDark
-      : mode === "highContrast"
-        ? themeTokens.componentHighContrast
-        : {};
+  const overrides = theme === "dark" ? themeTokens.componentDark : {};
 
   // Component aliases are normally declared on :root. Re-declaring the
   // complete contract on the preview root makes every component resolve
@@ -231,11 +169,9 @@ export function previewComponentTokens(
 
 export function previewSurfaceTokens(
   generatedTheme: GeneratedTheme,
-  mode: PlaygroundMode,
+  theme: ActiveTheme,
 ): Record<string, string> {
-  if (mode === "highContrast") return {};
-
-  const surfaces = generatedTheme.cssVars[mode];
+  const surfaces = generatedTheme.cssVars[theme];
   const tint = (name: string, amount: number) =>
     `color-mix(in oklab, ${surfaces[name]} ${100 - amount}%, var(--color-primary) ${amount}%)`;
 
@@ -247,23 +183,6 @@ export function previewSurfaceTokens(
     "--color-surface-raised": tint("--color-surface-raised", 4),
   };
 }
-
-export const previewModes = [
-  { value: "light", label: "Light", shortLabel: "Light", icon: Sun },
-  { value: "dark", label: "Dark", shortLabel: "Dark", icon: Moon },
-  {
-    value: "highContrast",
-    label: "High contrast",
-    shortLabel: "Contrast",
-    icon: ShieldCheck,
-  },
-] as const;
-
-export const previewViews: Array<{ value: PreviewView; label: string }> = [
-  { value: "components", label: "Components" },
-  { value: "dashboard", label: "Dashboard" },
-  { value: "forms", label: "Forms" },
-];
 
 const isOneOf = <T extends string>(
   value: string | null,
@@ -281,8 +200,6 @@ export function readInitialConfig(): PlaygroundConfig {
   const mood = params.get("mood");
   const base = params.get("base");
   const contrast = params.get("contrast");
-  const mode = params.get("mode");
-  const preview = params.get("preview");
   const radius = params.get("radius");
   const font = params.get("font");
   const normalizedBrand = brand
@@ -295,21 +212,21 @@ export function readInitialConfig(): PlaygroundConfig {
     brandColor: isValidHex(normalizedBrand)
       ? normalizedBrand
       : DEFAULT_CONFIG.brandColor,
-    mood: isOneOf(mood, moodOptions.map((option) => option.value))
+    mood: isOneOf(
+      mood,
+      moodOptions.map((option) => option.value),
+    )
       ? mood
       : DEFAULT_CONFIG.mood,
-    base: isOneOf(base, baseOptions.map((option) => option.value))
+    base: isOneOf(
+      base,
+      baseOptions.map((option) => option.value),
+    )
       ? base
       : DEFAULT_CONFIG.base,
     contrastRatio: isOneOf(contrast, ["AA", "AAA"])
       ? contrast
       : DEFAULT_CONFIG.contrastRatio,
-    mode: isOneOf(mode, ["light", "dark", "highContrast"])
-      ? mode
-      : DEFAULT_CONFIG.mode,
-    preview: isOneOf(preview, ["components", "dashboard", "forms"])
-      ? preview
-      : DEFAULT_CONFIG.preview,
     radius: isOneOf(radius, ["sharp", "balanced", "soft", "round"])
       ? radius
       : DEFAULT_CONFIG.radius,
@@ -332,26 +249,13 @@ export function serializeCustomTokens(tokens: Record<string, string>): string {
     .join("\n");
 }
 
-export function buildConfigCode(config: PlaygroundConfig): string {
-  const tokens = customTokens(config);
-  const modeProps =
-    config.mode === "highContrast"
-      ? 'theme="light"\n      highContrast'
-      : `theme="${config.mode}"`;
+export function buildConfigCode(): string {
   return `import { ThemeProvider } from "velune/react";
-
-const customTokens = ${JSON.stringify(tokens, null, 2)};
+import "./velune-theme.css";
 
 export function AppTheme({ children }) {
   return (
-    <ThemeProvider
-      ${modeProps}
-      brandColor="${config.brandColor}"
-      mood="${config.mood}"
-      base="${config.base}"
-      contrastRatio="${config.contrastRatio}"
-      customTokens={customTokens}
-    >
+    <ThemeProvider theme="system">
       {children}
     </ThemeProvider>
   );

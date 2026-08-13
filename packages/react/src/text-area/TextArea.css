@@ -1,0 +1,190 @@
+@layer components {
+  .gs-textarea-shell {
+    display: inline-grid;
+    max-inline-size: 100%;
+    gap: var(--space-2);
+    padding-block: var(--gs-textarea-pad-y);
+    padding-inline: var(--gs-textarea-pad-x);
+    color: var(--color-text-primary);
+    font-size: var(--gs-textarea-font);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--gs-textarea-leading);
+  }
+
+  .gs-textarea-size-sm,
+  .gs-textarea-shell[data-size="sm"] {
+    --gs-textarea-pad-y: var(--input-padding-y-sm);
+    --gs-textarea-pad-x: var(--space-2);
+    --gs-textarea-font: var(--font-size-xs);
+    --gs-textarea-leading: var(--line-height-caption);
+  }
+
+  .gs-textarea-size-md,
+  .gs-textarea-shell[data-size="md"] {
+    --gs-textarea-pad-y: var(--space-2);
+    --gs-textarea-pad-x: var(--space-3);
+    --gs-textarea-font: var(--font-size-sm);
+    --gs-textarea-leading: var(--line-height-small);
+  }
+
+  .gs-textarea-size-lg,
+  .gs-textarea-shell[data-size="lg"] {
+    --gs-textarea-pad-y: var(--input-padding-y-lg);
+    --gs-textarea-pad-x: var(--space-4);
+    --gs-textarea-font: var(--font-size-md);
+    --gs-textarea-leading: var(--line-height-body);
+  }
+
+  .gs-textarea-full-width,
+  .gs-textarea-shell[data-full-width="true"] {
+    display: grid;
+    inline-size: 100%;
+  }
+
+  .gs-textarea-enabled:not(
+      .gs-textarea-invalid,
+      .gs-textarea-readonly
+    ):hover:not(:focus-within) {
+    border-color: var(--color-border-focus);
+    background-color: var(--color-action-hover);
+  }
+
+  .gs-textarea-shell:has(.gs-textarea:focus-visible) {
+    box-shadow: 0 0 0 var(--focus-ring-width) var(--color-focus-ring);
+  }
+
+  .gs-textarea-invalid:has(.gs-textarea:focus-visible) {
+    box-shadow: 0 0 0 var(--focus-ring-width) var(--focus-ring-invalid);
+  }
+
+  .gs-textarea-disabled,
+  .gs-textarea-shell[data-disabled="true"] {
+    border-color: var(--color-border-decorative);
+    background-color: var(--color-surface-mist);
+    box-shadow: var(--shadow-level-0);
+    cursor: not-allowed;
+    opacity: var(--state-disabled-opacity);
+  }
+
+  .gs-textarea-readonly,
+  .gs-textarea-shell[data-readonly="true"] {
+    border-color: var(--color-border-decorative);
+    background-color: var(--color-surface-mist);
+    box-shadow: var(--shadow-level-0);
+    cursor: default;
+  }
+
+  .gs-textarea {
+    display: block;
+    inline-size: 100%;
+    min-inline-size: var(--space-20);
+    min-block-size: calc(
+      var(--gs-textarea-leading) * var(--gs-textarea-min-rows)
+    );
+    box-sizing: border-box;
+    margin: var(--space-0);
+    padding: var(--space-0);
+    border: var(--space-0);
+    appearance: none;
+    background: transparent;
+    caret-color: var(--color-border-focus);
+    color: inherit;
+    font: inherit;
+    line-height: inherit;
+    outline: none;
+    overflow-wrap: anywhere;
+  }
+
+  .gs-textarea::placeholder {
+    color: var(--color-text-secondary);
+    opacity: 1;
+  }
+
+  .gs-textarea::selection {
+    background-color: var(--input-selection);
+    color: var(--color-text-primary);
+  }
+
+  .gs-textarea:disabled {
+    cursor: not-allowed;
+    resize: none;
+    -webkit-text-fill-color: currentcolor;
+  }
+
+  .gs-textarea:read-only {
+    cursor: default;
+  }
+
+  .gs-textarea-resize-none,
+  .gs-textarea[data-resize="none"] {
+    resize: none;
+  }
+
+  .gs-textarea-resize-vertical,
+  .gs-textarea[data-resize="vertical"] {
+    resize: vertical;
+  }
+
+  .gs-textarea-resize-horizontal,
+  .gs-textarea[data-resize="horizontal"] {
+    resize: horizontal;
+  }
+
+  .gs-textarea-resize-both,
+  .gs-textarea[data-resize="both"] {
+    resize: both;
+  }
+
+  .gs-textarea-autosize,
+  .gs-textarea[data-autosize="true"] {
+    max-block-size: calc(
+      var(--gs-textarea-leading) * var(--gs-textarea-max-rows)
+    );
+    overflow-y: auto;
+    resize: none;
+    field-sizing: content;
+  }
+
+  /* Prevent iOS from zooming the viewport when compact fields receive focus. */
+  @media (width < 40rem) {
+    .gs-textarea-shell {
+      --gs-textarea-font: var(--font-size-md);
+    }
+  }
+
+  .gs-textarea-footer {
+    display: flex;
+    min-block-size: var(--space-3);
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-2);
+  }
+
+  .gs-textarea-count {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-xs);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--line-height-caption);
+    user-select: none;
+  }
+
+  .gs-textarea-count[data-over="true"] {
+    color: var(--color-error);
+  }
+
+  .gs-textarea-field-full-width {
+    display: grid;
+    inline-size: 100%;
+  }
+
+  @media (forced-colors: active) {
+    .gs-textarea:focus-visible {
+      outline: var(--control-border-width) solid Highlight;
+      outline-offset: var(--space-0);
+    }
+
+    .gs-textarea:disabled {
+      color: GrayText;
+    }
+  }
+}

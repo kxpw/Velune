@@ -5,40 +5,38 @@ import type {
   HTMLAttributes,
   ReactNode,
 } from "react";
-import { createElement, forwardRef, useEffect } from "react";
+import { createElement, forwardRef, useEffect, useRef } from "react";
 import { clsx } from "clsx";
 import { CloseIcon } from "./icons";
 import { useDialogSlotFlag } from "./dialog";
-import { isDev } from "./is-dev";
 import type { PolymorphicComponent } from "./polymorphic";
-import { useLatestRef } from "./use-latest-ref";
 
-/**
- * Dev-only warning for an open dialog surface with no accessible name.
- * Title slots register through an effect one commit after first render, so
- * the check is deferred a tick until registration has settled.
- */
 export function useDialogSurfaceNameWarning(
   component: string,
   hasName: boolean,
 ): void {
-  const hasNameRef = useLatestRef(hasName);
+  const hasNameRef = useRef(hasName);
+  hasNameRef.current = hasName;
 
   useEffect(() => {
-    if (!isDev) {
+    if (
+      typeof process !== "undefined" &&
+      process.env.NODE_ENV === "production"
+    ) {
       return;
     }
+
     const timer = setTimeout(() => {
-      if (hasNameRef.current) {
-        return;
+      if (!hasNameRef.current) {
+        console.warn(
+          `[velune] ${component}: this dialog has no accessible name. ` +
+            `Add a Title part, or pass \`aria-label\`/\`aria-labelledby\`.`,
+        );
       }
-      console.warn(
-        `[velune] ${component}: this dialog has no accessible name. ` +
-          `Add a Title part, or pass \`aria-label\`/\`aria-labelledby\`.`,
-      );
     }, 0);
+
     return () => clearTimeout(timer);
-  }, [component, hasNameRef]);
+  }, [component, hasName]);
 }
 
 export type DialogSurfaceClasses = {

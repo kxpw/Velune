@@ -71,7 +71,7 @@ type ListContextValue = {
 
 const ListContext = createContext<ListContextValue>({
   size: "md",
-  hoverable: true,
+  hoverable: false,
   divided: true,
 });
 
@@ -79,10 +79,11 @@ function ListImpl(
   {
     size = "md",
     divided = true,
-    hoverable = true,
+    hoverable = false,
     loading = false,
     loadingLabel = "Loading…",
     emptyLabel = "No items",
+    "aria-busy": ariaBusy,
     className,
     children,
     ...props
@@ -113,6 +114,7 @@ function ListImpl(
         data-hoverable={hoverable ? "true" : undefined}
         data-loading={isLoading ? "true" : undefined}
         data-empty={isEmpty ? "true" : undefined}
+        aria-busy={isLoading || ariaBusy || undefined}
       >
         {isLoading ? (
           <li
@@ -173,6 +175,7 @@ function ListItemImpl(
   const { size, hoverable, divided } = useContext(ListContext);
   const hasInteraction = !!(interactive ?? onClick);
   const isInteractive = hasInteraction && !disabled;
+  const hasHoverFeedback = hoverable || hasInteraction;
 
   const handleActionKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     onKeyDown?.(event as unknown as KeyboardEvent<HTMLLIElement>);
@@ -195,15 +198,16 @@ function ListItemImpl(
         listItemClasses({
           size,
           divided,
-          hoverable,
+          hoverable: hasHoverFeedback,
           interactive: hasInteraction,
           disabled,
         }),
         className,
       )}
       data-size={size}
-      data-interactive={isInteractive ? "true" : undefined}
-      data-hoverable={hoverable ? "true" : undefined}
+      data-divided={divided ? "true" : undefined}
+      data-interactive={hasInteraction ? "true" : undefined}
+      data-hoverable={hasHoverFeedback ? "true" : undefined}
       data-disabled={disabled ? "true" : undefined}
       // Keep listitem semantics on the <li>. Actionable affordances live on an
       // inner control so the parent <ul> is not broken for assistive tech.
@@ -223,6 +227,8 @@ function ListItemImpl(
           tabIndex={disabled ? -1 : (tabIndex ?? 0)}
           aria-disabled={disabled || ariaDisabled ? true : undefined}
           className={listItemActionClasses({ size, disabled })}
+          data-size={size}
+          data-disabled={disabled ? "true" : undefined}
           onClick={
             isInteractive
               ? (onClick as unknown as MouseEventHandler<HTMLDivElement>)

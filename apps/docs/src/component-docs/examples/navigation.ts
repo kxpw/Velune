@@ -1,6 +1,21 @@
 import type { ExampleSpec } from "./types";
 
 export const navigationExampleSpecs: Record<string, ExampleSpec[]> = {
+  link: [
+    {
+      id: "variants",
+      title: "Link variants",
+      description:
+        "Use semantic anchors for navigation and mark links that open a new context.",
+      body: `<Link href="/docs/getting-started">Get started</Link>
+<Link href="/components" variant="muted" underline="always">
+  Browse components
+</Link>
+<Link href="https://github.com/kxpw/Velune" external>
+  View on GitHub
+</Link>`,
+    },
+  ],
   sidebar: [
     {
       id: "composition",
@@ -170,6 +185,7 @@ export const navigationExampleSpecs: Record<string, ExampleSpec[]> = {
     <Tabs.Trigger value="activity">Activity</Tabs.Trigger>
   </Tabs.List>
   <Tabs.Content value="overview">Project overview</Tabs.Content>
+  <Tabs.Content value="activity">Recent project activity</Tabs.Content>
 </Tabs>`,
     },
     {

@@ -1,0 +1,32 @@
+@layer components {
+  .gs-floating-panel-transition {
+    visibility: hidden;
+    opacity: 0;
+    scale: 0.98;
+    translate: var(--gs-float-from, 0 calc(var(--space-1) * -1));
+    transition-property: opacity, scale, translate;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--easing-enter);
+  }
+
+  .gs-floating-panel-transition[data-ready="true"] {
+    visibility: visible;
+    opacity: 1;
+    scale: 1;
+    translate: var(--space-0) var(--space-0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gs-floating-panel-transition {
+      scale: 1;
+      translate: none;
+      transition: none;
+    }
+  }
+
+  [data-reduced-motion="true"] .gs-floating-panel-transition {
+    scale: 1;
+    translate: none;
+    transition: none;
+  }
+}

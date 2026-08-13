@@ -59,13 +59,13 @@ export type RecipeVariantProps<T> =
  *
  * ```ts
  * const alertClasses = createRecipe({
- *   base: "gs-alert flex",
+ *   base: "gs-alert",
  *   variants: {
- *     tone: { info: "border-gs-info", error: "border-gs-error" },
+ *     tone: { info: "gs-alert-tone-info", error: "gs-alert-tone-error" },
  *   },
  *   defaultVariants: { tone: "info" },
  * });
- * alertClasses({ tone: "error" }); // "gs-alert flex border-gs-error"
+ * alertClasses({ tone: "error" }); // "gs-alert gs-alert-tone-error"
  * ```
  */
 export function createRecipe<V extends RecipeVariantsShape>(

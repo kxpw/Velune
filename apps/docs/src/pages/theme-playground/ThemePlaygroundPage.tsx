@@ -1,82 +1,52 @@
 import {
+  lazy,
+  Suspense,
   useEffect,
   useMemo,
-  useReducer,
   useState,
   type CSSProperties,
 } from "react";
-import { Box, Tabs, generateTheme, getThemeCss } from "velune/react";
-import { ExportDialog } from "./ExportDialog";
+import { Code2 } from "lucide-react";
+import {
+  Box,
+  Button,
+  Flex,
+  Spinner,
+  Text,
+  generateTheme,
+  getThemeCss,
+} from "velune/react";
+import { usePortalTheme } from "../../theme-context";
 import { ThemeControls } from "./ThemeControls";
 import { ThemePreview } from "./ThemePreview";
 import {
   buildConfigCode,
   copyText,
   customTokens,
-  historyReducer,
   previewComponentTokens,
   previewSurfaceTokens,
   readInitialConfig,
   serializeCustomTokens,
   type PlaygroundConfig,
-  type PreviewView,
-  type ThemeHistory,
 } from "./playground-config";
 
+const LazyExportDialog = lazy(() =>
+  import("./ExportDialog").then(({ ExportDialog }) => ({
+    default: ExportDialog,
+  })),
+);
+
 export function ThemePlaygroundPage() {
-  const [{ config, past, future }, dispatch] = useReducer(
-    historyReducer,
-    undefined,
-    (): ThemeHistory => ({
-      config: readInitialConfig(),
-      past: [],
-      future: [],
-    }),
-  );
+  const { theme } = usePortalTheme();
+  const [config, setConfig] = useState(readInitialConfig);
   const [exportOpen, setExportOpen] = useState(false);
-  const [copiedTarget, setCopiedTarget] = useState<
-    "css" | "react" | "link" | null
-  >(null);
+  const [copiedTarget, setCopiedTarget] = useState<"css" | "react" | null>(
+    null,
+  );
 
   const updateConfig = (patch: Partial<PlaygroundConfig>) => {
-    dispatch({ type: "update", patch });
+    setConfig((current) => ({ ...current, ...patch }));
   };
-
-  const undo = () => dispatch({ type: "undo" });
-  const redo = () => dispatch({ type: "redo" });
-  const reset = () => dispatch({ type: "reset" });
-
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      const meta = event.metaKey || event.ctrlKey;
-      if (!meta || event.altKey) return;
-      const target = event.target as HTMLElement | null;
-      if (
-        target?.closest(
-          "input, textarea, select, [contenteditable=true], [role='textbox']",
-        )
-      ) {
-        return;
-      }
-      const key = event.key.toLowerCase();
-      if (key === "z" && event.shiftKey) {
-        event.preventDefault();
-        redo();
-        return;
-      }
-      if (key === "y") {
-        event.preventDefault();
-        redo();
-        return;
-      }
-      if (key === "z") {
-        event.preventDefault();
-        undo();
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
 
   const generatedTheme = useMemo(() => {
     try {
@@ -97,18 +67,16 @@ export function ThemePlaygroundPage() {
     if (!generatedTheme) return undefined;
     return {
       ...generatedTheme.tokens,
-      ...generatedTheme.cssVars[config.mode],
-      ...previewSurfaceTokens(generatedTheme, config.mode),
-      ...previewComponentTokens(config.mode),
+      ...generatedTheme.cssVars[theme],
+      ...previewSurfaceTokens(generatedTheme, theme),
+      ...previewComponentTokens(theme),
       ...tokens,
     } as CSSProperties;
-  }, [config.mode, generatedTheme, tokens]);
+  }, [generatedTheme, theme, tokens]);
 
   const themeCss = useMemo(() => {
     if (!generatedTheme) return "";
-    return `@import "velune/react/theme/tokens.css";
-@import "velune/react/theme/base.css";
-@import "velune/react/tailwind.css";
+    return `@import "velune/react/theme.css";
 
 ${getThemeCss(generatedTheme)}
 
@@ -117,7 +85,7 @@ ${serializeCustomTokens(tokens)}
 }`;
   }, [generatedTheme, tokens]);
 
-  const configCode = useMemo(() => buildConfigCode(config), [config]);
+  const configCode = useMemo(() => buildConfigCode(), []);
 
   useEffect(() => {
     const params = new URLSearchParams();
@@ -125,14 +93,16 @@ ${serializeCustomTokens(tokens)}
     params.set("mood", config.mood);
     params.set("base", config.base);
     params.set("contrast", config.contrastRatio);
-    params.set("mode", config.mode);
-    params.set("preview", config.preview);
     params.set("radius", config.radius);
     params.set("font", config.font);
-    window.history.replaceState(null, "", `${window.location.pathname}?${params}`);
+    window.history.replaceState(
+      null,
+      "",
+      `${window.location.pathname}?${params}`,
+    );
   }, [config]);
 
-  const markCopied = (target: "css" | "react" | "link") => {
+  const markCopied = (target: "css" | "react") => {
     setCopiedTarget(target);
     window.setTimeout(() => setCopiedTarget(null), 1600);
   };
@@ -143,15 +113,11 @@ ${serializeCustomTokens(tokens)}
     });
   };
 
-  const share = () => {
-    void copyText(window.location.href).then((success) => {
-      if (success) markCopied("link");
-    });
-  };
-
   const downloadCss = () => {
     if (!themeCss) return;
-    const href = URL.createObjectURL(new Blob([themeCss], { type: "text/css" }));
+    const href = URL.createObjectURL(
+      new Blob([themeCss], { type: "text/css" }),
+    );
     const anchor = document.createElement("a");
     anchor.href = href;
     anchor.download = "velune-theme.css";
@@ -162,58 +128,66 @@ ${serializeCustomTokens(tokens)}
   return (
     <Box
       data-testid="theme-playground"
-      className="flex h-full min-h-gs-0 flex-col overflow-hidden bg-gs-canvas"
+      className="flex h-full min-h-gs-0 flex-col overflow-y-auto bg-gs-canvas"
     >
-      <Tabs
-        value={config.preview}
-        onValueChange={(preview) =>
-          updateConfig({ preview: preview as PreviewView })
-        }
-        variant="underline"
-        className="flex min-h-gs-0 flex-1 flex-col !gap-gs-0"
+      <Flex
+        align="center"
+        justify="between"
+        gap="3"
+        className="border-b border-gs-border-default px-gs-4 py-gs-4 md:hidden"
       >
-        <Box className="mx-auto flex min-h-gs-0 w-full max-w-[1680px] flex-1 flex-col gap-gs-3 overflow-hidden p-gs-3 sm:p-gs-4 lg:flex-row lg:gap-gs-4 lg:p-gs-5">
-          <Box className="flex max-h-[min(70dvh,560px)] w-full shrink-0 flex-col overflow-hidden rounded-gs-sm border border-gs-border-default bg-gs-surface lg:max-h-none lg:h-auto lg:min-h-gs-0 lg:w-[300px] lg:self-stretch">
-            <ThemeControls
-              config={config}
-              updateConfig={updateConfig}
-              canUndo={past.length > 0}
-              canRedo={future.length > 0}
-              canExport={Boolean(themeCss)}
-              copiedLink={copiedTarget === "link"}
-              onUndo={undo}
-              onRedo={redo}
-              onReset={reset}
-              onShare={share}
-              onExport={() => setExportOpen(true)}
-            />
-          </Box>
-          <Box className="flex min-h-[min(64dvh,640px)] min-w-gs-0 flex-1 flex-col overflow-hidden rounded-gs-sm border border-gs-border-default bg-gs-surface lg:min-h-gs-0">
-            <ThemePreview
-              config={config}
-              generatedTheme={generatedTheme}
-              previewStyle={previewStyle}
-              updateConfig={updateConfig}
-            />
-          </Box>
-        </Box>
-      </Tabs>
+        <Text as="h1" size="md" weight="medium">
+          Theme Studio
+        </Text>
+        <Button
+          type="button"
+          size="sm"
+          disabled={!themeCss}
+          onClick={() => setExportOpen(true)}
+        >
+          <Button.Leading>
+            <Code2 size={15} aria-hidden="true" />
+          </Button.Leading>
+          Export
+        </Button>
+      </Flex>
+      <Box className="theme-playground-workspace mx-auto grid min-h-gs-0 w-full max-w-[1680px] flex-none md:flex-1 md:grid-cols-[240px_minmax(0,1fr)]">
+        <ThemeControls
+          config={config}
+          updateConfig={updateConfig}
+          canExport={Boolean(themeCss)}
+          onExport={() => setExportOpen(true)}
+        />
+        <ThemePreview
+          config={config}
+          generatedTheme={generatedTheme}
+          previewStyle={previewStyle}
+        />
+      </Box>
 
-      <ExportDialog
-        open={exportOpen}
-        onOpenChange={setExportOpen}
-        css={themeCss}
-        configCode={configCode}
-        copiedTarget={
-          copiedTarget === "css" || copiedTarget === "react"
-            ? copiedTarget
-            : null
-        }
-        onCopy={handleCopy}
-        onDownload={downloadCss}
-        mode={config.mode}
-        previewStyle={previewStyle}
-      />
+      {exportOpen ? (
+        <Suspense
+          fallback={
+            <Box
+              role="status"
+              className="fixed inset-gs-0 z-50 grid place-items-center bg-[color-mix(in_oklab,var(--color-canvas)_72%,transparent)]"
+            >
+              <Spinner label="Loading export options" />
+            </Box>
+          }
+        >
+          <LazyExportDialog
+            open={exportOpen}
+            onOpenChange={setExportOpen}
+            css={themeCss}
+            configCode={configCode}
+            copiedTarget={copiedTarget}
+            onCopy={handleCopy}
+            onDownload={downloadCss}
+            previewStyle={previewStyle}
+          />
+        </Suspense>
+      ) : null}
     </Box>
   );
 }

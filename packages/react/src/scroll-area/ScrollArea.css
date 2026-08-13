@@ -1,0 +1,35 @@
+@layer components {
+  .gs-scroll-area {
+    position: relative;
+    min-inline-size: var(--space-0);
+    overscroll-behavior: contain;
+    scrollbar-color: var(--color-border-default) transparent;
+    scrollbar-width: thin;
+  }
+
+  .gs-scroll-area:focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-focus-ring);
+    outline-offset: var(--space-1);
+  }
+
+  .gs-scroll-area[data-orientation="vertical"],
+  .gs-scroll-area-orientation-vertical {
+    overflow: hidden auto;
+  }
+
+  .gs-scroll-area[data-orientation="horizontal"],
+  .gs-scroll-area-orientation-horizontal {
+    overflow: auto hidden;
+  }
+
+  .gs-scroll-area[data-orientation="both"],
+  .gs-scroll-area-orientation-both {
+    overflow: auto;
+  }
+
+  @media (forced-colors: active) {
+    .gs-scroll-area:focus-visible {
+      outline-color: Highlight;
+    }
+  }
+}

@@ -70,6 +70,7 @@ type SurfacePalette = {
   textDisabled: string;
   borderDefault: string;
   borderStrong: string;
+  borderDecorative?: string;
 };
 
 type ThemeBasePalette = {
@@ -80,26 +81,27 @@ type ThemeBasePalette = {
 const BASE_PALETTES: Record<ThemeBase, ThemeBasePalette> = {
   porcelain: {
     light: {
-      canvas: "#F7F2E8",
-      surface: "#FDFBF6",
-      surfaceRaised: "#FDFBF6",
-      surfaceMist: "#EEE6D6",
-      textPrimary: "#3A342B",
-      textSecondary: "#6E6556",
-      textDisabled: "#8C8272",
-      borderDefault: "#EEE6D6",
-      borderStrong: "#8C8272",
+      canvas: "#FDFAF5",
+      surface: "#FEFCF9",
+      surfaceRaised: "#FEFCF9",
+      surfaceMist: "#F7F3EC",
+      textPrimary: "#1D1C1A",
+      textSecondary: "#6D6A67",
+      textDisabled: "#918878",
+      borderDefault: "#EEE8DE",
+      borderStrong: "#918878",
+      borderDecorative: "#F9F6F0",
     },
     dark: {
-      canvas: "#1C1915",
-      surface: "#242019",
-      surfaceRaised: "#2B261E",
-      surfaceMist: "#352F25",
-      textPrimary: "#EFE9DC",
-      textSecondary: "#AFA491",
-      textDisabled: "#7C7260",
-      borderDefault: "#3E382C",
-      borderStrong: "#8C8272",
+      canvas: "#191714",
+      surface: "#2F2C27",
+      surfaceRaised: "#49443D",
+      surfaceMist: "#49443D",
+      textPrimary: "#FCF7EE",
+      textSecondary: "#DDD5C8",
+      textDisabled: "#918878",
+      borderDefault: "#49443D",
+      borderStrong: "#918878",
     },
   },
   neutral: {
@@ -256,7 +258,7 @@ function lightSemantics(
     "--color-primary-strong": primaryStrong,
     "--color-primary-strong-hover": primaryStrongHover,
     "--color-primary-strong-active": primaryStrongActive,
-    "--color-info": "var(--color-border-strong)",
+    "--color-info": "oklch(57.1% 0.136 245.795deg)",
     "--color-focus-ring": `color-mix(in oklab, ${primary} 45%, transparent)`,
     "--color-canvas": palette.canvas,
     "--color-surface": palette.surface,
@@ -268,6 +270,8 @@ function lightSemantics(
     "--color-text-accent": primaryStrongHover,
     "--color-border-default": palette.borderDefault,
     "--color-border-strong": palette.borderStrong,
+    "--color-border-decorative":
+      palette.borderDecorative ?? palette.borderDefault,
     "--color-border-focus": primary,
     "--color-action-hover":
       "color-mix(in oklab, var(--color-primary) 8%, var(--color-surface))",
@@ -277,6 +281,7 @@ function lightSemantics(
       "linear-gradient(180deg, rgb(255 255 255 / 40%), rgb(255 255 255 / 0%))",
     "--surface-sheen": "inset 0 1px 0 rgb(255 255 255 / 70%)",
     "--color-on-primary": formatOklch(onPrimary),
+    "--color-on-danger": "oklch(100% 0 0deg)",
   };
 }
 
@@ -315,7 +320,7 @@ function darkSemantics(
     "--color-primary-strong": primary,
     "--color-primary-strong-hover": primaryHover,
     "--color-primary-strong-active": primaryActive,
-    "--color-info": "var(--color-border-strong)",
+    "--color-info": "oklch(72.5% 0.096 240deg)",
     "--color-focus-ring": `color-mix(in oklab, ${primary} 45%, transparent)`,
     "--color-canvas": palette.canvas,
     "--color-surface": palette.surface,
@@ -327,6 +332,8 @@ function darkSemantics(
     "--color-text-accent": primary,
     "--color-border-default": palette.borderDefault,
     "--color-border-strong": palette.borderStrong,
+    "--color-border-decorative":
+      palette.borderDecorative ?? palette.borderDefault,
     "--color-border-focus": primary,
     "--color-action-hover":
       "color-mix(in oklab, var(--color-primary) 16%, var(--color-surface))",
@@ -336,6 +343,7 @@ function darkSemantics(
       "linear-gradient(180deg, rgb(255 255 255 / 5%), rgb(255 255 255 / 0%))",
     "--surface-sheen": "inset 0 1px 0 rgb(255 255 255 / 8%)",
     "--color-on-primary": formatOklch(onPrimary),
+    "--color-on-danger": "oklch(100% 0 0deg)",
   };
 }
 
@@ -355,7 +363,7 @@ function highContrastSemantics(
     "--color-primary-strong": primary,
     "--color-primary-strong-hover": primaryHover,
     "--color-primary-strong-active": primaryHover,
-    "--color-info": "oklch(31% 0.012 79.65deg)",
+    "--color-info": "oklch(42% 0.13 245.795deg)",
     "--color-focus-ring": focus,
     "--color-canvas": "#FFFFFF",
     "--color-surface": "#FFFFFF",
@@ -367,6 +375,7 @@ function highContrastSemantics(
     "--color-text-accent": primary,
     "--color-border-default": "oklch(9% 0.008 79.65deg)",
     "--color-border-strong": "oklch(9% 0.008 79.65deg)",
+    "--color-border-decorative": "oklch(9% 0.008 79.65deg)",
     "--color-border-focus": focus,
     "--color-action-hover":
       "color-mix(in oklab, var(--color-primary) 10%, var(--color-surface))",
@@ -375,6 +384,7 @@ function highContrastSemantics(
     "--surface-highlight": "none",
     "--surface-sheen": "0 0 0 transparent",
     "--color-on-primary": "oklch(100% 0 0deg)",
+    "--color-on-danger": "oklch(100% 0 0deg)",
   };
 }
 

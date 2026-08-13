@@ -1,5 +1,4 @@
 import type { SVGAttributes } from "react";
-import { clsx } from "clsx";
 
 const iconBaseProps = {
   fill: "none",
@@ -16,13 +15,13 @@ export function ListboxChevronIcon({
     <svg
       {...iconBaseProps}
       {...props}
-      className={clsx("block size-full", className)}
+      className={className}
       viewBox="0 0 24 24"
     >
       <path
         d="M6 9L12 15L18 9"
         stroke="currentColor"
-        strokeWidth="2"
+        strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
@@ -39,13 +38,13 @@ export function ListboxCheckIcon({
     <svg
       {...iconBaseProps}
       {...props}
-      className={clsx("block size-full", className)}
+      className={className}
       viewBox="0 0 16 16"
     >
       <path
         d="M3.25 8.25L6.5 11.4L12.75 4.6"
         stroke="currentColor"
-        strokeWidth="2"
+        strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
       />

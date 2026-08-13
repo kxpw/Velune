@@ -7,7 +7,6 @@ import {
   Text,
   type ThemeContrastLevel,
 } from "velune/react";
-import { type PlaygroundMode } from "../playground-config";
 import { overlayThemeProps } from "./Scene";
 import { AppShellScene } from "./AppShellScene";
 import { OnboardingScene } from "./OnboardingScene";
@@ -27,14 +26,12 @@ const SCENE_SECTIONS = [
 
 export function ThemePlaygroundCatalog({
   contrast,
-  mode,
   previewStyle,
 }: {
   contrast: ThemeContrastLevel;
-  mode: PlaygroundMode;
   previewStyle: CSSProperties | undefined;
 }) {
-  const overlayProps = overlayThemeProps(mode, previewStyle);
+  const overlayProps = overlayThemeProps(previewStyle);
 
   return (
     <Stack gap="8" data-testid="theme-playground-catalog">

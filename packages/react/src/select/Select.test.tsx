@@ -9,6 +9,10 @@ import {
 } from "@testing-library/react";
 import { forwardRef, type ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import {
+  reactControlledModeWarnings,
+  silenceConsoleErrorMatching,
+} from "../test-utils/console-warnings";
 import { Select } from "./Select";
 import type { SelectOptionItem } from "./Select.options";
 import type { SelectMultipleProps, SelectSingleProps } from "./Select.types";
@@ -204,31 +208,38 @@ describe("Select", () => {
   });
 
   it("preserves the last controlled value when changing modes", () => {
-    const options = [
-      { value: "shanghai", label: "Shanghai" },
-      { value: "beijing", label: "Beijing" },
-    ];
-    const renderSelect = (controlled: boolean) => (
-      <form>
-        <TestSelect
-          name="city"
-          defaultValue="shanghai"
-          {...(controlled ? { value: "beijing" } : {})}
-          options={options}
-        />
-      </form>
+    const controlledModeError = silenceConsoleErrorMatching(
+      reactControlledModeWarnings,
     );
-    const { container, rerender } = render(renderSelect(true));
+    try {
+      const options = [
+        { value: "shanghai", label: "Shanghai" },
+        { value: "beijing", label: "Beijing" },
+      ];
+      const renderSelect = (controlled: boolean) => (
+        <form>
+          <TestSelect
+            name="city"
+            defaultValue="shanghai"
+            {...(controlled ? { value: "beijing" } : {})}
+            options={options}
+          />
+        </form>
+      );
+      const { container, rerender } = render(renderSelect(true));
 
-    rerender(renderSelect(false));
+      rerender(renderSelect(false));
 
-    const form = container.querySelector("form")!;
-    expect(new FormData(form).get("city")).toBe("beijing");
-    fireEvent.click(screen.getByRole("combobox"));
-    fireEvent.click(
-      document.querySelectorAll<HTMLElement>(".gs-select-option")[0]!,
-    );
-    expect(new FormData(form).get("city")).toBe("shanghai");
+      const form = container.querySelector("form")!;
+      expect(new FormData(form).get("city")).toBe("beijing");
+      fireEvent.click(screen.getByRole("combobox"));
+      fireEvent.click(
+        document.querySelectorAll<HTMLElement>(".gs-select-option")[0]!,
+      );
+      expect(new FormData(form).get("city")).toBe("shanghai");
+    } finally {
+      controlledModeError.mockRestore();
+    }
   });
 
   it("keeps its form reset subscription across name prop updates", () => {
@@ -326,7 +337,7 @@ describe("Select", () => {
     expect(document.querySelector(".gs-select-panel")).toBeNull();
   });
 
-  it("sizes the panel to content with trigger min width and no x-overflow scroll", () => {
+  it("uses the native panel and overflow style hooks", () => {
     render(
       <TestSelect
         options={[
@@ -344,10 +355,10 @@ describe("Select", () => {
     const listbox = document.querySelector<HTMLElement>(".gs-select-listbox");
     expect(panel).not.toBeNull();
     expect(listbox).not.toBeNull();
-    expect(panel!.style.minInlineSize).toBe("var(--gs-popover-trigger-width)");
-    expect(panel!.style.inlineSize).toBe("max-content");
-    expect(listbox!.className).toContain("overflow-x-hidden");
-    expect(listbox!.className).toContain("overflow-y-auto");
+    expect(panel!.classList).toContain("gs-listbox-panel");
+    expect(panel!.style.minInlineSize).toBe("");
+    expect(panel!.style.inlineSize).toBe("");
+    expect(listbox!.classList).toContain("gs-select-listbox-static");
   });
 
   it("uses valid generated ids for values containing spaces", () => {
@@ -422,14 +433,12 @@ describe("Select", () => {
 
     expect(
       Array.from(options).every((option) =>
-        option.classList.contains("font-gs-regular"),
+        option.classList.contains("gs-listbox-option"),
       ),
     ).toBe(true);
     expect(
-      Array.from(options).some((option) =>
-        option.classList.contains("data-[selected=true]:font-gs-medium"),
-      ),
-    ).toBe(false);
+      new Set(Array.from(options, (option) => option.className)).size,
+    ).toBe(1);
   });
 
   it("forwards compound slot attributes to the trigger, panel, and option", () => {
@@ -513,6 +522,26 @@ describe("Select", () => {
 
     fireEvent.click(screen.getByRole("combobox"));
     expect(onOpenChange).toHaveBeenLastCalledWith(false);
+    expect(document.querySelector(".gs-select-panel")).not.toBeNull();
+  });
+
+  it("preserves search focus and query when a controlled close is rejected", async () => {
+    render(
+      <TestSelect
+        open
+        searchable
+        onOpenChange={() => undefined}
+        options={[{ value: "ready", label: "Ready" }]}
+      />,
+    );
+    const search =
+      document.querySelector<HTMLInputElement>(".gs-select-search")!;
+    search.focus();
+    fireEvent.change(search, { target: { value: "rea" } });
+    fireEvent.keyDown(search, { key: "Escape" });
+
+    await waitFor(() => expect(document.activeElement).toBe(search));
+    expect(search.value).toBe("rea");
     expect(document.querySelector(".gs-select-panel")).not.toBeNull();
   });
 
@@ -610,6 +639,19 @@ describe("Select", () => {
     expect(document.querySelector(".gs-select-empty")?.textContent).toBe(
       "لا توجد نتائج",
     );
+  });
+
+  it("renders the search icon inside the search input shell", () => {
+    render(
+      <TestSelect searchable options={[{ value: "ready", label: "Ready" }]} />,
+    );
+    fireEvent.click(screen.getByRole("combobox"));
+
+    const region = document.querySelector(".gs-select-search-region");
+    const shell = region?.querySelector(":scope > .gs-select-search-bar");
+
+    expect(shell?.querySelector(".gs-select-search-leading")).toBeTruthy();
+    expect(shell?.querySelector('input[type="search"]')).toBeTruthy();
   });
 
   it("scrolls the active option into view as keyboard navigation moves it", () => {

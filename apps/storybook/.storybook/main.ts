@@ -1,5 +1,3 @@
-import tailwindcss from "@tailwindcss/vite";
-
 const rootDir = process
   .cwd()
   .replace(/\\/g, "/")
@@ -27,14 +25,11 @@ const config = {
     autodocs: true,
   },
   viteFinal(config: {
-    plugins?: unknown[];
     resolve?: { alias?: Record<string, string> };
     server?: { fs?: { allow?: string[] } };
     build?: { target?: string };
     optimizeDeps?: { esbuildOptions?: { target?: string } };
   }) {
-    config.plugins = [...(config.plugins ?? []), tailwindcss()];
-
     config.server = {
       ...config.server,
       fs: {

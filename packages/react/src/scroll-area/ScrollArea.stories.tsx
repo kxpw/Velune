@@ -11,11 +11,24 @@ export const Default = {
   render: () => (
     <ScrollArea
       maxHeight={160}
-      className="w-64 rounded-gs-sm border border-gs-border-default p-gs-3"
+      style={{
+        inlineSize: 256,
+        padding: "var(--space-3)",
+        border: "var(--control-border-width) solid var(--color-border-default)",
+        borderRadius: "var(--radius-sm)",
+      }}
       aria-label="Long content"
     >
       {Array.from({ length: 20 }, (_, index) => (
-        <p key={index} className="m-gs-0 py-gs-1 text-gs-sm text-gs-text">
+        <p
+          key={index}
+          style={{
+            margin: "var(--space-0)",
+            paddingBlock: "var(--space-1)",
+            color: "var(--color-text-primary)",
+            fontSize: "var(--font-size-sm)",
+          }}
+        >
           Scrollable row {index + 1}
         </p>
       ))}

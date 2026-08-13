@@ -21,15 +21,11 @@ import {
   createCompoundSlot,
   dispatchCompoundSlots,
 } from "../shared/compound-slot";
-import {
-  isTopEscapeLayer,
-  popEscapeLayer,
-  pushEscapeLayer,
-} from "../shared/overlay-stack";
 import { Portal } from "../shared/portal";
 import { Slot } from "../shared/slot";
 import type { Placement } from "../shared/position";
 import { useLatestRef } from "../shared/use-latest-ref";
+import { useDismissibleFloating } from "../shared/use-dismissible-floating";
 import {
   floatingLayerStyle,
   useFloatingPosition,
@@ -247,32 +243,16 @@ function TooltipImpl(
     };
   }, [open, setOpenRef, triggerRef]);
 
-  useEffect(() => {
-    if (!open) {
-      return;
-    }
-    const escapeLayer = pushEscapeLayer();
-    const onKeyDown = (event: globalThis.KeyboardEvent) => {
-      if (event.key === "Escape" && isTopEscapeLayer(escapeLayer)) {
-        if (event.defaultPrevented) {
-          return;
-        }
-        onEscapeKeyDownRef.current?.(event);
-        if (event.defaultPrevented) {
-          return;
-        }
-        event.preventDefault();
-        event.stopPropagation();
-        clearTimers();
-        setOpenRef.current(false);
-      }
-    };
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("keydown", onKeyDown);
-      popEscapeLayer(escapeLayer);
-    };
-  }, [onEscapeKeyDownRef, open, setOpenRef]);
+  useDismissibleFloating({
+    open,
+    closeOnOutsideClick: false,
+    closeOnEscape: true,
+    onEscapeKeyDown: (event) => onEscapeKeyDownRef.current?.(event),
+    onDismiss: () => {
+      clearTimers();
+      setOpenRef.current(false);
+    },
+  });
 
   const child = triggerElement;
   if (!isValidElement(child)) {

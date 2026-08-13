@@ -31,10 +31,10 @@ describe("generateTheme", () => {
     const theme = generateTheme({ brand: "#2F63B3" });
     expect(theme.mood).toBe("porcelain");
     expect(theme.base).toBe("porcelain");
-    expect(theme.cssVars.light["--color-canvas"]).toBe("#F7F2E8");
-    expect(theme.cssVars.light["--color-surface"]).toBe("#FDFBF6");
-    expect(theme.cssVars.dark["--color-canvas"]).toBe("#1C1915");
-    expect(theme.cssVars.dark["--color-surface"]).toBe("#242019");
+    expect(theme.cssVars.light["--color-canvas"]).toBe("#FDFAF5");
+    expect(theme.cssVars.light["--color-surface"]).toBe("#FEFCF9");
+    expect(theme.cssVars.dark["--color-canvas"]).toBe("#191714");
+    expect(theme.cssVars.dark["--color-surface"]).toBe("#2F2C27");
     expect(theme.cssVars.light["--color-primary"]).not.toContain("gradient");
     expect(theme.cssVars.light).not.toHaveProperty("--color-accent");
     expect(theme.cssVars.light).not.toHaveProperty("--color-bg");
@@ -89,16 +89,16 @@ describe("generateTheme", () => {
     expect(darkSecondary).not.toBeNull();
     expect(
       contrastRatio(oklchToRgb(lightSecondary!), {
-        r: 238,
-        g: 230,
-        b: 214,
+        r: 247,
+        g: 243,
+        b: 236,
       }),
     ).toBeGreaterThanOrEqual(7);
     expect(
       contrastRatio(oklchToRgb(darkSecondary!), {
-        r: 53,
-        g: 47,
-        b: 37,
+        r: 73,
+        g: 68,
+        b: 61,
       }),
     ).toBeGreaterThanOrEqual(7);
   });

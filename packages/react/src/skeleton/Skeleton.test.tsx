@@ -7,8 +7,8 @@ describe("Skeleton", () => {
     const markup = renderToStaticMarkup(<Skeleton />);
 
     expect(markup).toContain('class="gs-skeleton ');
-    expect(markup).toContain("animate-gs-skeleton-pulse");
-    expect(markup).toContain("motion-reduce:animate-none");
+    expect(markup).toContain("gs-skeleton-variant-text");
+    expect(markup).toContain("gs-skeleton-animation-pulse");
     expect(markup).toContain('data-variant="text"');
     expect(markup).toContain('data-animation="pulse"');
     expect(markup).toContain('aria-hidden="true"');
@@ -33,8 +33,8 @@ describe("Skeleton", () => {
     expect(markup).toContain("--gs-skeleton-width:48px");
     expect(markup).toContain("--gs-skeleton-height:3rem");
     expect(markup).toContain('data-testid="skeleton"');
-    expect(markup).toContain("after:content-[&#x27;&#x27;]");
-    expect(markup).toContain("after:animate-gs-skeleton-wave");
+    expect(markup).toContain("gs-skeleton-variant-circular");
+    expect(markup).toContain("gs-skeleton-animation-wave");
   });
 
   it("allows style overrides", () => {

@@ -166,7 +166,8 @@ function RadioImpl(
   const isChecked = groupChecked ?? checked;
   const isInvalid =
     ariaInvalid === true || ariaInvalid === "true" || Boolean(group?.invalid);
-  const dataState = isChecked ? "checked" : "unchecked";
+  const dataState =
+    isChecked === undefined ? undefined : isChecked ? "checked" : "unchecked";
 
   const hasCopy = Children.count(labelContent) > 0;
   const hasDescription =
@@ -226,6 +227,10 @@ function RadioImpl(
           invalid: isInvalid,
           disabled: resolvedDisabled,
         })}
+        data-size={resolvedSize}
+        data-state={dataState}
+        data-disabled={resolvedDisabled ? "true" : undefined}
+        data-invalid={isInvalid ? "true" : undefined}
         aria-hidden="true"
       >
         <span className={radioDotClasses} />

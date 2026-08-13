@@ -40,6 +40,7 @@ import {
   selectSearchClasses,
   selectSearchIconClasses,
   selectSearchLeadingClasses,
+  selectSearchRegionClasses,
   selectTriggerClasses,
   selectValueClasses,
 } from "./Select.classes";
@@ -49,11 +50,12 @@ import {
 } from "../shared/compound-slot";
 import { useComposedRefs } from "../shared/compose-refs";
 import { useDirection } from "../shared/use-direction";
+import { useFocusOnClose } from "../shared/use-focus-on-close";
 import {
   findEnabledIndex,
   type LinearNavigationIntent,
 } from "../shared/keyboard-navigation";
-import { inputFieldClasses } from "../shared/input-tailwind-classes";
+import { inputFieldClasses } from "../shared/input-classes";
 import { Portal } from "../shared/portal";
 import {
   floatingLayerStyle,
@@ -239,6 +241,10 @@ function SelectImpl(
     }
   }, [disabled, setOpen, stateOpen]);
 
+  useEffect(() => {
+    if (!open) setQuery("");
+  }, [open]);
+
   useIsomorphicLayoutEffect(() => {
     if (!filteredFlat[activeIndex] || filteredFlat[activeIndex]?.disabled) {
       const firstEnabled = filteredFlat.findIndex((option) => !option.disabled);
@@ -255,8 +261,8 @@ function SelectImpl(
   useDismissibleFloating({
     open,
     onDismiss: () => {
+      prepareFocusOnClose(false);
       setOpen(false);
-      setQuery("");
     },
     refs: [triggerRef, floatingRef],
   });
@@ -280,13 +286,13 @@ function SelectImpl(
         }, [])
       : placeholder;
 
-  const restoreTriggerFocus = () => {
-    requestAnimationFrame(() => {
-      triggerRef.current
-        ?.querySelector<HTMLButtonElement>(".gs-select-trigger")
-        ?.focus();
-    });
-  };
+  const prepareFocusOnClose = useFocusOnClose(
+    open,
+    () =>
+      triggerRef.current?.querySelector<HTMLButtonElement>(
+        ".gs-select-trigger",
+      ) ?? null,
+  );
 
   const emitChange = (nextValues: SelectValue[]) => {
     if (equalValues(selectedValues, nextValues)) {
@@ -348,9 +354,8 @@ function SelectImpl(
 
     emitChange(selectionStrategy.nextValues(selectedValues, option.value));
     if (selectionStrategy.closeOnSelect) {
+      prepareFocusOnClose();
       setOpen(false);
-      setQuery("");
-      restoreTriggerFocus();
     }
   };
 
@@ -381,15 +386,14 @@ function SelectImpl(
     if (event.key === "Escape" && open) {
       event.preventDefault();
       event.stopPropagation();
+      prepareFocusOnClose();
       setOpen(false);
-      setQuery("");
-      restoreTriggerFocus();
       return;
     }
 
     if (event.key === "Tab") {
+      prepareFocusOnClose(false);
       setOpen(false);
-      setQuery("");
       return;
     }
 
@@ -457,8 +461,8 @@ function SelectImpl(
       !event.currentTarget.contains(nextTarget) &&
       !floatingRef.current?.contains(nextTarget)
     ) {
+      prepareFocusOnClose(false);
       setOpen(false);
-      setQuery("");
     }
   };
 
@@ -602,51 +606,45 @@ function SelectImpl(
       data-gs-overlay-branch=""
       dir={dir}
       onKeyDown={handleKeyDown}
-      style={{
-        ...floatingLayerStyle,
-        // At least as wide as the trigger; grow with option content so long
-        // labels do not force a horizontal scrollbar inside the listbox.
-        minInlineSize: "var(--gs-popover-trigger-width)",
-        inlineSize: "max-content",
-        maxInlineSize: "min(100vw - 1rem, 40rem)",
-      }}
+      style={floatingLayerStyle}
     >
       {searchable ? (
-        <div className={selectSearchBarClasses}>
-          <span className={selectSearchLeadingClasses} aria-hidden="true">
-            <SearchIcon className={selectSearchIconClasses} />
-          </span>
-          <input
-            ref={searchRef}
-            id={searchId}
-            type="search"
-            className={selectSearchClasses}
-            placeholder={searchPlaceholder}
-            value={query}
-            aria-label={searchPlaceholder}
-            aria-controls={open ? listboxId : undefined}
-            aria-autocomplete="list"
-            aria-activedescendant={
-              activeOption ? getOptionId(activeIndex) : undefined
-            }
-            autoComplete="off"
-            autoCorrect="off"
-            spellCheck={false}
-            onChange={(event) => {
-              const nextQuery = event.currentTarget.value;
-              setQuery(nextQuery);
-              onSearch?.(nextQuery);
-            }}
-            onKeyDown={(event) => {
-              if (event.key === "Escape") {
-                event.preventDefault();
-                event.stopPropagation();
-                setOpen(false);
-                setQuery("");
-                restoreTriggerFocus();
+        <div className={selectSearchRegionClasses}>
+          <div className={selectSearchBarClasses}>
+            <span className={selectSearchLeadingClasses} aria-hidden="true">
+              <SearchIcon className={selectSearchIconClasses} />
+            </span>
+            <input
+              ref={searchRef}
+              id={searchId}
+              type="search"
+              className={selectSearchClasses}
+              placeholder={searchPlaceholder}
+              value={query}
+              aria-label={searchPlaceholder}
+              aria-controls={open ? listboxId : undefined}
+              aria-autocomplete="list"
+              aria-activedescendant={
+                activeOption ? getOptionId(activeIndex) : undefined
               }
-            }}
-          />
+              autoComplete="off"
+              autoCorrect="off"
+              spellCheck={false}
+              onChange={(event) => {
+                const nextQuery = event.currentTarget.value;
+                setQuery(nextQuery);
+                onSearch?.(nextQuery);
+              }}
+              onKeyDown={(event) => {
+                if (event.key === "Escape") {
+                  event.preventDefault();
+                  event.stopPropagation();
+                  prepareFocusOnClose();
+                  setOpen(false);
+                }
+              }}
+            />
+          </div>
         </div>
       ) : null}
       <div
@@ -770,7 +768,7 @@ function SelectImpl(
               if (opening) {
                 highlightInitialOption(1);
               } else {
-                setQuery("");
+                prepareFocusOnClose(false);
               }
               return opening;
             });

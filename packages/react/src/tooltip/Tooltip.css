@@ -1,0 +1,52 @@
+@layer components {
+  .gs-tooltip-trigger {
+    display: inline-flex;
+    max-inline-size: 100%;
+    vertical-align: middle;
+  }
+
+  .gs-tooltip {
+    z-index: var(--z-popover);
+    box-sizing: border-box;
+    max-inline-size: min(
+      var(--tooltip-max-width),
+      calc(100vw - var(--space-8))
+    );
+    padding-block: var(--space-1);
+    padding-inline: var(--space-2);
+    border: var(--control-border-width) solid var(--color-border-default);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface-raised);
+    color: var(--color-text-primary);
+    box-shadow: var(--shadow-level-1);
+    font: inherit;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: 0;
+    line-height: var(--line-height-caption);
+    overflow-wrap: anywhere;
+    pointer-events: auto;
+  }
+
+  .gs-tooltip[data-placement^="top"] {
+    --gs-float-from: var(--space-0) var(--space-1);
+  }
+
+  .gs-tooltip[data-placement^="left"] {
+    --gs-float-from: var(--space-1) var(--space-0);
+  }
+
+  .gs-tooltip[data-placement^="right"] {
+    --gs-float-from: calc(var(--space-1) * -1) var(--space-0);
+  }
+
+  @media (forced-colors: active) {
+    .gs-tooltip {
+      border-color: CanvasText;
+      background: Canvas;
+      color: CanvasText;
+      box-shadow: none;
+      forced-color-adjust: auto;
+    }
+  }
+}

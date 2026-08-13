@@ -3,6 +3,7 @@ import type { HTMLAttributes, ReactNode } from "react";
 export type BadgeTone =
   | "default"
   | "primary"
+  | "accent"
   | "success"
   | "warning"
   | "error"

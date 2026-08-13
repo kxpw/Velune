@@ -32,7 +32,7 @@ export function AppShellScene({
     <Scene
       id="app-shell"
       title="App shell"
-      description="Page chrome with breadcrumbs, badges, and actions that open Dialog, Popover, and Toast."
+      description="Review a release, share it with teammates, and manage project updates."
     >
       <Box className="bg-gs-canvas">
         <Flex
@@ -54,7 +54,7 @@ export function AppShellScene({
                 <Text as="h3" size="xl" weight="medium">
                   Release Q3
                 </Text>
-                <Badge tone="success" dot aria-label="Healthy" />
+                <Badge tone="success" dot role="status" aria-label="Healthy" />
                 <Badge count={3} />
                 <Tag tone="primary" size="sm">
                   In progress

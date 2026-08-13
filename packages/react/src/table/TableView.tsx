@@ -38,8 +38,10 @@ import {
   tableSortIconClasses,
   tableSortIconInactiveClasses,
   tableTreeCellClasses,
+  tableTreeContentClasses,
   tableTreeExpandButtonClasses,
   tableTreeExpandSpacerClasses,
+  tableVirtualizedClasses,
   tableVirtualSpacerClasses,
   tableWrapClasses,
 } from "./Table.classes";
@@ -191,15 +193,8 @@ export function TableView<T>({
       const isFixed = fixedOffset != null;
       const isStartEdge = columnIndex === fixedLayout.lastStartFixedIndex;
       const isEndEdge = columnIndex === fixedLayout.firstEndFixedIndex;
-      const alignClass =
-        column.align === "center"
-          ? "text-center"
-          : column.align === "end"
-            ? "text-end"
-            : undefined;
       const sharedClassName = clsx(
         cellClasses,
-        alignClass,
         isFixed && tableFixedCellClasses,
         isStartEdge && tableFixedStartEdgeClasses,
         isEndEdge && tableFixedEndEdgeClasses,
@@ -209,11 +204,7 @@ export function TableView<T>({
         column,
         key: column.key,
         className: sharedClassName,
-        headerClassName: clsx(
-          sharedClassName,
-          headerCellStickyClass,
-          !isFixed && hasStickyHeader && !hasHorizontalFixed && "z-gs-sticky",
-        ),
+        headerClassName: clsx(sharedClassName, headerCellStickyClass),
         style: columnCellStyle(
           column,
           fixedOffset,
@@ -268,7 +259,11 @@ export function TableView<T>({
     <div
       ref={forwardedRef}
       {...domProps}
-      className={clsx(tableWrapClasses, className)}
+      className={clsx(
+        tableWrapClasses,
+        virtualized && tableVirtualizedClasses,
+        className,
+      )}
       data-size={size}
       data-sticky={hasStickyHeader ? "true" : undefined}
       data-loading={loading ? "true" : undefined}
@@ -334,11 +329,8 @@ export function TableView<T>({
                 <th
                   className={clsx(
                     cellClasses,
-                    `gs-table-header-cell ${tableSelectionHeaderCellClasses}`,
-                    hasStickyHeader && "sticky top-gs-0",
-                    hasStickyHeader &&
-                      !fixedLayout.hasStartFixed &&
-                      "z-gs-sticky",
+                    tableHeaderCellClasses({ sticky: hasStickyHeader }),
+                    tableSelectionHeaderCellClasses,
                     fixedLayout.hasStartFixed && tableFixedCellClasses,
                   )}
                   scope="col"
@@ -717,7 +709,7 @@ function TableDataRow<T>({
                     aria-hidden="true"
                   />
                 )}
-                <span className="min-w-gs-0">{content}</span>
+                <span className={tableTreeContentClasses}>{content}</span>
               </span>
             ) : (
               content
@@ -783,18 +775,22 @@ function SortIcon({ order }: { order?: "asc" | "desc" | null }) {
       <svg viewBox="0 0 12 12" fill="none">
         <path
           d="M6 2.5L9 5.5H3L6 2.5Z"
-          fill="currentColor"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinejoin="round"
           className={clsx(
             "gs-table-sort-up",
-            order === "desc" && tableSortIconInactiveClasses,
+            order !== "asc" && tableSortIconInactiveClasses,
           )}
         />
         <path
           d="M6 9.5L3 6.5H9L6 9.5Z"
-          fill="currentColor"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinejoin="round"
           className={clsx(
             "gs-table-sort-down",
-            order === "asc" && tableSortIconInactiveClasses,
+            order !== "desc" && tableSortIconInactiveClasses,
           )}
         />
       </svg>

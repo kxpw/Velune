@@ -1,12 +1,23 @@
 // @vitest-environment jsdom
 
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { cleanup, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import { Progress } from "./Progress";
 
 afterEach(cleanup);
 
 describe("Progress", () => {
+  it("uses the active brand color for its default fill", () => {
+    const css = readFileSync(
+      resolve(process.cwd(), "src/progress/Progress.css"),
+      "utf8",
+    );
+
+    expect(css).toContain("background: var(--color-primary);");
+  });
+
   it("sets a readable displayName", () => {
     expect(Progress.displayName).toBe("Progress");
   });
@@ -53,44 +64,31 @@ describe("Progress", () => {
 
     rerender(<Progress aria-label="Publish" />);
     expect(progress.getAttribute("data-state")).toBe("indeterminate");
+    expect(progress.getAttribute("data-indeterminate")).toBe("true");
     expect(progress.hasAttribute("aria-valuetext")).toBe(false);
     const fill = progress.querySelector(".gs-progress-fill")!;
-    expect(fill.classList.contains("animate-gs-progress-slide")).toBe(true);
-    expect(fill.classList.contains("motion-reduce:w-full")).toBe(true);
-    expect(fill.classList.contains("motion-reduce:animate-none")).toBe(true);
+    expect(fill.classList.contains("gs-progress-fill-indeterminate")).toBe(
+      true,
+    );
   });
 
-  it("maps size and value display to Tailwind utilities", () => {
+  it("maps size and value display to stable component classes", () => {
     render(<Progress size="sm" value={40} aria-label="Upload" showValue />);
     const progress = screen.getByRole("progressbar", { name: "Upload" });
 
+    expect(progress.getAttribute("data-size")).toBe("sm");
     expect(
       progress
         .querySelector(".gs-progress-track")
-        ?.classList.contains("h-gs-1"),
+        ?.classList.contains("gs-progress-track-size-sm"),
+    ).toBe(true);
+    expect(
+      screen.getByText("40%").classList.contains("gs-progress-value"),
     ).toBe(true);
     expect(
       progress
-        .querySelector(".gs-progress-value")
-        ?.classList.contains("tabular-nums"),
+        .querySelector(".gs-progress-fill")
+        ?.classList.contains("gs-progress-fill-determinate"),
     ).toBe(true);
-  });
-
-  it("warns when a progressbar has no accessible name", () => {
-    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
-    try {
-      render(<Progress value={40} />);
-      expect(warn).toHaveBeenCalledWith(
-        expect.stringContaining("progressbar needs an accessible name"),
-      );
-
-      warn.mockClear();
-      render(<Progress value={40} aria-label="Upload" />);
-      expect(warn).not.toHaveBeenCalledWith(
-        expect.stringContaining("progressbar needs an accessible name"),
-      );
-    } finally {
-      warn.mockRestore();
-    }
   });
 });

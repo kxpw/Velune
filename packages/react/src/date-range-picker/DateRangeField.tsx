@@ -1,6 +1,7 @@
 import type { KeyboardEvent } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { serializeDate } from "../date-picker/date-picker-utils";
+import { resolveLinearNavigation } from "../shared/keyboard-navigation";
 import {
   dateRangePickerInputClasses,
   dateRangePickerLiteralClasses,
@@ -86,6 +87,7 @@ export type DateRangeFieldProps = {
   locale: string;
   disabled: boolean;
   readOnly: boolean;
+  dir: "ltr" | "rtl";
 };
 
 /**
@@ -100,6 +102,7 @@ export function DateRangeField({
   locale,
   disabled,
   readOnly,
+  dir,
 }: DateRangeFieldProps) {
   const parts = useMemo(() => getSegmentParts(locale), [locale]);
   const [draft, setDraft] = useState<DraftValue>(() => draftFromDate(value));
@@ -143,7 +146,8 @@ export function DateRangeField({
     const { key } = event;
     if (key === "ArrowLeft" || key === "ArrowRight") {
       event.preventDefault();
-      moveFocus(event.currentTarget, key === "ArrowRight" ? 1 : -1);
+      const intent = resolveLinearNavigation(key, "horizontal", dir);
+      moveFocus(event.currentTarget, intent === "next" ? 1 : -1);
       return;
     }
     if (readOnly) return;

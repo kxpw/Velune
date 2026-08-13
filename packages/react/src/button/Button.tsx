@@ -13,7 +13,6 @@ import {
   createCompoundSlot,
   dispatchCompoundSlots,
 } from "../shared/compound-slot";
-import { isDev } from "../shared/is-dev";
 import { Slot } from "../shared/slot";
 import {
   buttonClasses,
@@ -170,13 +169,6 @@ function ButtonImpl(props: ButtonProps, ref: ForwardedRef<HTMLElement>) {
   const iconOnly =
     !asChild && !hasLabel && Boolean(leading || trailing || loading);
   const isDisabled = Boolean(disabled || loading);
-
-  if (isDev && iconOnly && !props["aria-label"] && !props["aria-labelledby"]) {
-    console.warn(
-      "[velune] Button: an icon-only button needs an accessible name. " +
-        "Pass `aria-label` or `aria-labelledby`.",
-    );
-  }
 
   const preventDisabledInteraction = (
     event: MouseEvent<HTMLElement> | KeyboardEvent<HTMLElement>,

@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 
 import {
+  act,
   cleanup,
   fireEvent,
   render,
@@ -119,5 +120,36 @@ describe("Dialog a11y", () => {
     await waitFor(() =>
       expect(screen.getByRole("button", { name: "Close" })).toBeTruthy(),
     );
+  });
+
+  it("warns for an unnamed dialog without warning for a registered title", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const flushNameCheck = () =>
+      act(async () => {
+        await new Promise((resolve) => setTimeout(resolve, 0));
+      });
+
+    const { unmount } = render(
+      <Dialog open>
+        <Dialog.Content>Body only</Dialog.Content>
+      </Dialog>,
+    );
+    await flushNameCheck();
+    expect(warn).toHaveBeenCalledWith(
+      expect.stringContaining("Dialog: this dialog has no accessible name"),
+    );
+
+    unmount();
+    warn.mockClear();
+    render(
+      <Dialog open>
+        <Dialog.Content>
+          <Dialog.Title>Project settings</Dialog.Title>
+        </Dialog.Content>
+      </Dialog>,
+    );
+    await flushNameCheck();
+    expect(warn).not.toHaveBeenCalled();
+    warn.mockRestore();
   });
 });

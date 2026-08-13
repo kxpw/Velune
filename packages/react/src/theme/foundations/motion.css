@@ -3,29 +3,30 @@
 :root,
 .gs-theme-root[data-theme="light"],
 .gs-theme-root[data-theme="system"] {
-  --duration-instant: 80ms;
-  --duration-fast: 200ms;
-  --duration-normal: 240ms;
-  --duration-slow: 320ms;
-  --duration-glaze: 500ms;
-  --easing-standard: cubic-bezier(0.22, 0.61, 0.36, 1);
-  --easing-glide: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-instant: 100ms;
+  --duration-press: 120ms;
+  --duration-fast: 150ms;
+  --duration-normal: 200ms;
+  --duration-slow: 300ms;
+  --easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --easing-enter: cubic-bezier(0, 0, 0.2, 1);
+  --easing-exit: cubic-bezier(0.4, 0, 1, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
     --duration-instant: 0.01ms;
+    --duration-press: 0.01ms;
     --duration-fast: 0.01ms;
     --duration-normal: 0.01ms;
     --duration-slow: 0.01ms;
-    --duration-glaze: 0.01ms;
   }
 }
 
 [data-reduced-motion="true"] {
   --duration-instant: 0.01ms;
+  --duration-press: 0.01ms;
   --duration-fast: 0.01ms;
   --duration-normal: 0.01ms;
   --duration-slow: 0.01ms;
-  --duration-glaze: 0.01ms;
 }

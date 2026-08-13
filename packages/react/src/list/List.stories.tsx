@@ -88,6 +88,23 @@ export const Interactive = {
   ),
 };
 
+export const Hoverable = {
+  render: () => (
+    <div style={frame}>
+      <List hoverable>
+        <List.Item>
+          <List.Content>
+            <List.Title>Explicit hover feedback</List.Title>
+            <List.Description>
+              For a static row that needs emphasis
+            </List.Description>
+          </List.Content>
+        </List.Item>
+      </List>
+    </div>
+  ),
+};
+
 export const EmptyAndLoading = {
   render: () => (
     <div style={{ ...frame, display: "grid", gap: "var(--space-6)" }}>

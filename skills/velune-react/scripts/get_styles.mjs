@@ -1,7 +1,12 @@
 #!/usr/bin/env node
 import fs from "node:fs";
 import path from "node:path";
-import { findComponent, printUnknown, resolveContext } from "./_shared.mjs";
+import {
+  findComponent,
+  printUnknown,
+  resolveContext,
+  sourceDirectories,
+} from "./_shared.mjs";
 
 const styleNames = {
   "relief-card": "relief",
@@ -21,24 +26,42 @@ for (const value of values) {
     printUnknown(value);
     continue;
   }
+  const sourceDirectory = sourceDirectories[component.slug] ?? component.slug;
   const styleName = styleNames[component.slug] ?? component.slug;
-  const file =
+  const candidates =
     context.kind === "repository"
-      ? path.join(
-          context.root,
-          "packages/react/src/theme/components",
-          `${styleName}.css`,
-        )
-      : context.kind === "package"
-        ? path.join(
+      ? [
+          path.join(
             context.root,
-            "dist/react/theme/components",
+            "packages/react/src",
+            sourceDirectory,
+            `${component.name}.css`,
+          ),
+          path.join(
+            context.root,
+            "packages/react/src/theme/components",
             `${styleName}.css`,
-          )
-        : null;
-  if (!file || !fs.existsSync(file)) {
+          ),
+        ]
+      : context.kind === "package"
+        ? [
+            path.join(
+              context.root,
+              "dist/react",
+              sourceDirectory,
+              `${component.name}.css`,
+            ),
+            path.join(
+              context.root,
+              "dist/react/theme/components",
+              `${styleName}.css`,
+            ),
+          ]
+        : [];
+  const file = candidates.find((candidate) => fs.existsSync(candidate));
+  if (!file) {
     console.error(
-      `${component.name} has no dedicated theme file; inspect its Tailwind utilities with get_source.mjs.`,
+      `${component.name} has no dedicated native stylesheet; inspect its component source with get_source.mjs.`,
     );
     continue;
   }

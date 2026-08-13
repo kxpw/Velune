@@ -14,8 +14,8 @@ import {
   collectCompoundSlotProps,
   createCompoundSlot,
 } from "../shared/compound-slot";
-import { isDev } from "../shared/is-dev";
 import { Slot } from "../shared/slot";
+import { useLatestRef } from "../shared/use-latest-ref";
 import {
   dropdownClasses,
   dropdownTriggerClasses,
@@ -91,18 +91,12 @@ function DropdownMenuImpl(
   });
   const [focusStrategy, setFocusStrategy] = useState<"first" | "last">("first");
   const skipRestoreFocusOnCloseRef = useRef(false);
+  const openRef = useLatestRef(open);
   const generatedTriggerId = useId();
   const selectionMode = menu?.selectionMode ?? "none";
   const closeOnSelect = menu?.closeOnSelect ?? selectionMode !== "multiple";
   const triggerElement = trigger?.children;
   if (!triggerElement || !menu) {
-    if (isDev) {
-      console.warn(
-        "[velune] DropdownMenu: both DropdownMenu.Trigger (with a single " +
-          "element child) and DropdownMenu.Content are required; nothing " +
-          "was rendered.",
-      );
-    }
     return null;
   }
   const triggerProps = triggerElement.props as {
@@ -136,6 +130,9 @@ function DropdownMenuImpl(
   const closeMenu = (options?: { restoreFocus?: boolean }) => {
     if (options?.restoreFocus === false) {
       skipRestoreFocusOnCloseRef.current = true;
+      requestAnimationFrame(() => {
+        if (openRef.current) skipRestoreFocusOnCloseRef.current = false;
+      });
     }
     setOpen(false);
   };
@@ -229,15 +226,7 @@ function DropdownMenuImpl(
           {triggerElement as ReactElement}
         </Slot>
       </Popover.Trigger>
-      <Popover.Content
-        role="presentation"
-        style={{
-          width: fullWidth
-            ? "var(--gs-popover-trigger-width, 100%)"
-            : "clamp(13rem, var(--gs-popover-trigger-width, 13rem), 22rem)",
-          ...menuStyle,
-        }}
-      >
+      <Popover.Content role="presentation" style={menuStyle}>
         {open ? (
           <Suspense fallback={null}>
             <DropdownMenuPanel

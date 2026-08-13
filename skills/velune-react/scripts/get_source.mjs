@@ -1,7 +1,12 @@
 #!/usr/bin/env node
 import fs from "node:fs";
 import path from "node:path";
-import { findComponent, printUnknown, resolveContext } from "./_shared.mjs";
+import {
+  findComponent,
+  printUnknown,
+  resolveContext,
+  sourceDirectories,
+} from "./_shared.mjs";
 
 const values = process.argv.slice(2);
 if (!values.length) {
@@ -16,11 +21,12 @@ for (const value of values) {
     printUnknown(value);
     continue;
   }
+  const sourceDirectory = sourceDirectories[component.slug] ?? component.slug;
   const directory =
     context.kind === "repository"
-      ? path.join(context.root, "packages/react/src", component.slug)
+      ? path.join(context.root, "packages/react/src", sourceDirectory)
       : context.kind === "package"
-        ? path.join(context.root, "dist/react", component.slug)
+        ? path.join(context.root, "dist/react", sourceDirectory)
         : null;
   const preferred = directory
     ? path.join(

@@ -2,6 +2,10 @@
 
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import {
+  reactControlledModeWarnings,
+  silenceConsoleErrorMatching,
+} from "../test-utils/console-warnings";
 import { Input } from "./Input";
 
 afterEach(cleanup);
@@ -73,11 +77,14 @@ describe("Input", () => {
     expect(passwordAction.tabIndex).toBe(0);
 
     fireEvent.click(passwordAction);
+    const hiddenPasswordAction = screen.getByRole("button", {
+      name: "Hide password",
+    });
+    expect(hiddenPasswordAction.getAttribute("aria-pressed")).toBe("true");
+    expect(hiddenPasswordAction.dataset.visible).toBe("true");
     expect(
-      screen
-        .getByRole("button", { name: "Hide password" })
-        .getAttribute("aria-pressed"),
-    ).toBe("true");
+      hiddenPasswordAction.querySelectorAll(".gs-input-action-icon").length,
+    ).toBe(2);
   });
 
   it("keeps small trailing actions at the WCAG minimum target size", () => {
@@ -92,10 +99,10 @@ describe("Input", () => {
     );
 
     for (const action of screen.getAllByRole("button")) {
-      expect(action.className).toContain("size-gs-input-action");
+      expect(action.className).toContain("gs-input-action");
     }
     expect(document.querySelector(".gs-input-shell")?.className).toContain(
-      "[--gs-input-action:var(--space-6)]",
+      "gs-input-size-sm",
     );
   });
 
@@ -139,13 +146,20 @@ describe("Input", () => {
   });
 
   it("preserves the last controlled value when changing modes", () => {
-    const { rerender } = render(<Input aria-label="Project" value="Radix" />);
-
-    rerender(<Input aria-label="Project" />);
-
-    expect((screen.getByRole("textbox") as HTMLInputElement).value).toBe(
-      "Radix",
+    const controlledModeError = silenceConsoleErrorMatching(
+      reactControlledModeWarnings,
     );
+    try {
+      const { rerender } = render(<Input aria-label="Project" value="Radix" />);
+
+      rerender(<Input aria-label="Project" />);
+
+      expect((screen.getByRole("textbox") as HTMLInputElement).value).toBe(
+        "Radix",
+      );
+    } finally {
+      controlledModeError.mockRestore();
+    }
   });
 
   it("does not detach a forwarded ref while its value updates", () => {

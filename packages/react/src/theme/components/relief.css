@@ -5,8 +5,8 @@
 .gs-theme-root[data-theme="system"] {
   --relief-texture-opacity: 0.05;
   --relief-texture-opacity-hover: 0.16;
-  --relief-texture-size: 520px auto;
-  --relief-texture-drift-x: 18px;
+  --relief-texture-size: 32.5rem auto;
+  --relief-texture-drift-x: 1.125rem;
 }
 
 [data-high-contrast="true"],

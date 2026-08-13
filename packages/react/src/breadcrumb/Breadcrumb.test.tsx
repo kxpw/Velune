@@ -83,6 +83,26 @@ describe("Breadcrumb", () => {
     expect(screen.getByText("Velune").getAttribute("aria-current")).toBeNull();
   });
 
+  it("normalizes multiple explicit current items to the first one", () => {
+    render(
+      <Breadcrumb>
+        <Breadcrumb.Item href="/" current>
+          Home
+        </Breadcrumb.Item>
+        <Breadcrumb.Item href="/projects" current>
+          Projects
+        </Breadcrumb.Item>
+        <Breadcrumb.Item>Velune</Breadcrumb.Item>
+      </Breadcrumb>,
+    );
+
+    expect(document.querySelectorAll("[aria-current='page']")).toHaveLength(1);
+    expect(screen.getByText("Home").getAttribute("aria-current")).toBe("page");
+    expect(
+      screen.getByText("Projects").getAttribute("aria-current"),
+    ).toBeNull();
+  });
+
   it("renders anchors for linked items and fires onClick", () => {
     const onClick = vi.fn((event: { preventDefault: () => void }) =>
       event.preventDefault(),
@@ -117,6 +137,7 @@ describe("Breadcrumb", () => {
     const item = screen.getByText("Restricted");
     fireEvent.click(item);
     expect(onClick).not.toHaveBeenCalled();
+    expect(item.getAttribute("aria-disabled")).toBe("true");
     expect(item.closest("li")!.getAttribute("data-disabled")).toBe("true");
   });
 });

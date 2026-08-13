@@ -43,22 +43,24 @@ test("Cmd/Ctrl+K searches pages and supports keyboard navigation", async ({
     name: "Search components and pages",
   });
   await expect(search).toBeFocused();
-  await search.fill("theme playground");
+  await search.fill("theme studio");
   await expect(
-    page.getByRole("option", { name: /Theme playground/ }),
+    page.getByRole("option", { name: /Theme Studio/ }),
   ).toBeVisible();
   await expectNoSeriousAxeViolations(page);
 
   await search.press("Enter");
-  await expect(page).toHaveURL(/\/theme-playground(?:\?.*)?$/);
-  await expect(page.getByRole("heading", { name: "New theme" })).toBeVisible();
+  await expect(page).toHaveURL(/\/themes(?:\?.*)?$/);
+  await expect(
+    page.getByRole("heading", { name: "Theme Studio" }),
+  ).toBeVisible();
 });
 
 test("theme builder updates tokens, URL configuration, and preview scenes", async ({
   page,
 }) => {
   test.setTimeout(60_000);
-  await page.goto("/theme-playground");
+  await page.goto("/themes");
 
   const preview = page.getByTestId("theme-playground-preview");
   const initialBrand = await preview.evaluate((element) =>
@@ -91,26 +93,13 @@ test("theme builder updates tokens, URL configuration, and preview scenes", asyn
     )
     .not.toBe(initialCardBackground);
 
-  await page.getByRole("tab", { name: "Forms" }).click();
-  const weeklyDigest = preview.locator(".gs-switch").filter({
-    hasText: "Weekly digest",
-  });
-  await expect(weeklyDigest).toBeVisible();
-  const initialSwitchHover = await readHoveredColors(
-    page,
-    weeklyDigest,
-    weeklyDigest.locator(".gs-switch-track"),
-  );
-  await page.getByRole("tab", { name: "Components" }).click();
-
   const secondaryButton = preview.getByRole("button", {
-    name: "Share",
+    name: "Cancel",
     exact: true,
   });
-  const ghostButton = preview.getByRole("button", {
-    name: "Notifications",
-    exact: true,
-  });
+  const ghostButton = preview
+    .getByRole("button", { name: "Project actions" })
+    .first();
   const inputShell = preview.locator(".gs-input-shell").first();
   const selectControl = preview.locator(".gs-select-control").first();
   const initialSecondaryHover = await readHoveredColors(page, secondaryButton);
@@ -131,21 +120,16 @@ test("theme builder updates tokens, URL configuration, and preview scenes", asyn
   expect(await readHoveredColors(page, selectControl)).not.toEqual(
     initialSelectHover,
   );
-  await page.getByRole("tab", { name: "Forms" }).click();
-  expect(
-    await readHoveredColors(
-      page,
-      weeklyDigest,
-      weeklyDigest.locator(".gs-switch-track"),
-    ),
-  ).not.toEqual(initialSwitchHover);
   await pickLabeledOption("Mood", "Futuristic");
-  await pickLabeledOption("Contrast", "WCAG AAA");
+  await pickLabeledOption("Text contrast", "WCAG AAA");
   await pickLabeledOption("Radius", "Soft");
-  await pickLabeledOption("Font", "Source Serif");
-  await page.getByRole("tab", { name: "Dark" }).click();
+  await pickLabeledOption("Typeface", "Source Serif");
+  await page
+    .getByRole("button", { name: "Switch to dark theme" })
+    .first()
+    .click();
 
-  await expect(preview).toHaveAttribute("data-theme", "dark");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await expect
     .poll(() =>
       preview.evaluate((element) =>
@@ -185,18 +169,12 @@ test("theme builder updates tokens, URL configuration, and preview scenes", asyn
     mood: "futuristic",
     base: "slate",
     contrast: "AAA",
-    mode: "dark",
     radius: "soft",
     font: "serif",
   });
 
-  await page.getByRole("tab", { name: "Dashboard" }).click();
   await expect(
-    page.getByRole("heading", { name: "Good morning, Maya" }),
-  ).toBeVisible();
-  await page.getByRole("tab", { name: "Forms" }).click();
-  await expect(
-    page.getByRole("heading", { name: "Create your workspace" }),
+    page.getByRole("heading", { name: "Component preview" }),
   ).toBeVisible();
   await expectNoSeriousAxeViolations(page);
 });
@@ -205,7 +183,7 @@ test("theme builder exports CSS and React configuration without mobile overflow"
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/theme-playground");
+  await page.goto("/themes");
 
   await expect
     .poll(() =>
@@ -220,11 +198,13 @@ test("theme builder exports CSS and React configuration without mobile overflow"
   await page.getByRole("button", { name: "Export", exact: true }).click();
   const dialog = page.getByRole("dialog", { name: "Export theme" });
   await expect(dialog).toBeVisible();
-  await expect(
-    dialog.getByText("--color-primary", { exact: false }),
-  ).toBeVisible();
+  await expect(dialog.getByLabel("Generated CSS theme")).toContainText(
+    "--color-primary:",
+  );
 
   await dialog.getByRole("tab", { name: "React" }).click();
-  await expect(dialog.getByText("brandColor", { exact: false })).toBeVisible();
+  await expect(
+    dialog.getByLabel("Generated React theme configuration"),
+  ).toContainText("ThemeProvider");
   await expectNoSeriousAxeViolations(page);
 });

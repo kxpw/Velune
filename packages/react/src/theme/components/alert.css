@@ -3,14 +3,27 @@
 :root,
 .gs-theme-root[data-theme="light"],
 .gs-theme-root[data-theme="system"] {
+  --alert-bg-info: var(--color-azure-50);
+  --alert-bg-success: var(--color-celadon-50);
+  --alert-bg-warning: var(--color-clay-50);
+  --alert-bg-error: var(--color-oxblood-50);
+  --alert-accent-info: var(--color-info);
+  --alert-accent-success: var(--color-celadon-700);
+  --alert-accent-warning: var(--color-clay-700);
+  --alert-accent-error: var(--color-oxblood-400);
+  --alert-border: transparent;
+}
+
+[data-theme="dark"],
+.gs-theme-root[data-theme="dark"] {
   --alert-bg-info: color-mix(
     in oklab,
-    var(--color-info) 6%,
+    var(--color-info) 14%,
     var(--color-surface)
   );
   --alert-bg-success: color-mix(
     in oklab,
-    var(--color-success) 10%,
+    var(--color-success) 14%,
     var(--color-surface)
   );
   --alert-bg-warning: color-mix(
@@ -20,7 +33,71 @@
   );
   --alert-bg-error: color-mix(
     in oklab,
-    var(--color-error) 6%,
+    var(--color-error) 14%,
     var(--color-surface)
   );
+  --alert-accent-info: var(--color-info);
+  --alert-accent-success: var(--color-success);
+  --alert-accent-warning: var(--color-warning);
+  --alert-accent-error: var(--color-oxblood-300);
+  --alert-border: transparent;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]),
+  .gs-theme-root[data-theme="system"] {
+    --alert-bg-info: color-mix(
+      in oklab,
+      var(--color-info) 14%,
+      var(--color-surface)
+    );
+    --alert-bg-success: color-mix(
+      in oklab,
+      var(--color-success) 14%,
+      var(--color-surface)
+    );
+    --alert-bg-warning: color-mix(
+      in oklab,
+      var(--color-warning) 14%,
+      var(--color-surface)
+    );
+    --alert-bg-error: color-mix(
+      in oklab,
+      var(--color-error) 14%,
+      var(--color-surface)
+    );
+    --alert-accent-info: var(--color-info);
+    --alert-accent-success: var(--color-success);
+    --alert-accent-warning: var(--color-warning);
+    --alert-accent-error: var(--color-oxblood-300);
+    --alert-border: transparent;
+  }
+}
+
+[data-high-contrast="true"],
+.gs-theme-root[data-high-contrast="true"] {
+  --alert-bg-info: var(--color-surface);
+  --alert-bg-success: var(--color-surface);
+  --alert-bg-warning: var(--color-surface);
+  --alert-bg-error: var(--color-surface);
+  --alert-accent-info: var(--color-info);
+  --alert-accent-success: var(--color-success);
+  --alert-accent-warning: var(--color-warning);
+  --alert-accent-error: var(--color-error);
+  --alert-border: var(--color-border-strong);
+}
+
+@media (forced-colors: active) {
+  :root,
+  .gs-theme-root {
+    --alert-bg-info: Canvas !important;
+    --alert-bg-success: Canvas !important;
+    --alert-bg-warning: Canvas !important;
+    --alert-bg-error: Canvas !important;
+    --alert-accent-info: CanvasText !important;
+    --alert-accent-success: CanvasText !important;
+    --alert-accent-warning: CanvasText !important;
+    --alert-accent-error: CanvasText !important;
+    --alert-border: CanvasText !important;
+  }
 }

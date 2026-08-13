@@ -15,7 +15,7 @@ import {
   AlertControlledPreview,
 } from "../demos";
 
-export function FeedbackExampleVariants({
+export function getFeedbackExampleVariant({
   entry,
   exampleId,
 }: {

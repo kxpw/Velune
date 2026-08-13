@@ -1,0 +1,164 @@
+@layer components {
+  .gs-collapse {
+    display: flex;
+    min-inline-size: var(--space-0);
+    flex-direction: column;
+    gap: var(--space-0);
+    border-block-start: var(--control-border-width) solid
+      var(--color-border-decorative);
+    color: var(--color-text-primary);
+    font: inherit;
+  }
+
+  .gs-collapse[data-orientation="horizontal"],
+  .gs-collapse-orientation-horizontal {
+    flex-flow: row wrap;
+    align-items: flex-start;
+    gap: var(--space-2);
+    border-block-start: var(--space-0);
+  }
+
+  .gs-collapse-item {
+    overflow: hidden;
+    border: var(--space-0);
+    border-block-end: var(--control-border-width) solid
+      var(--color-border-decorative);
+    border-radius: var(--radius-none);
+    background: transparent;
+  }
+
+  .gs-collapse-item[data-variant="plain"],
+  .gs-collapse-item-variant-plain {
+    border-block-end-color: var(--color-border-decorative);
+    background: transparent;
+  }
+
+  .gs-collapse-item[data-orientation="horizontal"],
+  .gs-collapse-item-orientation-horizontal {
+    min-inline-size: min(100%, calc(var(--space-12) * 4));
+    flex: 1 1 calc(var(--space-12) * 4);
+    border: var(--control-border-width) solid var(--color-border-default);
+    border-radius: var(--radius-sm);
+  }
+
+  .gs-collapse-item[data-disabled="true"],
+  .gs-collapse-item-disabled {
+    opacity: var(--state-disabled-opacity);
+  }
+
+  .gs-collapse-trigger {
+    display: flex;
+    inline-size: 100%;
+    min-block-size: var(--space-11);
+    align-items: center;
+    gap: var(--space-3);
+    margin: var(--space-0);
+    padding-block: var(--space-3);
+    padding-inline: var(--space-3);
+    border: var(--space-0) solid transparent;
+    appearance: none;
+    background: transparent;
+    color: var(--color-text-primary);
+    font: inherit;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-small);
+    text-align: start;
+    cursor: pointer;
+    transition-property: background-color, box-shadow;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--easing-standard);
+  }
+
+  .gs-collapse-trigger:hover:not(:disabled),
+  .gs-collapse-trigger:focus-visible {
+    background: var(--color-action-hover);
+  }
+
+  .gs-collapse-trigger[aria-expanded="true"] {
+    background: var(--color-surface-mist);
+  }
+
+  .gs-collapse-trigger:focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-focus-ring);
+    outline-offset: calc(var(--focus-ring-width) * -1);
+  }
+
+  .gs-collapse-trigger:disabled {
+    cursor: not-allowed;
+  }
+
+  .gs-collapse-trigger-label {
+    min-inline-size: var(--space-0);
+    flex: 1 1 auto;
+  }
+
+  .gs-collapse-icon {
+    inline-size: var(--space-4);
+    block-size: var(--space-4);
+    flex-shrink: 0;
+    color: var(--color-text-secondary);
+    rotate: 0deg;
+    transition-property: rotate;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--easing-standard);
+  }
+
+  .gs-collapse-icon-open,
+  .gs-collapse-trigger[aria-expanded="true"] .gs-collapse-icon {
+    rotate: 180deg;
+  }
+
+  .gs-collapse-content {
+    display: grid;
+    transition-property: grid-template-rows;
+    transition-duration: var(--duration-normal);
+    transition-timing-function: var(--easing-standard);
+  }
+
+  .gs-collapse-content[data-state="open"],
+  .gs-collapse-content-open {
+    grid-template-rows: 1fr;
+  }
+
+  .gs-collapse-content[data-state="closed"],
+  .gs-collapse-content-closed {
+    grid-template-rows: 0fr;
+  }
+
+  .gs-collapse-content-inner {
+    min-block-size: var(--space-0);
+    overflow: hidden;
+    padding-inline: var(--space-3);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-small);
+  }
+
+  .gs-collapse-content-inner-open {
+    padding-block-end: var(--space-3);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gs-collapse-icon,
+    .gs-collapse-content,
+    .gs-collapse-trigger {
+      transition: none;
+    }
+  }
+
+  [data-reduced-motion="true"]
+    :where(.gs-collapse-icon, .gs-collapse-content, .gs-collapse-trigger) {
+    transition: none;
+  }
+
+  @media (forced-colors: active) {
+    .gs-collapse-item {
+      border-color: CanvasText;
+    }
+
+    .gs-collapse-trigger:focus-visible {
+      outline-color: Highlight;
+    }
+  }
+}

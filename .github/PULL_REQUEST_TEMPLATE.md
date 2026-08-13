@@ -39,7 +39,7 @@ applicable` for non-visual changes.
 - [ ] Controlled and uncontrolled behavior is covered where applicable
 - [ ] Consumer `className`, `aria-*`, `data-*`, handlers, and refs are preserved
 - [ ] Tests cover the changed behavior and regression risk
-- [ ] Tailwind utilities use public semantic tokens
+- [ ] Component CSS uses public semantic tokens and scoped `gs-*` selectors
 - [ ] Bundle and performance impact is understood
 
 ## Reviewer Notes

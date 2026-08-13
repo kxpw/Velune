@@ -1,0 +1,149 @@
+@layer components {
+  .gs-container {
+    box-sizing: border-box;
+    inline-size: 100%;
+    max-inline-size: var(--gs-container-max-inline-size);
+    margin-inline: auto;
+    padding-inline: var(--space-4);
+  }
+
+  .gs-container[data-size="xs"],
+  .gs-container-size-xs {
+    --gs-container-max-inline-size: var(--breakpoint-sm);
+  }
+
+  .gs-container[data-size="sm"],
+  .gs-container-size-sm {
+    --gs-container-max-inline-size: var(--breakpoint-md);
+  }
+
+  .gs-container[data-size="md"],
+  .gs-container-size-md {
+    --gs-container-max-inline-size: var(--breakpoint-lg);
+  }
+
+  .gs-container[data-size="lg"],
+  .gs-container-size-lg {
+    --gs-container-max-inline-size: var(--breakpoint-xl);
+  }
+
+  .gs-container[data-size="xl"],
+  .gs-container-size-xl {
+    --gs-container-max-inline-size: var(--breakpoint-2xl);
+  }
+
+  /* Mirrors the --breakpoint-sm design token; custom properties are not valid in media conditions. */
+  @media (width >= 40rem) {
+    .gs-container-size-sm-xs {
+      --gs-container-max-inline-size: var(--breakpoint-sm);
+    }
+
+    .gs-container-size-sm-sm {
+      --gs-container-max-inline-size: var(--breakpoint-md);
+    }
+
+    .gs-container-size-sm-md {
+      --gs-container-max-inline-size: var(--breakpoint-lg);
+    }
+
+    .gs-container-size-sm-lg {
+      --gs-container-max-inline-size: var(--breakpoint-xl);
+    }
+
+    .gs-container-size-sm-xl {
+      --gs-container-max-inline-size: var(--breakpoint-2xl);
+    }
+  }
+
+  /* Mirrors the --breakpoint-md design token; custom properties are not valid in media conditions. */
+  @media (width >= 48rem) {
+    .gs-container-size-md-xs {
+      --gs-container-max-inline-size: var(--breakpoint-sm);
+    }
+
+    .gs-container-size-md-sm {
+      --gs-container-max-inline-size: var(--breakpoint-md);
+    }
+
+    .gs-container-size-md-md {
+      --gs-container-max-inline-size: var(--breakpoint-lg);
+    }
+
+    .gs-container-size-md-lg {
+      --gs-container-max-inline-size: var(--breakpoint-xl);
+    }
+
+    .gs-container-size-md-xl {
+      --gs-container-max-inline-size: var(--breakpoint-2xl);
+    }
+  }
+
+  /* Mirrors the --breakpoint-lg design token; custom properties are not valid in media conditions. */
+  @media (width >= 64rem) {
+    .gs-container-size-lg-xs {
+      --gs-container-max-inline-size: var(--breakpoint-sm);
+    }
+
+    .gs-container-size-lg-sm {
+      --gs-container-max-inline-size: var(--breakpoint-md);
+    }
+
+    .gs-container-size-lg-md {
+      --gs-container-max-inline-size: var(--breakpoint-lg);
+    }
+
+    .gs-container-size-lg-lg {
+      --gs-container-max-inline-size: var(--breakpoint-xl);
+    }
+
+    .gs-container-size-lg-xl {
+      --gs-container-max-inline-size: var(--breakpoint-2xl);
+    }
+  }
+
+  /* Mirrors the --breakpoint-xl design token; custom properties are not valid in media conditions. */
+  @media (width >= 80rem) {
+    .gs-container-size-xl-xs {
+      --gs-container-max-inline-size: var(--breakpoint-sm);
+    }
+
+    .gs-container-size-xl-sm {
+      --gs-container-max-inline-size: var(--breakpoint-md);
+    }
+
+    .gs-container-size-xl-md {
+      --gs-container-max-inline-size: var(--breakpoint-lg);
+    }
+
+    .gs-container-size-xl-lg {
+      --gs-container-max-inline-size: var(--breakpoint-xl);
+    }
+
+    .gs-container-size-xl-xl {
+      --gs-container-max-inline-size: var(--breakpoint-2xl);
+    }
+  }
+
+  /* Mirrors the --breakpoint-2xl design token; custom properties are not valid in media conditions. */
+  @media (width >= 96rem) {
+    .gs-container-size-2xl-xs {
+      --gs-container-max-inline-size: var(--breakpoint-sm);
+    }
+
+    .gs-container-size-2xl-sm {
+      --gs-container-max-inline-size: var(--breakpoint-md);
+    }
+
+    .gs-container-size-2xl-md {
+      --gs-container-max-inline-size: var(--breakpoint-lg);
+    }
+
+    .gs-container-size-2xl-lg {
+      --gs-container-max-inline-size: var(--breakpoint-xl);
+    }
+
+    .gs-container-size-2xl-xl {
+      --gs-container-max-inline-size: var(--breakpoint-2xl);
+    }
+  }
+}

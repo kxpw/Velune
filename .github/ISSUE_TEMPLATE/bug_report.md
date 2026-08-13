@@ -32,7 +32,7 @@ Describe what should happen instead.
 
 - Velune version:
 - React version:
-- Tailwind CSS version:
+- Stylesheet entry (`theme.css`):
 - Browser and version:
 - Operating system:
 - Package manager:

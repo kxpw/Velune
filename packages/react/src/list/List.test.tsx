@@ -73,8 +73,7 @@ describe("List", () => {
     expect(onKeyDown).toHaveBeenCalledOnce();
     expect(onClick).toHaveBeenCalledOnce();
     expect(onClick.mock.calls[0]![0].nativeEvent).toBeInstanceOf(MouseEvent);
-    expect(action.classList.contains("cursor-pointer")).toBe(true);
-    expect(action.classList.contains("focus-visible:outline-none")).toBe(true);
+    expect(action.classList.contains("gs-list-item-action-enabled")).toBe(true);
   });
 
   it("respects a consumer preventing keyboard activation", () => {
@@ -128,7 +127,7 @@ describe("List", () => {
     expect(action.getAttribute("aria-disabled")).toBe("true");
     expect(action.getAttribute("tabindex")).toBe("-1");
     expect(
-      action.closest("li")!.classList.contains("opacity-gs-disabled"),
+      action.closest("li")!.classList.contains("gs-list-item-disabled"),
     ).toBe(true);
   });
 
@@ -150,7 +149,35 @@ describe("List", () => {
     ).toBe(items[0]);
   });
 
-  it("maps size, divided, and content styles to Tailwind utilities", () => {
+  it("only adds hover feedback to explicit or interactive rows", () => {
+    render(
+      <>
+        <List>
+          <List.Item>Static</List.Item>
+          <List.Item onClick={() => undefined}>Interactive</List.Item>
+        </List>
+        <List hoverable>
+          <List.Item>Explicit</List.Item>
+        </List>
+      </>,
+    );
+
+    const staticItem = screen.getByText("Static");
+    const interactiveItem = screen.getByText("Interactive").closest("li")!;
+    const explicitItem = screen.getByText("Explicit");
+
+    expect(staticItem.classList.contains("gs-list-item-hoverable")).toBe(false);
+    expect(staticItem.getAttribute("data-hoverable")).toBeNull();
+    expect(interactiveItem.classList.contains("gs-list-item-hoverable")).toBe(
+      true,
+    );
+    expect(interactiveItem.getAttribute("data-hoverable")).toBe("true");
+    expect(explicitItem.classList.contains("gs-list-item-hoverable")).toBe(
+      true,
+    );
+  });
+
+  it("maps size, divided, and content styles to stable class hooks", () => {
     render(
       <List size="sm" divided data-size="forged" data-empty="true">
         <List.Item>
@@ -171,17 +198,10 @@ describe("List", () => {
 
     expect(root.dataset.size).toBe("sm");
     expect(root.dataset.empty).toBeUndefined();
-    expect(first.classList.contains("gap-gs-2")).toBe(true);
+    expect(first.classList.contains("gs-list-item-size-sm")).toBe(true);
+    expect(first.classList.contains("gs-list-item-divided")).toBe(true);
     expect(
-      first.classList.contains(
-        "[border-block-start:var(--control-border-width)_solid_var(--color-border-default)]",
-      ),
-    ).toBe(true);
-    expect(first.classList.contains("first:[border-block-start-width:0]")).toBe(
-      true,
-    );
-    expect(
-      screen.getByText("Details").classList.contains("wrap-anywhere"),
+      screen.getByText("Details").classList.contains("gs-list-description"),
     ).toBe(true);
   });
 });

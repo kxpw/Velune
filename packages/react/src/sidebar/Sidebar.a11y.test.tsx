@@ -56,7 +56,7 @@ function renderSidebar({
           </Sidebar.Group>
         </Sidebar.Content>
       </Sidebar>
-      <main className="relative flex min-h-full min-w-gs-0 flex-1 flex-col">
+      <main>
         <Sidebar.Trigger />
       </main>
     </Sidebar.Provider>,
@@ -76,7 +76,7 @@ describe("Sidebar a11y", () => {
             </Sidebar.Menu>
           </Sidebar.Content>
         </Sidebar>
-        <main className="relative flex min-h-full min-w-gs-0 flex-1 flex-col">
+        <main>
           <Sidebar.Trigger />
         </main>
       </Sidebar.Provider>,

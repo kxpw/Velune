@@ -1,0 +1,110 @@
+@layer components {
+  .gs-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    color: var(--color-link);
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      color var(--duration-fast) var(--easing-standard),
+      text-decoration-color var(--duration-fast) var(--easing-standard);
+  }
+
+  .gs-link:hover {
+    color: var(--color-link-hover);
+  }
+
+  .gs-link:visited {
+    color: var(--color-link-visited);
+  }
+
+  .gs-link:focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-focus-ring);
+    outline-offset: var(--control-border-width);
+    border-radius: var(--radius-xs);
+  }
+
+  /* Variants */
+  .gs-link[data-variant="default"],
+  .gs-link-variant-default {
+    color: var(--color-link);
+  }
+
+  .gs-link[data-variant="default"]:hover,
+  .gs-link-variant-default:hover {
+    color: var(--color-link-hover);
+  }
+
+  .gs-link[data-variant="default"]:visited,
+  .gs-link-variant-default:visited {
+    color: var(--color-link-visited);
+  }
+
+  .gs-link[data-variant="muted"],
+  .gs-link-variant-muted {
+    color: var(--color-text-secondary);
+  }
+
+  .gs-link[data-variant="muted"]:hover,
+  .gs-link-variant-muted:hover {
+    color: var(--color-text-primary);
+  }
+
+  .gs-link[data-variant="accent"],
+  .gs-link-variant-accent {
+    color: var(--color-accent);
+  }
+
+  .gs-link[data-variant="accent"]:hover,
+  .gs-link-variant-accent:hover {
+    color: var(--color-accent-hover);
+  }
+
+  /* Underline styles */
+  .gs-link[data-underline="always"],
+  .gs-link-underline-always {
+    text-decoration: underline;
+    text-underline-offset: 0.125rem;
+  }
+
+  .gs-link[data-underline="hover"],
+  .gs-link-underline-hover {
+    text-decoration: none;
+  }
+
+  .gs-link[data-underline="hover"]:hover,
+  .gs-link-underline-hover:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.125rem;
+  }
+
+  .gs-link[data-underline="none"],
+  .gs-link-underline-none {
+    text-decoration: none;
+  }
+
+  /* External link icon */
+  .gs-link-external-icon {
+    inline-size: 0.875em;
+    block-size: 0.875em;
+    flex-shrink: 0;
+  }
+
+  /* Forced colors mode (Windows High Contrast) */
+  @media (forced-colors: active) {
+    .gs-link {
+      color: LinkText;
+      forced-color-adjust: none;
+    }
+
+    .gs-link:visited {
+      color: VisitedText;
+    }
+
+    .gs-link:hover {
+      text-decoration: underline;
+    }
+  }
+}

@@ -22,7 +22,7 @@ function ChevronIcon() {
       fill="none"
       aria-hidden="true"
       focusable="false"
-      className="rtl:-scale-x-100"
+      className="gs-breadcrumb-chevron"
     >
       <path
         d="M6 4L10 8L6 12"
@@ -75,6 +75,7 @@ function renderItem(
       <span
         className={breadcrumbTextClasses({ disabled, current: isCurrent })}
         {...(isCurrent ? { "aria-current": "page" as const } : {})}
+        {...(disabled ? { "aria-disabled": true } : {})}
         onClick={handleClick}
       >
         {children}
@@ -115,12 +116,13 @@ function BreadcrumbImpl(
     () => {},
   );
 
-  const hasExplicitCurrent = items.some((item) => item.current);
+  const explicitCurrentIndex = items.findIndex((item) => item.current);
   const nodes: ReactNode[] = [];
   items.forEach((item, index) => {
-    const isCurrent = hasExplicitCurrent
-      ? Boolean(item.current)
-      : index === items.length - 1;
+    const isCurrent =
+      explicitCurrentIndex >= 0
+        ? index === explicitCurrentIndex
+        : index === items.length - 1;
     nodes.push(renderItem(item, index, isCurrent));
     if (index < items.length - 1) {
       nodes.push(

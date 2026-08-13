@@ -4,6 +4,10 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { createRef } from "react";
 import { createPortal } from "react-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import {
+  reactControlledModeWarnings,
+  silenceConsoleErrorMatching,
+} from "../test-utils/console-warnings";
 import { Radio } from "./Radio";
 
 afterEach(cleanup);
@@ -239,26 +243,33 @@ describe("Radio", () => {
   });
 
   it("preserves the last controlled group value when changing modes", () => {
-    const renderGroup = (controlled: boolean) => (
-      <form>
-        <Radio.Group
-          name="plan"
-          defaultValue="free"
-          {...(controlled ? { value: "pro" } : {})}
-        >
-          <Radio value="free">Free</Radio>
-          <Radio value="pro">Pro</Radio>
-        </Radio.Group>
-      </form>
+    const controlledModeError = silenceConsoleErrorMatching(
+      reactControlledModeWarnings,
     );
-    const { container, rerender } = render(renderGroup(true));
+    try {
+      const renderGroup = (controlled: boolean) => (
+        <form>
+          <Radio.Group
+            name="plan"
+            defaultValue="free"
+            {...(controlled ? { value: "pro" } : {})}
+          >
+            <Radio value="free">Free</Radio>
+            <Radio value="pro">Pro</Radio>
+          </Radio.Group>
+        </form>
+      );
+      const { container, rerender } = render(renderGroup(true));
 
-    rerender(renderGroup(false));
+      rerender(renderGroup(false));
 
-    const form = container.querySelector("form")!;
-    expect(new FormData(form).get("plan")).toBe("pro");
-    fireEvent.click(screen.getByRole("radio", { name: "Free" }));
-    expect(new FormData(form).get("plan")).toBe("free");
+      const form = container.querySelector("form")!;
+      expect(new FormData(form).get("plan")).toBe("pro");
+      fireEvent.click(screen.getByRole("radio", { name: "Free" }));
+      expect(new FormData(form).get("plan")).toBe("free");
+    } finally {
+      controlledModeError.mockRestore();
+    }
   });
 
   it("keeps label typography stable across selection changes", () => {
@@ -278,7 +289,7 @@ describe("Radio", () => {
     );
     expect(
       Array.from(labels).every((label) =>
-        label.classList.contains("font-gs-regular"),
+        label.classList.contains("gs-radio-label"),
       ),
     ).toBe(true);
   });

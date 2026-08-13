@@ -1,0 +1,112 @@
+@layer components {
+  .gs-spinner {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    color: currentcolor;
+    line-height: 1;
+    vertical-align: middle;
+  }
+
+  .gs-spinner[data-size="sm"],
+  .gs-spinner-size-sm {
+    inline-size: var(--space-3);
+    block-size: var(--space-3);
+  }
+
+  .gs-spinner[data-size="md"],
+  .gs-spinner-size-md {
+    inline-size: var(--space-4);
+    block-size: var(--space-4);
+  }
+
+  .gs-spinner[data-size="lg"],
+  .gs-spinner-size-lg {
+    inline-size: var(--space-6);
+    block-size: var(--space-6);
+  }
+
+  .gs-spinner[data-tone="muted"],
+  .gs-spinner-tone-muted {
+    color: var(--color-text-secondary);
+  }
+
+  .gs-spinner[data-tone="success"],
+  .gs-spinner-tone-success {
+    color: var(--color-success);
+  }
+
+  .gs-spinner[data-tone="warning"],
+  .gs-spinner-tone-warning {
+    color: var(--color-warning);
+  }
+
+  .gs-spinner[data-tone="error"],
+  .gs-spinner-tone-error {
+    color: var(--color-error);
+  }
+
+  .gs-spinner[data-tone="info"],
+  .gs-spinner-tone-info {
+    color: var(--color-info);
+  }
+
+  .gs-spinner-svg {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    transform-origin: center;
+    animation: gs-spinner-spin var(--spinner-duration) linear infinite;
+  }
+
+  .gs-spinner-track {
+    opacity: 0.2;
+  }
+
+  .gs-spinner-arc {
+    opacity: 1;
+    stroke-linecap: round;
+  }
+
+  @keyframes gs-spinner-spin {
+    to {
+      rotate: 360deg;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gs-spinner-svg {
+      animation: none;
+    }
+
+    .gs-spinner-track {
+      opacity: 0.4;
+    }
+
+    .gs-spinner-arc {
+      opacity: 0.9;
+      stroke-dasharray: 12 40;
+    }
+  }
+
+  [data-reduced-motion="true"] .gs-spinner-svg {
+    animation: none;
+  }
+
+  [data-reduced-motion="true"] .gs-spinner-track {
+    opacity: 0.4;
+  }
+
+  [data-reduced-motion="true"] .gs-spinner-arc {
+    opacity: 0.9;
+    stroke-dasharray: 12 40;
+  }
+
+  @media (forced-colors: active) {
+    .gs-spinner {
+      color: CanvasText;
+      forced-color-adjust: auto;
+    }
+  }
+}

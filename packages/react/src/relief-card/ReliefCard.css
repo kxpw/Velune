@@ -1,0 +1,142 @@
+@layer components {
+  .gs-relief-card {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    padding-block: var(--space-12) var(--space-8);
+    padding-inline: var(--space-12);
+    border: var(--control-border-width) solid var(--color-border-default);
+    border-radius: var(--radius-xl);
+    background-color: var(--color-surface);
+    background-image: var(--surface-highlight);
+    color: var(--color-text-primary);
+    box-shadow: var(--surface-sheen), var(--shadow-level-2);
+    font-family: var(--font-family-sans);
+  }
+
+  .gs-relief-card-texture {
+    position: absolute;
+    inset: var(--space-0);
+    opacity: var(--relief-texture-opacity);
+    pointer-events: none;
+    animation: var(--relief-texture-animation);
+    transition: opacity var(--relief-transition-duration)
+      var(--relief-animation-easing) var(--relief-transition-delay);
+  }
+
+  .gs-relief-card-texture-mask {
+    background: var(--color-text-primary);
+    mask-image: var(--relief-texture-src);
+    mask-position: var(--relief-texture-position, 100% 100%);
+    mask-repeat: var(--relief-texture-repeat, no-repeat);
+    mask-size: var(--relief-texture-custom-size, var(--relief-texture-size));
+  }
+
+  .gs-relief-card-texture-element > * {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .gs-relief-card:hover
+    :where(.gs-relief-card-texture-reveal, .gs-relief-card-texture-drift),
+  .gs-relief-card:focus-within
+    :where(.gs-relief-card-texture-reveal, .gs-relief-card-texture-drift) {
+    opacity: var(--relief-texture-opacity-hover);
+  }
+
+  .gs-relief-card-content {
+    position: relative;
+    display: grid;
+    max-inline-size: 58ch;
+    gap: var(--space-4);
+  }
+
+  .gs-relief-card-title {
+    margin: var(--space-0);
+    color: var(--color-text-primary);
+    font-family: var(--font-family-serif);
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-heading-3);
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+
+  .gs-relief-card-description {
+    margin: var(--space-0);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-small);
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+  }
+
+  .gs-relief-card-action {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-block-start: var(--space-1);
+  }
+
+  /* Mirrors --breakpoint-sm; custom properties are invalid in media queries. */
+  @media (width <= 40rem) {
+    .gs-relief-card {
+      padding-block: var(--space-8) var(--space-6);
+      padding-inline: var(--space-6);
+    }
+
+    .gs-relief-card-content {
+      gap: var(--space-3);
+    }
+  }
+
+  @keyframes gs-relief-drift {
+    0%,
+    100% {
+      mask-position: 100% 100%;
+    }
+
+    50% {
+      mask-position: calc(100% - var(--relief-texture-drift-x))
+        calc(100% - var(--space-2\.5));
+    }
+  }
+
+  @keyframes gs-relief-pulse {
+    0%,
+    100% {
+      opacity: var(--relief-texture-opacity);
+    }
+
+    50% {
+      opacity: var(--relief-texture-opacity-hover);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gs-relief-card-texture {
+      animation: none;
+      transition: none;
+    }
+  }
+
+  [data-reduced-motion="true"] .gs-relief-card-texture {
+    animation: none;
+    transition: none;
+  }
+
+  @media (forced-colors: active) {
+    .gs-relief-card {
+      border-color: CanvasText;
+      background: Canvas;
+      color: CanvasText;
+      box-shadow: none;
+      forced-color-adjust: auto;
+    }
+
+    .gs-relief-card-texture {
+      display: none;
+    }
+  }
+}

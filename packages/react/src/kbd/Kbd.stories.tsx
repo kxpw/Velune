@@ -13,7 +13,14 @@ export const Default = {
 
 export const Chord = {
   render: () => (
-    <span className="inline-flex items-center gap-gs-1 text-gs-text">
+    <span
+      style={{
+        display: "inline-flex",
+        alignItems: "center",
+        gap: "var(--space-1)",
+        color: "var(--color-text-primary)",
+      }}
+    >
       <Kbd>Ctrl</Kbd>
       <span>+</span>
       <Kbd>K</Kbd>

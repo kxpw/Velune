@@ -14,7 +14,9 @@ afterEach(() => {
 
 describe("ThemeToggle", () => {
   it("switches the document theme and updates its accessible name", () => {
-    render(<ThemeToggle defaultTheme="light" persist={false} />);
+    const { container } = render(
+      <ThemeToggle defaultTheme="light" persist={false} />,
+    );
 
     const toggle = screen.getByRole("button", { name: "Switch to dark theme" });
     fireEvent.click(toggle);
@@ -23,6 +25,7 @@ describe("ThemeToggle", () => {
     expect(
       screen.getByRole("button", { name: "Switch to light theme" }),
     ).toBeTruthy();
+    expect(container.querySelectorAll(".gs-button-icon svg")).toHaveLength(2);
   });
 
   it("supports a controlled theme value", () => {

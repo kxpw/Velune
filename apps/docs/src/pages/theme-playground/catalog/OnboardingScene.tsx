@@ -22,7 +22,7 @@ export function OnboardingScene() {
     <Scene
       id="onboarding"
       title="Onboarding"
-      description="Wizard with Navigation.Finish, Form validation, Radio, searchable Select groups, and Combobox.NoMatches."
+      description="Set up a workspace, choose a plan, and invite your teammates."
     >
       <Box className="p-gs-4 sm:p-gs-6">
         <Container size="sm" className="!mx-gs-0 !max-w-xl !px-gs-0">

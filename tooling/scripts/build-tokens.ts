@@ -23,7 +23,7 @@ const semanticColorGroups: Record<string, string[]> = {
   ],
   "color-success": ["color-success"],
   "color-warning": ["color-warning"],
-  "color-error": ["color-error"],
+  "color-error": ["color-error", "color-on-danger"],
   "color-surface": [
     "color-canvas",
     "color-surface",
@@ -38,9 +38,16 @@ const semanticColorGroups: Record<string, string[]> = {
     "color-text-disabled",
     "color-text-accent",
   ],
-  "color-border": ["color-border-default", "color-border-strong"],
+  "color-border": [
+    "color-border-default",
+    "color-border-strong",
+    "color-border-decorative",
+  ],
   "color-action": ["color-action-hover", "color-action-active"],
   "color-focus": ["color-focus-ring", "color-border-focus"],
+  "color-accent": ["color-accent", "color-accent-hover", "color-accent-subtle"],
+  "color-link": ["color-link", "color-link-hover", "color-link-visited"],
+  "color-highlight": ["color-highlight-bg", "color-highlight-fg"],
 };
 
 const forcedColorValues: TokenMap = {
@@ -64,21 +71,32 @@ const forcedColorValues: TokenMap = {
   "color-text-accent": "LinkText",
   "color-border-default": "CanvasText",
   "color-border-strong": "CanvasText",
+  "color-border-decorative": "CanvasText",
   "color-border-focus": "Highlight",
-  "color-action-hover": "Highlight",
-  "color-action-active": "Highlight",
+  "color-action-hover": "ButtonFace",
+  "color-action-active": "ButtonFace",
   "color-focus-ring": "Highlight",
   "color-on-primary": "HighlightText",
+  "color-on-danger": "HighlightText",
+  "color-accent": "Highlight",
+  "color-accent-hover": "Highlight",
+  "color-accent-subtle": "Canvas",
+  "color-link": "LinkText",
+  "color-link-hover": "LinkText",
+  "color-link-visited": "VisitedText",
+  "color-highlight-bg": "Mark",
+  "color-highlight-fg": "MarkText",
   "surface-highlight": "none",
   "surface-sheen": "none",
 };
 
 type TokenSource = {
-  colorSeeds: Record<string, string>;
+  colorScales: Record<string, Record<string, string>>;
   semantic: Record<"light" | "dark" | "highContrast", TokenMap>;
   tokens: Record<string, TokenMap> & {
     componentDark?: TokenMap;
     componentHighContrast?: TokenMap;
+    componentForcedColors?: TokenMap;
     /** Dark-mode overrides for foundation shadow tokens. */
     shadowDark?: TokenMap;
   };
@@ -93,7 +111,6 @@ const foundationCssFile = join(themeDir, "foundation.css");
 const foundationGroupCssDir = join(themeDir, "foundations");
 const componentCssDir = join(themeDir, "components");
 const tsFile = join(themeDir, "tokens.ts");
-const tailwindFile = join(reactDir, "tokens.tailwind.cjs");
 
 let source: TokenSource;
 let referenceColors: TokenMap;
@@ -103,6 +120,7 @@ let foundationRootTokens: TokenMap;
 let componentTokens: TokenMap;
 let componentDarkTokens: TokenMap;
 let componentHighContrastTokens: TokenMap;
+let componentForcedColorTokens: TokenMap;
 let shadowDarkTokens: TokenMap;
 let lightTokens: TokenMap;
 let allTokens: Record<string, unknown>;
@@ -114,11 +132,12 @@ main().catch((error: unknown) => {
 
 async function main(): Promise<void> {
   source = JSON.parse(await readFile(sourceFile, "utf8")) as TokenSource;
-  referenceColors = buildReferenceColors(source.colorSeeds);
+  referenceColors = buildReferenceColors(source.colorScales);
   const {
     component = {},
     componentDark = {},
     componentHighContrast = {},
+    componentForcedColors = {},
     shadowDark = {},
     ...foundationGroups
   } = source.tokens;
@@ -132,6 +151,7 @@ async function main(): Promise<void> {
   componentTokens = resolveMap(component);
   componentDarkTokens = resolveMap(componentDark);
   componentHighContrastTokens = resolveMap(componentHighContrast);
+  componentForcedColorTokens = resolveMap(componentForcedColors);
   shadowDarkTokens = resolveMap(shadowDark);
   lightTokens = resolveMap(source.semantic.light);
   foundationRootTokens = {
@@ -147,6 +167,7 @@ async function main(): Promise<void> {
     component,
     componentDark,
     componentHighContrast,
+    componentForcedColors,
   };
 
   await rm(componentCssDir, { recursive: true, force: true });
@@ -166,7 +187,7 @@ async function main(): Promise<void> {
         buildSemanticColorCss(tokenNames),
       ),
     ),
-    ...Object.keys(source.colorSeeds).map((name) =>
+    ...Object.keys(source.colorScales).map((name) =>
       writeGenerated(
         join(foundationGroupCssDir, `color-${name}.css`),
         buildCssDocument(
@@ -197,54 +218,45 @@ async function main(): Promise<void> {
       ),
     ),
     writeGenerated(tsFile, buildTs()),
-    writeGenerated(tailwindFile, buildTailwindPreset()),
   ]);
 }
 
-function buildReferenceColors(seeds: Record<string, string>): TokenMap {
-  const colorEntries = Object.entries(seeds).flatMap(([name, seed]) => {
+function buildReferenceColors(
+  colorScales: Record<string, Record<string, string>>,
+): TokenMap {
+  const colorEntries = Object.entries(colorScales).flatMap(([name, scale]) => {
+    const seed = scale["500"];
+    if (!seed) {
+      throw new Error(`Color scale "${name}" must define a 500 stop.`);
+    }
+
     // Keep the seed itself as `color-<name>` so semantic tokens can alias the
     // brand color exactly (scale stops intentionally re-lightness the ramp).
     const seedToken: Array<[string, string]> = [
       [`color-${name}`, formatOklch(hexToOklch(seed))],
     ];
 
-    if (name === "neutral") {
-      const neutralScale = generateColorScale(seed);
-      // The neutral cast follows the seed hue so the whole ramp shares one
-      // Temperature: warm kaolin gray, with no cool or blue cast.
-      const seedHue = hexToOklch(seed).h.toFixed(2);
-      return [
-        ...seedToken,
-        ["color-neutral-0", "oklch(100% 0 0deg)"],
-        ...Object.entries(neutralScale).map(([stop, value]) => [
-          `color-neutral-${stop === "50" ? "100" : stop}`,
-          stop === "50" ? `oklch(97% 0.005 ${seedHue}deg)` : desaturate(value),
-        ]),
-        ["color-neutral-1000", `oklch(9% 0.008 ${seedHue}deg)`],
-      ];
-    }
+    const resolvedScale =
+      name === "neutral" ? scale : { ...generateColorScale(seed), ...scale };
 
     return [
       ...seedToken,
-      ...Object.entries(generateColorScale(seed)).map(([stop, value]) => [
+      ...Object.entries(resolvedScale).map(([stop, value]) => [
         `color-${name}-${stop}`,
-        value,
+        value.startsWith("#") ? formatOklch(hexToOklch(value)) : value,
       ]),
+      ...(name === "neutral"
+        ? [["color-neutral-1000", "var(--color-neutral-900)"]]
+        : []),
     ];
   });
 
   return Object.fromEntries(colorEntries);
 }
 
-function desaturate(value: string): string {
-  return value.replace(/oklch\(([^ ]+) [^ ]+ ([^)]+)\)/, "oklch($1 0.012 $2)");
-}
-
 function resolveValue(value: string): string {
   return value.replace(/\{([^}]+)\}/g, (_, path: string) => {
-    const tokenName = path.replace(/\./g, "-");
-    return cssVarReference(tokenName);
+    return cssVarReference(path);
   });
 }
 
@@ -306,7 +318,6 @@ function buildFoundationCss(): string {
     },
     resolveMap(source.semantic.highContrast),
     {
-      fontFace: true,
       forcedColors: Object.keys(forcedColorValues),
       motionOverrides: true,
     },
@@ -379,12 +390,19 @@ function buildComponentCss(prefix: string): string {
     filterTokenPrefix(componentTokens, prefix),
     filterTokenPrefix(componentDarkTokens, prefix),
     filterTokenPrefix(componentHighContrastTokens, prefix),
+    {
+      forcedColorOverrides: filterTokenPrefix(
+        componentForcedColorTokens,
+        prefix,
+      ),
+    },
   );
 }
 
 type CssDocumentOptions = {
   fontFace?: boolean;
   forcedColors?: string[];
+  forcedColorOverrides?: TokenMap;
   motionOverrides?: boolean;
 };
 
@@ -468,20 +486,32 @@ function buildCssDocument(
         ),
       ),
     ];
-    if (options.forcedColors.includes("color-focus-ring")) {
-      forcedBlocks.push(
-        [
-          ":where(button, a, input, select, textarea, [tabindex]):focus-visible {",
-          "  outline: 2px solid Highlight;",
-          "  outline-offset: 2px;",
-          "}",
-        ].join("\n"),
-      );
-    }
     blocks.push(
       [
         "@media (forced-colors: active) {",
         indentBlock(forcedBlocks.join("\n\n")),
+        "}",
+      ].join("\n"),
+    );
+  }
+
+  if (
+    options.forcedColorOverrides &&
+    Object.keys(options.forcedColorOverrides).length > 0
+  ) {
+    blocks.push(
+      [
+        "@media (forced-colors: active) {",
+        indentBlock(
+          cssBlock(
+            ":root, .gs-theme-root",
+            Object.fromEntries(
+              Object.entries(options.forcedColorOverrides).map(
+                ([name, value]) => [name, `${value} !important`],
+              ),
+            ),
+          ),
+        ),
         "}",
       ].join("\n"),
     );
@@ -543,36 +573,6 @@ function buildTs(): string {
     "export type TokenName<TCategory extends TokenCategory> = keyof (typeof tokens)[TCategory];",
     "",
   ].join("\n");
-}
-
-function buildTailwindPreset(): string {
-  const colorNames = Object.keys(referenceColors)
-    .filter((name) => name.startsWith("color-"))
-    .map((name) => [name.replace("color-", ""), `var(--${name})`]);
-
-  return [
-    "/* This file is generated by tooling/scripts/build-tokens.ts. */",
-    "module.exports = {",
-    "  theme: {",
-    "    extend: {",
-    `      colors: ${JSON.stringify(Object.fromEntries(colorNames), null, 8)},`,
-    `      spacing: ${JSON.stringify(toTailwindScale(source.tokens.space), null, 8)},`,
-    `      borderRadius: ${JSON.stringify(toTailwindScale(source.tokens.radius, "radius-"), null, 8)},`,
-    `      boxShadow: ${JSON.stringify(toTailwindScale(source.tokens.shadow, "shadow-"), null, 8)},`,
-    "    },",
-    "  },",
-    "};",
-    "",
-  ].join("\n");
-}
-
-function toTailwindScale(tokens: TokenMap, prefix = ""): TokenMap {
-  return Object.fromEntries(
-    Object.keys(tokens).map((name) => [
-      prefix ? name.replace(prefix, "") : name.replace(/^[^-]+-/, ""),
-      cssVarReference(name),
-    ]),
-  );
 }
 
 async function writeGenerated(file: string, contents: string): Promise<void> {

@@ -11,7 +11,7 @@ import {
   inputErrorClasses,
   inputLabelClasses,
   inputRequiredClasses,
-} from "./input-tailwind-classes";
+} from "./input-classes";
 
 export function joinDescribedBy(
   ...parts: Array<string | false | null | undefined>

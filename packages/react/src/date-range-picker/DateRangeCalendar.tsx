@@ -7,7 +7,7 @@ import type {
 import { resolveDatePickerKeyboardCommand } from "../date-picker/date-picker-keyboard";
 import { serializeDate } from "../date-picker/date-picker-utils";
 import {
-  addMonths,
+  canNavigateToMonth,
   clampDate,
   formatMonthLabel,
   getDateTimeFormatter,
@@ -16,6 +16,7 @@ import {
   isDateDisabled,
   isSameDay,
   isSameMonth,
+  resolveMonthNavigation,
   startOfDay,
   startOfMonth,
 } from "../date-picker/date-utils";
@@ -202,7 +203,9 @@ export default function DateRangeCalendar({
   const rangeEnd = preview?.end ?? (rangeAnchor ? null : value.end);
 
   const focusKey = serializeDate(focusDate);
-  const tabStopKey = days.some((day) => serializeDate(day) === focusKey)
+  const tabStopKey = days.some(
+    (day) => serializeDate(day) === focusKey && !isDateDisabled(day, min, max),
+  )
     ? focusKey
     : serializeDate(
         days.find(
@@ -236,10 +239,20 @@ export default function DateRangeCalendar({
           monthLabel={monthLabel}
           previousMonthLabel={previousMonthLabel}
           nextMonthLabel={nextMonthLabel}
+          previousMonthDisabled={!canNavigateToMonth(viewMonth, -1, min, max)}
+          nextMonthDisabled={!canNavigateToMonth(viewMonth, 1, min, max)}
           dir={dir}
-          onChangeMonth={(amount) =>
-            setViewMonth(startOfMonth(addMonths(viewMonth, amount)))
-          }
+          onChangeMonth={(amount) => {
+            const next = resolveMonthNavigation(
+              viewMonth,
+              focusDate,
+              amount,
+              min,
+              max,
+            );
+            setViewMonth(next.month);
+            setFocusDate(next.focusDate);
+          }}
           headerClassName={calendarRangeHeaderPaddingClasses}
           navButtonClassName={dateRangeCalendarNavButtonClasses}
         />

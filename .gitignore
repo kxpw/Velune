@@ -11,8 +11,6 @@ coverage
 playwright-report
 test-results
 **/*-snapshots/
-!apps/e2e/tests/component-visual.spec.ts-snapshots/
-!apps/e2e/tests/component-visual.spec.ts-snapshots/*.png
 storybook-static
 .cache
 .next

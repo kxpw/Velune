@@ -11,7 +11,6 @@ const requiredReactArtifacts = [
   "index.d.ts",
   "theme/index.css",
   "theme/tokens.css",
-  "tailwind.css",
 ];
 
 const missingReactArtifacts = [];

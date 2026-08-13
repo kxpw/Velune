@@ -6,11 +6,7 @@ import { join, relative } from "node:path";
 // "use client" directive, except the design-token modules which are pure
 // data and must stay importable from Server Components.
 const DIRECTIVE = '"use client";';
-const SERVER_SAFE_MODULES = new Set([
-  "theme/tokens.mjs",
-  "theme/tokens.cjs",
-  "theme/tokens.tailwind.cjs",
-]);
+const SERVER_SAFE_MODULES = new Set(["theme/tokens.mjs", "theme/tokens.cjs"]);
 
 const root = process.cwd();
 const distDir = join(root, "packages/react/dist");

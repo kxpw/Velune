@@ -1,0 +1,280 @@
+@layer components {
+  .gs-wizard {
+    display: flex;
+    min-inline-size: var(--space-0);
+    flex-direction: column;
+    gap: var(--space-5);
+    color: var(--color-text-primary);
+    font: inherit;
+  }
+
+  .gs-wizard-steps {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--space-3);
+    margin: var(--space-0);
+    padding: var(--space-0);
+    list-style: none;
+  }
+
+  .gs-wizard-step-item {
+    position: relative;
+    display: flex;
+    min-inline-size: min(100%, var(--space-20));
+    flex: 1 1 auto;
+    align-items: flex-start;
+  }
+
+  .gs-wizard-step-item[data-disabled="true"],
+  .gs-wizard-step-item-disabled {
+    opacity: var(--state-disabled-opacity);
+  }
+
+  .gs-wizard-connector {
+    position: absolute;
+    inset-block-start: calc(var(--space-7) / 2);
+    inset-inline-start: calc(var(--space-3) * -1);
+    inline-size: var(--space-3);
+    block-size: calc(var(--space-1) / 2);
+    border-radius: var(--radius-full);
+    background: var(--wizard-connector-color);
+    translate: var(--space-0) -50%;
+  }
+
+  .gs-wizard-connector[data-active="true"],
+  .gs-wizard-connector-active {
+    background: var(--color-primary);
+  }
+
+  .gs-wizard-step-button {
+    display: flex;
+    inline-size: 100%;
+    min-block-size: var(--space-11);
+    align-items: flex-start;
+    gap: var(--space-3);
+    margin: var(--space-0);
+    padding: var(--space-0);
+    border: var(--space-0) solid transparent;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .gs-wizard-step-button:not(:disabled):hover .gs-wizard-marker {
+    border-color: var(--color-border-strong);
+  }
+
+  .gs-wizard-step-button:disabled {
+    cursor: default;
+  }
+
+  .gs-wizard-marker {
+    display: inline-flex;
+    inline-size: var(--space-7);
+    block-size: var(--space-7);
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border: var(--control-border-width) solid var(--color-border-default);
+    border-radius: var(--radius-full);
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-tight);
+    transition-property:
+      background-color, border-color, color, box-shadow, scale;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--easing-standard);
+  }
+
+  .gs-wizard-step-button:focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-focus-ring);
+    outline-offset: var(--control-border-width);
+  }
+
+  .gs-wizard-marker-current {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .gs-wizard-marker-done {
+    border-color: var(--color-primary);
+    background: var(--wizard-marker-bg-done);
+    color: var(--color-primary-strong);
+  }
+
+  .gs-wizard-marker > svg {
+    display: block;
+    inline-size: var(--space-4);
+    block-size: var(--space-4);
+  }
+
+  .gs-wizard-step-copy {
+    display: grid;
+    min-inline-size: var(--space-0);
+    gap: var(--space-1);
+    padding-block-start: calc(
+      (var(--space-7) - 1em * var(--line-height-normal)) / 2
+    );
+  }
+
+  .gs-wizard-step-title {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-small);
+  }
+
+  .gs-wizard-step-item[data-status="current"] .gs-wizard-step-title,
+  .gs-wizard-step-title-current {
+    color: var(--color-text-primary);
+  }
+
+  .gs-wizard-step-description {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-xs);
+    line-height: var(--line-height-caption);
+    overflow-wrap: break-word;
+  }
+
+  .gs-wizard-progress {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .gs-wizard-progress-meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .gs-wizard-progress-label {
+    color: var(--color-text-primary);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    overflow-wrap: break-word;
+  }
+
+  .gs-wizard-progress-count {
+    flex-shrink: 0;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-xs);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .gs-wizard-progress-track {
+    block-size: calc(var(--space-1) / 2);
+    overflow: hidden;
+    border-radius: var(--radius-full);
+    background: var(--wizard-connector-color);
+  }
+
+  .gs-wizard-progress-fill {
+    block-size: 100%;
+    border-radius: inherit;
+    background: var(--color-primary);
+    transition-property: inline-size;
+    transition-duration: var(--duration-normal);
+    transition-timing-function: var(--easing-standard);
+  }
+
+  .gs-wizard-panels,
+  .gs-wizard-panel,
+  .gs-wizard-step-body,
+  .gs-wizard-navigation-start {
+    min-inline-size: var(--space-0);
+  }
+
+  .gs-wizard-step-body {
+    padding-block: var(--space-4);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-small);
+  }
+
+  .gs-wizard-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .gs-wizard-navigation-actions {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-2);
+    margin-inline-start: auto;
+  }
+
+  .gs-wizard-visually-hidden {
+    position: absolute;
+    inline-size: var(--control-border-width);
+    block-size: var(--control-border-width);
+    margin: calc(var(--control-border-width) * -1);
+    padding: var(--space-0);
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    border: var(--space-0);
+    white-space: nowrap;
+  }
+
+  /* Mirrors --breakpoint-sm; custom properties are invalid in media queries. */
+  @media (width <= 40rem) {
+    .gs-wizard-steps {
+      flex-direction: column;
+    }
+
+    .gs-wizard-step-item {
+      min-inline-size: 100%;
+    }
+
+    .gs-wizard-connector {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gs-wizard-marker,
+    .gs-wizard-progress-fill {
+      transition: none;
+    }
+  }
+
+  [data-reduced-motion="true"]
+    :where(.gs-wizard-marker, .gs-wizard-progress-fill) {
+    transition: none;
+  }
+
+  @media (forced-colors: active) {
+    .gs-wizard-connector,
+    .gs-wizard-progress-track {
+      background: CanvasText;
+    }
+
+    .gs-wizard-connector[data-active="true"],
+    .gs-wizard-connector-active,
+    .gs-wizard-progress-fill,
+    .gs-wizard-marker-current {
+      background: Highlight;
+      color: HighlightText;
+      forced-color-adjust: auto;
+    }
+
+    .gs-wizard-marker {
+      border: var(--control-border-width) solid CanvasText;
+    }
+
+    .gs-wizard-step-button:focus-visible {
+      outline-color: Highlight;
+    }
+  }
+}

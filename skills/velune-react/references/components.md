@@ -2,7 +2,8 @@
 
 ## Contents
 
-- Foundations and layout: Box, Container, Flex, Grid, Stack, Text, Separator
+- Foundations: Icon, Kbd, Text
+- Layout: Flex, Grid, Container, Separator, Box, Stack, AspectRatio, ScrollArea
 - Inputs: Button, Input, TextArea, Checkbox, Radio, Switch, Select, Combobox, Slider, DatePicker, DateRangePicker, Form
 - Navigation: Breadcrumb, Sidebar, Tabs, Pagination, Accordion, Wizard
 - Overlays: Dialog, Sheet, DropdownMenu, Popover, Tooltip
@@ -45,7 +46,9 @@ Count, dot, or standalone status indicator. Tones: `default | primary | success 
 
 ## Box
 
-Polymorphic layout primitive with semantic `as`, display, padding, and margin props. These props accept either a value or a breakpoint object.
+Convenience primitive for semantic wrappers and spacing when `Flex`, `Grid`, or
+`Container` is not the right fit. Its display, padding, and margin props accept
+either a value or a breakpoint object.
 
 ```tsx
 <Box as="section" padding={{ base: "4", md: "6" }}>
@@ -85,7 +88,7 @@ Surface with `outlined | filled | elevated` variants and `sm | md` sizes. Compos
 
 ## Alert
 
-Semantic inline feedback with `neutral | info | success | warning | error` tones, optional icons, dismissal, and controlled visibility.
+Semantic inline feedback with `default | info | success | warning | error` tones, optional icons, dismissal, and controlled visibility.
 
 ```tsx
 <Alert tone="success" open={visible} onOpenChange={setVisible}>
@@ -148,7 +151,7 @@ Composable application rail. Wrap with `Sidebar.Provider`, then compose `Header`
       </Sidebar.Content>
       <Sidebar.Footer>Account</Sidebar.Footer>
     </Sidebar>
-    <main className="relative flex min-h-full min-w-gs-0 flex-1 flex-col">
+    <main className="workspace-main">
       <Sidebar.Trigger />
     </main>
   </Sidebar.Provider>
@@ -181,7 +184,9 @@ Accordion/disclosure with single or multiple selection and filled/plain variants
 
 ## Container
 
-Centered width constraint with `xs | sm | md | lg | xl` sizes. `size` accepts a breakpoint object and Container supports semantic `as`.
+Page infrastructure for centered, consistent content widths. Use `xs | sm | md
+| lg | xl` sizes; `size` accepts a breakpoint object and Container supports
+semantic `as`.
 
 ```tsx
 <Container as="main" size={{ base: "sm", lg: "xl" }}>
@@ -214,7 +219,8 @@ Paired date fields and a shared range calendar with locale, direction, bounds, r
 
 ## Separator
 
-Horizontal or vertical separator with optional label, alignment, variant, and dashed style.
+Structural boundary between related sections or groups. Supports horizontal or
+vertical orientation, optional labels, alignment, variants, and dashed rules.
 
 ```tsx
 <Separator variant="subtle">Or continue with</Separator>
@@ -255,7 +261,8 @@ Action or selection menu with React Aria menu semantics, keyboard navigation, se
 
 ## Flex
 
-One-dimensional layout primitive with direction, align, justify, wrap, gap, and full-width props. Each layout prop accepts a breakpoint object.
+Primary system for one-dimensional layout and alignment. Direction, align,
+justify, wrap, gap, and full-width props each accept a breakpoint object.
 
 ```tsx
 <Flex direction={{ base: "column", md: "row" }} gap={{ base: "2", md: "3" }}>
@@ -279,7 +286,9 @@ Declarative values, validation, submission, and nested field paths. Compose `For
 
 ## Grid
 
-Grid layout primitive with typed column counts, gap, justification, and responsive collapse. For explicit breakpoint layouts, provide objects and set `responsive={false}`.
+Primary system for two-dimensional layouts. Use typed column counts, gaps,
+justification, and responsive collapse. For explicit breakpoint layouts,
+provide objects and set `responsive={false}`.
 
 ```tsx
 <Grid
@@ -334,10 +343,18 @@ Blocking portal dialog with `sm | md | lg | fullscreen` sizes. Compose `Dialog.C
 
 ## Pagination
 
-Numbered or simple previous/next navigation. Provide page, total, pageSize, and `onChange`.
+Numbered or simple previous/next navigation. Provide page, total, pageSize, and `onValueChange`.
 
 ```tsx
-<Pagination page={page} total={120} pageSize={10} onValueChange={setPage} />
+<Pagination
+  page={page}
+  total={120}
+  pageSize={10}
+  onValueChange={(nextPage, nextPageSize) => {
+    setPage(nextPage);
+    setPageSize(nextPageSize);
+  }}
+/>
 ```
 
 ## Popover
@@ -427,7 +444,9 @@ Indeterminate status with `sm | md | lg` sizes and semantic tones. Always provid
 
 ## Stack
 
-Vertical layout with tokenized gaps, alignment, optional reverse order, and dividers. Use `gap`; the previous `spacing` prop was removed. Layout props accept breakpoint objects.
+Convenience primitive for vertical rhythm between related items. Supports
+tokenized gaps, alignment, optional reverse order, and dividers. Use `gap`; the
+previous `spacing` prop was removed. Layout props accept breakpoint objects.
 
 ```tsx
 <Stack gap={{ base: "3", md: "4" }} divider={<Separator />}>
@@ -438,9 +457,20 @@ Vertical layout with tokenized gaps, alignment, optional reverse order, and divi
 </Stack>
 ```
 
+## ScrollArea
+
+Accessible scroll-region primitive for bounded content. Provide an accessible
+name when the region needs to be discoverable, and set a stable viewport size.
+
+```tsx
+<ScrollArea aria-label="Recent activity" className="h-64">
+  {activity}
+</ScrollArea>
+```
+
 ## Switch
 
-Immediate boolean setting with `sm | md | lg` sizes, loading, description, and form participation. `onChange` receives a boolean.
+Immediate boolean setting with `sm | md | lg` sizes, loading, description, and form participation. `onValueChange` receives a boolean.
 
 ```tsx
 <Switch checked={enabled} onValueChange={setEnabled}>

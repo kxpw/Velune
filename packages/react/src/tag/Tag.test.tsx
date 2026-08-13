@@ -3,6 +3,7 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Tag } from "./Tag";
+import type { TagProps } from "./Tag.types";
 
 afterEach(cleanup);
 
@@ -26,11 +27,11 @@ describe("Tag", () => {
     expect(onKeyDown).toHaveBeenCalledOnce();
     expect(onClick).toHaveBeenCalledOnce();
     expect(onClick.mock.calls[0]![0].nativeEvent).toBeInstanceOf(MouseEvent);
-    expect(tag.classList.contains("transition-colors")).toBe(true);
-    expect(tag.classList.contains("hover:bg-gs-action-hover")).toBe(true);
+    expect(tag.classList.contains("gs-tag-interactive")).toBe(true);
+    expect(tag.getAttribute("data-interactive")).toBe("true");
   });
 
-  it("maps size, tone, icon, and close control to Tailwind utilities", () => {
+  it("maps size, tone, icon, and close control to stable classes", () => {
     render(
       <Tag size="sm" tone="warning" closable>
         <Tag.Icon>
@@ -42,16 +43,14 @@ describe("Tag", () => {
     const tag = screen.getByText("Draft").parentElement!;
     const close = screen.getByRole("button", { name: "Remove Draft" });
 
-    expect(tag.classList.contains("min-h-gs-5")).toBe(true);
-    expect(tag.classList.contains("bg-gs-warning-subtle")).toBe(true);
+    expect(tag.classList.contains("gs-tag-size-sm")).toBe(true);
+    expect(tag.classList.contains("gs-tag-tone-warning")).toBe(true);
     expect(
-      tag.querySelector(".gs-tag-icon")?.classList.contains("size-gs-3"),
+      tag
+        .querySelector(".gs-tag-icon")
+        ?.classList.contains("gs-tag-icon-size-sm"),
     ).toBe(true);
-    expect(close.classList.contains("size-gs-11")).toBe(true);
-    expect(close.classList.contains("hover:bg-gs-current-subtle")).toBe(true);
-    expect(close.classList.contains("motion-reduce:transition-none")).toBe(
-      true,
-    );
+    expect(close.classList.contains("gs-tag-close")).toBe(true);
   });
 
   it("does not activate when the consumer prevents the key event", () => {
@@ -68,18 +67,33 @@ describe("Tag", () => {
     expect(onClick).not.toHaveBeenCalled();
   });
 
-  it("does not activate the tag when its close control receives a key", () => {
+  it("removes root interaction when closable and onClick are combined at runtime", () => {
     const onClick = vi.fn();
+    const onClose = vi.fn();
+    const invalidProps = {
+      closable: true,
+      onClick,
+      onClose,
+      role: "button",
+      tabIndex: 0,
+    } as unknown as TagProps;
     render(
-      <Tag closable onClick={onClick}>
+      <Tag data-testid="tag" {...invalidProps}>
         Filter
       </Tag>,
     );
 
-    fireEvent.keyDown(screen.getByRole("button", { name: "Remove Filter" }), {
-      key: "Enter",
-    });
+    const tag = screen.getByTestId("tag");
+    const remove = screen.getByRole("button", { name: "Remove Filter" });
+
+    expect(tag.getAttribute("role")).toBeNull();
+    expect(tag.getAttribute("tabindex")).toBeNull();
+    expect(tag.getAttribute("data-interactive")).toBeNull();
+    fireEvent.click(tag);
+    fireEvent.click(remove);
+
     expect(onClick).not.toHaveBeenCalled();
+    expect(onClose).toHaveBeenCalledOnce();
   });
 
   it("uses a custom close control label", () => {

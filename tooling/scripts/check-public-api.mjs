@@ -1,4 +1,4 @@
-import { readFile, readdir, writeFile } from "node:fs/promises";
+import { access, readFile, readdir, writeFile } from "node:fs/promises";
 import { dirname, join, relative, resolve } from "node:path";
 import process from "node:process";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -11,8 +11,14 @@ const update = process.argv.includes("--update");
 
 const entrypoints = ["index.d.ts"];
 for (const entry of await readdir(distDir, { withFileTypes: true })) {
-  if (entry.isDirectory()) {
-    entrypoints.push(join(entry.name, "index.d.ts"));
+  if (!entry.isDirectory()) continue;
+
+  const entrypoint = join(entry.name, "index.d.ts");
+  try {
+    await access(join(distDir, entrypoint));
+    entrypoints.push(entrypoint);
+  } catch {
+    // Native CSS can create stylesheet-only directories such as `shared`.
   }
 }
 entrypoints.sort();

@@ -1,5 +1,4 @@
 import { clsx } from "clsx";
-import { createRecipe } from "../shared/recipe";
 import {
   listboxControlClasses,
   listboxEmptyClasses,
@@ -23,36 +22,33 @@ export function comboboxListboxClasses({
   virtualized?: boolean | undefined;
 } = {}): string {
   return clsx(
-    "gs-combobox-listbox max-h-gs-select-list-max-height overflow-x-hidden overflow-y-auto overscroll-contain p-gs-1",
-    virtualized ? "block" : "grid",
+    "gs-combobox-listbox",
+    virtualized
+      ? "gs-combobox-listbox-virtualized"
+      : "gs-combobox-listbox-static",
   );
 }
 
 /** Classes for the virtualization loading fallback. */
-export const comboboxVirtualFallbackClasses =
-  "gs-combobox-virtual-fallback grid";
+export const comboboxVirtualFallbackClasses = "gs-combobox-virtual-fallback";
 
 /** Classes for the virtualized list content wrapper. */
-export const comboboxVirtualContentClasses =
-  "gs-combobox-virtual-content relative w-full";
+export const comboboxVirtualContentClasses = "gs-combobox-virtual-content";
 
 /** Classes for a virtualized option row wrapper. */
-export const comboboxVirtualRowClasses =
-  "gs-combobox-virtual-row absolute start-0 top-gs-0 w-full";
+export const comboboxVirtualRowClasses = "gs-combobox-virtual-row";
 
 /** Classes for an option row. */
 export const comboboxOptionClasses = clsx(
-  "gs-combobox-option min-w-gs-0 w-full",
+  "gs-combobox-option",
   listboxOptionClasses,
 );
 
 /** Classes for the option label. */
-export const comboboxOptionLabelClasses =
-  "gs-combobox-option-label min-w-gs-0 overflow-hidden text-ellipsis whitespace-nowrap";
+export const comboboxOptionLabelClasses = "gs-combobox-option-label";
 
 /** Classes for the selected check mark. */
-export const comboboxCheckClasses =
-  "gs-combobox-check ms-auto inline-flex size-gs-4 shrink-0 items-center justify-center text-current";
+export const comboboxCheckClasses = "gs-combobox-check";
 
 /** Classes for listbox SVG icons inside Combobox. */
 export const comboboxIconSvgClasses = "gs-combobox-icon";
@@ -81,22 +77,11 @@ export function comboboxClasses({
   disabled = false,
 }: ComboboxClassesOptions = {}): string {
   return clsx(
-    "gs-combobox group/combobox relative inline-flex min-w-[calc(var(--space-20)*2.5)] max-w-full align-top text-gs-text",
-    fullWidth && "flex w-full",
-    disabled && "cursor-not-allowed opacity-gs-disabled",
+    "gs-combobox",
+    fullWidth && "gs-combobox-full-width",
+    disabled && "gs-combobox-disabled",
   );
 }
-
-const comboboxControlTextSizeClasses = createRecipe({
-  variants: {
-    size: {
-      sm: "text-gs-xs",
-      md: "text-gs-sm",
-      lg: "text-gs-md",
-    },
-  },
-  defaultVariants: { size: "md" },
-});
 
 export type ComboboxControlClassesOptions = {
   size?: InputSize | undefined;
@@ -117,7 +102,7 @@ export function comboboxControlClasses({
       invalid,
       disabled,
       groupName: "combobox",
-      sizeClassName: comboboxControlTextSizeClasses({ size }),
+      sizeClassName: `gs-combobox-control-size-${size}`,
     }),
   );
 }
@@ -130,10 +115,7 @@ export type ComboboxInputClassesOptions = {
 export function comboboxInputClasses({
   disabled = false,
 }: ComboboxInputClassesOptions = {}): string {
-  return clsx(
-    "gs-combobox-input m-gs-0 min-w-gs-0 flex-1 border-0 bg-transparent p-gs-0 font-inherit leading-[1.25] text-inherit caret-gs-border-focus outline-none placeholder:text-gs-text-secondary",
-    disabled && "cursor-not-allowed",
-  );
+  return clsx("gs-combobox-input", disabled && "gs-combobox-input-disabled");
 }
 
 export type ComboboxIndicatorClassesOptions = {
@@ -155,7 +137,7 @@ export function comboboxIndicatorClasses({
 }
 
 /** Extra classes for the field wrapper when `fullWidth` is set. */
-export const comboboxFieldFullWidthClasses = "grid w-full";
+export const comboboxFieldFullWidthClasses = "gs-combobox-field-full-width";
 
 /** Extra classes for disabled label / description text. */
-export const comboboxDisabledTextClasses = "text-gs-text-disabled";
+export const comboboxDisabledTextClasses = "gs-combobox-disabled-text";

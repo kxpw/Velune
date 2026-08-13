@@ -1,0 +1,234 @@
+@layer components {
+  .gs-text {
+    max-inline-size: 100%;
+    margin: var(--space-0);
+    overflow-wrap: break-word;
+  }
+
+  .gs-text:where(p, h1, h2, h3, h4, h5, h6, div, li, label, figcaption) {
+    display: block;
+  }
+
+  .gs-text:where(h1, h2, h3, h4, h5, h6) {
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+
+  .gs-text:where(p, figcaption) {
+    text-wrap: pretty;
+  }
+
+  .gs-text[data-size="2xs"],
+  .gs-text-size-2xs {
+    font-size: var(--font-size-2xs);
+    line-height: var(--line-height-caption);
+  }
+
+  .gs-text[data-size="xs"],
+  .gs-text-size-xs {
+    font-size: var(--font-size-xs);
+    line-height: var(--line-height-caption);
+  }
+
+  .gs-text[data-size="sm"],
+  .gs-text-size-sm {
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-small);
+  }
+
+  .gs-text[data-size="md"],
+  .gs-text-size-md {
+    font-size: var(--font-size-md);
+    line-height: var(--line-height-body);
+  }
+
+  .gs-text[data-size="lg"],
+  .gs-text-size-lg {
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-body-large);
+  }
+
+  .gs-text[data-size="xl"],
+  .gs-text-size-xl {
+    font-size: var(--font-size-xl);
+    line-height: var(--line-height-heading-3);
+  }
+
+  .gs-text[data-size="2xl"],
+  .gs-text-size-2xl {
+    font-size: var(--font-size-2xl);
+    line-height: var(--line-height-heading-2);
+  }
+
+  .gs-text[data-size="3xl"],
+  .gs-text-size-3xl {
+    font-size: var(--font-size-3xl);
+    line-height: var(--line-height-heading-1);
+  }
+
+  .gs-text[data-size="4xl"],
+  .gs-text-size-4xl {
+    font-size: var(--font-size-4xl);
+    line-height: var(--line-height-display);
+  }
+
+  /* Fluid typography for heading sizes */
+  .gs-text[data-fluid="true"][data-size="xl"],
+  .gs-text-fluid.gs-text-size-xl {
+    font-size: var(--font-size-xl-fluid);
+  }
+
+  .gs-text[data-fluid="true"][data-size="2xl"],
+  .gs-text-fluid.gs-text-size-2xl {
+    font-size: var(--font-size-2xl-fluid);
+  }
+
+  .gs-text[data-fluid="true"][data-size="3xl"],
+  .gs-text-fluid.gs-text-size-3xl {
+    font-size: var(--font-size-3xl-fluid);
+  }
+
+  .gs-text[data-fluid="true"][data-size="4xl"],
+  .gs-text-fluid.gs-text-size-4xl {
+    font-size: var(--font-size-4xl-fluid);
+  }
+
+  .gs-text:is(:lang(zh), :lang(ja), :lang(ko), [data-cjk="true"]) {
+    letter-spacing: var(--font-letter-spacing-cjk);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .gs-text[data-weight="light"],
+  .gs-text-weight-light {
+    font-weight: var(--font-weight-light);
+  }
+
+  .gs-text[data-weight="regular"],
+  .gs-text-weight-regular {
+    font-weight: var(--font-weight-regular);
+  }
+
+  .gs-text[data-weight="medium"],
+  .gs-text-weight-medium {
+    font-weight: var(--font-weight-medium);
+  }
+
+  .gs-text[data-weight="semibold"],
+  .gs-text-weight-semibold {
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .gs-text[data-tone="default"],
+  .gs-text-tone-default {
+    color: var(--color-text-primary);
+  }
+
+  .gs-text[data-tone="muted"],
+  .gs-text-tone-muted {
+    color: var(--color-text-secondary);
+  }
+
+  .gs-text[data-tone="accent"],
+  .gs-text-tone-accent {
+    color: var(--color-text-accent);
+  }
+
+  .gs-text[data-tone="success"],
+  .gs-text-tone-success {
+    color: var(--color-success);
+  }
+
+  .gs-text[data-tone="warning"],
+  .gs-text-tone-warning {
+    color: var(--color-warning);
+  }
+
+  .gs-text[data-tone="error"],
+  .gs-text-tone-error {
+    color: var(--color-error);
+  }
+
+  .gs-text[data-align="start"],
+  .gs-text-align-start {
+    text-align: start;
+  }
+
+  .gs-text[data-align="center"],
+  .gs-text-align-center {
+    text-align: center;
+  }
+
+  .gs-text[data-align="end"],
+  .gs-text-align-end {
+    text-align: end;
+  }
+
+  .gs-text[data-align="justify"],
+  .gs-text-align-justify {
+    text-align: justify;
+  }
+
+  .gs-text[data-family="serif"],
+  .gs-text-family-serif {
+    font-family: var(--font-family-serif);
+  }
+
+  .gs-text[data-family="mono"],
+  .gs-text-family-mono {
+    font-family: var(--font-family-mono);
+    font-variant-ligatures: none;
+  }
+
+  .gs-text:not([data-family]),
+  .gs-text[data-family="sans"],
+  .gs-text-family-sans {
+    font-family: var(--font-family-sans);
+  }
+
+  .gs-text[data-truncate="true"],
+  .gs-text-truncate {
+    display: block;
+    max-inline-size: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .gs-text[data-lines],
+  .gs-text-lines-1,
+  .gs-text-lines-2,
+  .gs-text-lines-3,
+  .gs-text-lines-4,
+  .gs-text-lines-5 {
+    display: -webkit-box;
+    max-inline-size: 100%;
+    overflow: hidden;
+    white-space: normal;
+    -webkit-box-orient: vertical;
+  }
+
+  .gs-text[data-lines="1"],
+  .gs-text-lines-1 {
+    -webkit-line-clamp: 1;
+  }
+
+  .gs-text[data-lines="2"],
+  .gs-text-lines-2 {
+    -webkit-line-clamp: 2;
+  }
+
+  .gs-text[data-lines="3"],
+  .gs-text-lines-3 {
+    -webkit-line-clamp: 3;
+  }
+
+  .gs-text[data-lines="4"],
+  .gs-text-lines-4 {
+    -webkit-line-clamp: 4;
+  }
+
+  .gs-text[data-lines="5"],
+  .gs-text-lines-5 {
+    -webkit-line-clamp: 5;
+  }
+}

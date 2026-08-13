@@ -1,5 +1,4 @@
 import type { SVGAttributes } from "react";
-import { clsx } from "clsx";
 
 const iconBaseProps = {
   fill: "none",
@@ -17,7 +16,7 @@ export function SunIcon({ className, ...props }: SVGAttributes<SVGSVGElement>) {
     <svg
       {...iconBaseProps}
       {...props}
-      className={clsx("block size-full", className)}
+      className={className}
       viewBox="0 0 24 24"
     >
       <circle cx="12" cy="12" r="4" />
@@ -42,7 +41,7 @@ export function MoonIcon({
     <svg
       {...iconBaseProps}
       {...props}
-      className={clsx("block size-full", className)}
+      className={className}
       viewBox="0 0 24 24"
     >
       <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z" />

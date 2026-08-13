@@ -10,8 +10,8 @@ export function dropdownClasses({
   fullWidth = false,
 }: DropdownClassesOptions = {}): string {
   return clsx(
-    "gs-dropdown max-w-[calc(100vw-var(--space-4))] p-gs-1!",
-    !fullWidth && "min-w-52",
+    "gs-dropdown",
+    fullWidth ? "gs-dropdown-full-width" : "gs-dropdown-fit-content",
   );
 }
 
@@ -26,32 +26,32 @@ export function dropdownTriggerClasses({
   disabled = false,
 }: DropdownTriggerClassesOptions = {}): string {
   return clsx(
-    fullWidth ? "w-full [&>*]:w-full" : "w-fit",
-    disabled && "[&>*]:cursor-not-allowed [&>*]:opacity-gs-disabled",
+    "gs-dropdown-trigger",
+    fullWidth
+      ? "gs-dropdown-trigger-full-width"
+      : "gs-dropdown-trigger-fit-content",
+    disabled && "gs-dropdown-trigger-disabled",
   );
 }
 
 /** Classes for the DropdownMenu.Content container. */
-export const dropdownMenuClasses =
-  "gs-dropdown-menu grid max-h-[min(24rem,calc(100vh-var(--space-8)))] min-w-gs-0 gap-gs-0.5 overflow-y-auto outline-none";
+export const dropdownMenuClasses = "gs-dropdown-menu";
 
 /** Style recipe for a DropdownMenu.Item row. */
 export const dropdownItemClasses = createRecipe({
-  base: "gs-dropdown-item relative m-gs-0 grid min-h-gs-11 items-center gap-x-gs-3 rounded-gs-xs px-gs-3 py-gs-2 text-start text-gs-sm leading-gs-normal no-underline outline-none transition-colors duration-gs-fast ease-gs-standard motion-reduce:transition-none",
+  base: "gs-dropdown-item",
   variants: {
     hasLeading: {
-      true: "grid-cols-[1rem_minmax(0,1fr)_auto]",
-      false: "grid-cols-[minmax(0,1fr)_auto]",
+      true: "gs-dropdown-item-with-leading",
+      false: "gs-dropdown-item-without-leading",
     },
     tone: {
-      default:
-        "text-gs-text focus:bg-gs-action-hover data-[selected=true]:not-focus:bg-gs-action-active",
-      danger:
-        "text-gs-error focus:bg-gs-error-subtle data-[selected=true]:bg-gs-error-subtle",
+      default: "gs-dropdown-item-tone-default",
+      danger: "gs-dropdown-item-tone-danger",
     },
     disabled: {
-      true: "cursor-not-allowed text-gs-text-disabled opacity-gs-disabled",
-      false: "cursor-pointer",
+      true: "gs-dropdown-item-disabled",
+      false: "gs-dropdown-item-enabled",
     },
   },
 });
@@ -65,41 +65,34 @@ export function dropdownItemLeadingClasses({
   tone = "default",
 }: DropdownItemLeadingClassesOptions = {}): string {
   return clsx(
-    "gs-dropdown-item-leading inline-flex size-gs-4 shrink-0 items-center justify-center text-gs-text-secondary [&>*]:block [&>*]:size-full",
-    tone === "danger" && "text-current",
+    "gs-dropdown-item-leading",
+    tone === "danger" && "gs-dropdown-item-leading-danger",
   );
 }
 
 /** Classes for the item content column. */
-export const dropdownItemContentClasses = "gs-dropdown-item-content min-w-gs-0";
+export const dropdownItemContentClasses = "gs-dropdown-item-content";
 
 /** Classes for the item label. */
-export const dropdownItemLabelClasses =
-  "gs-dropdown-item-label block overflow-hidden text-ellipsis whitespace-nowrap font-gs-medium";
+export const dropdownItemLabelClasses = "gs-dropdown-item-label";
 
 /** Classes for the item description. */
-export const dropdownItemDescriptionClasses =
-  "gs-dropdown-item-description mt-gs-0.5 block text-gs-xs font-gs-regular leading-gs-normal text-gs-text-secondary";
+export const dropdownItemDescriptionClasses = "gs-dropdown-item-description";
 
 /** Classes for the trailing/indicator end column. */
-export const dropdownItemEndClasses =
-  "gs-dropdown-item-end inline-flex items-center justify-end gap-gs-2 text-gs-xs text-gs-text-secondary";
+export const dropdownItemEndClasses = "gs-dropdown-item-end";
 
 /** Classes for the item trailing slot. */
-export const dropdownItemTrailingClasses =
-  "gs-dropdown-item-trailing inline-flex items-center justify-end whitespace-nowrap";
+export const dropdownItemTrailingClasses = "gs-dropdown-item-trailing";
 
 /** Classes for the selected-state check indicator. */
-export const dropdownItemIndicatorClasses =
-  "gs-dropdown-item-indicator inline-flex size-gs-4 shrink-0 items-center justify-center text-gs-border-focus [&_svg]:size-full";
+export const dropdownItemIndicatorClasses = "gs-dropdown-item-indicator";
 
 /** Classes for a DropdownMenu.Section group. */
-export const dropdownSectionClasses = "gs-dropdown-section grid gap-gs-0.5";
+export const dropdownSectionClasses = "gs-dropdown-section";
 
 /** Classes for a DropdownMenu.SectionTitle. */
-export const dropdownSectionTitleClasses =
-  "gs-dropdown-section-title px-gs-3 pb-gs-1 pt-gs-2 text-gs-xs font-gs-medium text-gs-text-secondary";
+export const dropdownSectionTitleClasses = "gs-dropdown-section-title";
 
 /** Classes for a DropdownMenu.Separator. */
-export const dropdownSeparatorClasses =
-  "gs-dropdown-separator mx-gs-2 my-gs-1 h-px border-0 bg-gs-border-default";
+export const dropdownSeparatorClasses = "gs-dropdown-separator";

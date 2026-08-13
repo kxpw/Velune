@@ -3,31 +3,25 @@
 ## Requirements
 
 - React and React DOM 18 or newer
-- Tailwind CSS 4
-- A global CSS entry processed by Tailwind
+- A global CSS entry
 
 ## Install
 
 ```bash
-pnpm add velune react react-dom tailwindcss
+pnpm add velune react react-dom
 ```
 
 Use the target project's package manager instead of changing package managers.
 
 ## Global CSS
 
-Load Tailwind first, followed by Velune tokens and utility registration:
+Load Velune's complete native stylesheet:
 
 ```css
-@import "tailwindcss";
-@import "velune/react/theme/tokens.css";
-@import "velune/react/theme/base.css";
-@import "velune/react/tailwind.css";
-
-@source "../node_modules/velune/dist/react";
+@import "velune/react/theme.css";
 ```
 
-Adjust the `@source` path for the CSS file's location and package manager layout. In the Velune monorepo, point `@source` at `packages/react/src`.
+The published package has no utility-framework dependency or adapter.
 
 ## Root Provider
 
@@ -67,7 +61,6 @@ export function SignInForm() {
 
 ## Troubleshooting
 
-- Missing colors or spacing: confirm both Velune CSS imports are present after Tailwind.
-- Missing generated utilities: confirm the `@source` path includes Velune React output.
+- Missing component styles: confirm `velune/react/theme.css` is loaded once in global CSS.
 - Old imports: replace `@velune/core` and `@velune/theme` with `velune/react` and CSS subpath exports.
 - Empty overlays: keep `ThemeProvider` at the application root so portal content inherits active theme attributes.

@@ -3,8 +3,8 @@
 :root,
 .gs-theme-root[data-theme="light"],
 .gs-theme-root[data-theme="system"] {
-  --switch-track-height-sm: 18px;
-  --switch-thumb-size-lg: 22px;
-  --switch-padding: 3px;
-  --switch-padding-sm: var(--space-0-5);
+  --switch-track-height-sm: 1.125rem;
+  --switch-thumb-size-lg: 1.375rem;
+  --switch-padding: 0.1875rem;
+  --switch-padding-sm: var(--space-0\.5);
 }

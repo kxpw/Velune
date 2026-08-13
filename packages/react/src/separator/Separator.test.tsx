@@ -18,24 +18,27 @@ describe("Separator", () => {
 
     expect(markup).toContain('role="separator"');
     expect(markup).toContain('aria-orientation="vertical"');
-    expect(markup).toContain(
-      "[border-inline-start:var(--control-border-width)_solid_var(--gs-divider-color)]",
-    );
-    expect(markup).toContain("before:hidden after:hidden");
+    expect(markup).toContain('data-orientation="vertical"');
+    expect(markup).toContain("gs-divider-orientation-vertical");
+    expect(markup).toContain("gs-divider-without-content");
   });
 
-  it("maps labeled horizontal variants to Tailwind pseudo utilities", () => {
+  it("maps labeled horizontal variants to stable state hooks", () => {
     const markup = renderToStaticMarkup(
       <Separator variant="subtle" align="start" dashed>
         Details
       </Separator>,
     );
 
-    expect(markup).toContain("before:content-[&#x27;&#x27;]");
-    expect(markup).toContain("before:[border-block-start-style:dashed]");
-    expect(markup).toContain("before:basis-4");
-    expect(markup).toContain(
-      "[--gs-divider-color:color-mix(in_oklab,var(--color-border-default)_50%,transparent)]",
-    );
+    expect(markup).toContain('data-orientation="horizontal"');
+    expect(markup).toContain('data-align="start"');
+    expect(markup).toContain('data-variant="subtle"');
+    expect(markup).toContain('data-dashed="true"');
+    expect(markup).toContain('data-with-content="true"');
+    expect(markup).toContain("gs-divider-orientation-horizontal");
+    expect(markup).toContain("gs-divider-variant-subtle");
+    expect(markup).toContain("gs-divider-dashed");
+    expect(markup).toContain("gs-divider-align-start");
+    expect(markup).toContain('class="gs-divider-content"');
   });
 });

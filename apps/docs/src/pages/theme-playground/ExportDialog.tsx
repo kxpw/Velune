@@ -1,7 +1,7 @@
 import { type CSSProperties } from "react";
 import { Check, Clipboard, Download } from "lucide-react";
 import { Button, Dialog, Flex, Tabs } from "velune/react";
-import { type PlaygroundMode } from "./playground-config";
+import { SyntaxHighlighter } from "../../shared/SyntaxHighlighter";
 
 export function ExportDialog({
   open,
@@ -11,7 +11,6 @@ export function ExportDialog({
   copiedTarget,
   onCopy,
   onDownload,
-  mode,
   previewStyle,
 }: {
   open: boolean;
@@ -21,7 +20,6 @@ export function ExportDialog({
   copiedTarget: "css" | "react" | null;
   onCopy: (target: "css" | "react", value: string) => void;
   onDownload: () => void;
-  mode: PlaygroundMode;
   previewStyle: CSSProperties | undefined;
 }) {
   return (
@@ -29,15 +27,14 @@ export function ExportDialog({
       open={open}
       onOpenChange={onOpenChange}
       size="lg"
-      data-theme={mode === "dark" ? "dark" : "light"}
-      data-high-contrast={mode === "highContrast" ? "true" : undefined}
       style={previewStyle}
     >
       <Dialog.Content>
         <Dialog.Header>
           <Dialog.Title>Export theme</Dialog.Title>
           <Dialog.Description>
-            Use generated CSS directly or configure ThemeProvider in React.
+            Download the generated stylesheet, then import it with ThemeProvider
+            in React.
           </Dialog.Description>
         </Dialog.Header>
         <Dialog.Body>
@@ -47,13 +44,12 @@ export function ExportDialog({
               <Tabs.Trigger value="react">React</Tabs.Trigger>
             </Tabs.List>
             <Tabs.Content value="css">
-              <pre
-                tabIndex={0}
-                aria-label="Generated CSS theme"
-                className="mt-gs-3 max-h-[50dvh] overflow-auto border border-gs-border-default bg-gs-surface-mist p-gs-4 font-gs-mono text-gs-xs leading-gs-tight text-gs-text"
-              >
-                <code>{css}</code>
-              </pre>
+              <SyntaxHighlighter
+                code={css}
+                language="css"
+                ariaLabel="Generated CSS theme"
+                className="mt-gs-3 max-h-[50dvh] p-gs-4 text-gs-xs leading-gs-tight"
+              />
               <Flex justify="end" gap="2" className="mt-gs-3">
                 <Button type="button" variant="ghost" onClick={onDownload}>
                   <Button.Leading>
@@ -74,13 +70,12 @@ export function ExportDialog({
               </Flex>
             </Tabs.Content>
             <Tabs.Content value="react">
-              <pre
-                tabIndex={0}
-                aria-label="Generated React theme configuration"
-                className="mt-gs-3 max-h-[50dvh] overflow-auto border border-gs-border-default bg-gs-surface-mist p-gs-4 font-gs-mono text-gs-xs leading-gs-tight text-gs-text"
-              >
-                <code>{configCode}</code>
-              </pre>
+              <SyntaxHighlighter
+                code={configCode}
+                language="tsx"
+                ariaLabel="Generated React theme configuration"
+                className="mt-gs-3 max-h-[50dvh] p-gs-4 text-gs-xs leading-gs-tight"
+              />
               <Flex justify="end" className="mt-gs-3">
                 <Button
                   type="button"

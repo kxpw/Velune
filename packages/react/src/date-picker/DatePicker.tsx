@@ -18,7 +18,7 @@ import {
   collectCompoundSlotProps,
   createCompoundSlot,
 } from "../shared/compound-slot";
-import { inputLabelSizeClasses } from "../shared/input-tailwind-classes";
+import { inputLabelSizeClasses } from "../shared/input-classes";
 import { Portal } from "../shared/portal";
 import type { Placement } from "../shared/position";
 import {
@@ -30,6 +30,7 @@ import { useComposedRefs } from "../shared/compose-refs";
 import { useDirection } from "../shared/use-direction";
 import { FieldChrome, getFieldDescribedBy } from "../shared/field-chrome";
 import { useLatestRef } from "../shared/use-latest-ref";
+import { useFocusOnClose } from "../shared/use-focus-on-close";
 import {
   dispatchNativeChangeWhenCommitted,
   useNativeFormReset,
@@ -63,7 +64,7 @@ import type {
   DatePickerProps,
 } from "./DatePicker.types";
 import {
-  addMonths,
+  canNavigateToMonth,
   clampDate,
   dateInputKey,
   formatDisplayDate,
@@ -74,6 +75,7 @@ import {
   isDateDisabled,
   isSameDay,
   isSameMonth,
+  resolveMonthNavigation,
   startOfDay,
   startOfMonth,
   toDateValue,
@@ -304,10 +306,15 @@ function DatePickerImpl(
     }
   }, [focusDate, open, tryFocusDay, viewMonth]);
 
+  const prepareFocusOnClose = useFocusOnClose(
+    open,
+    () => triggerButtonRef.current,
+  );
+
   const closeAndRestoreFocus = useCallback(() => {
+    prepareFocusOnClose();
     setOpenRef.current(false);
-    requestAnimationFrame(() => triggerButtonRef.current?.focus());
-  }, [setOpenRef]);
+  }, [prepareFocusOnClose, setOpenRef]);
 
   // Close when focus leaves the calendar for anywhere outside the field —
   // e.g. tabbing out of the portaled panel. Escape/outside-click are handled
@@ -338,6 +345,7 @@ function DatePickerImpl(
     ],
     onDismiss: (reason) => {
       if (reason === "outside") {
+        prepareFocusOnClose(false);
         setOpenRef.current(false);
       } else {
         closeAndRestoreFocus();
@@ -399,14 +407,17 @@ function DatePickerImpl(
   // without stealing DOM focus from the nav buttons.
   const goToMonth = useCallback(
     (amount: number) => {
-      const nextMonth = startOfMonth(addMonths(viewMonth, amount));
-      setViewMonth(nextMonth);
-      setFocusDate((prev) => {
-        const candidate = clampDate(addMonths(prev, amount), minDate, maxDate);
-        return isSameMonth(candidate, nextMonth) ? candidate : nextMonth;
-      });
+      const next = resolveMonthNavigation(
+        viewMonth,
+        focusDate,
+        amount,
+        minDate,
+        maxDate,
+      );
+      setViewMonth(next.month);
+      setFocusDate(next.focusDate);
     },
-    [maxDate, minDate, viewMonth],
+    [focusDate, maxDate, minDate, viewMonth],
   );
 
   const handleGridKeyDown = useCallback(
@@ -450,7 +461,8 @@ function DatePickerImpl(
     firstMatrixDay !== undefined &&
     lastMatrixDay !== undefined &&
     focusTimestamp >= firstMatrixDay.getTime() &&
-    focusTimestamp <= lastMatrixDay.getTime();
+    focusTimestamp <= lastMatrixDay.getTime() &&
+    !isDateDisabled(focusDate, minDate, maxDate);
   const tabStopKey = focusInMatrix
     ? focusDateKey
     : serializeDate(
@@ -556,6 +568,12 @@ function DatePickerImpl(
                 monthLabel={monthLabel}
                 previousMonthLabel={previousMonthLabel}
                 nextMonthLabel={nextMonthLabel}
+                previousMonthDisabled={
+                  !canNavigateToMonth(viewMonth, -1, minDate, maxDate)
+                }
+                nextMonthDisabled={
+                  !canNavigateToMonth(viewMonth, 1, minDate, maxDate)
+                }
                 dir={dir}
                 onChangeMonth={goToMonth}
                 monthLabelClassName="gs-datepicker-month-label"

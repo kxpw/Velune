@@ -52,6 +52,7 @@ describe("VirtualTable", () => {
     expect(document.querySelectorAll(".gs-table-virtual-spacer")).toHaveLength(
       2,
     );
+    expect(document.querySelector(".gs-virtual-table")).not.toBeNull();
   });
 
   it("forwards its ref and preserves row interactions", () => {

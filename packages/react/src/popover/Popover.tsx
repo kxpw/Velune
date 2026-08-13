@@ -21,7 +21,6 @@ import {
   dispatchCompoundSlots,
 } from "../shared/compound-slot";
 import { focusFirst } from "../shared/focus-trap";
-import { isDev } from "../shared/is-dev";
 import { Portal } from "../shared/portal";
 import { Slot } from "../shared/slot";
 import type { Placement } from "../shared/position";
@@ -215,12 +214,6 @@ function PopoverImpl(
     style: triggerStyle,
   } = trigger ?? {};
   if (!isValidElement(child)) {
-    if (isDev) {
-      console.warn(
-        "[velune] Popover: Popover.Trigger requires a single element child " +
-          "(e.g. a <Button>); nothing was rendered.",
-      );
-    }
     return null;
   }
 
@@ -254,7 +247,11 @@ function PopoverImpl(
     >
       <Slot
         aria-expanded={open}
-        aria-haspopup="dialog"
+        aria-haspopup={
+          contentRole === "dialog" || contentRole === "alertdialog"
+            ? "dialog"
+            : undefined
+        }
         {...(open ? { "aria-controls": contentId } : {})}
         onClick={(event: MouseEvent<HTMLElement>) => {
           if (event.defaultPrevented || disabled) {
@@ -274,7 +271,7 @@ function PopoverImpl(
       {...contentProps}
       ref={composedFloatingRef}
       id={contentId}
-      role={contentRole ?? "dialog"}
+      role={contentRole}
       data-gs-overlay-branch=""
       data-state="open"
       className={clsx(popoverClasses(), className, contentClassName)}

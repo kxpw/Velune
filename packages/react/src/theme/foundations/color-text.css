@@ -3,10 +3,10 @@
 :root,
 .gs-theme-root[data-theme="light"],
 .gs-theme-root[data-theme="system"] {
-  --color-text-primary: var(--color-neutral-800);
+  --color-text-primary: var(--color-neutral-900);
   --color-text-secondary: var(--color-neutral-600);
   --color-text-disabled: var(--color-neutral);
-  --color-text-accent: var(--color-biscuit-700);
+  --color-text-accent: var(--color-biscuit-750);
 }
 
 [data-theme="dark"],

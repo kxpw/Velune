@@ -4,7 +4,7 @@ import { Box } from "velune/react";
 /** Shared chrome for docs, components, and templates sidebars. */
 
 export const siteSidebarAsideClassName =
-  "sticky top-14 z-10 h-auto min-w-gs-0 border-b border-gs-border-default bg-gs-canvas md:flex md:h-[calc(100vh-56px)] md:self-start md:flex-col md:border-r md:border-b-0 md:bg-transparent";
+  "site-sidebar sticky z-10 h-auto min-w-gs-0 border-b border-gs-border-default bg-gs-canvas md:flex md:self-start md:flex-col md:border-r md:border-b-0 md:bg-transparent";
 
 export const siteSidebarMobileClassName = "p-gs-3 md:hidden";
 
@@ -21,10 +21,10 @@ export const siteNavSectionLabelClassName =
   "mb-gs-1.5 px-gs-2.5 font-gs-mono uppercase tracking-[0.14em]";
 
 export const siteWorkspaceClassName =
-  "min-h-[calc(100vh-56px)] md:grid md:grid-cols-[240px_minmax(0,1fr)]";
+  "site-workspace md:grid";
 
 export const siteWorkspaceContentClassName =
-  "mx-auto w-full min-w-gs-0 max-w-[1200px] px-gs-4 pt-gs-7 pb-gs-16 sm:px-gs-6 md:px-gs-8 md:pt-gs-9 xl:px-gs-10";
+  "site-workspace-content mx-auto w-full min-w-gs-0 px-gs-4 pt-gs-7 pb-gs-16 sm:px-gs-6 md:px-gs-8 md:pt-gs-9 xl:px-gs-10";
 
 /** Shared left rail: Select on mobile, link list on desktop. */
 export function SiteSidebar({

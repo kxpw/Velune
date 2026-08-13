@@ -1,5 +1,4 @@
 import type { Key } from "react";
-import { isDev } from "../shared/is-dev";
 import type {
   TableColumn,
   TableSortOrder,
@@ -328,8 +327,8 @@ export type FixedColumnLayout = {
 };
 
 /**
- * Selection column width in px. Must fit the sm checkbox touch target
- * (`min-w-gs-11` = 44px) with zero horizontal cell padding, and must match
+ * Selection column width in px. Must fit the 44px sm checkbox touch target
+ * with zero horizontal cell padding, and must match
  * the sticky `inset-inline-start` reserved for the first start-fixed column.
  */
 export const SELECTION_COLUMN_WIDTH_PX = 48;
@@ -381,11 +380,6 @@ export function buildFixedColumnLayout<T>(
       if (firstEndFixedIndex === -1) {
         firstEndFixedIndex = index;
       }
-    }
-    if (isDev && column.fixed && resolveColumnWidthPx(column.width) === 0) {
-      console.warn(
-        `[Velune Table] Column "${column.key}" uses \`fixed\` without a numeric (or px) \`width\`.`,
-      );
     }
   });
 

@@ -1,0 +1,770 @@
+@layer components {
+  .gs-stack {
+    display: flex;
+    min-inline-size: var(--space-0);
+    flex-direction: column;
+  }
+
+  .gs-stack[data-gap="0"],
+  .gs-stack-gap-0 {
+    gap: var(--space-0);
+  }
+
+  .gs-stack[data-gap="1"],
+  .gs-stack-gap-1 {
+    gap: var(--space-1);
+  }
+
+  .gs-stack[data-gap="2"],
+  .gs-stack-gap-2 {
+    gap: var(--space-2);
+  }
+
+  .gs-stack[data-gap="3"],
+  .gs-stack-gap-3 {
+    gap: var(--space-3);
+  }
+
+  .gs-stack[data-gap="4"],
+  .gs-stack-gap-4 {
+    gap: var(--space-4);
+  }
+
+  .gs-stack[data-gap="5"],
+  .gs-stack-gap-5 {
+    gap: var(--space-5);
+  }
+
+  .gs-stack[data-gap="6"],
+  .gs-stack-gap-6 {
+    gap: var(--space-6);
+  }
+
+  .gs-stack[data-gap="7"],
+  .gs-stack-gap-7 {
+    gap: var(--space-7);
+  }
+
+  .gs-stack[data-gap="8"],
+  .gs-stack-gap-8 {
+    gap: var(--space-8);
+  }
+
+  .gs-stack[data-gap="9"],
+  .gs-stack-gap-9 {
+    gap: var(--space-9);
+  }
+
+  .gs-stack[data-gap="10"],
+  .gs-stack-gap-10 {
+    gap: var(--space-10);
+  }
+
+  .gs-stack[data-gap="11"],
+  .gs-stack-gap-11 {
+    gap: var(--space-11);
+  }
+
+  .gs-stack[data-gap="12"],
+  .gs-stack-gap-12 {
+    gap: var(--space-12);
+  }
+
+  .gs-stack[data-gap="16"],
+  .gs-stack-gap-16 {
+    gap: var(--space-16);
+  }
+
+  .gs-stack[data-gap="20"],
+  .gs-stack-gap-20 {
+    gap: var(--space-20);
+  }
+
+  .gs-stack[data-align="start"],
+  .gs-stack-align-start {
+    align-items: flex-start;
+  }
+
+  .gs-stack[data-align="center"],
+  .gs-stack-align-center {
+    align-items: center;
+  }
+
+  .gs-stack[data-align="end"],
+  .gs-stack-align-end {
+    align-items: flex-end;
+  }
+
+  .gs-stack[data-align="stretch"],
+  .gs-stack-align-stretch {
+    align-items: stretch;
+  }
+
+  .gs-stack[data-align="baseline"],
+  .gs-stack-align-baseline {
+    align-items: baseline;
+  }
+
+  .gs-stack[data-justify="start"],
+  .gs-stack-justify-start {
+    justify-content: flex-start;
+  }
+
+  .gs-stack[data-justify="center"],
+  .gs-stack-justify-center {
+    justify-content: center;
+  }
+
+  .gs-stack[data-justify="end"],
+  .gs-stack-justify-end {
+    justify-content: flex-end;
+  }
+
+  .gs-stack[data-justify="between"],
+  .gs-stack-justify-between {
+    justify-content: space-between;
+  }
+
+  .gs-stack[data-justify="around"],
+  .gs-stack-justify-around {
+    justify-content: space-around;
+  }
+
+  .gs-stack[data-justify="evenly"],
+  .gs-stack-justify-evenly {
+    justify-content: space-evenly;
+  }
+
+  .gs-stack[data-reverse="true"],
+  .gs-stack-reverse-true {
+    flex-direction: column-reverse;
+  }
+
+  .gs-stack-reverse-false {
+    flex-direction: column;
+  }
+
+  .gs-stack[data-full-width="true"],
+  .gs-stack-full-width-true {
+    inline-size: 100%;
+  }
+
+  .gs-stack-full-width-false {
+    inline-size: auto;
+  }
+
+  /* Mirrors the --breakpoint-sm design token; custom properties are not valid in media conditions. */
+  @media (width >= 40rem) {
+    .gs-stack-gap-sm-0 {
+      gap: var(--space-0);
+    }
+
+    .gs-stack-gap-sm-1 {
+      gap: var(--space-1);
+    }
+
+    .gs-stack-gap-sm-2 {
+      gap: var(--space-2);
+    }
+
+    .gs-stack-gap-sm-3 {
+      gap: var(--space-3);
+    }
+
+    .gs-stack-gap-sm-4 {
+      gap: var(--space-4);
+    }
+
+    .gs-stack-gap-sm-5 {
+      gap: var(--space-5);
+    }
+
+    .gs-stack-gap-sm-6 {
+      gap: var(--space-6);
+    }
+
+    .gs-stack-gap-sm-7 {
+      gap: var(--space-7);
+    }
+
+    .gs-stack-gap-sm-8 {
+      gap: var(--space-8);
+    }
+
+    .gs-stack-gap-sm-9 {
+      gap: var(--space-9);
+    }
+
+    .gs-stack-gap-sm-10 {
+      gap: var(--space-10);
+    }
+
+    .gs-stack-gap-sm-11 {
+      gap: var(--space-11);
+    }
+
+    .gs-stack-gap-sm-12 {
+      gap: var(--space-12);
+    }
+
+    .gs-stack-gap-sm-16 {
+      gap: var(--space-16);
+    }
+
+    .gs-stack-gap-sm-20 {
+      gap: var(--space-20);
+    }
+
+    .gs-stack-align-sm-start {
+      align-items: flex-start;
+    }
+
+    .gs-stack-align-sm-center {
+      align-items: center;
+    }
+
+    .gs-stack-align-sm-end {
+      align-items: flex-end;
+    }
+
+    .gs-stack-align-sm-stretch {
+      align-items: stretch;
+    }
+
+    .gs-stack-align-sm-baseline {
+      align-items: baseline;
+    }
+
+    .gs-stack-justify-sm-start {
+      justify-content: flex-start;
+    }
+
+    .gs-stack-justify-sm-center {
+      justify-content: center;
+    }
+
+    .gs-stack-justify-sm-end {
+      justify-content: flex-end;
+    }
+
+    .gs-stack-justify-sm-between {
+      justify-content: space-between;
+    }
+
+    .gs-stack-justify-sm-around {
+      justify-content: space-around;
+    }
+
+    .gs-stack-justify-sm-evenly {
+      justify-content: space-evenly;
+    }
+
+    .gs-stack-reverse-sm-true {
+      flex-direction: column-reverse;
+    }
+
+    .gs-stack-reverse-sm-false {
+      flex-direction: column;
+    }
+
+    .gs-stack-full-width-sm-true {
+      inline-size: 100%;
+    }
+
+    .gs-stack-full-width-sm-false {
+      inline-size: auto;
+    }
+  }
+
+  /* Mirrors the --breakpoint-md design token; custom properties are not valid in media conditions. */
+  @media (width >= 48rem) {
+    .gs-stack-gap-md-0 {
+      gap: var(--space-0);
+    }
+
+    .gs-stack-gap-md-1 {
+      gap: var(--space-1);
+    }
+
+    .gs-stack-gap-md-2 {
+      gap: var(--space-2);
+    }
+
+    .gs-stack-gap-md-3 {
+      gap: var(--space-3);
+    }
+
+    .gs-stack-gap-md-4 {
+      gap: var(--space-4);
+    }
+
+    .gs-stack-gap-md-5 {
+      gap: var(--space-5);
+    }
+
+    .gs-stack-gap-md-6 {
+      gap: var(--space-6);
+    }
+
+    .gs-stack-gap-md-7 {
+      gap: var(--space-7);
+    }
+
+    .gs-stack-gap-md-8 {
+      gap: var(--space-8);
+    }
+
+    .gs-stack-gap-md-9 {
+      gap: var(--space-9);
+    }
+
+    .gs-stack-gap-md-10 {
+      gap: var(--space-10);
+    }
+
+    .gs-stack-gap-md-11 {
+      gap: var(--space-11);
+    }
+
+    .gs-stack-gap-md-12 {
+      gap: var(--space-12);
+    }
+
+    .gs-stack-gap-md-16 {
+      gap: var(--space-16);
+    }
+
+    .gs-stack-gap-md-20 {
+      gap: var(--space-20);
+    }
+
+    .gs-stack-align-md-start {
+      align-items: flex-start;
+    }
+
+    .gs-stack-align-md-center {
+      align-items: center;
+    }
+
+    .gs-stack-align-md-end {
+      align-items: flex-end;
+    }
+
+    .gs-stack-align-md-stretch {
+      align-items: stretch;
+    }
+
+    .gs-stack-align-md-baseline {
+      align-items: baseline;
+    }
+
+    .gs-stack-justify-md-start {
+      justify-content: flex-start;
+    }
+
+    .gs-stack-justify-md-center {
+      justify-content: center;
+    }
+
+    .gs-stack-justify-md-end {
+      justify-content: flex-end;
+    }
+
+    .gs-stack-justify-md-between {
+      justify-content: space-between;
+    }
+
+    .gs-stack-justify-md-around {
+      justify-content: space-around;
+    }
+
+    .gs-stack-justify-md-evenly {
+      justify-content: space-evenly;
+    }
+
+    .gs-stack-reverse-md-true {
+      flex-direction: column-reverse;
+    }
+
+    .gs-stack-reverse-md-false {
+      flex-direction: column;
+    }
+
+    .gs-stack-full-width-md-true {
+      inline-size: 100%;
+    }
+
+    .gs-stack-full-width-md-false {
+      inline-size: auto;
+    }
+  }
+
+  /* Mirrors the --breakpoint-lg design token; custom properties are not valid in media conditions. */
+  @media (width >= 64rem) {
+    .gs-stack-gap-lg-0 {
+      gap: var(--space-0);
+    }
+
+    .gs-stack-gap-lg-1 {
+      gap: var(--space-1);
+    }
+
+    .gs-stack-gap-lg-2 {
+      gap: var(--space-2);
+    }
+
+    .gs-stack-gap-lg-3 {
+      gap: var(--space-3);
+    }
+
+    .gs-stack-gap-lg-4 {
+      gap: var(--space-4);
+    }
+
+    .gs-stack-gap-lg-5 {
+      gap: var(--space-5);
+    }
+
+    .gs-stack-gap-lg-6 {
+      gap: var(--space-6);
+    }
+
+    .gs-stack-gap-lg-7 {
+      gap: var(--space-7);
+    }
+
+    .gs-stack-gap-lg-8 {
+      gap: var(--space-8);
+    }
+
+    .gs-stack-gap-lg-9 {
+      gap: var(--space-9);
+    }
+
+    .gs-stack-gap-lg-10 {
+      gap: var(--space-10);
+    }
+
+    .gs-stack-gap-lg-11 {
+      gap: var(--space-11);
+    }
+
+    .gs-stack-gap-lg-12 {
+      gap: var(--space-12);
+    }
+
+    .gs-stack-gap-lg-16 {
+      gap: var(--space-16);
+    }
+
+    .gs-stack-gap-lg-20 {
+      gap: var(--space-20);
+    }
+
+    .gs-stack-align-lg-start {
+      align-items: flex-start;
+    }
+
+    .gs-stack-align-lg-center {
+      align-items: center;
+    }
+
+    .gs-stack-align-lg-end {
+      align-items: flex-end;
+    }
+
+    .gs-stack-align-lg-stretch {
+      align-items: stretch;
+    }
+
+    .gs-stack-align-lg-baseline {
+      align-items: baseline;
+    }
+
+    .gs-stack-justify-lg-start {
+      justify-content: flex-start;
+    }
+
+    .gs-stack-justify-lg-center {
+      justify-content: center;
+    }
+
+    .gs-stack-justify-lg-end {
+      justify-content: flex-end;
+    }
+
+    .gs-stack-justify-lg-between {
+      justify-content: space-between;
+    }
+
+    .gs-stack-justify-lg-around {
+      justify-content: space-around;
+    }
+
+    .gs-stack-justify-lg-evenly {
+      justify-content: space-evenly;
+    }
+
+    .gs-stack-reverse-lg-true {
+      flex-direction: column-reverse;
+    }
+
+    .gs-stack-reverse-lg-false {
+      flex-direction: column;
+    }
+
+    .gs-stack-full-width-lg-true {
+      inline-size: 100%;
+    }
+
+    .gs-stack-full-width-lg-false {
+      inline-size: auto;
+    }
+  }
+
+  /* Mirrors the --breakpoint-xl design token; custom properties are not valid in media conditions. */
+  @media (width >= 80rem) {
+    .gs-stack-gap-xl-0 {
+      gap: var(--space-0);
+    }
+
+    .gs-stack-gap-xl-1 {
+      gap: var(--space-1);
+    }
+
+    .gs-stack-gap-xl-2 {
+      gap: var(--space-2);
+    }
+
+    .gs-stack-gap-xl-3 {
+      gap: var(--space-3);
+    }
+
+    .gs-stack-gap-xl-4 {
+      gap: var(--space-4);
+    }
+
+    .gs-stack-gap-xl-5 {
+      gap: var(--space-5);
+    }
+
+    .gs-stack-gap-xl-6 {
+      gap: var(--space-6);
+    }
+
+    .gs-stack-gap-xl-7 {
+      gap: var(--space-7);
+    }
+
+    .gs-stack-gap-xl-8 {
+      gap: var(--space-8);
+    }
+
+    .gs-stack-gap-xl-9 {
+      gap: var(--space-9);
+    }
+
+    .gs-stack-gap-xl-10 {
+      gap: var(--space-10);
+    }
+
+    .gs-stack-gap-xl-11 {
+      gap: var(--space-11);
+    }
+
+    .gs-stack-gap-xl-12 {
+      gap: var(--space-12);
+    }
+
+    .gs-stack-gap-xl-16 {
+      gap: var(--space-16);
+    }
+
+    .gs-stack-gap-xl-20 {
+      gap: var(--space-20);
+    }
+
+    .gs-stack-align-xl-start {
+      align-items: flex-start;
+    }
+
+    .gs-stack-align-xl-center {
+      align-items: center;
+    }
+
+    .gs-stack-align-xl-end {
+      align-items: flex-end;
+    }
+
+    .gs-stack-align-xl-stretch {
+      align-items: stretch;
+    }
+
+    .gs-stack-align-xl-baseline {
+      align-items: baseline;
+    }
+
+    .gs-stack-justify-xl-start {
+      justify-content: flex-start;
+    }
+
+    .gs-stack-justify-xl-center {
+      justify-content: center;
+    }
+
+    .gs-stack-justify-xl-end {
+      justify-content: flex-end;
+    }
+
+    .gs-stack-justify-xl-between {
+      justify-content: space-between;
+    }
+
+    .gs-stack-justify-xl-around {
+      justify-content: space-around;
+    }
+
+    .gs-stack-justify-xl-evenly {
+      justify-content: space-evenly;
+    }
+
+    .gs-stack-reverse-xl-true {
+      flex-direction: column-reverse;
+    }
+
+    .gs-stack-reverse-xl-false {
+      flex-direction: column;
+    }
+
+    .gs-stack-full-width-xl-true {
+      inline-size: 100%;
+    }
+
+    .gs-stack-full-width-xl-false {
+      inline-size: auto;
+    }
+  }
+
+  /* Mirrors the --breakpoint-2xl design token; custom properties are not valid in media conditions. */
+  @media (width >= 96rem) {
+    .gs-stack-gap-2xl-0 {
+      gap: var(--space-0);
+    }
+
+    .gs-stack-gap-2xl-1 {
+      gap: var(--space-1);
+    }
+
+    .gs-stack-gap-2xl-2 {
+      gap: var(--space-2);
+    }
+
+    .gs-stack-gap-2xl-3 {
+      gap: var(--space-3);
+    }
+
+    .gs-stack-gap-2xl-4 {
+      gap: var(--space-4);
+    }
+
+    .gs-stack-gap-2xl-5 {
+      gap: var(--space-5);
+    }
+
+    .gs-stack-gap-2xl-6 {
+      gap: var(--space-6);
+    }
+
+    .gs-stack-gap-2xl-7 {
+      gap: var(--space-7);
+    }
+
+    .gs-stack-gap-2xl-8 {
+      gap: var(--space-8);
+    }
+
+    .gs-stack-gap-2xl-9 {
+      gap: var(--space-9);
+    }
+
+    .gs-stack-gap-2xl-10 {
+      gap: var(--space-10);
+    }
+
+    .gs-stack-gap-2xl-11 {
+      gap: var(--space-11);
+    }
+
+    .gs-stack-gap-2xl-12 {
+      gap: var(--space-12);
+    }
+
+    .gs-stack-gap-2xl-16 {
+      gap: var(--space-16);
+    }
+
+    .gs-stack-gap-2xl-20 {
+      gap: var(--space-20);
+    }
+
+    .gs-stack-align-2xl-start {
+      align-items: flex-start;
+    }
+
+    .gs-stack-align-2xl-center {
+      align-items: center;
+    }
+
+    .gs-stack-align-2xl-end {
+      align-items: flex-end;
+    }
+
+    .gs-stack-align-2xl-stretch {
+      align-items: stretch;
+    }
+
+    .gs-stack-align-2xl-baseline {
+      align-items: baseline;
+    }
+
+    .gs-stack-justify-2xl-start {
+      justify-content: flex-start;
+    }
+
+    .gs-stack-justify-2xl-center {
+      justify-content: center;
+    }
+
+    .gs-stack-justify-2xl-end {
+      justify-content: flex-end;
+    }
+
+    .gs-stack-justify-2xl-between {
+      justify-content: space-between;
+    }
+
+    .gs-stack-justify-2xl-around {
+      justify-content: space-around;
+    }
+
+    .gs-stack-justify-2xl-evenly {
+      justify-content: space-evenly;
+    }
+
+    .gs-stack-reverse-2xl-true {
+      flex-direction: column-reverse;
+    }
+
+    .gs-stack-reverse-2xl-false {
+      flex-direction: column;
+    }
+
+    .gs-stack-full-width-2xl-true {
+      inline-size: 100%;
+    }
+
+    .gs-stack-full-width-2xl-false {
+      inline-size: auto;
+    }
+  }
+}

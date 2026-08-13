@@ -1,0 +1,477 @@
+@layer components {
+  .gs-control-shell {
+    box-sizing: border-box;
+    border: var(--control-border-width) solid var(--color-border-default);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-level-0);
+    transition-property: background-color, border-color, box-shadow, opacity;
+    transition-duration: var(--duration-normal);
+    transition-timing-function: var(--easing-standard);
+  }
+
+  .gs-control-shell:focus-within {
+    border-color: var(--color-border-focus);
+    background-color: var(--color-surface-raised);
+    box-shadow: 0 0 0 var(--control-border-width) var(--color-border-focus);
+  }
+
+  .gs-control-shell-invalid {
+    border-color: var(--color-error);
+    background-color: color-mix(
+      in oklab,
+      var(--color-error) 6%,
+      var(--color-surface)
+    );
+  }
+
+  .gs-control-shell-invalid:focus-within {
+    border-color: var(--color-error);
+    background-color: color-mix(
+      in oklab,
+      var(--color-error) 6%,
+      var(--color-surface)
+    );
+    box-shadow: 0 0 0 var(--control-border-width) var(--color-error);
+  }
+
+  .gs-control-shell-invalid-hover:hover:not(:focus-within) {
+    border-color: var(--color-error);
+    background-color: color-mix(
+      in oklab,
+      var(--color-error) 12%,
+      var(--color-surface)
+    );
+  }
+
+  .gs-field {
+    display: inline-grid;
+    max-inline-size: 100%;
+    align-content: start;
+    gap: var(--space-1);
+    color: var(--color-text-primary);
+    font-family: var(--font-family-sans);
+    vertical-align: top;
+  }
+
+  .gs-field-label {
+    display: inline-flex;
+    cursor: pointer;
+    align-items: baseline;
+    gap: var(--space-1);
+    color: var(--color-text-primary);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-caption);
+    user-select: none;
+  }
+
+  .gs-field-label-size-sm,
+  .gs-field-label-size-md,
+  .gs-field[data-size="sm"] > .gs-field-label,
+  .gs-field[data-size="md"] > .gs-field-label {
+    font-size: var(--font-size-xs);
+  }
+
+  .gs-field-label-size-lg,
+  .gs-field[data-size="lg"] > .gs-field-label {
+    font-size: var(--font-size-sm);
+  }
+
+  .gs-field-required {
+    color: var(--color-error);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .gs-field-description {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-xs);
+    line-height: var(--line-height-caption);
+  }
+
+  .gs-field-error {
+    color: var(--color-error);
+    font-size: var(--font-size-xs);
+    line-height: var(--line-height-caption);
+  }
+
+  .gs-field-disabled {
+    cursor: not-allowed;
+    color: var(--color-text-disabled);
+  }
+
+  .gs-input-shell {
+    display: inline-flex;
+    min-inline-size: var(--space-11);
+    max-inline-size: 100%;
+    min-block-size: var(--gs-input-box);
+    block-size: var(--gs-input-box);
+    align-items: center;
+    gap: var(--gs-input-gap);
+    padding-block: var(--gs-input-pad-y);
+    padding-inline: var(--gs-input-pad-x);
+    color: var(--color-text-primary);
+    font-size: var(--gs-input-font);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--gs-input-leading);
+    vertical-align: middle;
+  }
+
+  .gs-input-size-sm,
+  .gs-input-shell[data-size="sm"] {
+    --gs-input-box: var(--space-8);
+    --gs-input-pad-y: var(--input-padding-y-sm);
+    --gs-input-pad-x: var(--space-2);
+    --gs-input-font: var(--font-size-xs);
+    --gs-input-leading: var(--line-height-caption);
+    --gs-input-icon: var(--space-3);
+    --gs-input-action: var(--space-6);
+    --gs-input-gap: var(--space-1);
+  }
+
+  .gs-input-size-md,
+  .gs-input-shell[data-size="md"] {
+    --gs-input-box: var(--space-9);
+    --gs-input-pad-y: var(--input-padding-y-sm);
+    --gs-input-pad-x: var(--space-3);
+    --gs-input-font: var(--font-size-sm);
+    --gs-input-leading: var(--line-height-small);
+    --gs-input-icon: var(--space-4);
+    --gs-input-action: var(--space-6);
+    --gs-input-gap: var(--space-2);
+  }
+
+  .gs-input-size-lg,
+  .gs-input-shell[data-size="lg"] {
+    --gs-input-box: var(--space-11);
+    --gs-input-pad-y: var(--space-2);
+    --gs-input-pad-x: var(--space-4);
+    --gs-input-font: var(--font-size-md);
+    --gs-input-leading: var(--line-height-body);
+    --gs-input-icon: var(--space-5);
+    --gs-input-action: var(--space-7);
+    --gs-input-gap: var(--space-2);
+  }
+
+  .gs-input-full-width,
+  .gs-input-shell[data-full-width="true"] {
+    display: flex;
+    inline-size: 100%;
+  }
+
+  .gs-input-with-actions,
+  .gs-input-shell[data-has-actions="true"] {
+    padding-inline-end: var(--space-1);
+  }
+
+  .gs-input-enabled:not(.gs-input-invalid, .gs-input-readonly):hover:not(
+      :focus-within
+    ) {
+    border-color: var(--color-border-focus);
+    background-color: var(--color-action-hover);
+  }
+
+  .gs-input-shell:has(.gs-input:focus-visible) {
+    box-shadow: 0 0 0 var(--focus-ring-width) var(--color-focus-ring);
+  }
+
+  .gs-input-invalid:has(.gs-input:focus-visible) {
+    box-shadow: 0 0 0 var(--focus-ring-width) var(--focus-ring-invalid);
+  }
+
+  .gs-input-disabled,
+  .gs-input-shell[data-disabled="true"] {
+    border-color: var(--color-border-decorative);
+    background-color: var(--color-surface-mist);
+    box-shadow: var(--shadow-level-0);
+    cursor: not-allowed;
+    opacity: var(--state-disabled-opacity);
+  }
+
+  .gs-input-readonly,
+  .gs-input-shell[data-readonly="true"] {
+    border-color: var(--color-border-decorative);
+    background-color: var(--color-surface-mist);
+    box-shadow: var(--shadow-level-0);
+    cursor: default;
+  }
+
+  .gs-input {
+    inline-size: 100%;
+    min-inline-size: var(--space-0);
+    flex: 1 1 auto;
+    box-sizing: border-box;
+    margin: var(--space-0);
+    overflow: hidden;
+    padding: var(--space-0);
+    border: var(--space-0);
+    appearance: none;
+    background: transparent;
+    caret-color: var(--color-border-focus);
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    line-height: inherit;
+    outline: none;
+    text-overflow: ellipsis;
+  }
+
+  .gs-input::placeholder {
+    color: var(--color-text-secondary);
+    opacity: 1;
+  }
+
+  .gs-input::selection {
+    background-color: var(--input-selection);
+    color: var(--color-text-primary);
+  }
+
+  .gs-input:disabled {
+    cursor: not-allowed;
+    -webkit-text-fill-color: currentcolor;
+  }
+
+  .gs-input:read-only {
+    cursor: default;
+  }
+
+  .gs-input:-webkit-autofill {
+    box-shadow: 0 0 0 var(--space-12) var(--color-surface) inset;
+    caret-color: var(--color-border-focus);
+    -webkit-text-fill-color: var(--color-text-primary);
+  }
+
+  .gs-input[type="number"] {
+    appearance: textfield;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .gs-input[type="number"]::-webkit-inner-spin-button,
+  .gs-input[type="number"]::-webkit-outer-spin-button {
+    margin: var(--space-0);
+    appearance: none;
+  }
+
+  .gs-input[type="search"]::-webkit-search-decoration,
+  .gs-input[type="search"]::-webkit-search-cancel-button,
+  .gs-input[type="search"]::-webkit-search-results-button,
+  .gs-input[type="search"]::-webkit-search-results-decoration {
+    display: none;
+    appearance: none;
+  }
+
+  .gs-input-affix {
+    display: inline-flex;
+    max-inline-size: 36%;
+    flex-shrink: 0;
+    align-items: center;
+    overflow: hidden;
+    color: var(--color-text-secondary);
+    font-size: inherit;
+    font-variant-numeric: tabular-nums;
+    line-height: inherit;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .gs-input-affix[data-side="start"] {
+    margin-inline-end: calc(var(--gs-input-gap) / -4);
+  }
+
+  .gs-input-affix > svg {
+    display: block;
+    inline-size: var(--gs-input-icon);
+    block-size: var(--gs-input-icon);
+    flex-shrink: 0;
+  }
+
+  .gs-input-actions {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: calc(var(--space-1) / 2);
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-tight);
+  }
+
+  .gs-input-action {
+    display: inline-flex;
+    inline-size: var(--gs-input-action);
+    block-size: var(--gs-input-action);
+    flex-shrink: 0;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    margin: var(--space-0);
+    padding: var(--space-0);
+    border: var(--space-0);
+    border-radius: var(--radius-xs);
+    background: transparent;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    font: inherit;
+    line-height: var(--line-height-tight);
+    transition-property: background-color, box-shadow, color, opacity;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--easing-standard);
+  }
+
+  .gs-input-action:hover:not(:disabled) {
+    background-color: var(--color-action-hover);
+    color: var(--color-text-primary);
+  }
+
+  .gs-input-action:active:not(:disabled),
+  .gs-input-action:focus-visible {
+    background-color: var(--color-action-active);
+    color: var(--color-text-primary);
+  }
+
+  .gs-input-action:focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-focus-ring);
+    outline-offset: var(--control-border-width);
+  }
+
+  .gs-input-action:disabled {
+    cursor: not-allowed;
+    opacity: var(--state-disabled-opacity);
+  }
+
+  .gs-input-clear-action {
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  .gs-input-shell:hover .gs-input-clear-action,
+  .gs-input-shell:focus-within .gs-input-clear-action,
+  .gs-input-clear-action:focus-visible {
+    pointer-events: auto;
+    opacity: 1;
+  }
+
+  .gs-input-action-icon,
+  .gs-input-action-icon-stack {
+    display: block;
+    inline-size: var(--gs-input-icon);
+    block-size: var(--gs-input-icon);
+    flex-shrink: 0;
+  }
+
+  .gs-input-action-icon-stack,
+  .gs-icon-toggle-stack {
+    position: relative;
+  }
+
+  .gs-icon-toggle-stack {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .gs-icon-toggle-layer {
+    position: absolute;
+    inset: var(--space-0);
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    transition-property: opacity, scale;
+    transition-duration: var(--duration-normal);
+    transition-timing-function: var(--easing-standard);
+  }
+
+  .gs-icon-toggle-active {
+    opacity: 1;
+    scale: 1;
+  }
+
+  .gs-icon-toggle-inactive {
+    opacity: 0;
+    scale: 0.25;
+  }
+
+  .gs-input-field-full-width {
+    display: grid;
+    inline-size: 100%;
+  }
+
+  @media (hover: none) {
+    .gs-input-clear-action {
+      pointer-events: auto;
+      opacity: 1;
+    }
+  }
+
+  /* Prevent iOS from zooming the viewport when compact fields receive focus. */
+  @media (width < 40rem) {
+    .gs-input-shell {
+      --gs-input-font: var(--font-size-md);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gs-control-shell,
+    .gs-input-action,
+    .gs-icon-toggle-layer {
+      transition-duration: var(--duration-instant);
+    }
+
+    .gs-icon-toggle-layer {
+      scale: 1;
+    }
+
+    .gs-input-action {
+      scale: 1;
+    }
+  }
+
+  :where([data-reduced-motion="true"]) .gs-control-shell,
+  :where([data-reduced-motion="true"]) .gs-input-action,
+  :where([data-reduced-motion="true"]) .gs-icon-toggle-layer {
+    transition-duration: var(--duration-instant);
+  }
+
+  :where([data-reduced-motion="true"]) .gs-icon-toggle-layer {
+    scale: 1;
+  }
+
+  :where([data-reduced-motion="true"]) .gs-input-action {
+    scale: 1;
+  }
+
+  :where([data-high-contrast="true"]) .gs-control-shell {
+    border-color: var(--color-border-strong);
+  }
+
+  :where([data-high-contrast="true"]) .gs-control-shell:focus-within {
+    border-color: var(--color-border-focus);
+  }
+
+  :where([data-high-contrast="true"]) .gs-control-shell-invalid {
+    border-color: var(--color-error);
+  }
+
+  @media (forced-colors: active) {
+    .gs-control-shell {
+      border-color: CanvasText;
+      forced-color-adjust: auto;
+    }
+
+    .gs-control-shell:focus-within {
+      border-color: Highlight;
+    }
+
+    .gs-control-shell-invalid {
+      border-color: Mark;
+    }
+
+    .gs-input:focus-visible {
+      outline: var(--control-border-width) solid Highlight;
+      outline-offset: var(--space-0);
+    }
+
+    .gs-input:disabled,
+    .gs-input-action:disabled {
+      color: GrayText;
+    }
+  }
+}

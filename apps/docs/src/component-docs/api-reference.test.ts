@@ -3,8 +3,8 @@ import { getComponentApiReference } from "./api-reference";
 import { parseComponentApiReference } from "./api-reference-core";
 
 describe("getComponentApiReference", () => {
-  it("keeps adjacent Text aliases separate from generic object types", () => {
-    const reference = getComponentApiReference("text");
+  it("keeps adjacent Text aliases separate from generic object types", async () => {
+    const reference = await getComponentApiReference("text");
 
     expect(reference.aliases).toEqual(
       expect.arrayContaining([
@@ -15,7 +15,7 @@ describe("getComponentApiReference", () => {
         },
         {
           name: "TextWeight",
-          value: '"light" | "regular" | "medium"',
+          value: '"light" | "regular" | "medium" | "semibold"',
         },
         {
           name: "TextTone",
@@ -33,8 +33,8 @@ describe("getComponentApiReference", () => {
     );
   });
 
-  it("parses Switch props even when JSDoc contains apostrophes", () => {
-    const reference = getComponentApiReference("switch");
+  it("parses Switch props even when JSDoc contains apostrophes", async () => {
+    const reference = await getComponentApiReference("switch");
     const props = reference.groups.find(
       (group) => group.name === "SwitchProps",
     )?.props;
@@ -55,8 +55,8 @@ describe("getComponentApiReference", () => {
     ).toMatch(/switch/i);
   });
 
-  it("parses DatePicker props even when JSDoc contains apostrophes", () => {
-    const reference = getComponentApiReference("date-picker");
+  it("parses DatePicker props even when JSDoc contains apostrophes", async () => {
+    const reference = await getComponentApiReference("date-picker");
     const names =
       reference.groups
         .find((group) => group.name === "DatePickerProps")
@@ -68,8 +68,8 @@ describe("getComponentApiReference", () => {
     );
   });
 
-  it("surfaces Button polymorphism props from the discriminated union", () => {
-    const reference = getComponentApiReference("button");
+  it("surfaces Button polymorphism props from the discriminated union", async () => {
+    const reference = await getComponentApiReference("button");
     const buttonProps = reference.groups.find(
       (group) => group.name === "ButtonProps",
     );
@@ -87,10 +87,14 @@ describe("getComponentApiReference", () => {
     expect(buttonProps?.props.some((prop) => prop.name === "asChild")).toBe(
       true,
     );
+    expect(reference.aliases).toContainEqual({
+      name: "ButtonSize",
+      value: '"sm" | "md" | "lg"',
+    });
   });
 
-  it("includes shared Select base props once they are exported", () => {
-    const reference = getComponentApiReference("select");
+  it("includes shared Select base props once they are exported", async () => {
+    const reference = await getComponentApiReference("select");
     const names = reference.groups.flatMap((group) =>
       group.props.map((prop) => prop.name),
     );
@@ -123,5 +127,16 @@ describe("parseComponentApiReference", () => {
         .find((group) => group.name === "DemoProps")
         ?.props.map((prop) => prop.name),
     ).toEqual(["required", "label"]);
+  });
+
+  it("resolves an imported alias value without exposing the imported name", () => {
+    const reference = parseComponentApiReference(
+      "export type DemoSize = ControlSize;",
+      new Map([["ControlSize", '"sm" | "md" | "lg"']]),
+    );
+
+    expect(reference.aliases).toEqual([
+      { name: "DemoSize", value: '"sm" | "md" | "lg"' },
+    ]);
   });
 });

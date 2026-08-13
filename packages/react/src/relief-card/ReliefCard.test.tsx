@@ -10,7 +10,7 @@ describe("ReliefCard", () => {
     expect(ReliefCard.Action.displayName).toBe("ReliefCard.Action");
   });
 
-  it("renders its relief and typography with Tailwind utilities", () => {
+  it("renders stable hooks for the relief surface and content", () => {
     const markup = renderToStaticMarkup(
       <ReliefCard>
         <ReliefCard.Title>Relief</ReliefCard.Title>
@@ -18,18 +18,19 @@ describe("ReliefCard", () => {
       </ReliefCard>,
     );
 
-    expect(markup).toContain("group relative block");
+    expect(markup).toContain('class="gs-relief-card"');
     expect(markup).toContain('data-animation="reveal"');
+    expect(markup).toContain('data-texture="default"');
     expect(markup).toContain("--relief-texture-src:");
     expect(markup).toContain("--relief-animation-duration:500ms");
     expect(markup).toContain("--relief-transition-duration:500ms");
-    expect(markup).toContain("[mask-image:var(--relief-texture-src)]");
-    expect(markup).toContain("bg-gs-text ");
     expect(markup).toContain(
-      "group-hover:opacity-gs-relief-texture-opacity-hover",
+      "gs-relief-card-texture gs-relief-card-texture-mask gs-relief-card-texture-reveal",
     );
-    expect(markup).toContain("motion-reduce:transition-none");
-    expect(markup).toContain("font-gs-serif");
+    expect(markup).toContain('aria-hidden="true"');
+    expect(markup).toContain('class="gs-relief-card-content"');
+    expect(markup).toContain('class="gs-relief-card-title"');
+    expect(markup).toContain('class="gs-relief-card-description"');
   });
 
   it("accepts a configured texture animation", () => {
@@ -52,7 +53,7 @@ describe("ReliefCard", () => {
     expect(markup).toContain(
       "--relief-texture-animation:gs-relief-drift 1200ms linear 150ms infinite",
     );
-    expect(markup).toContain("animate-[var(--relief-texture-animation)]");
+    expect(markup).toContain("gs-relief-card-texture-drift");
   });
 
   it("can disable texture animation", () => {
@@ -64,9 +65,8 @@ describe("ReliefCard", () => {
 
     expect(markup).toContain('data-animation="none"');
     expect(markup).toContain("--relief-texture-animation:none");
-    expect(markup).not.toContain(
-      "group-hover:opacity-gs-relief-texture-opacity-hover",
-    );
+    expect(markup).toContain("gs-relief-card-texture-none");
+    expect(markup).not.toContain("gs-relief-card-texture-reveal");
   });
 
   it("accepts custom CSS mask options", () => {

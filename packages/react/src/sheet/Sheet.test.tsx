@@ -1,12 +1,6 @@
 // @vitest-environment jsdom
 
-import {
-  act,
-  cleanup,
-  fireEvent,
-  render,
-  waitFor,
-} from "@testing-library/react";
+import { cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import { createRef } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Sheet } from "./Sheet";
@@ -81,11 +75,11 @@ describe("Sheet", () => {
       const root = document.querySelector<HTMLElement>(".gs-drawer")!;
       expect(root.style.backgroundColor).toBe("red");
       expect(root.style.zIndex).toContain("var(--z-modal)");
-      expect(root.classList.contains("fixed")).toBe(true);
+      expect(root.classList.contains("gs-drawer")).toBe(true);
     });
   });
 
-  it("maps placement and size to Tailwind utilities", async () => {
+  it("maps placement and size to stable class and data hooks", async () => {
     render(
       <Sheet open placement="left" size="sm">
         <Sheet.Content>
@@ -96,22 +90,30 @@ describe("Sheet", () => {
     );
 
     await waitFor(() => {
+      const root = document.querySelector<HTMLElement>(".gs-drawer")!;
       const overlay = document.querySelector(".gs-drawer-overlay")!;
       const content = document.querySelector(".gs-drawer-content")!;
-      expect(overlay.classList.contains("justify-start")).toBe(true);
-      expect(content.classList.contains("animate-gs-drawer-slide-left")).toBe(
-        true,
-      );
-      const close = document.querySelector(".gs-drawer-close");
-      expect(close?.classList.contains("active:scale-95")).toBe(true);
-      expect(close?.classList.contains("motion-reduce:transition-none")).toBe(
-        true,
-      );
+      expect(root.dataset.placement).toBe("left");
+      expect(root.dataset.size).toBe("sm");
       expect(
-        content.classList.contains(
-          "[[data-size=sm]_&]:[--gs-drawer-size:var(--drawer-size-sm)]",
-        ),
+        overlay.classList.contains("gs-drawer-overlay-placement-left"),
       ).toBe(true);
+      expect(
+        content.classList.contains("gs-drawer-content-placement-left"),
+      ).toBe(true);
+      expect(content.getAttribute("data-placement")).toBe("left");
+      const close = document.querySelector(".gs-drawer-close")!;
+      expect(close.classList.contains("gs-dismiss-control-chrome")).toBe(true);
+      expect(close.classList.contains("gs-press-interaction")).toBe(true);
+      expect(close.getAttribute("aria-label")).toBe("Close");
+      expect(content.getAttribute("aria-modal")).toBe("true");
+      expect(content.getAttribute("role")).toBe("dialog");
+      expect(
+        content.classList.contains("gs-drawer-content-placement-right"),
+      ).toBe(false);
+      expect(
+        overlay.classList.contains("gs-drawer-overlay-placement-right"),
+      ).toBe(false);
     });
   });
 
@@ -235,43 +237,5 @@ describe("Sheet", () => {
     rerender(renderSheet(false));
     await waitFor(() => expect(document.activeElement).toBe(outside));
     expect(onCloseAutoFocus).toHaveBeenCalledOnce();
-  });
-
-  it("warns only when an open sheet has no accessible name", async () => {
-    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
-    // The name check is deferred a macrotask so Title parts can register;
-    // flushing one setTimeout(0) lets the deferred check run.
-    const flushDeferredCheck = () =>
-      act(async () => {
-        await new Promise((resolve) => setTimeout(resolve, 0));
-      });
-    try {
-      const { unmount } = render(
-        <Sheet open>
-          <Sheet.Content>Body only</Sheet.Content>
-        </Sheet>,
-      );
-      await flushDeferredCheck();
-      expect(warn).toHaveBeenCalledWith(
-        expect.stringContaining("has no accessible name"),
-      );
-
-      unmount();
-      warn.mockClear();
-
-      render(
-        <Sheet open>
-          <Sheet.Content>
-            <Sheet.Title>Filters</Sheet.Title>
-          </Sheet.Content>
-        </Sheet>,
-      );
-      await flushDeferredCheck();
-      expect(warn).not.toHaveBeenCalledWith(
-        expect.stringContaining("has no accessible name"),
-      );
-    } finally {
-      warn.mockRestore();
-    }
   });
 });

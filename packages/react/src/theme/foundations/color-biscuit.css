@@ -3,15 +3,17 @@
 :root,
 .gs-theme-root[data-theme="light"],
 .gs-theme-root[data-theme="system"] {
-  --color-biscuit: oklch(62.54% 0.0862 62.76deg);
-  --color-biscuit-50: oklch(97% 0.05 62.76deg);
-  --color-biscuit-100: oklch(93% 0.0573 62.76deg);
-  --color-biscuit-200: oklch(86% 0.0645 62.76deg);
-  --color-biscuit-300: oklch(76% 0.0718 62.76deg);
-  --color-biscuit-400: oklch(66% 0.079 62.76deg);
-  --color-biscuit-500: oklch(56% 0.0862 62.76deg);
-  --color-biscuit-600: oklch(48% 0.079 62.76deg);
-  --color-biscuit-700: oklch(40% 0.0718 62.76deg);
-  --color-biscuit-800: oklch(31% 0.0645 62.76deg);
-  --color-biscuit-900: oklch(22% 0.0573 62.76deg);
+  --color-biscuit: oklch(70.94% 0.1085 74.81deg);
+  --color-biscuit-50: oklch(96.74% 0.0169 76.11deg);
+  --color-biscuit-100: oklch(94.43% 0.0335 81.99deg);
+  --color-biscuit-200: oklch(87.96% 0.0704 80.11deg);
+  --color-biscuit-300: oklch(80.5% 0.1067 80.56deg);
+  --color-biscuit-400: oklch(72.64% 0.1299 75.82deg);
+  --color-biscuit-500: oklch(70.94% 0.1085 74.81deg);
+  --color-biscuit-600: oklch(57.12% 0.1085 74.55deg);
+  --color-biscuit-650: oklch(56.45% 0.0638 72.73deg);
+  --color-biscuit-700: oklch(54.63% 0.1065 72.39deg);
+  --color-biscuit-750: oklch(54.73% 0.0906 79.05deg);
+  --color-biscuit-800: oklch(49.99% 0.1063 73.35deg);
+  --color-biscuit-900: oklch(32.2% 0.0631 61.73deg);
 }

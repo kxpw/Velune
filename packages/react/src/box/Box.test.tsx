@@ -11,7 +11,7 @@ describe("Box", () => {
     expect(Box.displayName).toBe("Box");
   });
 
-  it("maps layout props to token-backed Tailwind utilities", () => {
+  it("maps layout props to stable component modifiers", () => {
     render(
       <Box
         data-testid="box"
@@ -22,13 +22,12 @@ describe("Box", () => {
       />,
     );
 
-    expect(screen.getByTestId("box").className).toContain("p-gs-4");
-    expect(screen.getByTestId("box").className).toContain("m-gs-2");
+    expect(screen.getByTestId("box").className).toContain("gs-box-padding-4");
+    expect(screen.getByTestId("box").className).toContain("gs-box-margin-2");
     expect(Array.from(screen.getByTestId("box").classList)).toEqual(
       expect.arrayContaining([
         "gs-box",
-        "box-border",
-        "inline-flex",
+        "gs-box-display-inline-flex",
         "custom-box",
       ]),
     );
@@ -43,7 +42,12 @@ describe("Box", () => {
       />,
     );
     expect(Array.from(screen.getByTestId("box").classList)).toEqual(
-      expect.arrayContaining(["p-gs-2", "md:p-gs-6", "block", "md:grid"]),
+      expect.arrayContaining([
+        "gs-box-padding-2",
+        "gs-box-padding-md-6",
+        "gs-box-display-block",
+        "gs-box-display-md-grid",
+      ]),
     );
   });
 });

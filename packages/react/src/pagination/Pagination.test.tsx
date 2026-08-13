@@ -2,6 +2,10 @@
 
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import {
+  reactControlledModeWarnings,
+  silenceConsoleErrorMatching,
+} from "../test-utils/console-warnings";
 import { Pagination } from "./Pagination";
 import { buildPageList, getTotalPages } from "./pagination-utils";
 
@@ -39,23 +43,18 @@ describe("Pagination", () => {
     fireEvent.click(screen.getByRole("button", { name: "Page 2" }));
     expect(onChange).not.toHaveBeenCalled();
     const active = screen.getByRole("button", { name: "Page 2" });
-    expect(
-      active.classList.contains("data-[active=true]:bg-gs-primary-strong"),
-    ).toBe(true);
+    expect(active.classList.contains("gs-pagination-item")).toBe(true);
+    expect(active.classList.contains("gs-press-interaction")).toBe(true);
     expect(active.getAttribute("data-active")).toBe("true");
-    expect(active.classList.contains("font-gs-regular")).toBe(true);
-    expect(active.classList.contains("font-gs-medium")).toBe(false);
+    expect(active.getAttribute("aria-current")).toBe("page");
     expect(
       screen
         .getByRole("button", { name: "Page 1" })
-        .classList.contains("font-gs-regular"),
+        .classList.contains("gs-pagination-item"),
     ).toBe(true);
-    expect(active.classList.contains("motion-reduce:transition-none")).toBe(
-      true,
-    );
   });
 
-  it("maps simple and disabled states to Tailwind utilities", () => {
+  it("maps simple and disabled states to stable component hooks", () => {
     render(
       <Pagination
         simple
@@ -70,17 +69,32 @@ describe("Pagination", () => {
     const root = screen.getByRole("navigation", { name: "Pagination" });
     expect(root.dataset.simple).toBe("true");
     expect(root.dataset.disabled).toBe("true");
-    expect(root.classList.contains("opacity-gs-disabled")).toBe(true);
+    expect(root.classList.contains("gs-pagination-disabled")).toBe(true);
     expect(
       root
         .querySelector(".gs-pagination-simple")
-        ?.classList.contains("tabular-nums"),
+        ?.classList.contains("gs-pagination-simple"),
     ).toBe(true);
     expect(
       screen
         .getByRole("button", { name: "Previous page" })
-        .classList.contains("[&_svg]:size-gs-4"),
+        .classList.contains("gs-pagination-nav"),
     ).toBe(true);
+    expect(root.querySelector(".gs-pagination-chevron")).not.toBeNull();
+  });
+
+  it("exposes outlined and filled current-page treatments", () => {
+    const { rerender } = render(<Pagination page={2} total={50} />);
+    const root = screen.getByRole("navigation", { name: "Pagination" });
+
+    expect(root.dataset.variant).toBe("outlined");
+    expect(root.classList.contains("gs-pagination-variant-outlined")).toBe(
+      true,
+    );
+
+    rerender(<Pagination page={2} total={50} variant="filled" />);
+    expect(root.dataset.variant).toBe("filled");
+    expect(root.classList.contains("gs-pagination-variant-filled")).toBe(true);
   });
 
   it("uses custom navigation, page-size, and quick-jump labels", () => {
@@ -109,24 +123,26 @@ describe("Pagination", () => {
     expect(screen.getByText("Open")).toBeTruthy();
     const input = screen.getByRole("textbox", { name: "Page number" });
     expect(input).toBeTruthy();
-    expect(
-      input.classList.contains("transition-[border-color,box-shadow]"),
-    ).toBe(true);
-    expect(input.classList.contains("motion-reduce:transition-none")).toBe(
-      true,
-    );
+    expect(input.classList.contains("gs-pagination-input")).toBe(true);
   });
 
   it("preserves the last controlled page and size when changing modes", () => {
-    const { rerender } = render(
-      <Pagination simple page={4} pageSize={20} total={200} />,
+    const controlledModeError = silenceConsoleErrorMatching(
+      reactControlledModeWarnings,
     );
+    try {
+      const { rerender } = render(
+        <Pagination simple page={4} pageSize={20} total={200} />,
+      );
 
-    rerender(<Pagination simple total={200} />);
+      rerender(<Pagination simple total={200} />);
 
-    expect(screen.getByText("4 / 10")).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "Next page" }));
-    expect(screen.getByText("5 / 10")).toBeTruthy();
+      expect(screen.getByText("4 / 10")).toBeTruthy();
+      fireEvent.click(screen.getByRole("button", { name: "Next page" }));
+      expect(screen.getByText("5 / 10")).toBeTruthy();
+    } finally {
+      controlledModeError.mockRestore();
+    }
   });
 
   it("renders nothing on a single page when hideOnSinglePage is set", () => {

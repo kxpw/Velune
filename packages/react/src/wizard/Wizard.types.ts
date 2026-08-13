@@ -53,6 +53,10 @@ export interface WizardProps extends Omit<
   stepsLabel?: string;
   /** Accessible label for the progress indicator. Default: `Wizard progress`. */
   progressLabel?: string;
+  /** Visible and announced label for optional steps. Default: `Optional`. */
+  optionalLabel?: string;
+  /** Announced label for completed steps. Default: `completed`. */
+  completedLabel?: string;
   children?: ReactNode;
 }
 

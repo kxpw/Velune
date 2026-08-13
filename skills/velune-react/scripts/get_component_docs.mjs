@@ -6,6 +6,7 @@ import {
   printUnknown,
   readReference,
   resolveContext,
+  sourceDirectories,
 } from "./_shared.mjs";
 
 function referenceSection(component) {
@@ -18,7 +19,8 @@ function referenceSection(component) {
 }
 
 function repositoryDetails(root, component) {
-  const directory = path.join(root, "packages/react/src", component.slug);
+  const sourceDirectory = sourceDirectories[component.slug] ?? component.slug;
+  const directory = path.join(root, "packages/react/src", sourceDirectory);
   const typesPath = path.join(directory, `${component.name}.types.ts`);
   const indexPath = path.join(directory, "index.ts");
   const blocks = [];
@@ -36,7 +38,13 @@ function repositoryDetails(root, component) {
 }
 
 function packageDetails(root, component) {
-  const typesPath = path.join(root, "dist/react", component.slug, "index.d.ts");
+  const sourceDirectory = sourceDirectories[component.slug] ?? component.slug;
+  const typesPath = path.join(
+    root,
+    "dist/react",
+    sourceDirectory,
+    "index.d.ts",
+  );
   if (!fs.existsSync(typesPath)) return "";
   return `### Installed package types\n\n\`\`\`ts\n${fs.readFileSync(typesPath, "utf8").trim()}\n\`\`\``;
 }

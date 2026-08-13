@@ -116,7 +116,7 @@ function collectCheckboxGroupContent(children: ReactNode): {
 function CheckMark() {
   return (
     <svg
-      className={clsx(checkboxMarkClasses, "gs-on-primary-check")}
+      className={clsx(checkboxMarkClasses, "gs-checkbox-mark-check")}
       viewBox="0 0 16 16"
       fill="none"
       aria-hidden="true"
@@ -125,7 +125,7 @@ function CheckMark() {
       <path
         d="M3.25 8.25L6.5 11.4L12.75 4.6"
         stroke="currentColor"
-        strokeWidth="2"
+        strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
@@ -136,7 +136,7 @@ function CheckMark() {
 function DashMark() {
   return (
     <svg
-      className={clsx(checkboxMarkClasses, "gs-on-primary-dash absolute")}
+      className={clsx(checkboxMarkClasses, "gs-checkbox-mark-dash")}
       viewBox="0 0 16 16"
       fill="none"
       aria-hidden="true"
@@ -155,9 +155,12 @@ function DashMark() {
 function resolveDataState(
   indeterminate: boolean,
   checked: boolean | undefined,
-): "checked" | "unchecked" | "indeterminate" {
+): "checked" | "unchecked" | "indeterminate" | undefined {
   if (indeterminate) {
     return "indeterminate";
+  }
+  if (checked === undefined) {
+    return undefined;
   }
   if (checked) {
     return "checked";
@@ -278,6 +281,10 @@ function CheckboxImpl(
           invalid: isInvalid,
           disabled: resolvedDisabled,
         })}
+        data-size={resolvedSize}
+        data-state={dataState}
+        data-disabled={resolvedDisabled ? "true" : undefined}
+        data-invalid={isInvalid ? "true" : undefined}
         aria-hidden="true"
       >
         <CheckMark />

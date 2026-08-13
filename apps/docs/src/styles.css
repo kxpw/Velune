@@ -1,28 +1,157 @@
 @import "tailwindcss";
-@import "velune/react/theme/tokens.css";
-@import "velune/react/theme/base.css";
-@import "velune/react/tailwind.css";
+@import "./tailwind-theme.css";
 
-/* Scan the docs app itself; package CSS already scans published .mjs bundles. */
+/* Tailwind is private site tooling; published components use native CSS. */
 @source "./**/*.{ts,tsx}";
 
-/* ---------------------------------------------------------------------------
- * Site chrome — minimal engineering style: hairline borders, flat surfaces,
- * no gradients or glass. Everything else is composed from velune components
- * and Tailwind token utilities in the page files.
- * ------------------------------------------------------------------------- */
-
-.site-header {
-  background: color-mix(in oklab, var(--color-canvas) 92%, transparent);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--color-border-default);
+:root {
+  --site-header-height: calc(3.5rem + env(safe-area-inset-top));
+  --site-rail-width: 16rem;
+  --site-content-width: 75rem;
+  --site-shell-width: 100rem;
 }
 
-/* Dotted engineering-grid surface for preview canvases. */
-.docs-dots {
-  background-image: radial-gradient(
-    color-mix(in oklab, var(--color-border-strong) 52%, transparent) 1px,
-    transparent 1px
-  );
-  background-size: 16px 16px;
+.site-header {
+  border-block-end: 1px solid var(--color-border-default);
+  background: color-mix(in oklab, var(--color-canvas) 92%, transparent);
+  backdrop-filter: blur(8px);
+  padding-block-start: env(safe-area-inset-top);
+}
+
+.site-header-inner {
+  width: 100%;
+  height: 3.5rem;
+  padding-inline: var(--space-3);
+}
+
+.site-skip-link {
+  position: fixed;
+  inset-block-start: calc(env(safe-area-inset-top) + var(--space-2));
+  inset-inline-start: var(--space-3);
+  z-index: 50;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-xs);
+  background: var(--color-surface-raised);
+  color: var(--color-text-primary);
+  box-shadow: var(--shadow-level-2);
+  translate: 0 calc(-100% - var(--space-3));
+}
+
+.site-skip-link:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+  translate: 0;
+}
+
+.site-sidebar {
+  inset-block-start: var(--site-header-height);
+}
+
+.site-workspace {
+  min-height: calc(100dvh - var(--site-header-height));
+}
+
+.site-workspace-content {
+  max-width: var(--site-content-width);
+}
+
+.site-global-sidebar {
+  position: fixed;
+  inset-block: var(--site-header-height) 0;
+  inset-inline-start: 0;
+  z-index: 20;
+  display: none;
+  width: var(--site-rail-width);
+  flex-direction: column;
+  border-inline-end: 1px solid var(--color-border-default);
+}
+
+.site-shell-content {
+  width: 100%;
+  max-width: var(--site-shell-width);
+  margin-inline: auto;
+  padding: var(--space-7) var(--space-4) var(--space-16);
+}
+
+.docs-specimen-surface {
+  background: var(--color-surface-raised);
+}
+
+@media (width >= 40rem) {
+  .site-header-inner {
+    gap: var(--space-3);
+    padding-inline: var(--space-5);
+  }
+
+  .site-shell-content {
+    padding-inline: var(--space-6);
+  }
+}
+
+@media (width >= 48rem) {
+  .site-sidebar {
+    width: var(--site-rail-width);
+    height: calc(100dvh - var(--site-header-height));
+  }
+
+  .site-workspace {
+    grid-template-columns: var(--site-rail-width) minmax(0, 1fr);
+  }
+}
+
+@media (width >= 64rem) {
+  .site-global-sidebar {
+    display: flex;
+  }
+
+  .site-shell-content {
+    padding-block-start: var(--space-10);
+    padding-inline: calc(var(--site-rail-width) + var(--space-4)) var(--space-8);
+  }
+}
+
+@media (width >= 64rem) and (height < 50rem) {
+  .theme-playground-workspace {
+    grid-template-columns: 15rem minmax(0, 1fr);
+  }
+
+  .theme-recipe-header,
+  .theme-recipe-section {
+    padding-block: var(--space-3);
+  }
+
+  .theme-recipe-section-heading {
+    margin-block-end: var(--space-2);
+  }
+
+  .theme-recipe-paired-controls {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  .theme-recipe-paired-controls .gs-select {
+    min-inline-size: 0;
+  }
+
+  .theme-recipe-brand-controls {
+    gap: var(--space-2);
+  }
+}
+
+@media (width >= 64rem) {
+  .theme-recipe-controls {
+    padding-inline: var(--space-3);
+  }
+
+  .theme-recipe-header {
+    flex-direction: column;
+  }
+
+  .theme-recipe-export {
+    width: 100%;
+  }
+
+  .theme-recipe-controls .gs-select {
+    min-inline-size: 0;
+  }
 }

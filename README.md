@@ -4,37 +4,33 @@
 
 # Velune
 
-Velune is an accessible React component system built with TypeScript,
-Tailwind CSS v4, and semantic design tokens. Its default visual language is
-inspired by white porcelain: quiet surfaces, restrained color, and precise
-interaction states.
+Velune is an accessible React component system built with TypeScript, native
+CSS, and semantic design tokens. Its default visual language is inspired by
+white porcelain: quiet surfaces, restrained color, and precise interaction
+states.
 
 > Velune is currently pre-1.0. Public APIs may change between minor releases.
 
 ## Highlights
 
-- 48 accessible React components with compound APIs and per-component exports
+- 49 accessible React components with compound APIs and per-component exports
 - Application shell pieces including Sidebar, overlays, forms, and data tables
-- Tailwind CSS v4 utilities backed by public semantic design tokens
+- Native component CSS backed by public semantic design tokens
 - Light, dark, high-contrast, reduced-motion, and generated brand themes
 - ESM, CommonJS, type declarations, and automated quality gates
 
 ## Quick Start
 
-Velune requires React 18 or newer and Tailwind CSS 4.
+Velune requires React 18 or newer.
 
 ```bash
 pnpm add velune@beta
 ```
 
-Import Tailwind first, followed by Velune's semantic tokens and utility
-registration in your global CSS entry:
+Import Velune's complete stylesheet in your global CSS entry:
 
 ```css
-@import "tailwindcss";
-@import "velune/react/theme/tokens.css";
-@import "velune/react/theme/base.css";
-@import "velune/react/tailwind.css";
+@import "velune/react/theme.css";
 ```
 
 ```tsx

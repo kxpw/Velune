@@ -1,4 +1,21 @@
-/* Tokens are imported from index.tsx (Vite drops @import url() here). */
+/* Base theme and accessibility rules. Tokens are supplied by index.css. */
+
+@font-face {
+  font-family: "Velune Sans Fallback";
+  src: local("Arial");
+  font-display: swap;
+  size-adjust: 100%;
+  ascent-override: 92%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Velune Serif Fallback";
+  src: local("Georgia"), local("Times New Roman");
+  font-display: swap;
+  size-adjust: 100%;
+}
 
 :where([data-theme]),
 :where([data-high-contrast]),
@@ -6,6 +23,8 @@
   color: var(--color-text-primary);
   background: var(--color-canvas);
   font-family: var(--font-family-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .gs-theme-root {
@@ -13,6 +32,8 @@
   background: var(--color-canvas);
   font-family: var(--font-family-sans);
   min-height: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 :root {
@@ -38,4 +59,37 @@
 :root[data-high-contrast="true"],
 .gs-theme-root[data-high-contrast="true"] {
   color-scheme: light;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  :where(button, a, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+[data-reduced-motion="true"],
+[data-reduced-motion="true"] *,
+[data-reduced-motion="true"] *::before,
+[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  scroll-behavior: auto !important;
+  transition-duration: 0.01ms !important;
 }

@@ -16,16 +16,16 @@ function TextImpl(
     truncate = false,
     lines,
     cjk = false,
+    fluid = false,
     className,
     children,
     ...props
   }: TextProps<ElementType>,
   ref: ForwardedRef<HTMLElement>,
 ) {
-  // Display roles pair the serif face with the light weight by default.
-  const isDisplayRole = size === "4xl";
-  const resolvedWeight = weight ?? (isDisplayRole ? "light" : "regular");
-  const resolvedFamily = family ?? (isDisplayRole ? "serif" : "sans");
+  const isHeadingRole = ["xl", "2xl", "3xl", "4xl"].includes(size);
+  const resolvedWeight = weight ?? (isHeadingRole ? "semibold" : "regular");
+  const resolvedFamily = family ?? "sans";
   return createElement(
     as,
     {
@@ -39,6 +39,7 @@ function TextImpl(
           family: resolvedFamily,
           truncate,
           lines,
+          fluid: fluid && isHeadingRole,
         }),
         className,
       ),
@@ -50,6 +51,7 @@ function TextImpl(
       "data-truncate": truncate ? "true" : undefined,
       "data-lines": lines,
       "data-cjk": cjk ? "true" : undefined,
+      "data-fluid": fluid && isHeadingRole ? "true" : undefined,
       ...props,
     },
     children,

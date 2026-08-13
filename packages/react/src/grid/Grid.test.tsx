@@ -11,7 +11,7 @@ describe("Grid", () => {
     expect(Grid.displayName).toBe("Grid");
   });
 
-  it("maps grid props and responsive behavior to Tailwind utilities", () => {
+  it("maps grid props and responsive behavior to component modifiers", () => {
     render(
       <Grid
         data-testid="grid"
@@ -24,13 +24,13 @@ describe("Grid", () => {
 
     expect(Array.from(screen.getByTestId("grid").classList)).toEqual(
       expect.arrayContaining([
-        "grid",
-        "grid-cols-6",
-        "max-md:grid-cols-1",
-        "gap-gs-8",
-        "items-baseline",
-        "justify-items-stretch",
-        "w-full",
+        "gs-grid",
+        "gs-grid-columns-6",
+        "gs-grid-responsive-collapse",
+        "gs-grid-gap-8",
+        "gs-grid-align-baseline",
+        "gs-grid-justify-stretch",
+        "gs-grid-full-width-true",
       ]),
     );
   });
@@ -45,15 +45,17 @@ describe("Grid", () => {
     );
     expect(Array.from(screen.getByTestId("grid").classList)).toEqual(
       expect.arrayContaining([
-        "grid-cols-1",
-        "sm:grid-cols-2",
-        "lg:grid-cols-4",
-        "gap-gs-2",
-        "md:gap-gs-6",
+        "gs-grid-columns-1",
+        "gs-grid-columns-sm-2",
+        "gs-grid-columns-lg-4",
+        "gs-grid-gap-2",
+        "gs-grid-gap-md-6",
       ]),
     );
     expect(
-      screen.getByTestId("grid").classList.contains("max-md:grid-cols-1"),
+      screen
+        .getByTestId("grid")
+        .classList.contains("gs-grid-responsive-collapse"),
     ).toBe(false);
   });
 });

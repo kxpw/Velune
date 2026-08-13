@@ -1,3 +1,5 @@
+import { Link } from "@tanstack/react-router";
+import { ArrowRight, Check } from "lucide-react";
 import { Box, Button, Flex, Tabs, Text } from "velune/react";
 import { DocCallout, DocCode, DocSection, DocsShell } from "./DocsShell";
 
@@ -11,23 +13,22 @@ const installCommands = {
 export function QuickStartPage() {
   return (
     <DocsShell
-      title="Quick Start"
-      description="Install Velune, register its Tailwind sources, and render your first component in a few minutes."
+      title="Install and render"
+      description="Add Velune to a React application, load the native stylesheet, and render your first component."
       previous="/docs/getting-started"
       next="/docs/colors"
       toc={[
-        "Requirements",
-        "Install Velune",
-        "Import styles",
-        "Add the theme provider",
-        "Use components",
+        "Before you start",
+        "Install the package",
+        "Load native CSS",
+        "Add theme state",
+        "Render components",
       ]}
     >
-      <DocSection title="Requirements">
-        <Box className="border-y border-gs-border-default">
+      <DocSection title="Before you start">
+        <Box className="border-y border-gs-border-default sm:grid sm:grid-cols-2">
           {[
             ["React", "18 or newer"],
-            ["Tailwind CSS", "Version 4"],
             ["Browser", "Modern evergreen browsers"],
           ].map(([name, value]) => (
             <Flex
@@ -35,7 +36,7 @@ export function QuickStartPage() {
               align="center"
               justify="between"
               gap="4"
-              className="min-h-gs-12 border-b border-gs-border-default last:border-b-0"
+              className="min-h-gs-12 border-b border-gs-border-default last:border-b-0 sm:border-b-0 sm:first:border-r sm:first:pr-gs-6 sm:last:pl-gs-6"
             >
               <Text size="sm" weight="medium">
                 {name}
@@ -48,7 +49,10 @@ export function QuickStartPage() {
         </Box>
       </DocSection>
 
-      <DocSection title="Install Velune">
+      <DocSection
+        title="Install the package"
+        description="Use the package manager already configured in your project."
+      >
         <Tabs defaultValue="pnpm">
           <Tabs.List aria-label="Package manager">
             {Object.keys(installCommands).map((manager) => (
@@ -66,31 +70,28 @@ export function QuickStartPage() {
       </DocSection>
 
       <DocSection
-        title="Import styles"
-        description="Add these imports to the global CSS entry loaded by your application."
+        title="Load native CSS"
+        description="Import the complete stylesheet once from your application's global CSS entry."
       >
         <DocCode
           language="css"
           label="src/index.css"
-          code={`@import "tailwindcss";
-@import "velune/react/theme/tokens.css";
-@import "velune/react/theme/base.css";
-@import "velune/react/tailwind.css";`}
+          code={'@import "velune/react/theme.css";'}
         />
         <Box className="mt-gs-4">
           <DocCallout>
-            Import order matters: Tailwind must be loaded before Velune tokens
-            and utility registration. Velune registers its packaged React
-            components as a Tailwind source automatically.
+            This import includes reset, design tokens, foundations, and all
+            component styles. Tailwind is not required.
           </DocCallout>
         </Box>
       </DocSection>
 
       <DocSection
-        title="Add the theme provider"
-        description="Use one provider when the application switches themes or customizes semantic tokens."
+        title="Add theme state"
+        description="ThemeProvider is optional for a static theme and recommended when the application switches modes or generates brand tokens."
       >
         <DocCode
+          label="src/App.tsx"
           code={`import { ThemeProvider } from "velune/react";
 import "./index.css";
 
@@ -104,49 +105,56 @@ export function App() {
         />
       </DocSection>
 
-      <DocSection title="Use components">
+      <DocSection
+        title="Render components"
+        description="Import components from the React entry and compose their public slots."
+      >
         <DocCode
-          code={`import { Button, Stack } from "velune/react";
+          label="src/SaveActions.tsx"
+          code={`import { Button, Flex } from "velune/react";
 
 export function SaveActions() {
   return (
-    <Stack gap="3" direction="row">
+    <Flex gap="3" wrap>
       <Button>Save changes</Button>
       <Button variant="secondary" tone="danger">
         Discard
       </Button>
       <Button variant="ghost">Open settings</Button>
-    </Stack>
+    </Flex>
   );
 }`}
         />
         <Flex
           align="center"
-          justify="center"
-          gap="3"
+          justify="between"
+          gap="4"
           wrap
-          className="mt-gs-4 min-h-28 rounded-gs-sm bg-gs-surface-mist px-gs-4"
+          className="mt-gs-4 border-y border-gs-border-default py-gs-5"
         >
-          <Button>Save changes</Button>
-          <Button variant="secondary" tone="danger">
-            Discard
-          </Button>
-          <Button variant="ghost">Open settings</Button>
+          <Flex align="center" gap="2">
+            <Check size={16} aria-hidden="true" className="text-gs-success" />
+            <Text size="sm" weight="medium">
+              Ready to build
+            </Text>
+          </Flex>
+          <Flex gap="2" wrap>
+            <Button size="sm">Save changes</Button>
+            <Button size="sm" variant="secondary" tone="danger">
+              Discard
+            </Button>
+            <Button size="sm" variant="ghost">
+              Open settings
+            </Button>
+          </Flex>
         </Flex>
-        <Box className="mt-gs-4">
-          <DocCallout>
-            Prefer compound slots, numeric spacing props like{" "}
-            <Text as="code" family="mono" size="sm">
-              gap=&quot;4&quot;
-            </Text>
-            , and semantic intents such as{" "}
-            <Text as="code" family="mono" size="sm">
-              tone=&quot;danger&quot;
-            </Text>
-            . See Form for Standard Schema validation, Select/Combobox for Empty
-            vs NoMatches, and Button for asChild plus buttonClasses().
-          </DocCallout>
-        </Box>
+        <Link
+          to="/components"
+          className="mt-gs-5 inline-flex min-h-gs-10 items-center gap-gs-2 text-gs-sm font-gs-medium text-gs-text-accent underline-offset-4 hover:underline"
+        >
+          Browse component APIs
+          <ArrowRight size={15} aria-hidden="true" />
+        </Link>
       </DocSection>
     </DocsShell>
   );

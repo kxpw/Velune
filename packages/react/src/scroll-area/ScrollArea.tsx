@@ -3,7 +3,6 @@ import { forwardRef } from "react";
 import { clsx } from "clsx";
 import { scrollAreaClasses } from "./ScrollArea.classes";
 import type { ScrollAreaProps } from "./ScrollArea.types";
-import { isDev } from "../shared/is-dev";
 
 function hasAccessibleName(
   ariaLabel: string | undefined,
@@ -35,16 +34,8 @@ function ScrollAreaImpl(
   // (WCAG 4.1.2). Unnamed scroll areas stay mouse/touch scrollable.
   const resolvedTabIndex =
     tabIndex !== undefined ? tabIndex : named ? 0 : undefined;
-  const isFocusStop = resolvedTabIndex !== undefined && resolvedTabIndex >= 0;
   // Landmark regions must be named; only default role when we have a name.
   const resolvedRole = role ?? (named ? "region" : undefined);
-
-  if (isDev && isFocusStop && !named) {
-    console.warn(
-      "[velune] ScrollArea: a focusable scrollport needs an accessible name. " +
-        "Pass `aria-label` or `aria-labelledby`, or set `tabIndex={-1}` to remove it from the tab order.",
-    );
-  }
 
   const resolvedStyle: CSSProperties | undefined =
     maxHeight == null
