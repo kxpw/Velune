@@ -1,6 +1,5 @@
 ---
 "velune": minor
-"@velune/react": minor
 ---
 
 Improve the native styling and design-token system.

@@ -1,5 +1,4 @@
 ---
-"@velune/react-internal": patch
 "velune": patch
 ---
 
