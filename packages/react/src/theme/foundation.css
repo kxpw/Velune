@@ -209,9 +209,9 @@
   --color-accent: var(--color-celadon-600);
   --color-accent-hover: var(--color-celadon-700);
   --color-accent-subtle: var(--color-celadon-50);
-  --color-link: var(--color-azure-500);
-  --color-link-hover: var(--color-azure-600);
-  --color-link-visited: var(--color-azure-700);
+  --color-link: var(--color-azure-600);
+  --color-link-hover: var(--color-azure-700);
+  --color-link-visited: var(--color-azure-800);
   --color-highlight-bg: var(--color-clay-50);
   --color-highlight-fg: var(--color-clay-700);
   --surface-highlight: none;

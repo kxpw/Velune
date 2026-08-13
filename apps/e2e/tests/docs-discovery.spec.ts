@@ -198,9 +198,9 @@ test("theme builder exports CSS and React configuration without mobile overflow"
   await page.getByRole("button", { name: "Export", exact: true }).click();
   const dialog = page.getByRole("dialog", { name: "Export theme" });
   await expect(dialog).toBeVisible();
-  await expect(
-    dialog.getByText("--color-primary", { exact: false }),
-  ).toBeVisible();
+  await expect(dialog.getByLabel("Generated CSS theme")).toContainText(
+    "--color-primary:",
+  );
 
   await dialog.getByRole("tab", { name: "React" }).click();
   await expect(
