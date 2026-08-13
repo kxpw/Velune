@@ -10,6 +10,11 @@
     "@velune/react-internal": "0.0.0"
   },
   "changesets": [
-    "stabilize-component-library"
+    "button-danger-contrast",
+    "component-ux-refinements",
+    "design-tokens-enhancement",
+    "select-search-field",
+    "stabilize-component-library",
+    "warm-editorial-tokens"
   ]
 }

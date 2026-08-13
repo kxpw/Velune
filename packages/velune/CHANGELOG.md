@@ -1,5 +1,73 @@
 # velune
 
+## 0.1.0-beta.4
+
+### Minor Changes
+
+- b2c1f43: Refine component behavior and presentation from an end-user perspective.
+  - Restore managed form values and validation state on reset, preserve batched
+    field updates, and expose Switch error messages through the compound API.
+  - Correct accessible naming and state semantics across Combobox, Popover,
+    Tabs, Wizard, Breadcrumb, Tag, and List.
+  - Remove misleading static hover and nested-action behavior, localize Wizard
+    optional/completed labels, and keep compact text inputs at 16px on mobile.
+  - Polish every component family with compact 32/36/44px control sizing,
+    warm-white surfaces, restrained structural borders and shadows, clearer
+    state feedback, and responsive card, table, navigation, and overlay layouts.
+  - Remove press-time scaling from controls while retaining color and border
+    feedback for active states, and remove upward hover movement from buttons
+    and interactive cards.
+  - Make generic Progress fills follow the active brand color instead of the
+    fixed informational blue.
+  - Clarify component catalog guidance and replace examples that demonstrated
+    invalid or nonfunctional component combinations.
+
+- b2c1f43: Improve the native styling and design-token system.
+  - Ship every React component with token-backed native CSS compiled by Lightning
+    CSS. Applications can load the reset, tokens, accessibility baseline, and
+    component styles with `@import "velune/react/theme.css"`.
+  - Remove the published Tailwind adapter and Tailwind peer dependency. The
+    `theme.css` entry now replaces separate `tokens.css`, `base.css`, and
+    `tailwind.css` imports.
+  - Convert spacing, sizing, radius, shadow, typography, and breakpoint tokens
+    from fixed pixels to equivalent `rem` values so interfaces respond to browser
+    font-size preferences while retaining their default appearance.
+  - Add fluid typography tokens from `--font-size-xs-fluid` through
+    `--font-size-4xl-fluid`, using `clamp()` for responsive scaling.
+  - Add extended radius and shadow tokens, including `--radius-2xl`,
+    `--radius-3xl`, `--shadow-level-0-5`, and inset shadow variants.
+  - Add semantic accent, link, and highlight color tokens with light, dark, high
+    contrast, and forced-colors support.
+  - Add the `Link` component with variants, underline controls, secure external
+    link behavior, native styles, documentation, and a per-component export.
+  - Add intuitive color aliases and the `getColorScale()` and `isColorAlias()`
+    TypeScript utilities while retaining the existing color names.
+  - Keep calendar navigation within selectable dates, restore floating-control
+    focus only after controlled overlays close, keep Combobox active options
+    enabled, and make segmented date navigation RTL-aware.
+
+- b2c1f43: Align the component library with the Warm Editorial Utility design tokens.
+  - Replace the default color ramps with Biscuit, Celadon, Clay, Oxblood, and
+    warm-gray values, align generated porcelain themes with the same palette,
+    and use accessible foreground mappings for status and primary-action colors.
+  - Add the complete typography, radius, elevation, and motion scales, including
+    semantic heading line heights, 600 weight, 10px/16px/24px surfaces, Shadow 4,
+    enter/exit easing, and 120ms press feedback.
+  - Update component recipes to use role-based radii, typography, elevations,
+    selected colors, and restrained button, card, panel, and progress motion.
+  - Add the `tertiary` Button variant, distinct accessible primary, secondary,
+    tertiary, ghost, danger, and disabled treatments, and outlined or filled
+    Pagination current-page treatments.
+  - Add dedicated porcelain card, feedback, navigation, table, pagination, and
+    forced-colors component tokens instead of borrowing unrelated semantic roles.
+  - Add `semibold` to `TextWeight` and use semibold sans typography by default for
+    heading-sized Text components.
+
+### Patch Changes
+
+- b2c1f43: Improve subtle danger Button text contrast in dark themes.
+- b2c1f43: Render the searchable Select icon inside a complete input field surface.
+
 ## 0.1.0-beta.3
 
 ### Minor Changes
