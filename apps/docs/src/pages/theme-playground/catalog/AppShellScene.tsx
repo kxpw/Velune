@@ -54,7 +54,7 @@ export function AppShellScene({
                 <Text as="h3" size="xl" weight="medium">
                   Release Q3
                 </Text>
-                <Badge tone="success" dot aria-label="Healthy" />
+                <Badge tone="success" dot role="status" aria-label="Healthy" />
                 <Badge count={3} />
                 <Tag tone="primary" size="sm">
                   In progress

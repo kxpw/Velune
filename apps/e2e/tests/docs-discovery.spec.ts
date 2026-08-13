@@ -94,13 +94,12 @@ test("theme builder updates tokens, URL configuration, and preview scenes", asyn
     .not.toBe(initialCardBackground);
 
   const secondaryButton = preview.getByRole("button", {
-    name: "Share",
+    name: "Cancel",
     exact: true,
   });
-  const ghostButton = preview.getByRole("button", {
-    name: "Notifications",
-    exact: true,
-  });
+  const ghostButton = preview
+    .getByRole("button", { name: "Project actions" })
+    .first();
   const inputShell = preview.locator(".gs-input-shell").first();
   const selectControl = preview.locator(".gs-select-control").first();
   const initialSecondaryHover = await readHoveredColors(page, secondaryButton);

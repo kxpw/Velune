@@ -92,12 +92,12 @@ export const dataDisplayExampleSpecs: Record<string, ExampleSpec[]> = {
       id: "tones",
       title: "Semantic tones",
       description: "Use labelled dots for compact status indicators.",
-      body: `<Badge dot tone="default" aria-label="Default status" />
-<Badge dot tone="primary" aria-label="Primary status" />
-<Badge dot tone="success" aria-label="Success status" />
-<Badge dot tone="warning" aria-label="Pending status" />
-<Badge dot tone="error" aria-label="Failed status" />
-<Badge dot tone="info" aria-label="Information status" />`,
+      body: `<Badge dot tone="default" role="status" aria-label="Default status" />
+<Badge dot tone="primary" role="status" aria-label="Primary status" />
+<Badge dot tone="success" role="status" aria-label="Success status" />
+<Badge dot tone="warning" role="status" aria-label="Pending status" />
+<Badge dot tone="error" role="status" aria-label="Failed status" />
+<Badge dot tone="info" role="status" aria-label="Information status" />`,
     },
   ],
   card: [

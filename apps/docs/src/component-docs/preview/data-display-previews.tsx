@@ -80,8 +80,8 @@ export function getDataDisplayPreview(
       return (
         <Box className="flex gap-gs-5">
           <Badge count={8} />
-          <Badge dot tone="success" aria-label="Ready" />
-          <Badge count={3} tone="warning" aria-label="3 pending" />
+          <Badge dot tone="success" role="status" aria-label="Ready" />
+          <Badge count={3} tone="warning" role="status" aria-label="3 pending" />
         </Box>
       );
     case "tag":
