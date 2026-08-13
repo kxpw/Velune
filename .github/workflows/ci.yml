@@ -23,6 +23,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm syncpack:list-mismatches
+      - run: pnpm changeset status --since=origin/main
       - run: pnpm audit --audit-level=high --registry=https://registry.npmjs.org
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm verify:ci
