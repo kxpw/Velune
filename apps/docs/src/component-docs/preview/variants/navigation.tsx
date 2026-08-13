@@ -4,8 +4,10 @@ import {
   Box,
   Breadcrumb,
   Flex,
+  Link,
   Pagination,
   Sidebar,
+  Stack,
   Tabs,
   Text,
   Wizard,
@@ -25,6 +27,18 @@ export function getNavigationExampleVariant({
   const key = `${entry.slug}:${exampleId}`;
 
   switch (key) {
+    case "link:variants":
+      return (
+        <Stack gap="3">
+          <Link href="/docs/getting-started">Get started</Link>
+          <Link href="/components" variant="muted" underline="always">
+            Browse components
+          </Link>
+          <Link href="https://github.com/kxpw/Velune" external>
+            View on GitHub
+          </Link>
+        </Stack>
+      );
     case "breadcrumb:basic":
       return (
         <Breadcrumb>
